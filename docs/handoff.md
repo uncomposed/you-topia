@@ -7,7 +7,7 @@ Written 2026-12-24 for whoever picks this up next, human or agent. Read `docs/de
 - **Phase:** clarifying and specifying. The owner has asked for no prototyping beyond very quick throwaway tests until more is nailed down.
 - **Built:** schema 0.1.0, twelve slots, a validator, a CI workflow, three seeds.
 - **Not built:** site, renderer, lenses, survey, MCP server.
-- **GitHub:** at the time of writing this folder had not been pushed anywhere. The intended home is a public repo `uncomposed/you-topia`. The owner creates it; do not create public repos or publish anything without their go-ahead.
+- **GitHub:** public repo `uncomposed/you-topia`, first pushed 2026-12-24 at the owner's request. Do not publish anything further elsewhere without their go-ahead.
 - **License:** deliberately undecided. Do not add one.
 - **`CLAUDE.md`:** there is none. Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists. If a tool needs one, add a `CLAUDE.md` containing the single line `@AGENTS.md`.
 
