@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://you-topia.dev/schema/utopia.schema.json",
+  "title": "YOU-topia utopia document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "kind", "summary", "authors", "forked_from", "sources", "constraints", "slots", "roles", "open_questions"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["seed", "personal"], "description": "seed = represents a published work, every decision cited. personal = someone's own utopia."},
+    "summary": {"type": "string", "maxLength": 400},
+    "authors": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Who wrote this document, not who wrote the source."},
+    "forked_from": {"type": ["string", "null"], "description": "id of the utopia this was forked from, or null."},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "author", "year", "url", "access"],
+        "properties": {
+          "id": {"type": "string"}, "title": {"type": "string"}, "author": {"type": "string"},
+          "year": {"type": ["integer", "null"]}, "url": {"type": ["string", "null"]},
+          "access": {"enum": ["read_in_full", "read_in_part", "via_secondary", "own_words"], "description": "How the document's author actually used this source."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tech", "assumptions", "stress_events"],
+      "properties": {
+        "tech": {
+          "type": "object", "additionalProperties": false, "required": ["mode", "value"],
+          "properties": {
+            "mode": {"enum": ["era", "demonstrated", "unlimited"], "description": "era = technology of a given year. demonstrated = only technology that exists or has been demonstrated as of value. unlimited = anything."},
+            "value": {"type": "string"}, "note": {"type": "string"}
+          }
+        },
+        "assumptions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "statement"], "properties": {"id": {"type": "string"}, "statement": {"type": "string"}, "source": {"$ref": "#/$defs/cite"}}}, "description": "What this utopia assumes about people or the world. Lenses may flip these."},
+        "stress_events": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "event", "response"], "properties": {"id": {"type": "string"}, "event": {"type": "string"}, "response": {"type": "string"}, "source": {"$ref": "#/$defs/cite"}}}}
+      }
+    },
+    "slots": {"type": "object", "additionalProperties": {"$ref": "#/$defs/slot"}, "description": "Exactly the slot ids in schema/slots.json. Checked by scripts/validate.py."},
+    "roles": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "situation", "gains", "costs"],
+        "properties": {
+          "id": {"type": "string"}, "name": {"type": "string"}, "situation": {"type": "string"},
+          "gains": {"type": "array", "items": {"type": "string"}}, "costs": {"type": "array", "items": {"type": "string"}},
+          "addressed": {"enum": ["yes", "partly", "no"], "description": "Does the source deal with this role's situation?"}
+        }
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "cite": {"type": "object", "additionalProperties": false, "required": ["ref", "where"], "properties": {"ref": {"type": "string"}, "where": {"type": "string"}}},
+    "slot": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {
+        "status": {"enum": ["stated", "silent", "unreviewed"], "description": "stated = the utopia takes a position. silent = the source was checked and says nothing. unreviewed = nobody has checked yet."},
+        "stance": {"type": "string", "maxLength": 200},
+        "note": {"type": "string"},
+        "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "stated"}}}, "then": {"required": ["stance", "decisions"], "properties": {"decisions": {"minItems": 1}}}, "else": {"required": ["note"], "not": {"required": ["decisions"]}}}
+      ]
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "question", "answer", "confidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "answer": {"type": "string"},
+        "parameter": {
+          "type": "object", "additionalProperties": false, "required": ["value", "domain"],
+          "properties": {
+            "value": {"type": ["number", "string", "boolean"]},
+            "unit": {"type": "string"},
+            "domain": {"oneOf": [
+              {"type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
+              {"type": "object", "additionalProperties": false, "required": ["options"], "properties": {"options": {"type": "array", "minItems": 2}}}
+            ], "description": "The range a survey may move this value within. Proposed by the document's author, not taken from the source."}
+          }
+        },
+        "visible_as": {"type": "string", "description": "Design suggestion: what a visitor would see in the world because of this decision."},
+        "source": {"$ref": "#/$defs/cite"},
+        "confidence": {"enum": ["high", "medium", "low"], "description": "high = checked against the source text. medium = from a secondary source. low = from memory or inference."}
+      }
+    }
+  }
+}

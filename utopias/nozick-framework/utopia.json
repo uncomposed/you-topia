@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1.0",
+  "id": "nozick-framework",
+  "name": "Nozick's framework for utopia",
+  "kind": "seed",
+  "summary": "Part III of Anarchy, State, and Utopia (1974): no one society suits everyone, so utopia is a framework in which people freely form, join and leave many different communities.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "asu1974", "title": "Anarchy, State, and Utopia", "author": "Robert Nozick", "year": 1974, "url": null, "access": "via_secondary", "note": "In copyright and not read for this draft. Page numbers are those given by the secondary source."},
+    {"id": "sep-mack", "title": "Robert Nozick's Political Philosophy (Stanford Encyclopedia of Philosophy, Winter 2025 archive)", "author": "Eric Mack", "year": 2025, "url": "https://plato.stanford.edu/archives/win2025/entries/nozick-political/", "access": "read_in_part", "note": "Sections 3, 4 and 5 read."}
+  ],
+  "constraints": {
+    "tech": {"mode": "era", "value": "1974", "note": "The argument does not depend on a technology level; the year is the book's."},
+    "assumptions": [
+      {"id": "noz-a1", "statement": "People differ so much that no single community could be best for everyone.", "source": {"ref": "sep-mack", "where": "Section 5, citing ASU 311, 313-314"}},
+      {"id": "noz-a2", "statement": "Nobody knows enough to design the best society in advance, so it has to be discovered by trying.", "source": {"ref": "sep-mack", "where": "Section 5.2"}},
+      {"id": "noz-a3", "statement": "People seek out communities of others like themselves. The secondary source calls this presupposition unnecessary and puzzling.", "source": {"ref": "sep-mack", "where": "Section 5"}}
+    ],
+    "stress_events": [
+      {"id": "noz-s1", "event": "A group tries to force everyone into its own pattern of community", "response": "The framework excludes 'imperialistic' utopians and protects the other communities against them.", "source": {"ref": "sep-mack", "where": "Section 5, citing ASU 319-320"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "Many voluntary communities of any size; free entry where accepted, free exit always.",
+      "decisions": [
+        {"id": "noz-voluntary", "question": "How do communities form?", "answer": "Voluntarily. The framework protects each community's independence and its freedom to recruit members.", "visible_as": "Visibly different settlements side by side.", "source": {"ref": "sep-mack", "where": "Section 5"}, "confidence": "medium"},
+        {"id": "noz-exit", "question": "May a person leave?", "answer": "Yes. The framework protects each individual's liberty to enter and to exit communities.", "parameter": {"value": "always", "domain": {"options": ["always", "with conditions", "never"]}}, "visible_as": "Open roads between settlements, with no gates.", "source": {"ref": "sep-mack", "where": "Section 5"}, "confidence": "medium"},
+        {"id": "noz-no-guarantee", "question": "Is anyone promised a community that suits them?", "answer": "No. The framework is compatible with every particular utopian vision and guarantees none.", "source": {"ref": "sep-mack", "where": "Section 5, citing ASU 320"}, "confidence": "medium"}
+      ]
+    },
+    "settlement": {"status": "silent", "note": "The secondary source reports no position on where or how densely people live."},
+    "property": {
+      "status": "stated",
+      "stance": "Holdings are just if acquired and transferred justly, whatever pattern results.",
+      "decisions": [
+        {"id": "noz-entitlement", "question": "What makes a holding just?", "answer": "Just initial acquisition, just transfer, or rectification of an unjust taking. Nozick does not formulate the three principles in detail.", "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 150"}, "confidence": "medium"},
+        {"id": "noz-proviso", "question": "Is there a limit on acquisition?", "answer": "A Lockean proviso: acquisition must not leave others worse off. He holds that free-market economies readily meet it.", "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 174-182"}, "confidence": "medium"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Voluntary transfer at the framework level; any rule a community's members agree to inside it.",
+      "decisions": [
+        {"id": "noz-patterns", "question": "Is any distribution enforced?", "answer": "No. Voluntary transfers upset any pattern, so keeping one would need continuous interference.", "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 160-164"}, "confidence": "medium"},
+        {"id": "noz-socialism-inside", "question": "May a community share everything?", "answer": "Yes, among volunteers. Socialist utopians may pursue their ideals non-coercively; Nozick's example is the kibbutz.", "visible_as": "A commune next door to a market town.", "source": {"ref": "sep-mack", "where": "Section 5"}, "confidence": "medium"}
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "No redistributive taxation at the framework level.",
+      "decisions": [
+        {"id": "noz-tax", "question": "May earnings be taxed to redistribute?", "answer": "No. Seizing the results of someone's labour is treated as equivalent to seizing hours from them.", "parameter": {"value": "none", "domain": {"options": ["none", "protection only", "public goods", "redistribution"]}}, "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 172"}, "confidence": "medium"},
+        {"id": "noz-compensation", "question": "Who pays for protecting people outside the protective agency?", "answer": "Under a principle of compensation, those disadvantaged by the dominant agency's rules receive free or subsidised protection.", "source": {"ref": "sep-mack", "where": "Section 3, citing ASU 82-83, 108-110"}, "confidence": "medium"}
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Any arrangement of work is allowed if people choose it.",
+      "decisions": [
+        {"id": "noz-work", "question": "May workers run their own firms?", "answer": "Yes. Advocates of meaningful work and workers' control have no reason to oppose the minimal state, since they can set such firms up.", "source": {"ref": "sep-mack", "where": "Section 5, citing ASU 246-253"}, "confidence": "medium"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "A minimal state above; each community rules itself below.",
+      "decisions": [
+        {"id": "noz-minimal", "question": "What does the framework itself do?", "answer": "It is equivalent to the minimal state: it protects rights of person, property and contract and enforces peaceful coexistence among communities. Nozick suggests it might have no central authority.", "source": {"ref": "sep-mack", "where": "Sections 3 and 5, citing ASU 329, 333"}, "confidence": "medium"},
+        {"id": "noz-inside-rules", "question": "May a community restrict its own members?", "answer": "Presumably yes, where individuals voluntarily give up rights within a community they join. The secondary source notes Nozick is not explicit.", "source": {"ref": "sep-mack", "where": "Section 5"}, "confidence": "medium"}
+      ]
+    },
+    "kinship_care": {"status": "unreviewed", "note": "The section read does not discuss children or people who cannot exit. The book itself has not been checked."},
+    "education_knowledge": {"status": "unreviewed", "note": "Not covered in the sections read."},
+    "nature": {"status": "unreviewed", "note": "Not covered in the sections read."},
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Movement between communities is the core right.",
+      "decisions": [
+        {"id": "noz-discovery", "question": "Why does movement matter?", "answer": "It drives a discovery procedure: people try communities, communities compete for members, and successful ones survive or are copied.", "visible_as": "People visibly moving between settlements.", "source": {"ref": "sep-mack", "where": "Section 5.1"}, "confidence": "medium"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "No shared answer to what life is for; that is left to each community.",
+      "decisions": [
+        {"id": "noz-plural", "question": "Is there one good life?", "answer": "No. An inclusive utopia, or a set of mini-utopias guaranteed to fulfil everyone, cannot be designed.", "source": {"ref": "sep-mack", "where": "Section 5, citing ASU 311, 313-314"}, "confidence": "medium"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "noz-founder", "name": "Founder", "situation": "Someone with a vision who wants to start a community.", "gains": ["Free to recruit and to set internal rules", "Protected from other communities"], "costs": ["May attract too few volunteers", "May not compel anyone to join or stay"], "addressed": "yes"},
+    {"id": "noz-leaver", "name": "Leaver", "situation": "A member who no longer wants to live by the community's rules.", "gains": ["The framework protects the right to exit"], "costs": ["No guarantee that another community suits or accepts you"], "addressed": "partly"},
+    {"id": "noz-child", "name": "Child born inside", "situation": "Someone who never chose the community they are raised in.", "gains": [], "costs": [], "addressed": "no"},
+    {"id": "noz-unwanted", "name": "Person nobody recruits", "situation": "Someone no community wants as a member.", "gains": [], "costs": ["The framework guarantees no particular community to anyone"], "addressed": "no"},
+    {"id": "noz-imperialist", "name": "Imperialist utopian", "situation": "Someone who believes one pattern is right for all and would impose it.", "gains": ["May still persuade"], "costs": ["Excluded from imposing; the reply is that not everyone can be satisfied"], "addressed": "yes"}
+  ],
+  "open_questions": [
+    "Everything here is from a secondary source; each decision should be re-checked against the book.",
+    "Children and people who cannot practically leave are not addressed in what was read.",
+    "The secondary source asks whether excluding imperialists needs a moral argument, which would weaken the claim that Part III is an independent route to the minimal state.",
+    "A framework of many communities strains a schema built for one society: most slots are answered 'whatever members agree to'."
+  ]
+}

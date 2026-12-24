@@ -1,0 +1,115 @@
+{
+  "schema_version": "0.1.0",
+  "id": "summer-camp-forever",
+  "name": "Summer Camp Forever",
+  "kind": "seed",
+  "summary": "A three-layer infrastructure concept (factory, satellite, lily pad) meant to let people live dispersed or nomadic at near-city quality of life, using only technology that exists or has been demonstrated.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "scf2026", "title": "Summer Camp Forever: A Three-Layer Architecture for Mobile, Distributed, High-Quality Infrastructure (concept white paper and README)", "author": "uncomposed", "year": 2026, "url": null, "access": "read_in_full", "note": "Unpublished. This seed is a summary; the paper describes itself as a systems concept, not an engineering design."}
+  ],
+  "constraints": {
+    "tech": {"mode": "demonstrated", "value": "2026", "note": "Low-readiness technology is out of scope. If the design needs one, that is recorded as a finding."},
+    "assumptions": [
+      {"id": "scf-a1", "statement": "The pieces exist or have been demonstrated; the hard part is integrating them.", "source": {"ref": "scf2026", "where": "README, The bet"}},
+      {"id": "scf-a2", "statement": "Automation can let service infrastructure stay concentrated and highly used while people spread out.", "source": {"ref": "scf2026", "where": "Section 1"}},
+      {"id": "scf-a3", "statement": "Robotic food preparation is achievable. The source calls this its most hand-waved piece.", "source": {"ref": "scf2026", "where": "README, The bet"}}
+    ],
+    "stress_events": [
+      {"id": "scf-s1", "event": "Upstream freight is lost", "response": "Consume critical inventory and reduce variety.", "source": {"ref": "scf2026", "where": "Section 11"}},
+      {"id": "scf-s2", "event": "Drones are grounded", "response": "Shift urgent flows to ground or boat and increase batch size.", "source": {"ref": "scf2026", "where": "Section 11"}},
+      {"id": "scf-s3", "event": "Power shortfall", "response": "Shed discretionary loads first.", "source": {"ref": "scf2026", "where": "Section 11"}},
+      {"id": "scf-s4", "event": "Communications are lost", "response": "Local safety and control run autonomously.", "source": {"ref": "scf2026", "where": "Section 11"}},
+      {"id": "scf-s5", "event": "Extreme weather", "response": "Suspend unsafe movement and rely on local buffers.", "source": {"ref": "scf2026", "where": "Section 11"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "Scale by replication, from one household to a metropolis; who belongs is not addressed.",
+      "decisions": [
+        {"id": "scf-lilypad-size", "question": "How many people does the smallest unit serve?", "answer": "A lily pad stays with one to twelve people.", "parameter": {"value": 12, "unit": "people, maximum", "domain": {"min": 1, "max": 50}}, "visible_as": "Small clusters of shelters, vehicles or boats.", "source": {"ref": "scf2026", "where": "Section 3.3"}, "confidence": "high"},
+        {"id": "scf-scaling", "question": "How does it grow?", "answer": "By adding satellites, not by enlarging one hub: a federated mesh at around 120,000 people, and satellites embedded by district in a metropolis.", "source": {"ref": "scf2026", "where": "Section 13"}, "confidence": "high"},
+        {"id": "scf-coverage", "question": "Who is it meant to reach?", "answer": "About 99 percent of humanity where they are, treated as a target to measure against and not a claim.", "source": {"ref": "scf2026", "where": "README; Section 10.1"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Concentrate precision and shared capital; disperse people.",
+      "decisions": [
+        {"id": "scf-layers", "question": "Where does infrastructure sit?", "answer": "In three layers. Factories make precision components, mobile satellites pool food, fabrication, water, labs, repair and logistics, and lily pads keep immediate life support beside people.", "visible_as": "A distant factory, a movable hub of container modules, and small dwellings spread across open country.", "source": {"ref": "scf2026", "where": "Section 3"}, "confidence": "high"},
+        {"id": "scf-nomadic", "question": "Do people stay put?", "answer": "They need not. The design case is people who are nomadic on land or at sea; stationary communities are the easier case.", "parameter": {"value": "nomadic allowed", "domain": {"options": ["stationary only", "seasonal migration", "nomadic allowed"]}}, "source": {"ref": "scf2026", "where": "README; Section 16"}, "confidence": "high"},
+        {"id": "scf-migration", "question": "How does a community move?", "answer": "Like a blue/green deployment: services are set up and validated at the destination before people and lily pads move.", "visible_as": "A second, empty camp being readied ahead of the move.", "source": {"ref": "scf2026", "where": "Section 10"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Access to capabilities over ownership of appliances; who owns the infrastructure is not addressed.",
+      "decisions": [
+        {"id": "scf-access", "question": "Do households own their equipment?", "answer": "The system optimises access to capabilities, not ownership of appliances.", "source": {"ref": "scf2026", "where": "Section 1"}, "confidence": "high"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Physical routing is specified in detail; who gets what, and on what terms, is not.",
+      "decisions": [
+        {"id": "scf-channels", "question": "How do goods physically reach people?", "answer": "Mass moves through bulk channels, urgency through direct low-latency channels such as drones, and information moves first.", "visible_as": "Small drones overhead and trucks on the few roads.", "source": {"ref": "scf2026", "where": "Section 5"}, "confidence": "high"},
+        {"id": "scf-fractionation", "question": "How is food packaged?", "answer": "Bulk inputs are split at the satellite into tracked, reusable containers that are returned, cleaned and recirculated.", "source": {"ref": "scf2026", "where": "Section 6.4"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {"status": "silent", "note": "The paper gives a service-cost equation but does not say who pays or how costs are shared."},
+    "work": {
+      "status": "stated",
+      "stance": "Recurring human labour is designed out wherever possible.",
+      "decisions": [
+        {"id": "scf-automation", "question": "Who does the routine work?", "answer": "Machines: automated kitchens, warehousing, cleaning, calibration, delivery and repair. Maintenance labour per service is a tracked metric.", "source": {"ref": "scf2026", "where": "Sections 6, 7, 14"}, "confidence": "high"}
+      ]
+    },
+    "governance": {"status": "silent", "note": "Regulation is treated as a design input, but the paper says nothing about who decides or how disputes are settled."},
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Households of one to twelve; medical care layered by how fast each part can arrive.",
+      "decisions": [
+        {"id": "scf-medical", "question": "How does medical help arrive?", "answer": "In layers: communication first, then equipment, a local responder, evacuation, and advanced care. Autonomous medical airlift is a later capability.", "source": {"ref": "scf2026", "where": "Section 9"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {"status": "silent", "note": "Not addressed."},
+    "nature": {
+      "status": "stated",
+      "stance": "Live lightly in beautiful places, and count externalities.",
+      "decisions": [
+        {"id": "scf-place", "question": "Where may people live?", "answer": "Somewhere beautiful, remote, temporary or seasonally best, without a large drop in ordinary convenience.", "visible_as": "Dwellings in wild landscapes with no permanent roads or pipes.", "source": {"ref": "scf2026", "where": "Section 1"}, "confidence": "high"},
+        {"id": "scf-waste", "question": "What happens to waste?", "answer": "Edge nodes contain and neutralise it and satellites process it. Unrecovered waste is a tracked metric, and the source lists reverse logistics as a known weak point.", "source": {"ref": "scf2026", "where": "Section 8; Section 14; README, Known weak points"}, "confidence": "high"}
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Movement is a normal state; independence is partial by design.",
+      "decisions": [
+        {"id": "scf-sovereignty", "question": "How independent is a community?", "answer": "Selectively. It can run critical services alone for a while and repair common failures, but it imports precision goods and does not aim at self-sufficiency.", "source": {"ref": "scf2026", "where": "Section 3.1; Section 16"}, "confidence": "high"},
+        {"id": "scf-lilypad-buffer", "question": "How long can a household last without resupply?", "answer": "About 72 hours of ordinary continuity, as a starting hypothesis.", "parameter": {"value": 72, "unit": "hours", "domain": {"min": 12, "max": 720}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"},
+        {"id": "scf-satellite-buffer", "question": "How long can a satellite last without upstream supply?", "answer": "About seven days of critical services, as a starting hypothesis.", "parameter": {"value": 7, "unit": "days", "domain": {"min": 1, "max": 60}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "The infrastructure should recede; what people notice is the place and ordinary comforts.",
+      "decisions": [
+        {"id": "scf-experience", "question": "What is the experience meant to be?", "answer": "Fresh food, clean water, rapid access to ordinary goods, repairable things and nearby medical capability, in an extraordinary place.", "source": {"ref": "scf2026", "where": "Section 16"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "scf-resident", "name": "Lily pad resident", "situation": "One of up to twelve people living at a lily pad within reach of a satellite.", "gains": ["Near-city services in a remote place", "About 72 hours of buffer if cut off"], "costs": ["Variety and convenience drop first when something fails"], "addressed": "yes"},
+    {"id": "scf-cutoff", "name": "Resident cut off by a storm", "situation": "A household separated from its satellite when aircraft are grounded and roads are closed.", "gains": ["Local buffers and autonomous safety systems"], "costs": ["The satellite's seven days of stock do not help a lily pad that cannot reach it", "One storm can ground aircraft, close roads and cut solar output together"], "addressed": "partly"},
+    {"id": "scf-patient", "name": "Person with complex medical needs", "situation": "Someone who needs more than a delivered payload and a fast response.", "gains": ["Remote expertise arrives immediately"], "costs": ["The source says medical care is more than payload and response time"], "addressed": "partly"},
+    {"id": "scf-sea", "name": "Nomad at sea", "situation": "Someone living on a boat far from any road.", "gains": ["Named as part of the hardest case the design targets"], "costs": ["The source says the white paper barely addresses nomadism at sea"], "addressed": "no"},
+    {"id": "scf-city", "name": "City dweller", "situation": "Someone who stays in a dense city.", "gains": ["The same layers, embedded by district and delivered by pipes, lifts and lockers"], "costs": [], "addressed": "partly"}
+  ],
+  "open_questions": [
+    "Public finance, governance and education are silent: the source is an infrastructure concept, not a full society.",
+    "Who owns satellites and factories, and on what terms people get service, is not stated.",
+    "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea."
+  ]
+}

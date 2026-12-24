@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "slots": [
+    {"id": "membership_scale", "name": "Membership and scale", "question": "Who belongs, how many, and how do people join or leave?", "covers": ["community size", "entry and exit", "nations or federation", "population limits"]},
+    {"id": "settlement", "name": "Settlement", "question": "Where do people live relative to each other and to the things they depend on?", "covers": ["urban, rural or nomadic", "density", "where infrastructure sits"]},
+    {"id": "property", "name": "Property", "question": "Who owns land, housing and productive assets?", "covers": ["land", "housing", "tools and firms", "inheritance"]},
+    {"id": "allocation", "name": "Allocation", "question": "How do goods and services reach people?", "covers": ["market, plan, gift or ration", "distribution", "money"]},
+    {"id": "public_finance", "name": "Public finance", "question": "How are shared things paid for?", "covers": ["taxes", "dues", "reserves", "who funds common goods"]},
+    {"id": "work", "name": "Work", "question": "Who does what work, and who does the work nobody wants?", "covers": ["obligations", "hours", "unpleasant jobs", "automation", "exemptions"]},
+    {"id": "governance", "name": "Governance", "question": "Who decides, how are rules made, and what happens to people who break or dispute them?", "covers": ["offices", "law", "dissent", "enforcement"]},
+    {"id": "kinship_care", "name": "Kinship and care", "question": "How are families formed, children raised, and the sick and old cared for?", "covers": ["family", "marriage", "child-rearing", "health", "old age", "death"]},
+    {"id": "education_knowledge", "name": "Education and knowledge", "question": "Who teaches, who studies, and what may be known or said?", "covers": ["schooling", "science", "information rules"]},
+    {"id": "nature", "name": "Nature", "question": "How does the society treat land, other species and energy?", "covers": ["land use", "wild share", "energy", "animals", "waste"]},
+    {"id": "mobility_outside", "name": "Mobility and outside relations", "question": "Can people travel, and how does the society deal with outsiders?", "covers": ["travel", "trade", "borders", "defense", "other societies"]},
+    {"id": "meaning_culture", "name": "Meaning and culture", "question": "What is life for here, and what may people believe?", "covers": ["religion", "leisure", "art", "purpose"]}
+  ]
+}

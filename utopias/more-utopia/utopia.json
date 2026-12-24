@@ -1,0 +1,136 @@
+{
+  "schema_version": "0.1.0",
+  "id": "more-utopia",
+  "name": "More's Utopia",
+  "kind": "seed",
+  "summary": "The island commonwealth described in Book II of Thomas More's Utopia (1516): no private property or internal money, a six-hour working day, elected magistrates, and slavery as the main punishment.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "more1516", "title": "Utopia (Cassell edition, ed. Henry Morley; Project Gutenberg eBook 2130)", "author": "Thomas More", "year": 1516, "url": "https://www.gutenberg.org/cache/epub/2130/pg2130.txt", "access": "read_in_part", "note": "Book II checked section by section for the facts below. Book I and the introduction were not used."}
+  ],
+  "constraints": {
+    "tech": {"mode": "era", "value": "1516", "note": "Early sixteenth-century European technology."},
+    "assumptions": [
+      {"id": "more-a1", "statement": "People will work steadily without pay or private gain when everyone works and nobody can accumulate."},
+      {"id": "more-a2", "statement": "Belief in an immortal soul and in providence is needed for people to be trusted with public office.", "source": {"ref": "more1516", "where": "Of the Religions of the Utopians"}}
+    ],
+    "stress_events": [
+      {"id": "more-s1", "event": "A city grows past its limit", "response": "Surplus citizens are sent to found colonies on the neighbouring continent; shortfalls are made up by recalling colonists.", "source": {"ref": "more1516", "where": "Of Their Traffic"}},
+      {"id": "more-s2", "event": "War", "response": "War is detested and fought only in defence, for friends, or for an oppressed nation. The gold reserve hires foreign troops, the Zapolets.", "source": {"ref": "more1516", "where": "Of Their Military Discipline"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "Fifty-four near-identical cities with hard population caps; overflow becomes colonies.",
+      "decisions": [
+        {"id": "more-cities", "question": "How many cities are there?", "answer": "Fifty-four, all large and well built.", "parameter": {"value": 54, "unit": "cities", "domain": {"min": 1, "max": 200}}, "visible_as": "The same city plan repeated across the island.", "source": {"ref": "more1516", "where": "Book II, opening description of the island"}, "confidence": "high"},
+        {"id": "more-city-size", "question": "How large may a city grow?", "answer": "No city may hold more than six thousand families, not counting the country around it.", "parameter": {"value": 6000, "unit": "families", "domain": {"min": 100, "max": 50000}}, "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
+        {"id": "more-family-size", "question": "How large is a household?", "answer": "Not fewer than ten and not more than sixteen persons.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
+        {"id": "more-colonies", "question": "What happens to surplus population?", "answer": "It founds colonies on the mainland. Natives who refuse Utopian laws are driven out, by force if they resist.", "visible_as": "A colony town across the water.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Evenly spaced cities with farm households between them, and people rotating between town and country.",
+      "decisions": [
+        {"id": "more-spacing", "question": "How far apart are cities?", "answer": "The nearest are at least twenty-four miles apart, and none is more than a day's walk from the next.", "parameter": {"value": 24, "unit": "miles", "domain": {"min": 5, "max": 100}}, "source": {"ref": "more1516", "where": "Book II, opening description of the island"}, "confidence": "high"},
+        {"id": "more-farms", "question": "How is the countryside organised?", "answer": "Farm households of at least forty men and women plus two slaves, each under a master and mistress.", "visible_as": "Large farmhouses, not scattered cottages.", "source": {"ref": "more1516", "where": "Book II, opening description of the island"}, "confidence": "high"},
+        {"id": "more-rotation", "question": "Who lives in the country?", "answer": "Each year twenty people from every farm household return to town after two years, and twenty from town replace them.", "parameter": {"value": 2, "unit": "years", "domain": {"min": 1, "max": 10}}, "source": {"ref": "more1516", "where": "Book II, opening description of the island"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "No private property; even houses rotate.",
+      "decisions": [
+        {"id": "more-houses", "question": "Who owns the houses?", "answer": "Nobody. Anyone may enter any house, and houses are reassigned by lot every ten years.", "parameter": {"value": 10, "unit": "years", "domain": {"min": 1, "max": 50}}, "visible_as": "Uniform houses with doors that are never locked.", "source": {"ref": "more1516", "where": "Of Their Towns, Particularly of Amaurot"}, "confidence": "high"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Common storehouses; households take what they need without payment.",
+      "decisions": [
+        {"id": "more-markets", "question": "How do goods reach people?", "answer": "Goods go to storehouses in each city's market-place, and the head of a family takes what it needs without paying or leaving anything in exchange.", "visible_as": "A market with no stalls, tills or prices.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
+        {"id": "more-money", "question": "Is money used?", "answer": "Not internally. Gold and silver are made into chamber-pots and chains for slaves so that nobody values them.", "parameter": {"value": "foreign trade only", "domain": {"options": ["none", "foreign trade only", "internal and foreign"]}}, "visible_as": "Slaves wearing gold.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
+        {"id": "more-dining", "question": "Where do people eat?", "answer": "In common halls, one for each group of thirty families, at dinner and supper.", "visible_as": "One large hall per thirty houses.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "No internal money to tax; a foreign-trade reserve pays for war.",
+      "decisions": [
+        {"id": "more-reserve", "question": "How are shared costs funded?", "answer": "Gold and silver earned in foreign trade are held as a reserve and spent on war, including hiring foreign troops.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"}
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Everyone works six hours a day; study earns exemption; slaves exist.",
+      "decisions": [
+        {"id": "more-hours", "question": "How long is the working day?", "answer": "Six hours: three before dinner and three after.", "parameter": {"value": 6, "unit": "hours per day", "domain": {"min": 0, "max": 12}}, "source": {"ref": "more1516", "where": "Of Their Trades, and Manner of Life"}, "confidence": "high"},
+        {"id": "more-exempt", "question": "Who is excused from labour?", "answer": "Syphogrants are excused by law but work anyway. People recommended by the priests may be freed for study by a secret vote of the Syphogrants.", "source": {"ref": "more1516", "where": "Of Their Trades, and Manner of Life"}, "confidence": "high"},
+        {"id": "more-slaves", "question": "Who is a slave?", "answer": "People condemned for crimes, prisoners of war taken in battle, condemned foreigners bought cheaply, and volunteers from poorer neighbouring countries. Children of slaves are not slaves.", "visible_as": "Chained workers marked with gold.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Annual elections from the household up; a prince for life; few laws and no lawyers.",
+      "decisions": [
+        {"id": "more-syphogrant", "question": "Who represents households?", "answer": "Every thirty families elect a Syphogrant each year. There are about two hundred in a city.", "parameter": {"value": 30, "unit": "families per magistrate", "domain": {"min": 5, "max": 500}}, "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
+        {"id": "more-tranibor", "question": "Who sits above them?", "answer": "A Tranibor over every ten Syphogrants, chosen yearly but usually kept on.", "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
+        {"id": "more-prince", "question": "Who leads the city?", "answer": "A Prince chosen by the Syphogrants by secret ballot from four candidates named by the city's four divisions. He serves for life unless suspected of planning to enslave the people.", "parameter": {"value": "life", "domain": {"options": ["one year", "fixed term", "life"]}}, "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
+        {"id": "more-law", "question": "How much law is there?", "answer": "Few laws and no lawyers.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"}
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Strict marriage rules enforced by slavery; public hospitals; sanctioned voluntary death.",
+      "decisions": [
+        {"id": "more-marriage-age", "question": "When may people marry?", "answer": "Women not before eighteen, men not before twenty-two.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
+        {"id": "more-adultery", "question": "What happens to adulterers?", "answer": "They are condemned to slavery; a second offence after pardon is punished with death. Divorce is granted by the Senate only for adultery or insufferable perverseness.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
+        {"id": "more-hospitals", "question": "Where are the sick cared for?", "answer": "Each town has four hospitals outside its walls, large enough to pass for little towns.", "parameter": {"value": 4, "unit": "hospitals per town", "domain": {"min": 0, "max": 20}}, "visible_as": "Four large compounds just outside each city wall.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
+        {"id": "more-death", "question": "May the incurably ill choose to die?", "answer": "Priests and magistrates may urge it for those in lingering pain; nobody is forced; dying without approval is dishonoured.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Priests educate the young; scholars are a chosen class.",
+      "decisions": [
+        {"id": "more-education", "question": "Who teaches children?", "answer": "The priests, who attend more to forming minds and manners than to letters.", "source": {"ref": "more1516", "where": "Of the Religions of the Utopians"}, "confidence": "high"}
+      ]
+    },
+    "nature": {
+      "status": "unreviewed",
+      "note": "Book II discusses gardens and farming, but this seed has not been checked for a stance on wild land, animals or energy."
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Internal travel needs a passport; war is outsourced.",
+      "decisions": [
+        {"id": "more-passport", "question": "May people travel freely?", "answer": "No. Travellers need leave from their Syphogrant and Tranibors and a passport from the Prince that fixes their return. A first offence is punished as flight; a second means slavery.", "parameter": {"value": "passport required", "domain": {"options": ["free travel", "passport required", "no travel"]}}, "visible_as": "Checkpoints at city gates.", "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"},
+        {"id": "more-war", "question": "How does it deal with enemies?", "answer": "It fights only in defence, for friends, or for an oppressed nation, and prefers to hire the Zapolets to do the fighting.", "source": {"ref": "more1516", "where": "Of Their Military Discipline"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Any religion is allowed, but unbelief bars a person from public life.",
+      "decisions": [
+        {"id": "more-toleration", "question": "May people choose their religion?", "answer": "Yes, by a law of Utopus. People may persuade by argument but not by reproach or violence, on pain of banishment or slavery.", "source": {"ref": "more1516", "where": "Of the Religions of the Utopians"}, "confidence": "high"},
+        {"id": "more-unbelief", "question": "What about people who deny the soul's immortality or providence?", "answer": "They are not punished for the belief, but hold no honours or offices and may not argue it in public, only privately with priests and grave men.", "source": {"ref": "more1516", "where": "Of the Religions of the Utopians"}, "confidence": "high"},
+        {"id": "more-priests", "question": "Who are the priests?", "answer": "Thirteen in every town, chosen by the people by secret vote. Women are sometimes but seldom chosen, and only elderly widows.", "parameter": {"value": 13, "unit": "priests per town", "domain": {"min": 0, "max": 100}}, "source": {"ref": "more1516", "where": "Of the Religions of the Utopians"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "more-citizen", "name": "Householder", "situation": "An ordinary adult in a city household of ten to sixteen people.", "gains": ["Six-hour working day", "Food, housing and hospital care without payment", "A vote for the local magistrate"], "costs": ["No home of your own for more than ten years", "A passport needed to leave town", "Two years of farm work when your turn comes"], "addressed": "yes"},
+    {"id": "more-scholar", "name": "Scholar", "situation": "Someone freed from labour to study.", "gains": ["Released from trade work", "Priests are chosen from the learned"], "costs": ["The exemption depends on a vote and a priest's recommendation"], "addressed": "yes"},
+    {"id": "more-slave", "name": "Slave", "situation": "A convict, a prisoner of war, or a poor foreigner who volunteered.", "gains": ["Your children are not slaves"], "costs": ["Chains and fetters", "A gold earring that marks you as infamous"], "addressed": "yes"},
+    {"id": "more-unbeliever", "name": "Unbeliever", "situation": "A citizen who thinks the soul dies with the body.", "gains": ["Not punished for the belief itself"], "costs": ["Barred from every office and honour", "Forbidden to argue the view in public"], "addressed": "yes"},
+    {"id": "more-native", "name": "Mainland native", "situation": "Someone living where the Utopians decide to plant a colony.", "gains": ["May stay by accepting Utopian laws"], "costs": ["Driven out, by force if necessary, on refusing"], "addressed": "partly"}
+  ],
+  "open_questions": [
+    "The nature slot is unreviewed.",
+    "More frames Book II as a traveller's report, and scholars disagree about how far he endorsed it. This seed records what the text describes, not what More believed.",
+    "Whether every citizen also learns a trade besides farming was not re-checked for this draft."
+  ]
+}
