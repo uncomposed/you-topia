@@ -7,7 +7,8 @@
   "authors": ["uncomposed (drafted with Claude)"],
   "forked_from": null,
   "sources": [
-    {"id": "scf2026", "title": "Summer Camp Forever: A Three-Layer Architecture for Mobile, Distributed, High-Quality Infrastructure (concept white paper and README)", "author": "uncomposed", "year": 2026, "url": null, "access": "read_in_full", "note": "Unpublished. This is a summary; the paper describes itself as a systems concept, not an engineering design."}
+    {"id": "scf2026", "title": "Summer Camp Forever: A Three-Layer Architecture for Mobile, Distributed, High-Quality Infrastructure (concept white paper and README)", "author": "uncomposed", "year": 2026, "url": null, "access": "read_in_full", "note": "Unpublished. This is a summary; the paper describes itself as a systems concept, not an engineering design."},
+    {"id": "scf-author", "title": "What the author said about Summer Camp Forever on 25 December 2026", "author": "uncomposed", "year": 2026, "url": null, "access": "own_words", "note": "Said in conversation while building this site, and put into our words. The paper does not cover these points."}
   ],
   "constraints": {
     "tech": {
@@ -31,8 +32,9 @@
   "slots": {
     "membership_scale": {
       "status": "stated",
-      "stance": "Scale by replication, from one household to a metropolis; who belongs is not addressed.",
+      "stance": "Small communities, multiplied rather than enlarged; who belongs is not addressed.",
       "decisions": [
+        {"id": "scf-community-size", "question": "How large is one community?", "answer": "Closer to Dunbar's number, which is about 150 people. No exact size is set.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
         {"id": "scf-lilypad-size", "question": "How many people does the smallest unit serve?", "answer": "A lily pad stays with one to twelve people.", "parameter": {"value": 12, "unit": "people, maximum", "domain": {"min": 1, "max": 50}}, "visible_as": "Small clusters of shelters, vehicles or boats.", "source": {"ref": "scf2026", "where": "Section 3.3"}, "confidence": "high"},
         {"id": "scf-scaling", "question": "How does it grow?", "answer": "By adding satellites, not by enlarging one hub: a federated mesh at around 120,000 people, and satellites embedded by district in a metropolis.", "source": {"ref": "scf2026", "where": "Section 13"}, "confidence": "high"},
         {"id": "scf-coverage", "question": "Who is it meant to reach?", "answer": "About 99 percent of humanity where they are, treated as a target to measure against and not a claim.", "source": {"ref": "scf2026", "where": "README; Section 10.1"}, "confidence": "high"}
@@ -50,8 +52,9 @@
     },
     "property": {
       "status": "stated",
-      "stance": "Access to capabilities over ownership of appliances; who owns the infrastructure is not addressed.",
+      "stance": "Access to capabilities over ownership of appliances; each nation decides who owns the infrastructure.",
       "decisions": [
+        {"id": "scf-infrastructure-owner", "question": "Who owns the shared factories and stations?", "answer": "Each nation chooses. The author expects a co-operative or the government, and can also imagine a corporation.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
         {"id": "scf-access", "question": "Do households own their equipment?", "answer": "The system optimises access to capabilities, not ownership of appliances.", "source": {"ref": "scf2026", "where": "Section 1"}, "confidence": "high"}
       ]
     },
@@ -75,8 +78,12 @@
       ]
     },
     "governance": {
-      "status": "silent",
-      "note": "Regulation is treated as a design input, but the paper says nothing about who decides or how disputes are settled."
+      "status": "stated",
+      "stance": "Communities run themselves inside minimal nations. How either one reaches a decision is not addressed.",
+      "decisions": [
+        {"id": "scf-shared-rules", "question": "Who makes the rules?", "answer": "Each community decides for itself, inside a small nation that decides only a few things.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
+        {"id": "scf-nation", "question": "What does the nation decide?", "answer": "Very little. It decides on pollution and land use, and makes sure the factories can keep working.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
+      ]
     },
     "kinship_care": {
       "status": "stated",
@@ -107,7 +114,8 @@
       "status": "stated",
       "stance": "The infrastructure should recede; what people notice is the place and ordinary comforts.",
       "decisions": [
-        {"id": "scf-experience", "question": "What is the experience meant to be?", "answer": "Fresh food, clean water, rapid access to ordinary goods, repairable things and nearby medical capability, in an extraordinary place.", "source": {"ref": "scf2026", "where": "Section 16"}, "confidence": "high"}
+        {"id": "scf-experience", "question": "What is the experience meant to be?", "answer": "Fresh food, clean water, rapid access to ordinary goods, repairable things and nearby medical capability, in an extraordinary place.", "source": {"ref": "scf2026", "where": "Section 16"}, "confidence": "high"},
+        {"id": "scf-primitive", "question": "May a community live without modern technology?", "answer": "Perhaps. The plan itself does not reject technology, but it may leave room for some communities that do.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "medium"}
       ]
     }
   },
@@ -119,9 +127,10 @@
     {"id": "scf-city", "name": "City dweller", "situation": "Someone who stays in a dense city.", "gains": ["The same layers, embedded by district and delivered by pipes, lifts and lockers"], "costs": [], "addressed": "partly"}
   ],
   "open_questions": [
-    "Public finance, governance and education are silent: the source is an infrastructure concept, not a full society.",
-    "Who owns satellites and factories, and on what terms people get service, is not stated.",
+    "Public finance and education are silent: the paper is an infrastructure concept, not a full society.",
+    "On what terms communities get service, and whether an owner or a nation may cut one off, is not stated.",
+    "How a community or a nation reaches its decisions is not stated.",
     "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea.",
-    "Most questions are left out: the source describes logistics and does not say who owns, pays, decides, teaches or raises children."
+    "Most questions are left out: the source describes logistics and neither it nor the author has yet said who pays, teaches or raises children, or whether people may leave."
   ]
 }

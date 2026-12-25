@@ -1431,6 +1431,14 @@
   "scf-experience": {
    "scf-place": "without a large drop in ordinary convenience",
    "scf-resident": "Near-city services in a remote place"
+  },
+  "scf-shared-rules": {
+   "scf-nation": "Very little",
+   "scf-primitive": "some communities that do"
+  },
+  "scf-nation": {
+   "scf-shared-rules": "inside a small nation",
+   "scf-infrastructure-owner": "Each nation chooses"
   }
  }
 }

@@ -368,13 +368,16 @@
  },
  "summer-camp-forever": {
   "shared-membership-scale": {
-   "note": "The source gives sizes for service units, not for a community.",
+   "note": "The author names about 150 people as a direction, not a set size, so none of the listed sizes was picked.",
    "rules": [
-    "scf-lilypad-size"
+    "scf-community-size"
    ]
   },
   "shared-property": {
-   "note": "The source does not say who owns the land."
+   "note": "The nation decides how land is used, but who owns it is not said.",
+   "rules": [
+    "scf-nation"
+   ]
   },
   "shared-allocation": {
    "note": "The source describes delivery, not who gets what or on what terms.",
@@ -392,7 +395,10 @@
    ]
   },
   "shared-governance": {
-   "note": "The paper says nothing about who decides."
+   "note": "Each community decides for itself, so no single answer fits.",
+   "rules": [
+    "scf-shared-rules"
+   ]
   },
   "shared-kinship-care": {
    "note": "The source does not say who raises children."

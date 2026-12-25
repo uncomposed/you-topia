@@ -1,5 +1,5 @@
 {
- "_note": "What sets each collected utopia apart: the problem it sees, what it changes, and what it takes for granted about people and technology. These are our readings, written by an AI, and are shown as readings. 'rests' lists the assumptions (or rules) by id, or the place in the source, that each reading comes from. This is not part of the utopia format. 'axes' places it from 0 (low) to 4 (high); null means the source does not settle it, so it never counts as being alike. On the technology axis, 0 means it hardly comes up, 2 that it helps but the plan would stand without it, 3 that much of the plan counts on it, and 4 that the plan fails without it.",
+ "_note": "What sets each collected utopia apart: the problem it sees, what it changes, and what it takes for granted about people and technology. These are our readings, written by an AI, and are shown as readings. 'rests' lists the assumptions (or rules) by id, or the place in the source, that each reading comes from. This is not part of the utopia format. 'axes' places it from 0 (low) to 4 (high); null means the source does not settle it, so it never counts as being alike. On the technology axis, 0 means it hardly comes up, 2 that it helps but the plan would stand without it, 3 that much of the plan counts on it, and 4 that the plan fails without it. 'chosen' marks a null that is a real answer: the utopia leaves the matter to each community or nation, which is different from saying nothing.",
  "questions": [
   {
    "id": "lever",
@@ -1262,7 +1262,10 @@
     "rule": {
      "at": null,
      "why": "Each community decides this for itself.",
-     "rests": []
+     "rests": [
+      "noz-inside-rules"
+     ],
+     "chosen": "each community decides"
     },
     "state": {
      "at": 1,
@@ -1289,7 +1292,10 @@
     "equal": {
      "at": null,
      "why": "No pattern of equality is set. Each community may choose one.",
-     "rests": []
+     "rests": [
+      "noz-inside-rules"
+     ],
+     "chosen": "each community decides"
     },
     "sex": {
      "at": null,
@@ -1320,7 +1326,7 @@
    }
   },
   "summer-camp-forever": {
-   "key": "Changes the equipment, not the rules, so that people can live well anywhere, even on the move.",
+   "key": "Technology lets people live in small communities without giving up what a city offers.",
    "problem": {
     "option": null,
     "text": "Living somewhere remote, or on the move, means giving up the services of a city.",
@@ -1331,9 +1337,11 @@
    },
    "lever": {
     "option": "the equipment people live with",
-    "text": "Factories, movable service stations and small home units bring the services to the people.",
+    "text": "Shared factories, movable stations and small home units bring the services to the people. Nations shrink to a few jobs, and communities run themselves.",
     "rests": [
-     "scf-layers"
+     "scf-layers",
+     "scf-shared-rules",
+     "scf-nation"
     ]
    },
    "people": {
@@ -1347,28 +1355,36 @@
    },
    "tech": {
     "option": "it is built around its own equipment",
-    "text": "Automation runs the kitchens, repairs, labs and delivery while people spread out. Only technology that exists or has been shown to work is allowed.",
+    "text": "Automation runs the kitchens, repairs, labs and delivery while people live in small groups. It is not a return to simpler tools, though some communities might choose that.",
     "rests": [
      "scf-a2",
      "scf-automation",
-     "tech"
+     "scf-primitive"
     ]
    },
    "axes": {
     "rule": {
      "at": null,
-     "why": "It does not say who decides.",
-     "rests": []
+     "chosen": "each community decides",
+     "why": "Each community decides this for itself.",
+     "rests": [
+      "scf-shared-rules"
+     ]
     },
     "state": {
-     "at": null,
-     "why": "It says nothing about government.",
-     "rests": []
+     "at": 1,
+     "why": "Nations decide only on pollution, land use and keeping the factories working.",
+     "rests": [
+      "scf-nation"
+     ]
     },
     "own": {
      "at": null,
-     "why": "It does not say who owns the shared equipment.",
-     "rests": []
+     "chosen": "each nation decides",
+     "why": "Each nation chooses who owns the shared equipment: perhaps a co-operative, the government or a corporation. Who owns the land is not said.",
+     "rests": [
+      "scf-infrastructure-owner"
+     ]
     },
     "choice": {
      "at": null,
@@ -1400,10 +1416,11 @@
      ]
     },
     "change": {
-     "at": 1,
-     "why": "It adds new services, and leaves the rest of society out of the plan.",
+     "at": 3,
+     "why": "Nations shrink to a few jobs, and people live in small communities. The paper alone only adds new services.",
      "rests": [
-      "scf-layers"
+      "scf-nation",
+      "scf-community-size"
      ]
     }
    }

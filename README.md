@@ -63,7 +63,7 @@ Then open http://localhost:8000. `python scripts/build_site.py --single` also ma
 | `howard-garden-city` | Ebenezer Howard, *Garden Cities of To-morrow* | English text |
 | `gilman-herland` | Charlotte Perkins Gilman, *Herland* (1915) | Whole text |
 | `nozick-framework` | Robert Nozick, *Anarchy, State, and Utopia*, Part III (1974) | Through the Stanford Encyclopedia of Philosophy only; the book was not read |
-| `summer-camp-forever` | An unpublished 2026 infrastructure concept by this repo's owner | The full paper |
+| `summer-camp-forever` | An unpublished 2026 infrastructure concept by this repo's owner | The full paper, and what its author said on 2026-12-25, marked as such |
 
 An AI (Claude) wrote these from the sources. **No scholar has checked them.** Each rule says where it comes from and how sure the reading is. An area marked `silent` was checked and the source says nothing; `unreviewed` means nobody has checked yet.
 
