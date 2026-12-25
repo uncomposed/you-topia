@@ -2,7 +2,7 @@
 import json
 import sys
 
-from . import language
+from . import language, solve
 
 
 def main(argv=None):
@@ -43,5 +43,104 @@ def quotes(args):
     return 1 if bad else 0
 
 
-COMMANDS = {"check": check, "check-quotes": quotes}
-HELP = "python -m compiler check <file> | check-quotes <file> book=<text>"
+def find_tensions(args):
+    u = language.load(args[0])
+    r = solve.run(u)
+    tensions, holes = solve.tensions(u, r), solve.holes(u, r)
+    if "--json" in args:
+        print(json.dumps({"tensions": tensions, "holes": holes, "repair": solve.repair(u), "unkept": solve.unkept(u), "caveat": solve.CAVEAT}, indent=1, ensure_ascii=False))
+        return 0
+    print(f"Contradictions: {len(tensions)}")
+    for t in tensions:
+        only = f" (for {', '.join(t['only'])})" if t["only"] else ""
+        print(f"  {t['matter']}: {' + '.join(t['rules'])}\n    {t['why']} For example, {t['example']}{only}.")
+    if tensions:
+        print("  Fewest rules to reconsider: " + ", ".join(solve.repair(u) or ["the assumption itself"]))
+    print(f"Holes: {len(holes)}, most serious first")
+    for h in holes:
+        print(f"  {'!' * h['severity']:<3} {h['matter']}: {'; '.join(h['who'])}. {'The source was checked and does not say.' if h['looked'] else 'NOBODY HAS LOOKED.'}")
+    print("Promises that name nobody to keep them: " + (", ".join(solve.unkept(u)) or "none"))
+    print(solve.CAVEAT)
+    return 0
+
+
+def role_report(args):
+    w = solve.worst_placed(language.load(args[0]))
+    if not w:
+        print("Every person in the model gets an answer to every question.")
+    else:
+        print(f"Most left out: {w['person']}. Nothing is said about: {', '.join(w['matters'])}. ({w['tied']} kinds of person are equally left out.)")
+    print(solve.CAVEAT)
+    return 0
+
+
+def switch(args):
+    u = language.load(args[0])
+    world = {}
+    for a in args[1:]:
+        k, _, v = a.partition("=")
+        if k not in language.WORLD["assumptions"] or v not in ("yes", "no"):
+            print(f"Write an assumption as work_needed=no. '{a}' is not one of: {', '.join(language.WORLD['assumptions'])}")
+            return 2
+        world[k] = v
+    before, after = solve.reasons(u), solve.reasons(u, world)
+    lost = set(after["lost"]) - set(before["lost"])
+    for b in u.rules:
+        if b.id in lost:
+            print(f"  loses its only stated reasons: {b.id} ({'; '.join(r['text'] for r in b.reasons)})")
+    print(f"{len(lost)} lose every stated reason, {len(after['stands'])} keep one, {len(after['no_reason_given'])} never had one stated.")
+    print("Losing its reason does not refute a rule. There may be other reasons the source never gives.")
+    return 0
+
+
+def compare(args):
+    a, b = map(language.load, args[:2])
+    print(json.dumps(solve.compare(a, b), indent=1, ensure_ascii=False))
+    print(solve.CAVEAT)
+    return 0
+
+
+def compare_readings(args):
+    a, b = map(language.load, args[:2])
+    d = solve.compare_readings(a, b)
+    print(f"{d['same']} of {d['cases']} cases behave the same. {d['matters_that_differ']} of {d['matters_compared']} matters differ, {d['matters_in_conflict']} of them in direct disagreement.")
+    for r in d["rows"]:
+        print(f"  {r['matter']} [{r['kind']}] {'; '.join(r['who'])}: a says {', '.join(r['a']) or 'nothing'} | b says {', '.join(r['b']) or 'nothing'}")
+    return 0
+
+
+def survey(args):
+    for x in solve.quiz(language.load(args[0])):
+        print(f"{x['q']:<10} {x['status']}: {x['answers'] or ''}")
+    print(solve.CAVEAT)
+    return 0
+
+
+def run_lens(args):
+    u, lens = map(language.load, args[:2])
+    for r in solve.run_lens(u, lens):
+        print(f"  {r['verdict']:<14} {r['requirement']}: {'; '.join(r['who'])}" + (f" ({', '.join(r['rules'])})" if r["rules"] else ""))
+    print("A lens is one school's rules, not the truth. 'Does not say' is not a failure. " + solve.CAVEAT)
+    return 0
+
+
+def import_reasons(args):
+    from .reasons import load_rows, test_rows
+    out = test_rows(load_rows(args[0]))
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+    return 0
+
+
+COMMANDS = {"check": check, "check-quotes": quotes, "find-tensions": find_tensions, "role-report": role_report, "switch": switch,
+            "compare": compare, "compare-readings": compare_readings, "survey": survey, "run-lens": run_lens, "import-reasons": import_reasons}
+HELP = """python -m compiler <command>
+  check <file>...                        parse and type-check
+  check-quotes <file> book=<text>        look every quote up in the source text
+  find-tensions <file> [--json]          contradictions, holes, promises nobody must keep
+  role-report <file>                     who is most left out
+  switch <file> work_needed=no           which rules lose every stated reason
+  compare <file> <file>                  differences: from assumptions, or from choices
+  compare-readings <file> <file>         where two encodings of one source behave differently
+  survey <file>                          the twelve quiz answers, computed
+  run-lens <file> <lens>                 judge a utopia by a lens
+  import-reasons <file.jsonl>            test rules coded with the reasons codebook"""

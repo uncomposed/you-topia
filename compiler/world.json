@@ -2,12 +2,33 @@
  "version": "0.1.0",
  "note": "Everything the checker can see. A hole is only a hole relative to this list. Severity is our judgement: 3 life, body or being trapped; 2 freedom and standing; 1 the rest.",
  "people": {
-  "sex": ["woman", "man"],
-  "age": ["child", "adult", "old"],
-  "health": ["well", "ill"],
-  "family": ["parents", "orphan"],
-  "standing": ["member", "convict", "lower", "stranger"],
-  "belief": ["shares", "dissents"]
+  "sex": [
+   "woman",
+   "man"
+  ],
+  "age": [
+   "child",
+   "adult",
+   "old"
+  ],
+  "health": [
+   "well",
+   "ill"
+  ],
+  "family": [
+   "parents",
+   "orphan"
+  ],
+  "standing": [
+   "member",
+   "convict",
+   "lower",
+   "stranger"
+  ],
+  "belief": [
+   "shares",
+   "dissents"
+  ]
  },
  "people_notes": {
   "health": "ill means too ill or disabled to work, for good",
@@ -15,55 +36,586 @@
   "standing": "convict: found guilty and being punished. lower: a declared lower group such as slaves; exists only if the utopia declares one. stranger: a newcomer who has not joined",
   "belief": "dissents: rejects the religion or main belief here"
  },
- "place": {"outage": ["3-days", "7-days", "longer"]},
- "assumptions": {
-  "work_needed": {"code": "LABOR", "says": "Human work is needed for there to be enough"},
-  "scarce": {"code": "SCARCE", "says": "There is not enough of something, such as goods or land"},
-  "machines": {"code": "TECH", "says": "The machines or techniques it relies on exist and work"},
-  "people_shaped": {"code": "FORMED", "says": "Upbringing and institutions can change people"},
-  "traits_fixed": {"code": "NATURE", "says": "People have fixed traits, such as differences between women and men"},
-  "god": {"code": "GOD", "says": "God, or a religious truth, settles it"},
-  "enemies": {"code": "THREAT", "says": "There are outside enemies"},
-  "experts": {"code": "SKILL", "says": "Some people know better than others"}
+ "place": {
+  "outage": [
+   "3-days",
+   "7-days",
+   "longer"
+  ]
  },
- "values": ["fairness", "good_life", "order", "other"],
- "keepers": ["everyone", "nation", "community", "officials", "factories", "owners", "family", "charity", "machines"],
+ "assumptions": {
+  "work_needed": {
+   "code": "LABOR",
+   "says": "Human work is needed for there to be enough"
+  },
+  "scarce": {
+   "code": "SCARCE",
+   "says": "There is not enough of something, such as goods or land"
+  },
+  "machines": {
+   "code": "TECH",
+   "says": "The machines or techniques it relies on exist and work"
+  },
+  "people_shaped": {
+   "code": "FORMED",
+   "says": "Upbringing and institutions can change people"
+  },
+  "traits_fixed": {
+   "code": "NATURE",
+   "says": "People have fixed traits, such as differences between women and men"
+  },
+  "god": {
+   "code": "GOD",
+   "says": "God, or a religious truth, settles it"
+  },
+  "enemies": {
+   "code": "THREAT",
+   "says": "There are outside enemies"
+  },
+  "experts": {
+   "code": "SKILL",
+   "says": "Some people know better than others"
+  }
+ },
+ "values": [
+  "fairness",
+  "good_life",
+  "order",
+  "other"
+ ],
+ "keepers": [
+  "everyone",
+  "nation",
+  "community",
+  "officials",
+  "factories",
+  "owners",
+  "family",
+  "charity",
+  "machines"
+ ],
  "matters": {
-  "enough":   {"slot": "work", "about": "place", "severity": 1, "many": true, "ask": "Why is there enough for everybody?", "answers": ["machines", "wanting_less", "better_people", "organised_differently", "nature", "god"]},
-  "ground":   {"slot": "property", "about": "place", "severity": 1, "ask": "Who owns the ground homes stand on?", "answers": ["a_person", "the_state", "everyone", "the_town", "a_company", "nobody"]},
-  "essentials": {"slot": "allocation", "about": {"standing": ["member", "convict", "lower"]}, "severity": 3, "promise": true, "best_first": true, "ask": "How does this person get food, clothes and a home?", "answers": ["take_freely", "equal_share", "given_what_is_due", "earn_or_buy", "minimum_only", "charity", "nothing"]},
-  "work_duty": {"slot": "work", "about": {"standing": ["member", "convict", "lower"], "age": ["child", "adult", "old"]}, "severity": 2, "best_first": true, "ask": "Does this person have to work?", "answers": ["own_choice", "excused", "shared_duty", "forced_labour"]},
-  "refuse":   {"slot": "work", "about": {"standing": ["member"], "age": ["adult"], "health": ["well"]}, "severity": 2, "best_first": true, "ask": "This person could work and never does. What happens?", "answers": ["same_as_all", "basic_minimum", "cut_off", "shut_out", "punished_or_forced"]},
-  "upkeep":   {"slot": "work", "about": "place", "severity": 2, "many": true, "ask": "Who does the unpleasant work and keeps the essentials running?", "answers": ["machines", "paid_workers", "shared_duty", "volunteers", "lower_group", "convicts"]},
-  "lawmaker": {"slot": "governance", "about": "place", "severity": 2, "ask": "Who decides on a new rule that affects everyone?", "answers": ["everyone_votes", "elected", "chosen_few", "one_ruler", "nobody", "fixed_forever"]},
-  "say":      {"slot": "governance", "about": {"standing": ["member", "convict", "lower"], "age": ["adult", "old"]}, "severity": 2, "best_first": true, "ask": "Does this person have a say, by vote or otherwise, in who rules or what the rules are?", "answers": ["yes", "no"]},
-  "outvoted": {"slot": "governance", "about": "place", "severity": 1, "ask": "You disagree with nearly everyone about something that affects you all. What happens?", "answers": ["majority_binds", "can_stay_out", "those_in_charge_decide"]},
-  "change":   {"slot": "governance", "about": "place", "severity": 2, "ask": "Most people come to think the whole set-up is wrong. What can they do?", "answers": ["change_it", "ask_the_few", "start_another", "nothing"]},
-  "different": {"slot": "membership_scale", "about": "place", "severity": 1, "ask": "Can some people inside live by different rules?", "answers": ["yes", "within_limits", "no"]},
-  "harm":     {"slot": "governance", "about": {"standing": ["member", "lower"], "age": ["child", "adult", "old"]}, "severity": 3, "ask": "This person badly hurts someone on purpose. What is the harshest thing that can happen?", "answers": ["make_amends", "treated", "confined_or_forced", "sent_away", "killed"]},
-  "abuse":    {"slot": "governance", "about": {"standing": ["member", "lower"]}, "severity": 3, "promise": true, "ask": "The people who run this person's own community mistreat them. Who must step in?", "answers": ["higher_authority", "own_community", "nobody"]},
-  "speak":    {"slot": "education_knowledge", "about": {"standing": ["member"], "age": ["adult", "old"], "belief": ["dissents"]}, "severity": 2, "best_first": true, "ask": "This person says in public that the most important belief here is wrong. What happens?", "answers": ["nothing_much", "loses_something", "punished"]},
-  "religion": {"slot": "meaning_culture", "about": {"standing": ["member"], "belief": ["dissents"]}, "severity": 2, "best_first": true, "ask": "This person follows a different religion, or none. What happens?", "answers": ["free", "with_limits", "not_allowed"]},
-  "raising":  {"slot": "kinship_care", "about": {"standing": ["member"], "age": ["child"]}, "severity": 3, "promise": true, "ask": "Who brings this child up, day to day?", "answers": ["parents_alone", "parents_with_public_help", "community", "relatives_or_new_family"]},
-  "care":     {"slot": "kinship_care", "about": {"standing": ["member", "convict", "lower"], "health": ["ill"]}, "severity": 3, "promise": true, "best_first": true, "ask": "This person can never work again. Who looks after them?", "answers": ["everyone_as_a_right", "family_or_money", "charity", "left_alone"]},
-  "top_job":  {"slot": "governance", "about": {"standing": ["member"], "age": ["adult"]}, "severity": 1, "best_first": true, "ask": "Can this person get the job with the most say?", "answers": ["yes", "only_some_like_them", "no"]},
-  "join":     {"slot": "membership_scale", "about": {"standing": ["stranger"], "age": ["adult"]}, "severity": 2, "best_first": true, "ask": "This stranger arrives with nothing and asks to stay for good. What happens?", "answers": ["joins", "joins_on_conditions", "stays_but_lower", "helped_then_sent_on", "turned_away"]},
-  "leave":    {"slot": "mobility_outside", "about": {"standing": ["member", "convict", "lower"], "age": ["adult", "old"]}, "severity": 3, "best_first": true, "ask": "This person wants to leave for good. What happens?", "answers": ["goes_with_a_share", "goes_with_nothing", "needs_permission", "not_allowed"]},
-  "shortage": {"slot": "mobility_outside", "about": "place", "uses": ["outage"], "severity": 3, "promise": true, "ask": "Supplies from outside stop. How does the place get by?", "answers": ["lives_on_stores", "makes_its_own", "helped_by_others", "goes_without"]},
-  "cut_off":  {"slot": "public_finance", "about": "place", "severity": 3, "promise": true, "ask": "May whoever controls the essentials refuse a community on purpose?", "answers": ["never", "only_for_cause", "yes"]}
+  "enough": {
+   "slot": "work",
+   "about": "place",
+   "severity": 1,
+   "many": true,
+   "ask": "Why is there enough for everybody?",
+   "answers": [
+    "machines",
+    "wanting_less",
+    "better_people",
+    "organised_differently",
+    "nature",
+    "god"
+   ]
+  },
+  "ground": {
+   "slot": "property",
+   "about": "place",
+   "severity": 1,
+   "ask": "Who owns the ground homes stand on?",
+   "answers": [
+    "a_person",
+    "the_state",
+    "everyone",
+    "the_town",
+    "a_company",
+    "nobody"
+   ]
+  },
+  "essentials": {
+   "slot": "allocation",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ]
+   },
+   "severity": 3,
+   "promise": true,
+   "best_first": true,
+   "ask": "How does this person get food, clothes and a home?",
+   "answers": [
+    "take_freely",
+    "equal_share",
+    "given_what_is_due",
+    "earn_or_buy",
+    "minimum_only",
+    "charity",
+    "nothing"
+   ]
+  },
+  "work_duty": {
+   "slot": "work",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ],
+    "age": [
+     "child",
+     "adult",
+     "old"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "Does this person have to work?",
+   "answers": [
+    "own_choice",
+    "excused",
+    "shared_duty",
+    "forced_labour"
+   ]
+  },
+  "refuse": {
+   "slot": "work",
+   "about": {
+    "standing": [
+     "member"
+    ],
+    "age": [
+     "adult"
+    ],
+    "health": [
+     "well"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "This person could work and never does. What happens?",
+   "answers": [
+    "same_as_all",
+    "basic_minimum",
+    "cut_off",
+    "shut_out",
+    "punished_or_forced"
+   ]
+  },
+  "upkeep": {
+   "slot": "work",
+   "about": "place",
+   "severity": 2,
+   "many": true,
+   "ask": "Who does the unpleasant work and keeps the essentials running?",
+   "answers": [
+    "machines",
+    "paid_workers",
+    "shared_duty",
+    "volunteers",
+    "lower_group",
+    "convicts"
+   ]
+  },
+  "lawmaker": {
+   "slot": "governance",
+   "about": "place",
+   "severity": 2,
+   "ask": "Who decides on a new rule that affects everyone?",
+   "answers": [
+    "everyone_votes",
+    "elected",
+    "chosen_few",
+    "one_ruler",
+    "nobody",
+    "fixed_forever"
+   ]
+  },
+  "say": {
+   "slot": "governance",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ],
+    "age": [
+     "adult",
+     "old"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "Does this person have a say, by vote or otherwise, in who rules or what the rules are?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "outvoted": {
+   "slot": "governance",
+   "about": "place",
+   "severity": 1,
+   "ask": "You disagree with nearly everyone about something that affects you all. What happens?",
+   "answers": [
+    "majority_binds",
+    "can_stay_out",
+    "those_in_charge_decide"
+   ]
+  },
+  "change": {
+   "slot": "governance",
+   "about": "place",
+   "severity": 2,
+   "ask": "Most people come to think the whole set-up is wrong. What can they do?",
+   "answers": [
+    "change_it",
+    "ask_the_few",
+    "start_another",
+    "nothing"
+   ]
+  },
+  "different": {
+   "slot": "membership_scale",
+   "about": "place",
+   "severity": 1,
+   "ask": "Can some people inside live by different rules?",
+   "answers": [
+    "yes",
+    "within_limits",
+    "no"
+   ]
+  },
+  "harm": {
+   "slot": "governance",
+   "about": {
+    "standing": [
+     "member",
+     "lower"
+    ],
+    "age": [
+     "child",
+     "adult",
+     "old"
+    ]
+   },
+   "severity": 3,
+   "ask": "This person badly hurts someone on purpose. What is the harshest thing that can happen?",
+   "answers": [
+    "make_amends",
+    "treated",
+    "confined_or_forced",
+    "sent_away",
+    "killed"
+   ]
+  },
+  "abuse": {
+   "slot": "governance",
+   "about": {
+    "standing": [
+     "member",
+     "lower"
+    ]
+   },
+   "severity": 3,
+   "promise": true,
+   "ask": "The people who run this person's own community mistreat them. Who must step in?",
+   "answers": [
+    "higher_authority",
+    "own_community",
+    "nobody"
+   ]
+  },
+  "speak": {
+   "slot": "education_knowledge",
+   "about": {
+    "standing": [
+     "member"
+    ],
+    "age": [
+     "adult",
+     "old"
+    ],
+    "belief": [
+     "dissents"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "This person says in public that the most important belief here is wrong. What happens?",
+   "answers": [
+    "nothing_much",
+    "loses_something",
+    "punished"
+   ]
+  },
+  "religion": {
+   "slot": "meaning_culture",
+   "about": {
+    "standing": [
+     "member"
+    ],
+    "belief": [
+     "dissents"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "This person follows a different religion, or none. What happens?",
+   "answers": [
+    "free",
+    "with_limits",
+    "not_allowed"
+   ]
+  },
+  "raising": {
+   "slot": "kinship_care",
+   "about": {
+    "standing": [
+     "member"
+    ],
+    "age": [
+     "child"
+    ]
+   },
+   "severity": 3,
+   "promise": true,
+   "ask": "Who brings this child up, day to day?",
+   "answers": [
+    "parents_alone",
+    "parents_with_public_help",
+    "community",
+    "relatives_or_new_family"
+   ]
+  },
+  "care": {
+   "slot": "kinship_care",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ],
+    "health": [
+     "ill"
+    ]
+   },
+   "severity": 3,
+   "promise": true,
+   "best_first": true,
+   "ask": "This person can never work again. Who looks after them?",
+   "answers": [
+    "everyone_as_a_right",
+    "family_or_money",
+    "charity",
+    "left_alone"
+   ]
+  },
+  "top_job": {
+   "slot": "governance",
+   "about": {
+    "standing": [
+     "member"
+    ],
+    "age": [
+     "adult"
+    ]
+   },
+   "severity": 1,
+   "best_first": true,
+   "ask": "Can this person get the job with the most say?",
+   "answers": [
+    "yes",
+    "only_some_like_them",
+    "no"
+   ]
+  },
+  "join": {
+   "slot": "membership_scale",
+   "about": {
+    "standing": [
+     "stranger"
+    ],
+    "age": [
+     "adult"
+    ]
+   },
+   "severity": 2,
+   "best_first": true,
+   "ask": "This stranger arrives with nothing and asks to stay for good. What happens?",
+   "answers": [
+    "joins",
+    "joins_on_conditions",
+    "stays_but_lower",
+    "helped_then_sent_on",
+    "turned_away"
+   ]
+  },
+  "leave": {
+   "slot": "mobility_outside",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ],
+    "age": [
+     "adult",
+     "old"
+    ]
+   },
+   "severity": 3,
+   "best_first": true,
+   "ask": "This person wants to leave for good. What happens?",
+   "answers": [
+    "goes_with_a_share",
+    "goes_with_nothing",
+    "needs_permission",
+    "not_allowed"
+   ]
+  },
+  "shortage": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "uses": [
+    "outage"
+   ],
+   "severity": 3,
+   "promise": true,
+   "ask": "Supplies from outside stop. How does the place get by?",
+   "answers": [
+    "lives_on_stores",
+    "makes_its_own",
+    "helped_by_others",
+    "goes_without"
+   ]
+  },
+  "cut_off": {
+   "slot": "public_finance",
+   "about": "place",
+   "severity": 3,
+   "promise": true,
+   "ask": "May whoever controls the essentials refuse a community on purpose?",
+   "answers": [
+    "never",
+    "only_for_cause",
+    "yes"
+   ]
+  },
+  "owners": {
+   "slot": "property",
+   "about": "place",
+   "severity": 2,
+   "ask": "Who owns the shared equipment that makes the essentials?",
+   "answers": [
+    "one_public_owner",
+    "one_co_op",
+    "one_private_owner",
+    "several_owners",
+    "each_household",
+    "everyone"
+   ]
+  }
  },
  "cannot_happen": [
-  {"who": {"family": "orphan"}, "matter": "raising", "answer": "parents_alone", "why": "the parents are dead"},
-  {"who": {"family": "orphan"}, "matter": "raising", "answer": "parents_with_public_help", "why": "the parents are dead"}
+  {
+   "who": {
+    "family": "orphan"
+   },
+   "matter": "raising",
+   "answer": "parents_alone",
+   "why": "the parents are dead"
+  },
+  {
+   "who": {
+    "family": "orphan"
+   },
+   "matter": "raising",
+   "answer": "parents_with_public_help",
+   "why": "the parents are dead"
+  }
  ],
  "clashes": [
-  {"a": ["lawmaker", "everyone_votes"], "b": ["say", "no"], "why": "everyone is said to vote, and this person has no say"},
-  {"a": ["different", "no"], "b": ["outvoted", "can_stay_out"], "why": "a person can stay out of a decision, and nobody may live by different rules"},
-  {"a": ["different", "yes"], "b": ["religion", "not_allowed"], "why": "groups may live by their own rules, and a different religion is not allowed"},
-  {"a": ["leave", "not_allowed"], "b": ["change", "start_another"], "why": "the remedy is to start another place, and this person may not leave"},
-  {"a": ["refuse", "punished_or_forced"], "b": ["work_duty", "own_choice"], "why": "work is this person's own choice, and refusing it is punished"},
-  {"a": ["refuse", "same_as_all"], "b": ["work_duty", "forced_labour"], "why": "refusing work costs nothing, and this person is forced to work"},
-  {"a": ["cut_off", "yes"], "b": ["essentials", "take_freely"], "why": "essentials are free to take, and whoever controls them may refuse"},
-  {"a": ["cut_off", "yes"], "b": ["essentials", "equal_share"], "why": "everyone is due an equal share, and whoever controls it may refuse"}
+  {
+   "a": [
+    "lawmaker",
+    "everyone_votes"
+   ],
+   "b": [
+    "say",
+    "no"
+   ],
+   "why": "everyone is said to vote, and this person has no say"
+  },
+  {
+   "a": [
+    "different",
+    "no"
+   ],
+   "b": [
+    "outvoted",
+    "can_stay_out"
+   ],
+   "why": "a person can stay out of a decision, and nobody may live by different rules"
+  },
+  {
+   "a": [
+    "different",
+    "yes"
+   ],
+   "b": [
+    "religion",
+    "not_allowed"
+   ],
+   "why": "groups may live by their own rules, and a different religion is not allowed"
+  },
+  {
+   "a": [
+    "leave",
+    "not_allowed"
+   ],
+   "b": [
+    "change",
+    "start_another"
+   ],
+   "why": "the remedy is to start another place, and this person may not leave"
+  },
+  {
+   "a": [
+    "refuse",
+    "punished_or_forced"
+   ],
+   "b": [
+    "work_duty",
+    "own_choice"
+   ],
+   "why": "work is this person's own choice, and refusing it is punished"
+  },
+  {
+   "a": [
+    "refuse",
+    "same_as_all"
+   ],
+   "b": [
+    "work_duty",
+    "forced_labour"
+   ],
+   "why": "refusing work costs nothing, and this person is forced to work"
+  },
+  {
+   "a": [
+    "cut_off",
+    "yes"
+   ],
+   "b": [
+    "essentials",
+    "take_freely"
+   ],
+   "why": "essentials are free to take, and whoever controls them may refuse"
+  },
+  {
+   "a": [
+    "cut_off",
+    "yes"
+   ],
+   "b": [
+    "essentials",
+    "equal_share"
+   ],
+   "why": "everyone is due an equal share, and whoever controls it may refuse"
+  }
  ]
 }

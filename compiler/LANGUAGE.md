@@ -24,6 +24,7 @@ rule everyone-works                    # a name you choose
 rule scholars-excused
   who age=adult
   on work_duty may excused
+  only "a chosen few students"         # a condition the model of people cannot see
   overrides everyone-works             # only if the source itself makes the exception
   source book at "…" quote "…"
 
@@ -41,6 +42,7 @@ silent orphans                         # you looked, and the source does not say
 - `must X`: X is what happens. `may X`: X is allowed. `never X`: X is ruled out.
 - Each `because` is a separate reason. Everything listed after `rests_on` in one `because` is needed for that reason. A rule loses its reasons only when every `because` has failed.
 - Write a `because` only for a reason the source itself gives. No reason given: leave it out.
+- `only` is for an exception that covers some people but not everyone the `who` line names. Without it the exception would apply to all of them.
 - `by` names who must keep a promise. Leave it out when the source does not say.
 - `open` and `silent` are different things and are never merged. A matter with neither, and no rule, is reported as "nobody has looked".
 - `use <module>` adds a ready-made set of rules from `modules/`.

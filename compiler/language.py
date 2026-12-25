@@ -39,6 +39,7 @@ class Block:
     at: str = None
     quote: str = None
     module: str = None
+    only: str = None
 
 
 @dataclass
@@ -227,6 +228,12 @@ def parse(text, name="", load_module=None):
             block.by = rest
         elif word == "to":
             block.to = rest
+        elif word == "only":
+            m = re.match(r'^"([^"]+)"$', rest)
+            if not m or block.kind != "rule":
+                bad(n, 'Inside a rule, write: only "chosen scholars"')
+            else:
+                block.only = m[1]
         elif word == "nearby":
             block.nearby = rest.strip('"')
         elif word == "source":
@@ -238,7 +245,7 @@ def parse(text, name="", load_module=None):
             if m[3] and len(m[3].split()) > MAX_QUOTE_WORDS:
                 bad(n, f"The quote is {len(m[3].split())} words. Keep it to {MAX_QUOTE_WORDS}.")
         else:
-            bad(n, f"I don't know '{word}' inside a {block.kind}." + _near(word, ["who", "when", "on", "because", "overrides", "by", "to", "nearby", "source"]))
+            bad(n, f"I don't know '{word}' inside a {block.kind}." + _near(word, ["who", "when", "only", "on", "because", "overrides", "by", "to", "nearby", "source"]))
 
     if not u.id:
         bad(1, 'Start with: utopia some-id "Its title"')
