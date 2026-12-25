@@ -1,5 +1,5 @@
 {
- "_note": "What sets each collected utopia apart: the problem it sees, what it changes, and what it takes for granted about people and technology. These are our readings, written by an AI, and are shown as readings. 'rests' lists the assumptions (or rules) by id, or the place in the source, that each reading comes from. This is not part of the utopia format. 'axes' places it from 0 (low) to 4 (high); null means the source does not say, and it is then left out of 'most like' and 'most unlike'.",
+ "_note": "What sets each collected utopia apart: the problem it sees, what it changes, and what it takes for granted about people and technology. These are our readings, written by an AI, and are shown as readings. 'rests' lists the assumptions (or rules) by id, or the place in the source, that each reading comes from. This is not part of the utopia format. 'axes' places it from 0 (low) to 4 (high); null means the source does not say, and it is then left out of 'most like' and 'most unlike'. On the technology axis, 0 means it hardly comes up, 2 that it helps but the plan would stand without it, 3 that much of the plan counts on it, and 4 that the plan fails without it.",
  "questions": [
   {
    "id": "lever",
@@ -30,7 +30,8 @@
    "question": "What part does technology play?",
    "brief": "Technology",
    "options": [
-    "the whole plan depends on it",
+    "it is built around its own equipment",
+    "it needs modern industry to work",
     "it can make plenty, if shared fairly",
     "it is a helper, not the point",
     "only for work nobody enjoys",
@@ -421,11 +422,11 @@
     ]
    },
    "tech": {
-    "option": "it can make plenty, if shared fairly",
-    "text": "Industry already makes more than any age before it. The workers' state is to raise output further, as fast as it can.",
+    "option": "it needs modern industry to work",
+    "text": "Only modern industry makes the plan possible. Earlier risings of workers had to fail, it says, because the conditions for success did not exist yet. It needs industry as a whole, not one machine.",
     "rests": [
      {
-      "where": "Section I; Section II, before the ten measures"
+      "where": "Section I; Section II, before the ten measures; Section III, on critical-utopian socialism"
      }
     ]
    },
@@ -470,11 +471,11 @@
      "rests": []
     },
     "tech": {
-     "at": 3,
-     "why": "Industry is to grow as fast as it can.",
+     "at": 4,
+     "why": "Workers could not win, it says, before modern industry had made the conditions for it.",
      "rests": [
       {
-       "where": "Section II, before the ten measures"
+       "where": "Section III, on critical-utopian socialism"
       }
      ]
     },
@@ -559,8 +560,8 @@
      "rests": []
     },
     "tech": {
-     "at": 3,
-     "why": "Invention should lift everyone, once land rent is shared.",
+     "at": 2,
+     "why": "Invention adds wealth, but the land tax itself does not need it.",
      "rests": [
       {
        "where": "Introductory chapter; Book IX"
@@ -654,10 +655,10 @@
     },
     "tech": {
      "at": 3,
-     "why": "Inventions that save work spread fast, because everyone gains.",
+     "why": "It grows out of an age of steam and giant firms, but says the wealth comes mostly from ending waste.",
      "rests": [
       {
-       "where": "Chapter XI"
+       "where": "Chapter V; Chapter XXII"
       }
      ]
     },
@@ -746,8 +747,8 @@
      ]
     },
     "tech": {
-     "at": 1,
-     "why": "Machines are kept for work that is a burden by hand.",
+     "at": 2,
+     "why": "Much better machines take the work that is a burden by hand. The rest is done by hand.",
      "rests": [
       "mor-machines"
      ]
@@ -791,13 +792,13 @@
     ]
    },
    "tech": {
-    "option": "it can make plenty, if shared fairly",
-    "text": "Machines can already make enough for all, so five hours a day should do. They take over housework too.",
+    "option": "it needs modern industry to work",
+    "text": "Well-being for all is possible, it says, because people can now produce so much more. Machines are what make a five-hour day enough, and they take over housework too.",
     "rests": [
      "kro-housework",
      "kro-energy",
      {
-      "where": "Chapter I"
+      "where": "Chapter II, section I"
      }
     ]
    },
@@ -839,13 +840,13 @@
      ]
     },
     "tech": {
-     "at": 3,
-     "why": "Machines make enough for all in a short day.",
+     "at": 4,
+     "why": "It says well-being for all is possible because of how much people can now produce.",
      "rests": [
-      "kro-housework",
       {
-       "where": "Chapter I"
-      }
+       "where": "Chapter II, section I"
+      },
+      "kro-housework"
      ]
     },
     "change": {
@@ -1144,7 +1145,7 @@
     ]
    },
    "tech": {
-    "option": "the whole plan depends on it",
+    "option": "it is built around its own equipment",
     "text": "Automation runs the kitchens, repairs, labs and delivery while people spread out. Only technology that exists or has been shown to work is allowed.",
     "rests": [
      "scf-a2",
@@ -1184,7 +1185,7 @@
     },
     "tech": {
      "at": 4,
-     "why": "Automation keeps the services running.",
+     "why": "Automation keeps the services running. Without it, they stop.",
      "rests": [
       "scf-automation"
      ]
@@ -1234,7 +1235,7 @@
    "id": "tech",
    "name": "Technology",
    "low": "Hardly matters",
-   "high": "Everything depends on it"
+   "high": "The plan fails without it"
   },
   {
    "id": "change",

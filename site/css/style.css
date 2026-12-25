@@ -148,3 +148,4 @@ main:has(form.edit) > .nav { position: static; }
 /* one point at a time */
 .touring .head-side, .touring .key, .touring .text-side, .touring > .sent, .touring > details { display: none; } .steps { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--soft); } .read h2 { margin: .1rem 0 .3rem; } .read h2:focus { outline: none; } .more-on summary { cursor: pointer; padding: .5rem 0; font-weight: 700; color: var(--act); }
 .bar { display: flex; gap: .6rem; position: sticky; bottom: 0; background: inherit; padding: .7rem 0; margin-top: .5rem; } .bar .btn:last-child { flex: 1; text-align: center; } .bar :disabled { opacity: .4; }
+.unchecked { border: 2px solid #e58a35; border-radius: .5rem; padding: .5rem .75rem; margin: .75rem 0; }

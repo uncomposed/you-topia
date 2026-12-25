@@ -94,7 +94,7 @@
     const mark = (slot, x, y, up = 1, r = 6) => { anchors[slot] = { x: x * S, y: Y(x, y) + up, z: y * S, dist: r }; };
     const layout = [size, place, own].join(); Object.assign(sig, { settlement: layout, property: [layout, wild].join(), nature: [wild, size, place].join(), allocation: ix('allocation') + '|' + size, governance: ix('governance') + '|' + size, kinship_care: ix('kinship_care') + '|' + size, meaning_culture: ix('meaning_culture') + '|' + size, mobility_outside: travel + '|' + size, signs: window.Island.describe(doc).filter(x => x.sign).map(x => x.slot).join() + size });
 
-    if (shop) { sig.tech = works + '|' + size; stand('tech', shop[0], shop[1], q => K.works[works](q, st), { s: 1.15 }); mark('tech', shop[0], shop[1], works < 1 ? 2 : 1.2, 7); }
+    if (shop) { sig.tech = works + '|' + size; stand('tech', shop[0], shop[1], q => K.works[works](q, st), { s: 1.15 }); mark('tech', shop[0], shop[1], works < 2 ? 2 : 1.2, 7); }
     layer('houses'); const uniform = own === 1 || own === 3;
     for (const [x, y, t] of houses) stand('settlement', x, y, q => (place === 4 ? K.tent(q, R) : K.house(q, R, st, place === 3 ? { w: 0.5, d: 0.46, h: uniform ? 0.95 : 0.7 + R() * 0.75, plain: uniform, tall: true } : { w: uniform ? 0.55 : 0.46 + R() * 0.2, h: uniform ? 0.4 : 0.34 + R() * 0.16, plain: uniform })), { ry: t !== undefined ? Math.PI / 2 - t : (R() - 0.5) * (uniform ? 0 : 1.6), late: 0.1 });
     if (place === 4) stand('settlement', 0.28 * base, 0.3 * base, K.wagon, { s: 1.1, ry: 0.4 });
