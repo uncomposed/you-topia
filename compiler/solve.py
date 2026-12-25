@@ -367,6 +367,14 @@ def warnings(u, facts_out=None):
                     "text": "Its own people are the remedy when a nation fails, and no rule gives them a say in it."})
     if "hostage" in r:
         out.append({"kind": "hostage", "who": ["the whole place"], "text": "The second supplier is in another nation, and no rule stops whoever controls it from refusing."})
+    if r.get("stranded"):
+        ps = [r["who"][x[0]] for x in r["stranded"]]
+        out.append({"kind": "stranded", "who": [say(c, "everyone") for c in describe(ps, cases_of("leave", bool(u.lower_group)))],
+                    "text": "Their community may cut them off for not working, and no other community must take them in. Moving abroad is not certain either: it needs their nation to let them go and another one to accept them."})
+    if "exposed" in r:
+        out.append({"kind": "exposed", "who": ["the whole place"], "text": "Other countries may be of any kind, and nothing says what stops one of them from taking this one over."})
+    if "dependent" in r:
+        out.append({"kind": "dependent", "who": ["the whole place"], "text": "It cannot do without goods from elsewhere, and no rule stops a supplier from refusing."})
     pairs, block = {}, {b.id: b for b in u.blocks}
     for x, y, p in r.get("undone", []):
         pairs.setdefault((x, y), []).append(r["who"][p])
@@ -392,6 +400,15 @@ def try_options(path):
     from . import language
     import json as _json
     text, base = Path(path).read_text(), language.load(path)
+
+    def found(u, r):
+        """Every finding under its own key, so that two answers can be compared. A gap that lists promises counts once for each."""
+        rows = {("contradiction", *t["rules"]): {"type": "contradiction", **t} for t in tensions(u, r)}
+        for w in warnings(u, r):
+            for ids in ([[x] for x in w["rules"]] if w["kind"] == "breakable" else [w.get("rules", [])]):
+                rows[(w["kind"], *ids, *w["who"])] = {"type": "accepted" if w["accepted"] else "gap", **w, "rules": ids}
+        return rows
+    now = found(base, run(base))
     options = Path(str(path).replace(".utopia", ".options.json"))
     out = []
     for item in _json.loads(options.read_text()) if options.exists() else []:
@@ -399,7 +416,9 @@ def try_options(path):
         for o in item["options"]:
             u = language.parse(text + "\n" + "\n".join(o.get("add", [])) + "\n").without(o.get("drop", []))
             r = run(u)
-            rows.append({"label": o["label"], "tensions": tensions(u, r), "warnings": warnings(u, r), "holes": sorted(h["matter"] for h in holes(u, r))})
+            then = found(u, r)
+            rows.append({"label": o["label"], "gone": [v for k, v in now.items() if k not in then], "new": [v for k, v in then.items() if k not in now],
+                         "same": len(now.keys() & then.keys()), "tensions": tensions(u, r), "warnings": warnings(u, r), "holes": sorted(h["matter"] for h in holes(u, r))})
         out.append({"question": item["question"], "note": item.get("note", ""), "options": rows})
     return out
 
@@ -461,6 +480,24 @@ def compare(a, b):
     extra = sorted({x.matter for u in (a, b) for x in u.rules if x.only})
     return {"agree_except_in_special_cases": sorted(set(extra) & (agree - {g["matter"] for g in out})), "different_assumptions": split, "differences": sorted(out, key=lambda g: (g["why"], g["matter"])),
             "agree_on": sorted(agree - {g["matter"] for g in out} - set(extra)), "only_one_answers": sorted(oneside - agree - {g["matter"] for g in out})}
+
+
+def beside(a, b):
+    """What goes wrong for `a` if `b` is its neighbour. Read off the answers both give about the outside world."""
+    PLACE = name(PLACES[0])
+    ca, cb = conclusions(run(a)), conclusions(run(b))
+    mine, theirs = (lambda m: ca.get((m, PLACE), frozenset())), (lambda m: cb.get((m, PLACE), frozenset()))
+    same, out = a.id == b.id, []
+    if "yes" in theirs("take_land"):
+        shield = sorted(mine("protected"))
+        out.append({"kind": "threat" if not shield else "tested", "matters": ["take_land", "protected"], "shield": shield})
+    if "yes" in theirs("step_in"):
+        out.append({"kind": "meddled", "matters": ["step_in"]})
+    if not same and mine("around") & {"mostly_like_it", "no_nations_left"}:
+        out.append({"kind": "unlike", "matters": ["around"], "expects": sorted(mine("around"))})
+    if not theirs("take_land"):
+        out.append({"kind": "unknown", "matters": ["take_land"]})
+    return out
 
 
 def compare_readings(a, b):

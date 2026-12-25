@@ -6,6 +6,8 @@ source author "Said by the author on 25 December 2026, not in the paper"
 
 has nations "minimal, sovereign nations made of communities that run themselves"
 
+has outside "sovereign nations, each free to be any kind"
+
 assume machines = yes
   source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
 assume machines = yes
@@ -189,6 +191,17 @@ open quiz-refuse
   on refuse
   to community
   source quiz at "Question 4" quote "Each community decides for itself"
+# Asked whether someone a community cuts off for refusing to work still gets the minimum. The answer was about leaving.
+rule refusers-can-lose-the-minimum
+  who standing=member age=adult health=well
+  on essentials may nothing
+  only "their community has cut them off for refusing to work"
+  overrides guaranteed-minimum
+  inferred "asked if the minimum still holds, the author did not say yes and hoped they can leave"
+  source author at "Statement 16" quote "hopefully they can leave"
+silent another-community
+  on taken_in
+  nearby "The hope is that they can leave, with no word on where they could go"
 silent member-work
   who standing=member
   on work_duty
@@ -228,3 +241,23 @@ open quiz-different
 rule quiz-change
   on change must start_another
   source quiz at "Question 12" quote "Go and start another"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule nations-of-any-kind
+  on around must any_kind
+  inferred "a sovereign nation may be a bad one, and the author accepts that"
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
+silent what-protects-a-nation
+  on protected
+  nearby "The author says a utopia has to enable an international environment that lets a sovereign nation exist (Statement 17), and has not said how"
+rule nobody-steps-in
+  on step_in must no
+  inferred "nations are sovereign, so another nation has no right to step in"
+  source author at "Statement 11" quote "are they sovereign? Yes"
+rule part-of-a-world-economy
+  on goods must cannot_do_without
+  inferred "the paper says this of communities; it rejects self-sufficiency and gives them days of stores, not independence"
+  source paper at "16. Conclusion" quote "remaining connected to a highly efficient global precision economy"
+silent land-by-force
+  on take_land
+  nearby "Nations decide land use inside their borders. Nothing is said about taking more"

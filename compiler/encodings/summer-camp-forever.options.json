@@ -1,5 +1,61 @@
 [
  {
+  "question": "What is left for someone their community cuts off for refusing to work?",
+  "note": "The author's answer was “hopefully they can leave”. These are ways to turn the hope into a rule. None has been chosen.",
+  "options": [
+   {
+    "label": "They keep the minimum wherever they are",
+    "drop": [
+     "refusers-can-lose-the-minimum"
+    ],
+    "add": [
+     "rule option-no-cutting-off",
+     "  on refuse never cut_off",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Some other community must take them in",
+    "drop": [
+     "another-community"
+    ],
+    "add": [
+     "rule option-taken-in",
+     "  on taken_in must always_one",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Their nation must let them go",
+    "add": [
+     "rule option-may-go",
+     "  who standing=member",
+     "  on leave may goes_with_nothing",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "leaving"
+    ]
+   },
+   {
+    "label": "Their nation must let them go, and some nation must take them in",
+    "add": [
+     "rule option-may-go",
+     "  who standing=member",
+     "  on leave may goes_with_nothing",
+     "  source author at \"option being tested, not said\"",
+     "rule option-door",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "leaving",
+     "some-nation-may-be-open"
+    ]
+   }
+  ]
+ },
+ {
   "question": "Does the two-supplier promise bind a sovereign nation?",
   "options": [
    {
@@ -115,5 +171,66 @@
    }
   ],
   "note": "For comparison only. The author accepts that a sovereign nation may block people from leaving."
+ },
+ {
+  "question": "What keeps another nation from taking over one of these nations?",
+  "note": "The author said a utopia has to work this out. These are ways other people have tried, plus one built from the author's own ideas. None has been chosen.",
+  "options": [
+   {
+    "label": "Its own defences, as in More",
+    "add": [
+     "rule try-shield",
+     "  on protected must own_defences",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "what-protects-a-nation"
+    ]
+   },
+   {
+    "label": "An authority above nations, as in Bellamy",
+    "add": [
+     "rule try-shield",
+     "  on protected must common_authority",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "what-protects-a-nation"
+    ]
+   },
+   {
+    "label": "Promises between nations",
+    "add": [
+     "rule try-shield",
+     "  on protected must promise_between_nations",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "what-protects-a-nation"
+    ]
+   },
+   {
+    "label": "Every nation needs the others, so attacking one hurts the attacker",
+    "add": [
+     "rule try-shield",
+     "  on protected must needing_each_other",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "what-protects-a-nation"
+    ]
+   },
+   {
+    "label": "No enemies are left, as in Morris",
+    "add": [
+     "rule try-shield",
+     "  on protected must no_enemies_left",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "what-protects-a-nation"
+    ]
+   }
+  ]
  }
 ]

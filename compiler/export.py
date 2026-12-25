@@ -60,6 +60,7 @@ def main(out):
         utopias = pool.map(export, ORDER)
     data = {"utopias": utopias,
             "pairs": {f"{a}|{b}": solve.compare(us[a], us[b]) for n, a in enumerate(ORDER) for b in ORDER[n + 1:]},
+            "beside": {f"{a}|{b}": solve.beside(us[a], us[b]) for a in ORDER for b in ORDER},
             "matters": {m: {"ask": d["ask"], "severity": d["severity"]} for m, d in solve.MATTERS.items()},
             "assumptions": {k: v["says"] for k, v in language.WORLD["assumptions"].items()},
             "imported": json.loads((HERE / "imported.json").read_text()), "short": SHORT}

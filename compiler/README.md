@@ -63,9 +63,15 @@ Two things were changed after the readings: `only` was added, because exceptions
 
 ### Later answers about Summer Camp Forever
 
-On 25 December 2026 the author answered five more questions: nations are sovereign, communities are not, necessary work is automated or paid more, some nations might admit people from others, and a sovereign nation may block people from leaving. That last cost is marked `accept`, so it is reported apart from unanswered questions. One reader encoded them; they were not read twice. Five statements are marked `inferred`, because the author did not say them outright. Seven questions about nations were added to the model for this. Whether the two-supplier promise binds a sovereign nation is unsettled. That, and a comparison in which leaving is protected, are in `summer-camp-forever.options.json`.
+On 25 December 2026 the author answered five more questions: nations are sovereign, communities are not, necessary work is automated or paid more, some nations might admit people from others, and a sovereign nation may block people from leaving. That last cost is marked `accept`, so it is reported apart from unanswered questions. One reader encoded them; they were not read twice. Nine statements are marked `inferred`, because the author did not say them outright. Seven questions about nations were added to the model for this. Whether the two-supplier promise binds a sovereign nation is unsettled. That, and a comparison in which leaving is protected, are in `summer-camp-forever.options.json`.
 
 The author then took the twelve-question quiz. The answers were compared with the computed ones first, and then encoded from their own source, `quiz`. Two inferences and one assumption were removed as overreadings: that people who refuse work keep the minimum, that nobody is made to work, and that the paper assumes human work is needed. For Summer Camp Forever, `survey` now mostly repeats the author's answers, so it no longer checks them.
+
+## The world outside
+
+The author then said that many utopias fail to define their scope, and have to work out what international environment would let them exist. Five questions about the outside world are now asked of each source that says `has outside`: what it takes other countries to be like, what protects it, what it needs from them, whether it takes land by force, and whether it steps into their affairs. `beside a b` reads those answers together and says what goes wrong if the two are neighbours. All five sources were read once for this, by one AI, unlike the older questions, which were read twice.
+
+The checker does not know how strong a country is, who is near whom, or how alliances form. It can show that a plan names no protection. It cannot show that a named protection would work.
 
 ## Testing
 

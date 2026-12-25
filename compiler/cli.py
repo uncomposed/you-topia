@@ -74,12 +74,11 @@ def try_options(args):
         print(item["question"])
         for o in item["options"]:
             print(f"  If: {o['label']}")
-            for t in o["tensions"]:
-                print(f"    contradiction: {' + '.join(t['rules'])}. {t['why']}")
-            for w in o["warnings"]:
-                print(f"    {'accepted' if w['accepted'] else 'gap'}: {'; '.join(w['who'])}. {w['text']}")
-            if not o["tensions"] and not o["warnings"]:
-                print("    nothing found")
+            for word in ("gone", "new"):
+                for x in o[word]:
+                    names = f" ({', '.join(x['rules'])})" if x.get("rules") else ""
+                    print(f"    {word}, {x['type']}: {'' if x['type'] == 'contradiction' else '; '.join(x['who']) + '. '}{x.get('text') or x['why']}{names}")
+            print(f"    unchanged: {o['same']} other findings")
     print(solve.CAVEAT)
     return 0
 
@@ -129,6 +128,21 @@ def compare_readings(args):
     return 0
 
 
+NEXT_DOOR = {"threat": "may take its land by force, and it names nothing to stop that", "tested": "may take its land by force, and it relies on: {shield}",
+             "meddled": "may step into how it runs its own affairs", "unlike": "is not the kind of neighbour it counts on: {expects}",
+             "unknown": "does not say whether it takes land by force"}
+
+
+def beside(args):
+    a, b = map(language.load, args[:2])
+    for x, y in ((a, b), (b, a)) if a.id != b.id else ((a, a),):
+        print(f"{x.title}, with {'a copy of itself' if x is y else y.title} next door:")
+        for f in solve.beside(x, y):
+            print("  the neighbour " + NEXT_DOOR[f["kind"]].format(shield=", ".join(f.get("shield", [])), expects=", ".join(f.get("expects", []))))
+    print(solve.CAVEAT)
+    return 0
+
+
 def survey(args):
     for x in solve.quiz(language.load(args[0])):
         print(f"{x['q']:<10} {x['status']}: {x['answers'] or ''}")
@@ -152,7 +166,7 @@ def import_reasons(args):
 
 
 COMMANDS = {"check": check, "check-quotes": quotes, "find-tensions": find_tensions, "try-options": try_options, "role-report": role_report, "switch": switch,
-            "compare": compare, "compare-readings": compare_readings, "survey": survey, "run-lens": run_lens, "import-reasons": import_reasons}
+            "compare": compare, "compare-readings": compare_readings, "beside": beside, "survey": survey, "run-lens": run_lens, "import-reasons": import_reasons}
 HELP = """python -m compiler <command>
   check <file>...                        parse and type-check
   check-quotes <file> book=<text>        look every quote up in the source text
@@ -164,6 +178,7 @@ HELP = """python -m compiler <command>
   switch <file> work_needed=no           which rules lose every stated reason
   compare <file> <file>                  differences: from assumptions, or from choices
   compare-readings <file> <file>         where two encodings of one source behave differently
+  beside <file> <file>                   what goes wrong if they are neighbours
   survey <file>                          the twelve quiz answers, computed
   run-lens <file> <lens>                 judge a utopia by a lens
   import-reasons <file.jsonl>            test rules coded with the reasons codebook"""

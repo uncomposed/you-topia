@@ -56,7 +56,10 @@ settles(R,M,A,P) :- fixes(R,M,A,P,"none").
 settles(R,M,A,P) :- allows_(R,M,A,P,"none").
 undone(R,B,P)    :- settles(R,M,A,P), free(B,N,X,PP), clash(M,A,N,X), not strict(M,A,N,X), together(P,PP), fits(M,N,P,PP).
 undone(R,B,P)    :- settles(R,N,X,PP), free(B,M,A,P), clash(M,A,N,X), not strict(M,A,N,X), together(P,PP), fits(M,N,P,PP).
-undone(R,B,P)    :- live(R,P,"none"), rule(R,M,never,A), free(B,N,X,P), implies(N,X,M,A).
+undone(R,B,P)    :- live(R,P,"none"), rule(R,M,never,A), free(B,N,X,P), implies(N,X,M,A), not excepted(R,A).
+% the author has written the exception down, so it is no longer a surprise
+excepted(R,A)    :- overrides(Q,R), rule(Q,_,may,A).
+excepted(R,A)    :- overrides(Q,R), rule(Q,_,must,A).
 
 % --- what is settled when no hidden condition is in play
 says(M,P,A)   :- live(R,P,"none"), rule(R,M,must,A), not impossible(M,P,A).
@@ -95,6 +98,16 @@ stuck(P)      :- exit, relevant("moving",P), not says("moving",P,"moves_alone"),
 voiceless(P)  :- remedy("its_own_people"), relevant("say",P), not says("say",P,"yes").
 hostage       :- says("second_supplier",_,"another_nation"), not firm.
 firm          :- live(R,_,"none"), rule(R,"cut_off",must,A), A != "yes".
+% a community may cut this person off, no other must take them in, and going abroad is not certain either
+cuttable(P)   :- free(_,"refuse","cut_off",P).
+cuttable(P)   :- says("refuse",P,"cut_off").
+stranded(P)   :- cuttable(P), not other_home, not abroad(P).
+abroad(P)     :- quits(P), door.
+other_home    :- live(R,_,"none"), rule(R,"taken_in",must,"always_one").
+% the world outside. Needing each other is only protection if it is stated; needing goods alone is a weakness.
+exposed       :- says("around",_,"any_kind"), not shielded.
+shielded      :- live(R,_,"none"), rule(R,"protected",M,_), M != never.
+dependent     :- says("goods",_,"cannot_do_without"), not firm.
 % the utopia says work is needed, and nothing says who does it
 worker        :- live(R,_,_), rule(R,"upkeep",M,A), M != never, A != "machines".
 worker        :- live(R,_,_), rule(R,"work_duty",must,A), A != "own_choice", A != "excused".

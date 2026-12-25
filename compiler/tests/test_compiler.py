@@ -166,7 +166,7 @@ class Valid(unittest.TestCase):
 
     def test_no_holes_when_everything_is_answered(self):
         body = "\n".join(f"r{i} || {m} must {d['answers'][-1]}" for i, (m, d) in enumerate(language.WORLD["matters"].items()))
-        self.assertEqual(solve.holes(make(body, HEAD + 'has nations "several"\n')), [])
+        self.assertEqual(solve.holes(make(body, HEAD + 'has nations "several"\nhas outside "others"\n')), [])
 
 
 class Meaning(unittest.TestCase):
@@ -270,6 +270,53 @@ class Nations(unittest.TestCase):
         self.assertIn("undone", kinds_(language.parse(HEAD + promise + refuse)))
         self.assertNotIn("undone", kinds_(language.parse(HEAD + promise + refuse + "rule c\n  on refuse never cut_off\n" + S)))
         self.assertIn(("clash", ("a", "b")), kinds(make("a || essentials never nothing\nb || refuse must cut_off")))
+
+    def test_cut_off_with_nowhere_certain_to_go(self):
+        base = "open cut\n  on refuse\n  to community\n" + S
+        found = lambda extra: "stranded" in {w["kind"] for w in solve.warnings(language.parse(self.HEAD + base + extra))}
+        go = "rule go\n  on leave may goes_with_nothing\n" + S
+        door = "rule door\n  on open_door must always_one\n" + S
+        self.assertTrue(found(""))
+        self.assertTrue(found(go))
+        self.assertTrue(found(door))
+        self.assertFalse(found(go + door))
+        self.assertFalse(found("rule home\n  on taken_in must always_one\n" + S))
+        self.assertFalse(found("rule kept\n  on refuse never cut_off\n" + S))
+
+    def test_a_written_exception_is_not_reported_as_undone(self):
+        body = "rule a\n  on essentials never nothing\n" + S + "open b\n  on refuse\n  to community\n" + S
+        exception = 'rule c\n  on essentials may nothing\n  only "cut off"\n  overrides a\n' + S
+        found = lambda t: "undone" in {w["kind"] for w in solve.warnings(language.parse(HEAD + t))}
+        self.assertTrue(found(body))
+        self.assertFalse(found(body + exception))
+
+    def test_the_world_outside(self):
+        head = self.HEAD + 'has outside "others"\n'
+        r = lambda n, on: f"rule {n}\n  on {on}\n" + S
+        found = lambda t: {w["kind"] for w in solve.warnings(language.parse(head + t))}
+        self.assertIn("exposed", found(r("a", "around must any_kind")))
+        self.assertNotIn("exposed", found(r("a", "around must any_kind") + r("b", "protected may own_defences")))
+        self.assertIn("exposed", found(r("a", "around must any_kind") + r("b", "protected never hired_soldiers")))
+        self.assertNotIn("exposed", found(r("a", "around must mostly_like_it")))
+        self.assertIn("dependent", found(r("a", "goods must cannot_do_without")))
+        self.assertNotIn("dependent", found(r("a", "goods must cannot_do_without") + r("b", "cut_off must never")))
+        sovereign = r("s", "above_nation must no")
+        self.assertIn("breakable", found(sovereign + r("p", "protected must promise_between_nations")))
+        self.assertNotIn("breakable", found(sovereign + r("p", "protected must own_defences")))
+        self.assertEqual({k for k, _ in kinds(language.parse(head + sovereign + r("p", "protected must common_authority")))}, {"clash"})
+        self.assertEqual({k for k, _ in kinds(language.parse(head + r("a", "around must any_kind") + r("p", "protected must no_enemies_left")))}, {"clash"})
+        with self.assertRaises(language.CompileError):
+            language.parse(HEAD + r("a", "around must any_kind"))
+
+    def test_neighbours(self):
+        make_ = lambda i, *on: language.parse(HEAD.replace("utopia t ", f"utopia {i} ") + 'has outside "others"\n' + "".join(f"rule r{n}\n  on {o}\n" + S for n, o in enumerate(on)))
+        grabber, meek = make_("grabber", "take_land may yes", "step_in may yes"), make_("meek", "take_land must no", "around must no_nations_left")
+        walled = make_("walled", "take_land must no", "protected may own_defences")
+        self.assertEqual([f["kind"] for f in solve.beside(meek, grabber)], ["threat", "meddled", "unlike"])
+        self.assertEqual([f["kind"] for f in solve.beside(walled, grabber)], ["tested", "meddled"])
+        self.assertEqual(solve.beside(walled, meek), [])
+        self.assertEqual(solve.beside(meek, meek), [])
+        self.assertEqual([f["kind"] for f in solve.beside(walled, make_("mute"))], ["unknown"])
 
     def test_two_deciders(self):
         two = lambda x, y: language.parse(HEAD + f"open a\n  on leave\n  to {x}\n" + S + f"open b\n  on leave\n  to {y}\n" + S)

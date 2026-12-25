@@ -619,6 +619,82 @@
     "helped",
     "nobody_helps"
    ]
+  },
+  "taken_in": {
+   "slot": "membership_scale",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 3,
+   "ask": "A community cuts someone off, and they ask others to take them in. Must one of them do it?",
+   "answers": [
+    "always_one",
+    "perhaps",
+    "no"
+   ]
+  },
+  "around": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "only_if": "outside",
+   "severity": 2,
+   "ask": "What does the plan take the rest of the world to be like?",
+   "answers": [
+    "any_kind",
+    "mostly_like_it",
+    "no_nations_left"
+   ]
+  },
+  "protected": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "only_if": "outside",
+   "severity": 3,
+   "many": true,
+   "guarantee": "promise_between_nations",
+   "ask": "What stops another country from taking this one over?",
+   "answers": [
+    "own_defences",
+    "hired_soldiers",
+    "common_authority",
+    "promise_between_nations",
+    "needing_each_other",
+    "no_enemies_left"
+   ]
+  },
+  "goods": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "only_if": "outside",
+   "severity": 2,
+   "ask": "Does it need goods from other places?",
+   "answers": [
+    "makes_all_it_needs",
+    "needs_a_little",
+    "cannot_do_without"
+   ]
+  },
+  "take_land": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "only_if": "outside",
+   "severity": 3,
+   "ask": "May it take land from other peoples by force?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "step_in": {
+   "slot": "mobility_outside",
+   "about": "place",
+   "only_if": "outside",
+   "severity": 2,
+   "ask": "May it step into how another people runs its own affairs?",
+   "answers": [
+    "yes",
+    "only_if_asked",
+    "no"
+   ]
   }
  },
  "cannot_happen": [
@@ -802,6 +878,28 @@
     "member"
    ],
    "why": "nobody is bound by the others, and this person can be kept from leaving"
+  },
+  {
+   "a": [
+    "above_nation",
+    "no"
+   ],
+   "b": [
+    "protected",
+    "common_authority"
+   ],
+   "why": "nobody can overrule a nation, and its safety depends on an authority above nations"
+  },
+  {
+   "a": [
+    "around",
+    "any_kind"
+   ],
+   "b": [
+    "protected",
+    "no_enemies_left"
+   ],
+   "why": "other countries may be of any kind, and it counts on none of them being an enemy"
   }
  ],
  "deciders": [
@@ -834,7 +932,8 @@
   }
  ],
  "has": {
-  "nations": "Several nations, each made of communities. Questions about nations are asked only of a utopia that says it has them."
+  "nations": "Several nations, each made of communities. Questions about nations are asked only of a utopia that says it has them.",
+  "outside": "Other countries exist, or did. Five questions about the world around it are asked only of a utopia that says it has them."
  },
  "gaps": {
   "trapped": "Mistreated by your community, with no help and no way out",
@@ -846,7 +945,10 @@
   "hostage": "The second supplier may refuse",
   "unmanned": "Work is needed and nobody does it",
   "breakable": "A sovereign nation can break a promise",
-  "undone": "One answer settles something, and someone else may decide against it"
+  "undone": "One answer settles something, and someone else may decide against it",
+  "exposed": "Other countries may be of any kind, and nothing protects it from them",
+  "dependent": "It cannot do without goods from elsewhere, and a supplier may refuse",
+  "stranded": "Cut off by a community, with nowhere certain to go"
  },
  "implies": [
   {

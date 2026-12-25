@@ -4,6 +4,8 @@ source book "Marx and Engels, The Communist Manifesto, English edition of 1888, 
 
 # Finished society only. The ten measures belong to the transition and are left out.
 
+has outside "other countries, expected to change along with it"
+
 assume machines = yes
   source book at "III.3 Critical-Utopian Socialism" quote "the economic situation, as they find it, does not as yet offer to them the material conditions for the emancipation"
 
@@ -138,3 +140,22 @@ silent supplies
 silent refusal-of-essentials
   on cut_off
   nearby "Production is in the hands of an association of the whole nation; no word on refusing a community"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule needs-other-countries
+  on around must mostly_like_it
+  source book at "II. Proletarians and Communists" quote "United action, of the leading civilised countries at least, is one of the first conditions for the emancipation of the proletariat"
+rule hostility-ends
+  on protected must no_enemies_left
+  because "nations are hostile because classes are" value other
+  source book at "II. Proletarians and Communists" quote "In proportion as the antagonism between classes within the nation vanishes, the hostility of one nation to another will come to an end"
+rule no-exploiting-nations
+  on take_land must no
+  inferred "taking land by force counts as exploiting another nation"
+  source book at "II. Proletarians and Communists" quote "the exploitation of one nation by another will also be put an end to"
+silent goods-from-elsewhere
+  on goods
+  nearby "The world market is described as capitalism's work, with no word on trade afterwards"
+silent stepping-in
+  on step_in
+  nearby "Communists work for agreement between the democratic parties of all countries, which is about parties and not states"

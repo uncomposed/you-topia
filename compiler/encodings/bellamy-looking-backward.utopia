@@ -2,6 +2,8 @@ utopia bellamy-looking-backward "Looking Backward"
 reading settled
 source book "Edward Bellamy, Looking Backward, 2000 to 1887, Project Gutenberg 624"
 
+has outside "a loose world union of nations organised like it, and peoples it calls backward"
+
 assume work_needed = yes
   source book at "Chapter 6" quote "equally the duty of every citizen to contribute his quota of industrial or intellectual services to the maintenance of the nation"
 
@@ -257,3 +259,21 @@ rule no-power-to-stop
   by nation
   source book at "Chapter 17" quote "The administration has no power to stop the production of any commodity for which there continues to be a demand."
   source book at "Chapter 9" quote "the nation guarantees the nurture, education, and comfortable maintenance of every citizen"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule others-changed-too
+  on around must mostly_like_it
+  source book at "Chapter 13" quote "the great nations of Europe as well as Australia, Mexico, and parts of South America, are now organized industrially like the United States"
+rule world-union
+  on protected must common_authority
+  source book at "Chapter 13" quote "The peaceful relations of these nations are assured by a loose form of federal union of world-wide extent"
+rule no-war-powers
+  on take_land must no
+  inferred "no wars and no war powers, so no taking land by force"
+  source book at "Chapter 6" quote "We have no wars now, and our governments no war powers"
+rule educating-others
+  on step_in may yes
+  source book at "Chapter 13" quote "the more backward races, which are gradually being educated up to civilized institutions"
+silent how-much-trade
+  on goods
+  nearby "Nations exchange some goods because it suits them all, with no word on whether any could do without"

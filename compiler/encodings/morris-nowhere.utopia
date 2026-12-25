@@ -2,6 +2,8 @@ utopia morris-nowhere "News from Nowhere"
 reading settled
 source book "William Morris, News from Nowhere, Project Gutenberg 3261"
 
+has outside "a world where rival nations have disappeared"
+
 assume work_needed = yes
   source book at "Ch. XXVII" quote "only slaves and slave-holders could live solely by setting machines going"
 
@@ -192,3 +194,22 @@ silent leaving-for-good
 silent newcomers
   on join
   nearby "Households shut no door to the good-tempered; a stranger joining the country for good is not discussed"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule nations-are-gone
+  on around must no_nations_left
+  source book at "Ch. XIV" quote "the whole system of rival and contending nations which played so great a part"
+rule nobody-to-fear
+  on protected must no_enemies_left
+  inferred "people of different races are said to want nothing of each other's, which leaves nobody to defend against"
+  source book at "Ch. XIV" quote "without in the least wanting to rob each other"
+rule no-robbing
+  on take_land must no
+  source book at "Ch. XIV" quote "without in the least wanting to rob each other"
+rule helped-where-called
+  on step_in may only_if_asked
+  inferred "the passage is about settling elsewhere, not about ruling"
+  source book at "Ch. X" quote "we have helped to populate other countries"
+silent goods-from-elsewhere
+  on goods
+  nearby "America is called a great resource because there is still so much work to do there, not because goods come from it"

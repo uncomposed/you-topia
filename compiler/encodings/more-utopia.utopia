@@ -4,6 +4,8 @@ source book "Thomas More, Utopia, Burnet translation, Gutenberg 2130"
 
 group lower "poor of neighbouring countries who come of their own accord to serve, a second sort of slaves; condemned slaves are encoded as convicts"
 
+has outside "an island among other countries, most of them unlike it"
+
 assume work_needed = yes
   source book at "Of the travelling of the Utopians" quote "in labours so necessary, that no commonwealth could hold out a year without them"
 
@@ -295,3 +297,30 @@ silent cut-off
 silent owners-equipment
   on owners
   nearby "There is no property among them and farmhouses come furnished, but no owner of tools or workshops is named"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule among-other-nations
+  on around must any_kind
+  source book at "Of their slaves, and of their marriages" quote "all other nations are perpetually either making leagues or breaking them"
+rule fortified-island
+  on protected may own_defences
+  source book at "Of their towns" quote "the coast is so fortified, both by nature and art, that a small number of men can hinder the descent of a great army"
+rule hired-soldiers
+  on protected may hired_soldiers
+  source book at "Of their military discipline" quote "they hire soldiers from all places for carrying on their wars"
+# They refuse alliances: if common humanity does not hold people together, promises will not.
+rule no-leagues
+  on protected never promise_between_nations
+  because "the faith of promises will have no great effect" value other
+  source book at "Of their slaves, and of their marriages" quote "they never enter into an alliance with any state"
+rule only-iron
+  on goods must needs_a_little
+  source book at "Of their traffic" quote "they scarce need anything but iron"
+rule colonies-on-idle-land
+  on take_land may yes
+  because "everyone has a right by nature to waste land needed to live on" value fairness
+  source book at "Of their traffic" quote "use force if they resist, for they account it a very just cause of war"
+rule free-the-oppressed
+  on step_in may yes
+  because "compassion for an oppressed nation" value good_life
+  source book at "Of their military discipline" quote "assist an oppressed nation in shaking off the yoke of tyranny"
