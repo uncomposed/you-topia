@@ -46,7 +46,7 @@ const cases=JSON.parse(fs.readFileSync(0));const utopias=cases.filter(c=>c[0].st
 for(const u of utopias){if(!Island.draw(u).includes('</svg>')||/NaN|undefined/.test(Island.draw(u)))problems.push('draw '+u.id);
  if(JSON.stringify(await Model.unpack(await Model.pack(u)))!==JSON.stringify(u))problems.push('link '+u.id);
  const f=Model.fork(u);f.name='My version';f.summary='Mine.';f.authors=['A'];const r=Model.finish(f);if(r.gaps.length||validateUtopia(r.doc,schema,ids,Model.shared).length)problems.push('fork '+u.id+JSON.stringify(r.gaps));
- if(!u.slots||Model.closest(r.doc).some(c=>c.same>c.both))problems.push('closest '+u.id);}
+ if(!Model.startWith(u)||Model.startWith(u).id===u.id)problems.push('startWith '+u.id);}
 // every combination of answers must draw
 for(const q of shared.questions)for(let i=0;i<q.options.length;i++)for(const seed of ['a','b','c']){const d=Model.blank();for(const p of shared.questions)Model.setAnswer(d,p,(i+seed.charCodeAt(0))%p.options.length);Model.setAnswer(d,q,i);if(/NaN|undefined/.test(Island.draw(d,{seed})))problems.push('combo '+q.slot+i);}
 if(Model.finish(Model.blank()).gaps.length<5)problems.push('blank should have gaps');

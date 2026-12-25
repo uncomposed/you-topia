@@ -56,7 +56,7 @@
       "status": "stated",
       "stance": "Farmers and craftsmen trade for money in a market. The guardians are fed by the other citizens and eat together.",
       "decisions": [
-        {"id": "plato-market", "question": "How do most goods reach people?", "answer": "Citizens buy and sell in a market-place using money. The shopkeepers are commonly the people weakest in body, who are of little use for other work. Guardians stay outside this and are fed at a common mess.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials"]}}, "visible_as": "A market-place run by the frail, with no guardians buying.", "source": {"ref": "plato-republic-jowett", "where": "Book II, the first city"}, "confidence": "high"}
+        {"id": "plato-market", "question": "How do most goods reach people?", "answer": "Citizens buy and sell in a market-place using money. The shopkeepers are commonly the people weakest in body, who are of little use for other work. Guardians stay outside this and are fed at a common mess.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials", "basics shared out, the rest bought"]}}, "visible_as": "A market-place run by the frail, with no guardians buying.", "source": {"ref": "plato-republic-jowett", "where": "Book II, the first city"}, "confidence": "high"}
       ]
     },
     "public_finance": {

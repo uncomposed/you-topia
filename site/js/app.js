@@ -10,22 +10,23 @@
   const say = t => { const e = $('#say'); e.textContent = t; e.classList.add('on'); say.at = Date.now(); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 5000); };
 
   // Saved things stay in this browser. If storage is blocked, they last until the page closes.
+  // It is read afresh every time, so two open tabs do not overwrite each other's work.
   const mem = {}; let canStore = true;
   try { localStorage.setItem('yt-test', '1'); localStorage.removeItem('yt-test'); } catch { canStore = false; }
-  const get = (k, d) => { if (k in mem) return mem[k]; if (canStore) try { const v = localStorage.getItem('yt-' + k); if (v != null) return (mem[k] = JSON.parse(v)); } catch { /* unreadable: use the default */ } return (mem[k] = d); };
-  const set = (k, v) => { mem[k] = v; if (canStore) try { localStorage.setItem('yt-' + k, JSON.stringify(v)); } catch { say('This browser is out of space, so this will be lost when you close the page.'); } };
+  const get = (k, d) => { if (k in mem) return mem[k]; if (canStore) try { const v = localStorage.getItem('yt-' + k); if (v != null) return JSON.parse(v); } catch { /* unreadable: use the default */ } return d; };
+  const set = (k, v) => { if (canStore) try { localStorage.setItem('yt-' + k, JSON.stringify(v)); delete mem[k]; return; } catch { say('This browser is out of space, so this will be lost when you close the page.'); } mem[k] = v; };
 
   let shared = null; // a utopia opened from a link
   const same = (a, b) => M.tailOf(a) === M.tailOf(b); // the last four characters of an id stay when its name changes
   const store = doc => { const m = get('mine', []), i = m.findIndex(x => same(x, doc)); set('mine', i < 0 ? [...m, doc] : m.map((x, j) => (j === i ? doc : x))); };
   const all = () => [...D.utopias, ...get('mine', [])];
   const mineBy = id => get('mine', []).find(u => u.id === id) || get('mine', []).find(u => id && M.tailOf(u) === id.slice(-4)) || null;
-  const find = id => all().find(u => u.id === id) || get('visited', []).find(u => u.id === id) || mineBy(id);
+  const find = id => (shared && shared.id === id ? shared : null) || all().find(u => u.id === id) || get('visited', []).find(u => u.id === id) || mineBy(id);
   const nameOf = u => u.name || 'Unnamed utopia';
   const draw = (u, label) => Island.draw(u, { seed: M.seedOf(u), label });
   const source = u => { if (u.kind !== 'seed') return `by ${u.authors.join(', ') || 'someone who gave no name'}`; const s = u.sources[0]; return `${s.author}, ${s.title.replace(/ \(.*/, '')}, ${s.year < 0 ? `about ${-s.year} BC` : s.year}`; };
   // One plain line about a society. Collected ones have a written line (site/captions.json); the rest are built from their own answers, never from a guess.
-  const TAG = { property: ['private land', 'state-owned land', 'shared land', 'land held in trust', 'land no one owns'], allocation: ['markets', 'equal shares', 'goods for the taking', 'goods given out by officials'], governance: ['everyone votes on laws', 'elected rulers', 'rule by experts', 'one ruler', 'no rulers', 'rulers picked by lottery'] };
+  const TAG = { property: ['private land', 'state-owned land', 'shared land', 'land held in trust', 'land no one owns'], allocation: ['markets', 'equal shares', 'goods for the taking', 'goods given out by officials', 'basics shared and the rest bought'], governance: ['everyone votes on laws', 'elected rulers', 'rule by experts', 'one ruler', 'no rulers', 'rulers picked by lottery'] };
   const tag = u => { if (u.kind === 'seed' && D.captions[u.id]) return D.captions[u.id]; const v = ['property', 'allocation', 'governance'].map(k => { const q = M.question(k), a = M.answer(u, q); return a?.value === undefined || a.guess ? null : TAG[k][q.options.indexOf(a.value)]; }), h = M.answer(u, D.shared.numbers[0])?.value; const t = [...v, h !== undefined ? `a ${h}-hour day` : null].filter(Boolean).join(', '); return t ? M.cap(t) : ''; };
   const url = u => '#/u/' + encodeURIComponent(u.id);
 
@@ -33,6 +34,7 @@
 
   // ---------------------------------------------------------------- explore
   function home() {
+    shared = null;
     const mine = get('mine', []), by = get('group', '');
     const card = u => `<li><a class="isle" href="${url(u)}">${draw(u)}<b>${esc(nameOf(u))}</b><span>${esc(tag(u) || 'Open it to see how it works')}</span><small>${esc(source(u))}</small></a></li>`;
     const groups = () => {
@@ -69,15 +71,18 @@
     return [['Changed', x.changed.map(c => `<li>${line(c.now)}<p class="was">${esc(nameOf(parent))} says: ${esc(c.was.text)}</p></li>`)], ['Removed', x.removed.map(c => `<li class="gone">${line(c.was)}</li>`)], ['Added', x.added.map(c => `<li>${line(c.now)}</li>`)]]
       .filter(g => g[1].length).map(([t, li]) => `<h3>${t}: ${li.length}</h3><ul class="plain">${li.join('')}</ul>`).join('');
   }
+  // A second copy gets its own id, and a number in its name so the two can be told apart.
+  const asCopy = d => { const c = M.clone(d), base = c.name.replace(/ \(\d+\)$/, ''); let n = 2; while (all().some(u => u.name === `${base} (${n})`)) n++; c.name = `${base} (${n})`; c.id = M.slug(c.name) + '-' + Math.random().toString(36).slice(2, 6).padEnd(4, 'x'); return c; };
   function utopia(id, given) {
-    const u = given || find(id); if (!u) return lost();
-    const seen = Island.describe(u), here = seen.filter(x => x.seen || x.sign), saved = get('mine', []).some(x => x.id === u.id), seed = u.kind === 'seed', parent = parentOf(u);
+    const u = given ? given.doc : find(id); if (!u) return lost();
+    const seen = Island.describe(u), here = seen.filter(x => x.seen || x.sign), saved = !given && u !== shared && get('mine', []).some(x => x.id === u.id), seed = u.kind === 'seed', parent = parentOf(u);
     const d = parent ? M.diff(u, parent) : null, wasOf = dec => { const c = d && d.changed.find(c => c.now.id === dec.id && c.now.kind === 'rule'); return c ? { by: nameOf(parent), text: c.was.text } : null; };
     const t = u.constraints.tech, tech = { era: `Technology of ${/^-\d+$/.test(t.value) ? t.value.slice(1) + ' BC' : t.value}`, demonstrated: `Only what exists by ${t.value}`, unlimited: 'Any technology at all' }[t.mode] || 'Which technology it may use has not been chosen';
     const quiet = D.slots.filter(s => u.slots[s.id]?.status === 'silent').map(s => PLAIN[s.id].toLowerCase()), undrawn = D.slots.filter(s => u.slots[s.id]?.status === 'stated' && !here.some(x => x.slot === s.id)).map(s => s.id), nd = d ? d.changed.length + d.removed.length + d.added.length : 0;
-    const means = x => { const a = x.answer && M.answer(u, M.question(x.slot)), dec = (M.answer(u, M.question(x.slot)) || {}).decision || u.slots[x.slot].decisions?.[0], t = a ? M.show(M.question(x.slot), a.value) : dec ? M.says(dec) : u.slots[x.slot].stance; return `<b>${esc(PLAIN[x.slot])}: ${esc(brief(t))}</b>${a?.guess ? ' (our guess)' : ''}`; };
+    const means = x => { const q = M.question(x.slot), a = M.answer(u, q), n = u.slots[x.slot].decisions?.length || 0; return `<b>${esc(PLAIN[x.slot])}: ${esc(a ? (a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer)) : plural(n, 'rule'))}</b>${a?.guess ? ' (our guess)' : ''}`; };
+    const alsoQ = M.shared.filter(q => q !== M.question(q.slot) || !here.some(x => x.slot === q.slot)).map(q => [q, M.answer(u, q)]).filter(x => x[1]), own = seed || u.forked_from ? [] : M.extras(u);
     page(nameOf(u), `
-      ${given ? `<p class="sent"><span><b>${esc(u.authors.join(', ') || 'Someone')}</b> sent you their idea of a perfect society.</span> <button class="btn quiet" id="keep">Save a copy</button></p>` : ''}
+      ${given ? `<p class="sent"><span><b>${esc(u.authors.join(', ') || 'Someone')}</b> sent you their idea of a perfect society.</span> ${given.saved ? `<span>You saved ${given.saved === 'old' ? 'a different version of this before' : 'this already'}.</span>${given.saved === 'old' ? ' <button class="btn quiet" id="keep">Replace it with this one</button> <button class="btn quiet" id="both">Keep both</button>' : ''}` : '<button class="btn quiet" id="keep">Save a copy</button>'}</p>` : ''}
       <div class="visit"><div class="head-side"><h1>${esc(nameOf(u))}</h1><p class="by">${esc(source(u))}${parent ? `. Changed from <a href="${url(parent)}">${esc(nameOf(parent))}</a>${nd ? `, with <button class="link" id="jump">${plural(nd, 'change')}</button>` : ''}` : ''}</p>
           <p class="summary">${esc(u.summary || tag(u))}</p>
           <p class="row">${u.roles.some(livable) ? `<a class="btn" href="#/role/${encodeURIComponent(u.id)}">Give me a random life here</a>` : ''}
@@ -86,7 +91,7 @@
         <div class="map-side"><div class="map" id="map">${draw(u, `Drawn island of ${nameOf(u)}`)}</div><div id="read" class="read" aria-live="polite"></div>
           <div class="key"><h2>What you can see</h2><p class="hint">Tap the map or a line here to read the rule behind it.</p>
             <ul>${here.map(x => `<li><button data-see="${x.slot}" aria-expanded="false">${means(x)}<small>${x.sign ? 'a signpost' : esc(x.seen)}</small></button></li>`).join('')}</ul>
-            ${undrawn.length ? `<h2>Answered, but not drawn</h2><ul>${undrawn.map(k => `<li><button data-see="${k}" aria-expanded="false">${means({ slot: k, answer: M.answer(u, M.question(k))?.value !== undefined })}</button></li>`).join('')}</ul>` : ''}
+            ${undrawn.length + alsoQ.length + own.length ? `<h2>Answered, but not drawn</h2><ul>${alsoQ.map(([q, a]) => `<li><button data-rule="${esc(a.decision.id)}" data-in="${q.slot}"><b>${esc(BRIEF[q.id])}: ${esc(a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer))}</b></button></li>`).join('')}${undrawn.filter(k => !alsoQ.some(([q]) => q.slot === k)).map(k => `<li><button data-see="${k}" aria-expanded="false">${means({ slot: k })}</button></li>`).join('')}${own.map(x => `<li><button data-rule="${esc(x.d.id)}" data-in="${x.slot}"><b>${esc(brief(x.d.question))}</b></button></li>`).join('')}</ul>` : ''}
             ${quiet.length ? `<p class="hint">Left blank, because ${seed ? 'the book says' : 'the author gave'} ${seed ? 'nothing' : 'no view'} on: ${esc(quiet.join(', '))}.</p>` : ''}</div></div>
         <div class="text-side">
           ${parent ? `<details class="fold" id="diff" open><summary><h2>What is different from ${esc(nameOf(parent))}</h2></summary>${changesHTML(u, parent)}</details>` : ''}
@@ -110,11 +115,13 @@
       $('#read').innerHTML = `${first ? decisionHTML(u, first) : `<div class="dec"><h4>${esc(PLAIN[slot])}</h4><p>${esc(x.stance)}</p></div>`}<p><button class="link" data-area="${slot}">See all rules on ${esc(PLAIN[slot].toLowerCase())}</button></p>`;
       $('#read').scrollIntoView({ block: 'nearest' });
     };
+    $$('[data-rule]').forEach(b => (b.onclick = () => { const d = u.slots[b.dataset.in].decisions.find(x => x.id === b.dataset.rule); $('#read').innerHTML = `${decisionHTML(u, d)}<p><button class="link" data-area="${b.dataset.in}">See all rules on ${esc(PLAIN[b.dataset.in].toLowerCase())}</button></p>`; $('#read').scrollIntoView({ block: 'nearest' }); }));
     $('#map').onclick = e => { const g = e.target.closest('[data-slot]'); if (g) show(g.dataset.slot); };
     $$('[data-see]').forEach(b => (b.onclick = () => show(b.dataset.see)));
     $('#read').onclick = e => { const a = e.target.closest('[data-area]'); if (!a) return; const x = $('#a-' + a.dataset.area); x.open = true; x.scrollIntoView({ block: 'start' }); $('summary', x)?.focus({ preventScroll: true }); };
     if ($('#jump')) $('#jump').onclick = () => { $('#diff').open = true; $('#diff').scrollIntoView(); $('#diff summary').focus({ preventScroll: true }); };
-    if ($('#keep')) $('#keep').onclick = e => { store(u); e.target.replaceWith('Saved. You will find it under Saved.'); };
+    if ($('#keep')) $('#keep').onclick = e => { store(u); e.target.closest('.sent').innerHTML = '<span>Saved. You will find it under Saved.</span>'; };
+    if ($('#both')) $('#both').onclick = e => { store(asCopy(u)); e.target.closest('.sent').innerHTML = '<span>Both are saved. You will find them under Saved.</span>'; };
   }
   const brief = t => { const x = (t.split(/[.;] /).reduce((a, b) => (a.length > 11 ? a : a ? a + ', ' + b.charAt(0).toLowerCase() + b.slice(1) : b), '')).replace(/\.$/, ''); return x.length > 60 ? x.slice(0, 58).replace(/\s+\S*$/, '') + '\u2026' : x; };
   const livable = r => r.gains.length + r.costs.length > 0;
@@ -132,7 +139,7 @@
     const [u, rs] = open[Math.floor(Math.random() * open.length)], r = rs[Math.floor(Math.random() * rs.length)]; dealt = { key: key(u, r) };
     const an = /^[aeiou]/i.test(r.name) ? 'an' : 'a', named = /^(the|a|an|someone|anyone) /i.test(r.name);
     page('A life in ' + nameOf(u), `<div class="deal"><div class="map small">${draw(u)}</div><div>
-      <p class="by">You wake up in <a href="${url(u)}">${esc(nameOf(u))}</a> as</p><h1>${named ? '' : an + ' '}${esc(r.name.charAt(0).toLowerCase() + r.name.slice(1))}</h1>
+      <p class="by">In the world of <a href="${url(u)}">${esc(nameOf(u))}</a>, you are</p><h1>${named ? '' : an + ' '}${esc(r.name.charAt(0).toLowerCase() + r.name.slice(1))}</h1>
       <p class="summary">${esc(r.situation)}</p>${lists(r)}
       <div id="choice"><h2>Would you stay?</h2><p class="row"><button class="btn" data-stay="1">I would stay</button> <button class="btn" data-stay="0">I would leave</button></p>
       <p class="hint">You did not choose this life, and nor does anyone born there. Each person described is equally likely to come up; we ${u.kind === 'seed' ? 'rarely know' : 'do not know'} how many there are of each.</p></div></div></div>`);
@@ -158,12 +165,13 @@
 
   // ---------------------------------------------------------------- compare
   function compare(a, b) {
-    const us = all(), A = find(a) || find('more-utopia'), B = (find(b) && find(b) !== A && find(b)) || M.closest(A, [], us)[0]?.utopia || us.find(u => u !== A), rows = M.compare(A, B), n = k => rows.filter(r => r.result === k).length;
+    const us = all(), A = find(a) || find('more-utopia'), B = (find(b) && find(b) !== A && find(b)) || M.startWith(A, us) || us.find(u => u !== A), rows = M.compare(A, B), n = k => rows.filter(r => r.result === k).length;
     const pick = (id, cur, lab) => `<label class="vh" for="${id}">${lab}</label><select id="${id}">${(us.includes(cur) ? us : [...us, cur]).map(u => `<option value="${esc(u.id)}"${u === cur ? ' selected' : ''}>${esc(nameOf(u))}</option>`).join('')}</select>`;
     const cell = (u, x, q) => {
       const name = `<span class="who">${esc(nameOf(u))}</span>`; if (x) return `${name}<b>${x.value !== undefined ? esc(M.show(q, x.value)) + (x.guess ? ' (our guess)' : '') : 'In their own words'}</b>${x.value !== undefined && M.says(x.decision) === x.decision.answer && x.decision.answer.length < M.show(q, x.value).length + 3 ? '' : `<p>${esc(x.decision.answer)}</p>`}${cite(u, x.decision)}`;
-      const near = M.nearby(u, q); if (near.length) return `${name}<b>No answer in so many words. Closest rule:</b><p>${esc(near[0].answer)}</p>${cite(u, near[0])}${near.length > 1 ? `<details><summary>${plural(near.length - 1, 'more rule')} on this</summary>${near.slice(1).map(d => decisionHTML(u, d)).join('')}</details>` : ''}`;
-      return `${name}<p>${u.slots[q.slot]?.status === 'unreviewed' ? 'Not checked yet.' : 'We have recorded nothing on this.'}</p>`;
+      if (u.kind !== 'seed' && !u.forked_from) return `${name}<p>${esc(u.authors.join(', ') || 'The author')} gave no view.</p>`;
+      const from = u.kind === 'seed' ? u.id : u.forked_from, g = (D.gaps[from] || {})[q.id], rules = ((g && g.rules) || []).map(k => D.slots.flatMap(s => u.slots[s.id].decisions || []).find(d => d.id === k)).filter(Boolean);
+      return `${name}<b>No clear answer</b><p>${esc(g ? g.note : 'This version gives none.')}</p>${rules.length ? `<details><summary>${plural(rules.length, 'rule')} that ${rules.length === 1 ? 'comes' : 'come'} near it</summary>${rules.map(d => decisionHTML(u, d)).join('')}</details>` : ''}`;
     };
     const ex = [A, B].map(u => M.extras(u)), only = (i, j) => ex[i].filter(x => !ex[j].some(y => y.d.question === x.d.question && y.d.answer === x.d.answer)), left = only(0, 1), right = only(1, 0), list = k => esc(k.map(x => BRIEF[x.q.id].toLowerCase()).join(', '));
     const more = (u, xs) => `<div><span class="who">${esc(nameOf(u))}</span>${xs.length ? D.slots.filter(z => xs.some(x => x.slot === z.id)).map(z => { const g = xs.filter(x => x.slot === z.id); return `<details${xs.length < 6 ? ' open' : ''}><summary><b>${esc(PLAIN[z.id])}</b> (${g.length})</summary>${g.map(x => decisionHTML(u, x.d)).join('')}</details>`; }).join('') : '<p>None.</p>'}</div>`;
@@ -173,9 +181,9 @@
       ${kin ? `<h2>What ${esc(nameOf(kin[0]))} changed</h2>${changesHTML(...kin)}<h2>Question by question</h2>` : ''}
       <p class="summary">${total ? `${plural(total, 'question')} of ${rows.length} can be matched directly: ${n('same')} the same, ${n('close') ? n('close') + ' close, ' : ''}${n('different')} different.` : 'None of their answers can be matched directly.'}</p>
       ${total ? `<ul class="plain">${[['Same', 'same'], ['Close', 'close'], ['Different', 'different']].filter(x => n(x[1])).map(([t, k]) => `<li><b>${t}:</b> ${list(rows.filter(x => x.result === k))}</li>`).join('')}</ul>` : ''}
-      <p>${total < 5 ? '<b>That is too few to say how alike they are.</b> ' : ''}Answers in someone\u2019s own words, and our guesses, are shown but not counted. Nor are ${left.length + right.length ? `the <button class="link" id="tomore">${left.length + right.length} other rules at the end</button>` : 'other rules'}.${n('close') ? ' Close means one hour, or one size, apart.' : ''}</p>
+      <p>${total < 5 ? '<b>That is too few to say how alike they are.</b> ' : ''}Answers in someone\u2019s own words, and our guesses, are shown but not counted. Nor are ${left.length + right.length ? `the <button class="link" id="tomore">${left.length + right.length} other rules at the end</button>` : 'other rules'}.${n('close') ? ' Close means an hour or less apart.' : ''}</p>
       <label class="check"><input type="checkbox" id="only"> Hide the ones that are the same</label>
-      <div class="rows">${rows.map(r => `<section class="cmp ${r.result}"><h2>${esc(r.q.question)} <em>${{ same: 'Same', close: 'Close', different: 'Different', alike: 'Unchanged', words: 'Judge for yourself', one: 'Only one answers', unknown: 'Neither answers' }[r.result]}</em></h2><div class="pair"><div>${cell(A, r.a, r.q)}</div><div>${cell(B, r.b, r.q)}</div></div></section>`).join('')}</div>
+      <div class="rows">${rows.map(r => `<section class="cmp ${r.result}"><h2>${esc(r.q.question)} <em>${{ same: 'Same', close: 'Close', different: 'Different', alike: 'Unchanged', words: 'Judge for yourself', one: 'Only one answers', unknown: 'Neither gives a clear answer' }[r.result]}</em></h2><div class="pair"><div>${cell(A, r.a, r.q)}</div><div>${cell(B, r.b, r.q)}</div></div></section>`).join('')}</div>
       <section id="more-rules" tabindex="-1"><h2>Other rules, which nothing above compares</h2><p>Each society also has rules that answer none of the ${rows.length} questions.${ex[0].length - left.length ? ` ${plural(ex[0].length - left.length, 'rule')} they share word for word ${ex[0].length - left.length === 1 ? 'is' : 'are'} left out here.` : ''}</p><div class="pair">${more(A, left)}${more(B, right)}</div></section>`);
     if ($('#tomore')) $('#tomore').onclick = () => { $('#more-rules').scrollIntoView(); $('#more-rules').focus({ preventScroll: true }); };
     const go = e => { const id = e.target.id; history.replaceState(null, '', `#/compare/${encodeURIComponent($('#ca').value)}/${encodeURIComponent($('#cb').value)}`); compare($('#ca').value, $('#cb').value); $('#' + id).focus({ preventScroll: true }); };
@@ -206,7 +214,7 @@
     draft = d; keepDraft(); location.replace('#/build/' + step);
     if (other) setTimeout(() => say(`${old.name || 'The one you were working on'} is safe under Saved.`), 60);
   }
-  const likes = (q, v) => D.utopias.filter(u => { const a = M.answer(u, q); return a && a.value === v && !a.guess; });
+  const likes = (q, v) => D.utopias.filter(u => { const a = M.answer(u, q); return a && a.value === v && !a.guess; }).sort((a, b) => (M.answer(b, q).decision.confidence === 'high') - (M.answer(a, q).decision.confidence === 'high'));
   const stepLinks = at => `<details class="steps"><summary>All steps</summary><ul>${draft.forked_from ? '<li><a href="#/build/all">All the rules on one page</a></li>' : ''}${STEPS.map((s, i) => `<li><a href="#/build/${s.id}"${i === at ? ' aria-current="step"' : ''}>${esc(s.name)}</a></li>`).join('')}<li><a href="#/build/done">Your island</a></li></ul></details>`;
   function build(stepId, search) {
     draft = draft || get('draft', null); if (!draft) return start();
@@ -226,10 +234,11 @@
 
   // One question. The words box sits right under the answer it explains.
   // Words written about one answer are set aside when another is picked, and offered back. They are never lost, and never left contradicting the new answer.
+  const wordsLabel = (q, only) => (only ? 'In your own words' : q.options ? 'Say more, in your own words (optional)' : 'Is it the same for everyone? If not, say how (optional)');
   const asideKey = q => M.tailOf(draft) + q.id;
   function questionHTML(q) {
     const cur = M.answer(draft, q), id = q.id, v = cur?.value, typed = cur && (v === undefined || cur.decision.answer !== M.show(q, v) + '.') ? cur.decision.answer : '';
-    const words = `<div class="words"${cur ? '' : ' hidden'}><label for="w-${id}">${cur && v === undefined ? 'In your own words' : 'Say more, in your own words (optional)'}</label><textarea id="w-${id}" rows="2" maxlength="600" placeholder="${esc(example(q, v))}">${esc(typed)}</textarea><div class="aside"></div></div>`, here = (on, html) => html + (on ? words : '');
+    const words = `<div class="words"${cur ? '' : ' hidden'}><label for="w-${id}">${wordsLabel(q, cur && v === undefined)}</label><textarea id="w-${id}" rows="2" maxlength="600" placeholder="${esc(example(q, v))}">${esc(typed)}</textarea><div class="aside"></div></div>`, here = (on, html) => html + (on ? words : '');
     const opts = q.options ? q.options.map((o, i) => { const l = likes(q, o); return here(v === o, `<label class="opt"><input type="radio" name="${id}" value="${i}"${v === o ? ' checked' : ''}><span><b>${esc(M.cap(o))}</b>${l.length ? `<small> as in ${esc(nameOf(l[0]))}</small>` : ''}</span></label>`); }).join('')
       : `<label class="opt"><input type="radio" name="${id}" value="n"${v !== undefined ? ' checked' : ''}><span><b>About <output>${v ?? 6}</output> hours</b><small> ${likes2(q)}</small></span></label><input type="range" aria-label="Hours in a working day" min="${q.min}" max="${q.max}" step="0.5" value="${v ?? 6}"><div class="ends"><span>${q.min} hours</span><span>${q.max} hours</span></div>${v !== undefined ? words : ''}`;
     return `<fieldset class="ask" data-q="${id}"><legend><h1>${esc(q.question)}</h1></legend>${opts}
@@ -258,21 +267,22 @@
   // A question's controls, on its own page or in the list of all rules.
   function wireAsk(box, redraw) {
     const q = M.shared.find(x => x.id === box.dataset.q), words = $('.words', box), w = $('textarea', words), slide = $('input[type=range]', box), K = asideKey(q), val = () => { const r = $('input[type=radio]:checked', box).value; return r === '' || r === 'words' ? r : q.options ? q.options[+r] : +slide.value; };
-    let last = val();
+    let last = val(), byHand = false; const start = M.answer(draft, q); box.onpointerdown = () => (byHand = true); const before = M.clone(draft), changed = () => { remember(before); warn(q.question, box.closest('form')); };
     const offer = () => {
-      const a = get('aside', {})[K], v = val(), show = a && a.text !== w.value && v !== ''; $('.aside', words).innerHTML = show ? `<p>You changed the answer, so ${a.by ? `these words from ${esc(a.by)}` : 'your earlier words'} were taken out: \u201c${esc(a.text)}\u201d</p><button type="button" class="link" data-back>Put them back</button>` : '';
-      if (show) $('[data-back]', words).onclick = () => { w.value = a.text; save(); w.focus(); };
+      const a = get('aside', {})[K], v = val(), show = a && a.text !== w.value && v !== ''; $('.aside', words).innerHTML = v === 'words' && !w.value.trim() && start ? '<p>Nothing typed yet, so your earlier answer stays until you do.</p>' : show ? `<p>You changed the answer, so ${a.by ? `these words from ${esc(a.by)}` : 'your earlier words'} were taken out: \u201c${esc(a.text)}\u201d</p><button type="button" class="link" data-back>Put them back</button>` : '';
+      if (show && $('[data-back]', words)) $('[data-back]', words).onclick = () => { w.value = a.text; save(); w.focus(); };
     };
-    const save = () => { const v = val(); M.setAnswer(draft, q, v === '' ? null : v === 'words' ? 'words' : q.options ? q.options.indexOf(v) : v, w.value); redraw(); offer(); };
+    const save = () => { const v = val(); if (v === 'words' && !w.value.trim() && M.answer(draft, q)) return offer(); M.setAnswer(draft, q, v === '' ? null : v === 'words' ? 'words' : q.options ? q.options.indexOf(v) : v, w.value); redraw(); offer(); };
     const pick = () => {
       const v = val(), all = get('aside', {}), a = all[K], par = parentOf(draft), cur = M.answer(draft, q);
       if (v !== last && v !== 'words' && w.value.trim()) { const own = par && M.answer(par, q)?.decision.answer === w.value; set('aside', { ...all, [K]: { v: last, text: w.value, by: own ? nameOf(par) : '' } }); w.value = ''; }
       const b = get('aside', {})[K]; if (b && b.v === v && !w.value.trim()) w.value = b.text; // back to the answer the words were about
       last = v; words.hidden = v === ''; const lab = $('input[type=radio]:checked', box).closest('.opt'); (slide && v !== '' && v !== 'words' ? $('.ends', box) : lab).after(words);
-      $('label', words).textContent = v === 'words' ? 'In your own words' : 'Say more, in your own words (optional)'; w.placeholder = example(q, typeof v === 'string' && v !== 'words' && v !== '' ? v : undefined); save(); if (v === 'words') w.focus();
+      $('label', words).textContent = wordsLabel(q, v === 'words'); w.placeholder = example(q, typeof v === 'string' && v !== 'words' && v !== '' ? v : undefined); save(); if (v === 'words' && byHand) w.focus(); byHand = false;
     };
-    $$('input[type=radio]', box).forEach(i => (i.onchange = () => { pick(); warn(q.slot, q.question, box); })); w.oninput = save;
-    if (slide) { slide.oninput = () => { $('output', box).textContent = slide.value; $('input[value=n]', box).checked = true; pick(); }; slide.onchange = () => warn(q.slot, q.question, box); }
+    $$('input[type=radio]', box).forEach(i => (i.onchange = () => { pick(); changed(); })); w.oninput = save;
+    if (slide) { slide.oninput = () => { $('output', box).textContent = slide.value; $('input[value=n]', box).checked = true; pick(); }; slide.onchange = changed; }
+    w.onchange = changed;
     offer();
   }
   // A rule outside the shared questions: its number or setting, and its words. Changing the number changes it inside the sentence.
@@ -283,35 +293,49 @@
       else { base = t.value; from = d().parameter?.value; M.editDecision(draft, slot, id, { answer: t.value }); }
       redraw();
     };
-    r.onchange = () => warn(slot, $('h3', r).textContent, r);
+    const before = M.clone(draft); r.onchange = () => { remember(before); warn(d().question, r.closest('form')); };
   }
   function wireSlot(st, redraw) {
     const { slot } = st; wireAsk($('.ask'), redraw); const box = $('.more'); if (!box) return; $$('.rule', box).forEach(r => wireRule(r, slot, redraw));
     box.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.drop) { const before = M.clone(draft), gone = draft.slots[slot].decisions.find(d => d.id === b.dataset.drop), r = b.closest('.rule'); M.removeDecision(draft, slot, gone.id); r.innerHTML = '<p>Rule removed.</p>'; redraw(); echo(gone, slot, r); undo('Rule removed.', () => { draft = before; keepDraft(); build(st.id); }); }
+      if (b.dataset.drop) { const before = M.clone(draft), gone = draft.slots[slot].decisions.find(d => d.id === b.dataset.drop), r = b.closest('.rule'); M.removeDecision(draft, slot, gone.id); r.innerHTML = '<p>Rule removed.</p>'; redraw(); remember(before); warn(gone.question, $('#form')); undo('Rule removed.', () => { draft = before; keepDraft(); build(st.id); }); }
       if (b.id === 'addrule') { const q = $('#nq').value.trim(), a = $('#na').value.trim(); if (!q || !a) return void takeRule(slot) || (!q && !a && (say('Write a question and an answer first.'), $('#nq').focus())); if (takeRule(slot)) { const d = draft.slots[slot].decisions.at(-1); $('#rest').insertAdjacentHTML('beforeend', ruleHTML(d)); const el = $('#rest').lastElementChild; wireRule(el, slot, redraw); el.scrollIntoView({ block: 'nearest' }); redraw(); say('Rule added.'); } }
     };
   }
-  // After a change to a version of someone else's utopia, show the lines about the same thing, which may now contradict it.
-  function warn(slot, question, near) { const d = (draft.slots[slot].decisions || []).find(x => x.question === question); echo(d || { id: '', question }, slot, near); }
-  function echo(rule, slot, near) {
-    if (near.nextElementSibling?.classList.contains('echo')) near.nextElementSibling.remove(); if (!draft.forked_from) return; const e = M.echoes(draft, rule, slot); if (!e.length) return;
-    near.insertAdjacentHTML('afterend', `<details class="echo"><summary>${plural(e.length, 'other line')} about ${esc(PLAIN[slot].toLowerCase())} may not fit any more. Read ${e.length === 1 ? 'it' : 'them'}</summary><ul class="plain">${e.slice(0, 12).map(l => `<li><b>${esc(l.head)}</b> ${esc(l.text)} <a href="#/build/all/${encodeURIComponent('=' + l.id)}">Change<span class="vh">: ${esc(l.head)}</span></a></li>`).join('')}</ul>${e.length > 12 ? `<p>And ${e.length - 12} more, in the <a href="#/build/all">list of all the rules</a>.</p>` : ''}</details>`);
+  // After a change, lines elsewhere may still describe the old answer. Each change is remembered with what the rule said before,
+  // so the lines can be listed at once, in the list of all rules, and again before sharing. "It still fits" settles a line.
+  const old = (doc, l) => { const q = M.shared.find(x => x.question === l.question), v = l.parameter?.value; return { question: l.question, answer: l.answer, pick: q?.options && v !== undefined ? v : v !== undefined ? String(v) : '' }; };
+  const memo = (k, doc) => get(k, {})[M.tailOf(doc)] || (k === 'fits' ? [] : {}), setMemo = (k, doc, v) => set(k, { ...get(k, {}), [M.tailOf(doc)]: v });
+  const everyRule = doc => D.slots.flatMap(s => doc.slots[s.id].decisions || []);
+  function remember(before) { const now = new Map(everyRule(draft).map(d => [d.question, d])), was = { ...memo('was', draft) }; for (const d of everyRule(before)) { const n = now.get(d.question); if ((!n || M.says(n) !== M.says(d)) && !was[d.question]) was[d.question] = old(before, d); } setMemo('was', draft, was); }
+  function suspects(doc, question) {
+    const fits = memo('fits', doc), rules = everyRule(doc), out = new Map();
+    for (const w of Object.values(memo('was', doc))) { if (question && w.question !== question) continue; const n = rules.find(d => d.question === w.question); if (n && n.answer === w.answer && (n.parameter?.value === undefined || String(n.parameter.value) === String(w.pick))) continue;
+      for (const l of M.leftovers(doc, w, n ? M.says(n) : '', n?.id).lines) if (!fits.includes(l.kind + l.id + l.text) && !(l.kind === 'rule' && memo('was', doc)[l.head])) out.set(l.kind + l.id, { l, why: w.question, gone: !n }); }
+    return [...out.values()];
+  }
+  const suspectHTML = xs => `<ul class="plain">${xs.map(({ l, why, gone }) => `<li><b>${esc(l.head)}</b> ${esc(l.text)}<br><small>You ${gone ? 'removed' : 'changed'}: ${esc(why)}</small><br><a href="#/build/all/${encodeURIComponent('=' + l.id)}">Change or remove<span class="vh">: ${esc(l.head)}</span></a> <button type="button" class="link" data-fits="${esc(l.kind + l.id + l.text)}">It still fits<span class="vh">: ${esc(l.head)}</span></button></li>`).join('')}</ul>`;
+  const wireFits = (box, doc, again) => $$('[data-fits]', box).forEach(b => (b.onclick = () => { setMemo('fits', doc, [...memo('fits', doc), b.dataset.fits]); again(); }));
+  function warn(question, end) {
+    const place = () => { const xs = suspects(draft, question); $('#echo')?.remove(); if (!xs.length) return; end.insertAdjacentHTML('beforeend', `<details id="echo" class="echo"><summary>${plural(xs.length, 'other line')} may still describe the old answer. Look at ${xs.length === 1 ? 'it' : 'them'}</summary>${suspectHTML(xs)}</details>`); wireFits($('#echo'), draft, () => { place(); if ($('#echo')) $('#echo').open = true; }); }; place();
   }
 
   // Every line of the draft on one page, changed in place. Editing starts here.
   function allRules(search) {
     const parent = parentOf(draft), isMine = get('mine', []).some(u => same(u, draft)), fresh = search === '!ai', from = get('before', null), back = from && same(from, draft) && JSON.stringify(from) !== JSON.stringify(M.finish(draft).doc) ? from : null; let only = search.startsWith('=') ? search.slice(1) : null, open = null;
     const missing = QS.filter(x => !M.answer(draft, x.q));
-    page('All the rules', `<h1>${fresh ? 'Is this what you meant?' : parent ? `Your version of ${esc(nameOf(parent))}` : `All the rules of ${esc(draft.name || 'your utopia')}`}</h1><p>${fresh ? 'This is what your AI wrote down. Check each line, and change anything it got wrong.' : parent && !isMine ? 'This starts as an exact copy. Change or remove whatever you disagree with; the original stays as it is.' : 'Change or remove anything here.'} Every change is saved at once.</p>
-      <div id="notes"></div>
+    page('All the rules', `<h1>${fresh ? 'Is this what you meant?' : parent ? `Your version of ${esc(nameOf(parent))}` : `All the rules of ${esc(draft.name || 'your utopia')}`}</h1><p>${fresh ? 'This is what your AI wrote down. Check each line, and change anything it got wrong.' : parent && !isMine ? 'This starts as an exact copy. Change or remove whatever you disagree with; the original stays as it is.' : 'Change or remove anything here.'} Every change is saved at once.</p><p class="row"><a class="btn quiet" href="#/build/${draft.name ? 'done' : 'name'}">${draft.name ? 'See my island' : 'Name my version'}</a></p>
+      <div id="notes"></div><div id="stale"></div>
       <div class="find"><label for="q">Find words</label><input id="q" type="search" value="${only || fresh ? '' : esc(search)}" placeholder="Such as: ${parent && parent.id === 'more-utopia' ? 'slave' : 'work'}"><span id="count" role="status"></span><span id="kin"></span></div>
       <div id="lines"></div>
-      <section class="rest-of"><h2>Everything else</h2><ul class="plain"><li><a href="#/build/name">Name, description and author</a></li>${missing.length ? `<li>No view given yet on: ${missing.map(x => `<a href="#/build/${x.id}">${esc(x.name.toLowerCase())}</a>`).join(', ')}</li>` : ''}<li>Add <a href="#/build/p0">people</a>, <a href="#/build/tech">technology</a>, or <a href="#/build/trouble">what could go wrong</a></li><li><a href="#/build/${QS[0].id}">Go through it question by question</a>, with the island beside it</li></ul>${back ? '<button class="link" id="revert">Put back everything as it was before this edit</button>' : ''}</section>
+      <div id="bin"></div>
+      <section class="rest-of"><h2>Everything else</h2><ul class="plain"><li><a href="#/build/name">Name, description and author</a></li>${missing.length ? `<li>No view given yet on: ${missing.map(x => `<a href="#/build/${x.id}">${esc(x.name.toLowerCase())}</a>`).join(', ')}</li>` : ''}<li>Add <a href="#/build/p0">people</a>, <a href="#/build/tech">technology</a>, or <a href="#/build/trouble">what could go wrong</a></li><li><a href="#/build/${QS[0].id}">Go through it question by question</a>, with the island beside it</li></ul>${back ? `<button class="link" id="revert">Put back everything as it was when you opened this list (${plural(Math.max(1, (x => x.changed.length + x.removed.length + x.added.length)(M.diff(draft, from))), 'change')})</button>` : ''}</section>
       <p class="row nav"><a class="btn" href="#/build/${draft.name ? 'done' : 'name'}">${draft.name ? 'See my island' : 'Name my version'}</a></p>`);
-    if (fresh && get('mended', []).length) $('#notes').innerHTML = `<div class="gaps"><p>Your AI used answers that are not on our list, so we kept them as your own words:</p><ul class="plain">${get('mended', []).map(m => `<li><b>${esc(m.question)}</b> ${esc(m.said)}</li>`).join('')}</ul><p>That is fine as it is. Press Change beside one if a listed answer fits; only listed answers are drawn and compared.</p></div>`;
-    const where = l => (l.kind === 'rule' ? PLAIN[l.slot] : l.kind === 'role' ? 'People' : l.kind === 'event' ? 'When things go wrong' : 'What it assumes'), key = l => l.kind + l.id, redraw = () => keepDraft();
+    const invented = get('mended', []).filter(m => m.said), absent = get('mended', []).filter(m => m.missing);
+    if (fresh && absent.length) $('#notes').innerHTML = `<div class="gaps"><p>Your AI left out: ${absent.map(m => `<a href="#/build/${m.missing}">${esc(PLAIN[m.missing].toLowerCase())}</a>`).join(', ')}. You can answer here.</p></div>`;
+    if (fresh && invented.length) $('#notes').innerHTML += `<div class="gaps"><p>Your AI used answers that are not on our list, so we kept them as your own words:</p><ul class="plain">${invented.map(m => `<li><b>${esc(m.question)}</b> ${esc(m.said)}</li>`).join('')}</ul><p>That is fine as it is. Press Change beside one if a listed answer fits; only listed answers are drawn and compared.</p></div>`;
+    const where = l => (l.kind === 'rule' ? PLAIN[l.slot] : l.kind === 'role' ? 'People' : l.kind === 'event' ? 'When things go wrong' : l.kind === 'about' ? 'Description' : 'What it assumes'), key = l => l.kind + l.id, redraw = () => keepDraft();
     const words = () => { const t = $('#q').value.trim().toLowerCase(); return t.includes(',') ? t.split(',').map(x => x.trim()).filter(Boolean) : t ? [t] : []; };
     const list = focus => {
       const w = words(), ls = M.lines(draft), hit = ls.filter(l => (only ? l.id === only : !w.length || M.hasWord(l, w))); $('#count').textContent = only ? '1 line shown' : w.length ? `${plural(hit.length, 'line')} of ${ls.length}` : plural(ls.length, 'line');
@@ -320,25 +344,32 @@
       const re = w.length ? new RegExp('\\b(' + w.map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null, mark = t => (re ? esc(t).replace(re, '<mark>$&</mark>') : esc(t));
       let last = ''; $('#lines').innerHTML = hit.map(l => { const h = where(l) !== last ? `<h2>${esc((last = where(l)))}</h2>` : '', r = l.kind === 'role' && draft.roles.find(x => x.id === l.id);
         return `${h}<div class="line" data-key="${esc(key(l))}"><div><b>${mark(l.head)}</b>${r ? `<p>${mark(r.situation)}</p>${r.gains.length ? `<p><b>Good:</b> ${mark(r.gains.join('; '))}</p>` : ''}${r.costs.length ? `<p><b>Costs:</b> ${mark(r.costs.join('; '))}</p>` : ''}` : `<p>${mark(l.text)}</p>`}</div><p class="row"><button class="btn quiet" data-do="edit">Change<span class="vh">: ${esc(l.head)}</span></button><button class="btn quiet" data-do="drop">Remove<span class="vh">: ${esc(l.head)}</span></button></p></div>`; }).join('') || `<p>${w.length ? 'No line uses that word.' : 'There are no rules yet.'}</p>`;
-      if (focus) $$('.line').find(x => x.dataset.key === focus)?.querySelector('[data-do=edit]').focus();
+      const xs = suspects(draft); $('#stale').innerHTML = xs.length ? `<details class="echo"${stale ? ' open' : ''}><summary>${plural(xs.length, 'line')} may still describe something you changed or removed</summary><p class="hint">Found by matching words, so some may be fine and others may be missed.</p>${suspectHTML(xs)}</details>` : '';
+      if (xs.length) { $('#stale details').ontoggle = e => (stale = e.target.open); wireFits($('#stale'), draft, () => { stale = true; list(); }); }
+      const bin = memo('bin', draft).items || []; $('#bin').innerHTML = bin.length ? `<details class="fold"><summary><h2>Removed (${bin.length})</h2></summary><ul class="plain">${bin.map((x, i) => `<li><b>${esc(x.l.head)}</b> ${esc(x.l.text)} <button type="button" class="link" data-unbin="${i}">Put back<span class="vh">: ${esc(x.l.head)}</span></button></li>`).join('')}</ul></details>` : '';
+      if (focus !== undefined) { const at = $$('.line'); (at.find(x => x.dataset.key === focus) || at[Math.min(typeof focus === 'number' ? focus : 0, at.length - 1)] || $('.find'))?.querySelector('[data-do=edit], input')?.focus(); }
     };
+    let stale = false; const kinds = () => ({ role: draft.roles, assumption: draft.constraints.assumptions, event: draft.constraints.stress_events });
+    $('#bin').onclick = e => { const b = e.target.closest('[data-unbin]'); if (!b) return; const items = memo('bin', draft).items.slice(), [x] = items.splice(+b.dataset.unbin, 1); if (x.l.kind === 'rule') M.restore(draft, x.l.slot, x.item, x.at); else if (x.l.kind === 'about') draft.summary = x.item; else kinds()[x.l.kind].splice(x.at, 0, x.item); setMemo('bin', draft, { items }); keepDraft(); list(x.l.kind + x.l.id); say('Put back.'); };
     const edit = (row, l) => {
+      if (l.kind === 'about') return void (location.hash = '#/build/name');
       const C = draft.constraints, arr = { role: draft.roles, assumption: C.assumptions, event: C.stress_events }[l.kind], x = arr ? arr.find(y => y.id === l.id) : draft.slots[l.slot].decisions.find(y => y.id === l.id), q = l.kind === 'rule' && M.shared.find(z => z.question === x.question), before = M.clone(draft); open = key(l);
       const f = { rule: [], assumption: [['statement', 'What must be true about people']], event: [['event', 'What goes wrong'], ['response', 'What happens then']], role: [['name', 'Who they are'], ['situation', 'How they live'], ['gains', 'What is good about it, one per line'], ['costs', 'What it costs them, one per line']] }[l.kind];
       row.innerHTML = `<form class="edit step">${q ? questionHTML(q) : l.kind === 'rule' ? ruleHTML(x, true) : f.map(([n, t]) => `<label for="e-${n}">${t}</label><textarea id="e-${n}" name="${n}" rows="${n === 'name' || n === 'event' ? 1 : 3}">${esc([].concat(x[n]).join('\n'))}</textarea>`).join('')}<p class="row"><button class="btn">Done</button><button type="button" class="btn quiet" data-no>Undo this change</button></p></form>`;
       const form = $('form', row); if (q) wireAsk($('.ask', row), redraw); else if (l.kind === 'rule') wireRule($('.rule', row), l.slot, redraw);
       else form.oninput = e => { const n = e.target.name; x[n] = n === 'gains' || n === 'costs' ? e.target.value.split('\n').filter(z => z.trim()) : e.target.value; if (l.kind !== 'role') x.source = { ref: 'me', where: 'Stated by the author' }; keepDraft(); };
-      $('input:checked, textarea, input, select', row).focus(); $('[data-no]', row).onclick = () => { draft = before; keepDraft(); list(open); }; form.onsubmit = e => { e.preventDefault(); list(open); say('Saved.'); };
+      ($('.ask input[value=n]:checked', row) ? $('input[type=range]', row) : $('input:checked, textarea, input, select', row)).focus({ preventScroll: true }); row.scrollIntoView({ block: 'start' }); $('[data-no]', row).onclick = () => { draft = before; keepDraft(); list(open); }; form.onsubmit = e => { e.preventDefault(); only = null; list(open); say('Saved.'); };
     };
     list(); $('#q').oninput = () => { only = null; list(); };
     $('#kin').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'showall') only = null; else $('#q').value = [...words(), b.dataset.kin].join(', '); list(); $('#q').focus({ preventScroll: true }); };
     $('#lines').onclick = e => {
       const b = e.target.closest('[data-do]'); if (!b) return; const row = b.closest('.line'), l = M.lines(draft).find(x => key(x) === row.dataset.key); if (b.dataset.do === 'edit') return edit(row, l);
-      const before = M.clone(draft), C = draft.constraints, arr = { role: draft.roles, assumption: C.assumptions, event: C.stress_events }[l.kind];
-      if (l.kind === 'rule') M.removeDecision(draft, l.slot, l.id); else arr.splice(arr.findIndex(x => x.id === l.id), 1); keepDraft(); list(); undo('Removed.', () => { draft = before; keepDraft(); list(); });
+      const before = M.clone(draft), arr = l.kind === 'rule' ? draft.slots[l.slot].decisions : kinds()[l.kind], at = arr ? arr.findIndex(x => x.id === l.id) : 0, item = arr ? arr[at] : draft.summary, n = $$('.line').indexOf(row), items = memo('bin', draft).items || [];
+      if (l.kind === 'rule') { M.removeDecision(draft, l.slot, l.id); remember(before); } else if (l.kind === 'about') draft.summary = ''; else arr.splice(at, 1); setMemo('bin', draft, { items: [...items, { l, item, at }] }); only = null; keepDraft(); list(n);
+      const left = l.kind === 'rule' ? suspects(draft, l.head).length : 0; undo(left ? `Removed. ${plural(left, 'other line')} may still mention it: see the top of the list.` : 'Removed.', () => { draft = before; setMemo('bin', draft, { items }); keepDraft(); list(l.kind + l.id); });
     };
     if ($('#revert')) $('#revert').onclick = () => { const now = M.clone(draft); draft = M.clone(from); keepDraft(); allRules(''); undo('Put back as it was.', () => { draft = now; keepDraft(); allRules(''); }); };
-    if (only) $('[data-do=edit]')?.click();
+    if (only) $('#lines [data-do=edit]')?.click();
   }
 
   // Optional extras: people, technology, assumptions, trouble.
@@ -394,33 +425,34 @@
   }
   function wireName(redraw) { $('#nm').oninput = e => { draft.name = e.target.value; redraw(); }; $('#su').oninput = e => { draft.summary = e.target.value; redraw(); }; $('#au').oninput = e => { draft.authors = [e.target.value]; redraw(); }; }
 
-  const stars = doc => get('stars', {})[M.tailOf(doc)] || [];
-  function closeHTML(doc) {
-    const mine = stars(doc), all = M.closest(doc, mine), c = all.filter(x => x.both >= 4), thin = all.filter(x => x.both < 4), parent = parentOf(doc), mineQ = M.shared.filter(q => M.answer(doc, q)), out = mineQ.filter(q => M.answer(doc, q).value === undefined), own = M.extras(doc).length;
-    if (mineQ.length - out.length < 4) return `<p>Pick a listed answer to at least four questions to see which utopias are closest to yours.</p>`;
-    const names = qs => (qs.length ? esc(qs.map(q => BRIEF[q.id].toLowerCase()).join(', ')) : 'nothing');
-    const li = x => `<li><a class="isle mini" href="#/compare/${encodeURIComponent(doc.id)}/${encodeURIComponent(x.utopia.id)}">${draw(x.utopia)}<b>${esc(nameOf(x.utopia))}</b></a><p>${parent === x.utopia ? 'Where yours began. ' : ''}<b>Like yours on:</b> ${names(x.agree)}. <b>Unlike:</b> ${names(x.differ)}.</p></li>`;
-    return `<details class="star"${mine.length ? ' open' : ''}><summary>Which of your answers matter most to you?</summary><p class="hint">Those count three times. Without any, every answer counts the same.</p><p class="chips">${mineQ.filter(q => !out.includes(q)).map(q => `<label class="chip"><input type="checkbox" data-star="${q.id}"${mine.includes(q.id) ? ' checked' : ''}> ${esc(BRIEF[q.id])}</label>`).join('')}</p></details>
-      <ul class="close">${c.slice(0, 3).map(li).join('')}</ul>
-      <p class="hint">${out.length + own ? `Not counted, because no book was asked the same thing: ${[out.length ? `your own words on ${names(out)}` : '', own ? plural(own, 'rule') + ' you added' : ''].filter(Boolean).join(', and ')}. ` : ''}${thin.length ? `Not ranked, because ${thin.length === 1 ? 'it answers' : 'they answer'} too few of the same questions: ${thin.map(x => esc(nameOf(x.utopia))).join(', ')}.` : ''}</p>`;
+  // Who gives the same answer, question by question. There is no overall match, because most rules cannot be matched and one score would hide that.
+  function agreeHTML(doc) {
+    const rows = M.shared.map(q => [q, M.answer(doc, q)]).filter(x => x[1]), ex = M.extras(doc), parent = parentOf(doc), ownRules = parent ? ex.filter(x => x.d.source?.ref === 'me') : ex, start = M.startWith(doc, D.utopias), link = u => `<a href="#/compare/${encodeURIComponent(doc.id)}/${encodeURIComponent(u.id)}">${esc(nameOf(u))}</a>`;
+    if (!rows.length) return '<p>Answer a question or two, and this shows which books agree with you.</p>';
+    const who = (q, a) => { if (a.value === undefined) return 'In your own words, so no book can be matched. Compare to judge for yourself.'; const us = M.agree(q, a.value); if (!q.options) return us.length ? us.map(u => `${link(u)}: ${M.answer(u, q).value}`).join(', ') : 'No book here gives a number.'; return us.length ? us.map(link).join(', ') : 'No book here says the same.'; };
+    return `<dl class="agree">${rows.map(([q, a]) => `<div><dt>${esc(BRIEF[q.id])}<span>${esc(a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer))}</span></dt><dd>${who(q, a)}</dd></div>`).join('')}</dl>
+      ${ownRules.length ? `<p class="hint">No book is asked about ${ownRules.length === 1 ? 'this rule of yours' : 'these rules of yours'}: ${ownRules.map(x => esc(x.d.question)).join(' ')}</p>` : ''}
+      <p class="row"><a class="btn quiet" href="#/compare/${encodeURIComponent(doc.id)}/${encodeURIComponent((parent || start).id)}">Compare side by side</a></p>`;
   }
   const done = () => { const { doc, gaps } = M.finish(draft); store(doc); island(doc, gaps); };
-  function yours(id) { const u = mineBy(id); if (!u) return lost(); island(u, M.finish(u).gaps); }
+  function yours(id) { shared = null; const u = mineBy(id); if (!u) return lost(); island(u, M.finish(u).gaps); }
   // The page for an island of your own: share it first, then see what it is close to, then add to it.
   function island(doc, gaps) {
-    const e = encodeURIComponent(doc.id), errs = gaps.length ? [] : check(doc), at = step => `#/edit/${e}/${step}`, named = !gaps.some(g => g.step === 'name'), missing = QS.filter(x => !M.answer(doc, x.q));
+    const e = encodeURIComponent(doc.id), errs = gaps.length ? [] : check(doc), at = step => `#/edit/${e}/${step}`, named = !gaps.some(g => g.step === 'name'), missing = QS.filter(x => !M.answer(doc, x.q)), stale = suspects(doc), sentOld = !!memo('sent', doc).was && memo('sent', doc).was !== JSON.stringify(doc); set('before', M.clone(doc));
     page(nameOf(doc), `<div class="visit"><div class="map-side"><div class="map">${draw(doc, 'Your island')}</div></div><div class="text-side"><h1>${esc(doc.name || 'Your island')}</h1><p class="summary">${esc(doc.summary || tag(doc))}</p>
-      <p class="row"><button class="btn" data-share="link">${navigator.share ? 'Share it' : 'Copy a link to share'}</button> <a class="btn quiet" href="${url(doc)}">See its full page</a> <a class="btn quiet" href="${at('all')}">Check or change it</a></p><div id="manual"></div>
+      ${stale.length ? `<div id="stale"><details class="echo" open><summary>Before you share: ${plural(stale.length, 'line')} may still describe something you changed or removed</summary><p class="hint">Found by matching words, so some may be fine and others may be missed.</p>${suspectHTML(stale.slice(0, 5))}${stale.length > 5 ? `<p><a href="${at('all')}">See all ${stale.length}</a></p>` : ''}</details></div>` : ''}
+      <p class="row"><button class="btn" data-share="link">${navigator.share ? 'Share it' : 'Copy a link to share'}</button> <a class="btn quiet" href="${url(doc)}">See its full page</a> <a class="btn quiet" href="${at('all')}">Check or change it</a> <button class="btn quiet" data-share="file">Send as a file</button></p><div id="manual"></div>
       <p class="hint">Saved in this browser. The link holds the whole utopia, so anyone who has it can open it. Nothing is uploaded.${PREVIEW ? ' Links start working once the site is public.' : ' A link never changes, so if you edit this later, send a new one.'}${named ? '' : ` It has no ${doc.name ? 'description or author' : 'name'} yet. <a href="${at('name')}">Add it</a>.`}</p>
-      ${missing.length ? `<p class="hint">You gave no view on: ${missing.map(x => `<a href="${at(x.id)}">${esc(x.name.toLowerCase())}</a>`).join(', ')}.</p>` : ''}
+      ${sentOld ? '<p class="gaps">You changed this after sharing it. The link you sent still shows the old version. <button class="link" id="resend">Share the new link</button></p>' : ''}
+      ${missing.length ? `<p class="hint">${doc.forked_from ? 'Not clearly answered here' : 'You gave no view on'}: ${missing.map(x => `<a href="${at(x.id)}">${esc(x.name.toLowerCase())}</a>`).join(', ')}.</p>` : ''}
       ${doc.forked_from ? `<div class="gaps"><p><b>Does it still hold together?</b> A word search can miss lines that contradict what you changed. Your AI can read all of it for you.</p><p class="row"><button class="btn quiet" id="holds">Copy a message for my AI</button></p></div>` : ''}
-      <h2>Closest to yours</h2><div id="near">${closeHTML(doc)}</div>
+      <h2>Who agrees with you</h2>${agreeHTML(doc)}
       <h2>Add more, if you like</h2><ul class="plain"><li><a href="${at('p0')}">Say who lives there</a>, so visitors can be given a random life in it${doc.roles.length ? ` (${doc.roles.length} so far)` : ''}</li><li><a href="${at('tech')}">Say what it needs to work</a>, and what happens when things go wrong</li></ul>
       <details class="fold"><summary><h2>Put it in the public collection</h2></summary><p>The collection is the set of islands on the front page. Adding yours means sending it to GitHub, a site where the collection is kept. You need a free account there, and what you send is public at once. Someone then reviews it before it appears here. The terms for others reusing it have not been decided yet.</p>
-        ${gaps.length ? `<p>It needs a little more first:</p><ul class="plain">${gaps.map(g => `<li><a href="${at(g.step)}">${esc(g.text)}</a></li>`).join('')}</ul>` : errs.length ? problems(errs) : '<p class="row"><button class="btn quiet" data-share="public">Send it to GitHub</button></p>'}</details>
-      <p><button class="link" data-share="file">Download it as a file</button></p></div></div>`);
+        ${gaps.length ? `<p>It needs a little more first:</p><ul class="plain">${gaps.map(g => `<li><a href="${at(g.step)}">${esc(g.text)}</a></li>`).join('')}</ul>` : errs.length ? problems(errs) : '<p class="row"><button class="btn quiet" data-share="public">Send it to GitHub</button></p>'}</details></div></div>`);
     wireShare(doc);
-    $('#near').onchange = e => { const id = e.target.dataset.star; if (!id) return; const was = stars(doc); set('stars', { ...get('stars', {}), [M.tailOf(doc)]: e.target.checked ? [...was, id] : was.filter(x => x !== id) }); $('#near').innerHTML = closeHTML(doc); $(`[data-star="${id}"]`).focus(); };
+    if (stale.length) wireFits($('#stale'), doc, () => { island(doc, gaps); $('#stale summary')?.focus(); });
+    if (sentOld) $('#resend').onclick = () => shareLink(doc, $('#manual'));
     if ($('#holds')) $('#holds').onclick = () => { const p = parentOf(doc), x = p && M.diff(doc, p), l = y => `- ${y.head} ${y.text}`; copy(`I changed a description of an imagined society. Read the whole list of rules below and tell me which ones contradict each other, or still describe something I removed or changed. Quote each one and say why. Do not rewrite it.\n\n${x ? `WHAT I REMOVED\n${x.removed.map(y => l(y.was)).join('\n') || 'nothing'}\n\nWHAT I CHANGED\n${x.changed.map(y => l(y.now)).join('\n') || 'nothing'}\n\nWHAT I ADDED\n${x.added.map(y => l(y.now)).join('\n') || 'nothing'}\n\n` : ''}ALL THE RULES NOW\n${M.lines(doc).map(l).join('\n')}`, 'Copied. Paste it into a chat with your AI.', $('#manual')); };
   }
   const problems = errs => `<ul>${errs.slice(0, 20).map(e => `<li>${e.path.length ? `<b>${esc(e.path.join(' / '))}</b> ` : ''}${esc(e.message)}</li>`).join('')}</ul>${errs.length > 20 ? `<p>And ${errs.length - 20} more.</p>` : ''}`;
@@ -429,9 +461,9 @@
   }
   const linkTo = async doc => location.href.split('#')[0] + '#/s/' + (await M.pack(doc));
   async function shareLink(doc, box) {
-    const link = await linkTo(doc);
+    const link = await linkTo(doc); setMemo('sent', doc, { was: JSON.stringify(doc) });
     if (navigator.share) try { return await navigator.share({ title: nameOf(doc), text: `${nameOf(doc)}: my idea of a perfect society`, url: link }); } catch (e) { if (e.name === 'AbortError') return; }
-    if (await copy(link, 'Link copied. Paste it into a message.', box) && link.length > 4000) box.innerHTML = `<p class="gaps">This link is long: ${link.length.toLocaleString('en')} characters. Email and most chats can carry it, but some apps cut long links. If your friend sees \u201cThis link is damaged\u201d, <button class="link" data-share="file">download the file</button> and send that. They open it on the Saved page.</p>`; const f = $('[data-share=file]', box); if (f) f.onclick = () => saveFile(doc);
+    if (await copy(link, 'Link copied. Paste it into a message.', box) && link.length > 1500) box.innerHTML = `<p class="gaps">Link copied. It is ${link.length.toLocaleString('en')} characters long, because the whole utopia is inside it, and a few apps cut long links. If your friend sees \u201cThis link is damaged\u201d, <button class="link" data-share="file">download the file</button> and send that. They open it on the Saved page.</p>`; const f = $('[data-share=file]', box); if (f) f.onclick = () => saveFile(doc);
   }
   function saveFile(doc) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2) + '\n'], { type: 'application/json' })); a.download = doc.id + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); say('Download started.'); }
   function wireShare(doc) {
@@ -446,18 +478,18 @@
       }
     }));
   }
-  function edit(id, step) { const u = mineBy(id); if (!u) return lost(); const d = get('draft', null), b = get('before', null); if (!b || !same(b, u) || !d || !same(d, u)) set('before', M.clone(u)); begin(d && same(d, u) ? d : M.clone(u), step || 'all'); }
+  function edit(id, step) { shared = null; const u = mineBy(id); if (!u) return lost(); const d = get('draft', null), b = get('before', null); if (!b || !same(b, u) || !d || !same(d, u)) set('before', M.clone(u)); begin(d && same(d, u) ? d : M.clone(u), step || 'all'); }
 
   // ---------------------------------------------------------------- with an AI
   function ai(id) {
     const d = get('draft', null), base = id && find(id);
     page('Use your AI', `<h1>Build it with your AI</h1><p class="lede">Works with ChatGPT, Claude, Gemini or any other chat assistant. You need no account here.</p>
-      <div class="how"><div><h2>1. Copy the instructions</h2><label for="from">Begin with</label> <select id="from"><option value="">nothing, a new utopia</option><option value="*talked">a chat we have already had</option>${started(d) ? '<option value="*draft">the one I am working on</option>' : ''}${all().map(u => `<option value="${esc(u.id)}"${u === base ? ' selected' : ''}>${esc(nameOf(u))}</option>`).join('')}</select>
+      <div class="how"><div><h2>1. Copy the instructions</h2><fieldset id="how"><legend class="vh">Where are you starting?</legend>${[['', 'Interview me from the start'], ['*talked', 'We have already talked it over in a chat'], ['base', 'Change a utopia that exists']].map(([v, t]) => `<label class="opt"><input type="radio" name="how" value="${v}"${(base ? 'base' : '') === v ? ' checked' : ''}><span><b>${t}</b></span></label>`).join('')}</fieldset><p id="which-base"${base ? '' : ' hidden'}><label for="from">Which one?</label> <select id="from">${started(d) ? '<option value="*draft">the one I am working on</option>' : ''}${all().map(u => `<option value="${esc(u.id)}"${u === base ? ' selected' : ''}>${esc(nameOf(u))}</option>`).join('')}</select></p>
         <p class="row"><button class="btn" id="cp">Copy instructions</button></p><div id="manual"></div><details><summary>Read them first</summary><pre id="pv" tabindex="0"></pre></details>
       <h2>2. Paste them into <span id="which">a new chat</span></h2><p><span id="asks">Your AI asks about twenty questions, one at a time.</span> Then it writes a long block that looks like computer code. That is right. Use the copy button on that block.</p></div>
       <div><h2>3. Paste what it wrote here</h2><div id="res" tabindex="-1"></div><label for="back">You can paste the whole reply</label><textarea id="back" rows="4" spellcheck="false">${esc(get('pasted', ''))}</textarea><p class="row"><button class="btn" id="open">Open my utopia</button></p></div></div>`);
-    const text = () => { const v = $('#from').value; return v === '*talked' ? M.prompt(null, 'talked') : v ? M.prompt(v === '*draft' ? M.finish(d).doc : M.finish(M.fork(find(v))).doc, 'change') : M.prompt(); };
-    const upd = () => { const t = $('#from').value === '*talked'; $('#pv').textContent = text(); $('#which').textContent = t ? 'that same chat' : 'a new chat'; $('#asks').textContent = t ? 'Your AI says what it understood, then asks only about what is missing.' : 'Your AI asks about twenty questions, one at a time.'; }; upd(); $('#from').onchange = upd; $('#back').oninput = e => set('pasted', e.target.value.slice(0, 2e5));
+    const how = () => $('#how input:checked').value, text = () => { const v = how() === 'base' ? $('#from').value : how(); return v === '*talked' ? M.prompt(null, 'talked') : v ? M.prompt(v === '*draft' ? M.finish(d).doc : M.finish(M.fork(find(v))).doc, 'change') : M.prompt(); };
+    const upd = () => { const t = how() === '*talked'; $('#which-base').hidden = how() !== 'base'; $('#pv').textContent = text(); $('#which').textContent = t ? 'that same chat' : 'a new chat'; $('#asks').textContent = t ? 'Your AI says what it understood, then asks only about what is missing.' : 'Your AI asks about twenty questions, one at a time.'; }; upd(); $('#from').onchange = upd; $('#how').onchange = upd; $('#back').oninput = e => set('pasted', e.target.value.slice(0, 2e5));
     $('#back').onfocus = () => { if ($('#res').textContent) $('#back').select(); }; // after a mistake, the next paste replaces the last one
     $('#cp').onclick = () => copy(text(), 'Instructions copied. Now paste them into a chat.', $('#manual'));
     const tell = (html, fixes) => {
@@ -466,18 +498,22 @@
     };
     $('#open').onclick = () => {
       const v = $('#back').value.trim(); if (!v) return tell('<p>The box below is empty. Paste your AI\u2019s reply into it first.</p>');
-      let doc; try { doc = M.readJSON(v); } catch (e) { return tell(`<p>${esc(e.message)}</p>`, { cut: 'Your last message was cut off before the end of the JSON block. Send the whole block again from the start, with nothing after it.', broken: 'The JSON block you sent is not valid JSON. Check it and send the whole block again, with nothing after it.', none: 'Now write everything we decided as one JSON code block in the format from my first message, with nothing after it.' }[e.code]); }
-      const notes = M.mend(doc), errs = check(doc); if (doc.kind === 'seed') errs.push({ path: ['kind'], message: 'should be "personal"' });
+      let doc; try { doc = M.readJSON(v); } catch (e) {
+        // the second half of a reply that was cut off: join it to the first
+        const half = get('half', ''); if (half && half !== v) try { doc = M.readJSON('```json\n' + half.replace(/^[^{]*/, '').replace(/\s*```\s*$/, '') + '\n```\n```json\n' + v.replace(/^[^`]*```(?:json)?[^\S\n]*\n?/, '').replace(/\s*```[^`]*$/, '') + '\n```'); } catch { /* still not whole */ }
+        if (!doc && e.code === 'cut') set('half', v); if (!doc) return tell(`<p>${esc(e.message)}</p>`, { cut: 'Your last message was cut off before the end of the JSON block. Send the whole block again from the start, with nothing after it.', broken: 'The JSON block you sent is not valid JSON. Check it and send the whole block again, with nothing after it.', none: 'Now write everything we decided as one JSON code block in the format from my first message, with nothing after it.' }[e.code]); }
+      set('half', ''); const notes = M.mend(doc), errs = check(doc).filter(e => !M.canWait(e)); if (doc.kind === 'seed') errs.push({ path: ['kind'], message: 'should be "personal"' });
       if (D.utopias.some(u => u.id === doc.id)) errs.push({ path: ['id'], message: 'is already used by a utopia in the collection' });
       if (errs.length) return tell(`<p><b>Almost there.</b> Your AI made ${plural(errs.length, 'mistake')} in how it wrote this down. Your ideas are fine, and you do not need to fix anything yourself. Send your AI the message below, then paste its new reply here.</p><details><summary>See the ${errs.length === 1 ? 'mistake' : 'mistakes'}</summary>${problems(errs)}</details>`, 'The website found these problems in the JSON. Fix them without changing what I decided, and send the whole JSON block again:\n' + errs.map(e => `- ${e.path.join('/') || 'the whole block'}: ${e.message}`).join('\n'));
-      const old = get('mine', []), was = old.find(u => same(u, doc)), dr = get('draft', null); set('pasted', ''); set('mended', notes.map(n => ({ question: n.q.question, said: n.said }))); set('draft', null); draft = null; if (started(dr) && !same(dr, doc) && !old.some(u => same(u, dr))) store(M.finish(dr).doc);
-      store(doc); set('before', M.clone(doc)); begin(M.clone(doc), 'all/!ai');
-      if (was && JSON.stringify(was) !== JSON.stringify(doc)) setTimeout(() => undo(`This replaced the ${nameOf(was)} you had saved.`, () => { const copyOf = M.clone(doc); copyOf.id = M.slug(copyOf.name || 'utopia') + '-' + Math.random().toString(36).slice(2, 6).padEnd(4, 'x'); store(was); store(copyOf); set('draft', null); draft = null; begin(copyOf, 'all'); }, 'Keep both'), 80);
+      const old = get('mine', []), was = old.find(u => same(u, doc)), dr = get('draft', null); set('pasted', ''); set('mended', notes.map(n => (n.missing ? { missing: n.missing } : { question: n.q.question, said: n.said }))); set('draft', null); draft = null; if (started(dr) && !same(dr, doc) && !old.some(u => same(u, dr))) store(M.finish(dr).doc);
+      const twin = was && JSON.stringify(was) !== JSON.stringify(doc); if (twin) doc = asCopy(doc); else if (was) doc = was;
+      store(doc); set('before', M.clone(doc)); begin(M.clone(doc), 'all/!ai'); if (twin) setTimeout(() => say(`You already had ${nameOf(was)}, so this one is saved beside it as ${nameOf(doc)}.`), 80);
     };
   }
 
   // ---------------------------------------------------------------- saved
   function saved() {
+    shared = null;
     const mine = get('mine', []);
     page('Saved', `<h1>Saved in this browser</h1>${canStore ? '' : '<p class="bad">This browser blocks saving, so these disappear when you close the page. Download anything you want to keep.</p>'}
       ${mine.length ? `<ul class="sea">${mine.map(u => `<li><a class="isle" href="#/yours/${encodeURIComponent(u.id)}">${draw(u)}<b>${esc(nameOf(u))}</b><span>${esc(tag(u))}</span></a><p><button class="link" data-send="${esc(u.id)}">Share<span class="vh"> ${esc(nameOf(u))}</span></button> <a href="#/edit/${encodeURIComponent(u.id)}">Change<span class="vh"> ${esc(nameOf(u))}</span></a> <button class="link" data-del="${esc(u.id)}">Delete<span class="vh"> ${esc(nameOf(u))}</span></button></p></li>`).join('')}</ul>` : '<p>Nothing yet. <a href="#/build">Build a utopia</a>, or open one someone sent you and save a copy.</p>'}
@@ -509,7 +545,7 @@
       if (name === '') home(); else if (name === 'u') utopia(d(a)); else if (name === 'role') role(d(a)); else if (name === 'lives') tally(d(a));
       else if (name === 'compare') compare(d(a), d(b)); else if (name === 'build') a ? build(a, d(b)) : start(); else if (name === 'fork') { const u = find(d(a)); u ? begin(M.fork(u), 'all') : lost(); }
       else if (name === 'edit') edit(d(a), b); else if (name === 'ai') ai(d(a)); else if (name === 'mine') saved(); else if (name === 'yours') yours(d(a));
-      else if (name === 's') M.unpack(a).then(doc => { if (location.hash.slice(4) !== a) return; opened(doc); utopia(null, get('mine', []).some(u => u.id === shared.id) ? find(shared.id) : shared); }).catch(() => page('Broken link', '<h1>This link is damaged</h1><p>Part of it is missing. Ask for it to be sent again in full, or as a file. <a href="#/">See the other islands</a>.</p>'));
+      else if (name === 's') M.unpack(a).then(doc => { if (location.hash.slice(4) !== a) return; opened(doc); const had = get('mine', []).find(u => same(u, shared)); utopia(null, { doc: shared, saved: !had ? '' : JSON.stringify(had) === JSON.stringify(shared) ? 'same' : 'old' }); }).catch(() => page('Broken link', '<h1>This link is damaged</h1><p>Part of it is missing. Ask for it to be sent again in full, or as a file. <a href="#/">See the other islands</a>.</p>'));
       else lost();
     } catch (e) { console.error(e); page('Problem', '<h1>This utopia could not be shown</h1><p>Its file is damaged or incomplete. <a href="#/">Go back to the islands</a>.</p>'); }
   }

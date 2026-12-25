@@ -58,7 +58,7 @@
       "status": "stated",
       "stance": "Free, untaxed trade hands out what people earn. The rent of land comes back to everyone as public benefits.",
       "decisions": [
-        {"id": "geo-goods", "question": "How do most goods reach people?", "answer": "People make, save, buy and sell without paying tax on any of it, and competition is kept rather than replaced by a plan.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials"]}}, "source": {"ref": "george1879", "where": "Book IX, Chapter I"}, "confidence": "high"},
+        {"id": "geo-goods", "question": "How do most goods reach people?", "answer": "People make, save, buy and sell without paying tax on any of it, and competition is kept rather than replaced by a plan.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials", "basics shared out, the rest bought"]}}, "source": {"ref": "george1879", "where": "Book IX, Chapter I"}, "confidence": "high"},
         {"id": "geo-two-shares", "question": "How is the wealth that is produced divided?", "answer": "Into two parts. One goes out as wages and interest, according to each person's part in production. The other, the rent of land, goes to the community and comes back equally as public benefits. Private incomes stay unequal, and no cap is set.", "source": {"ref": "george1879", "where": "Book IX, Chapter II"}, "confidence": "high"}
       ]
     },

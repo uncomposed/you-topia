@@ -41,14 +41,14 @@
       "status": "stated",
       "stance": "Villages, towns and cities set in farmed gardens and food forests, with private rooms for each person instead of family homes.",
       "decisions": [
-        {"id": "gil-towns", "question": "What are the towns like?", "answer": "Houses of dull rose-coloured stone stand among groves and gardens, with larger white buildings that look public. Visitors notice no dirt, smoke or noise.", "visible_as": "Pink stone houses scattered through green gardens, thickening into linked palaces around open squares.", "source": {"ref": "gilman1915", "where": "Chapter 2, Rash Advances"}, "confidence": "high"},
-        {"id": "gil-rooms", "question": "How do people get a home?", "answer": "Every child has a separate bedroom with its own washing facilities. An outer room for receiving friends is added as a mark of coming of age. Couples and families have no separate houses. No payment for a home is mentioned.", "parameter": {"value": "homes are shared out, with nothing to pay", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Many small, equal apartments and no family houses.", "source": {"ref": "gilman1915", "where": "Chapter 11, Our Difficulties"}, "confidence": "medium"}
+        {"id": "gil-towns", "question": "What are the towns like?", "answer": "Houses of dull rose-coloured stone stand among groves and gardens, with larger white buildings that look public. Visitors notice no dirt, smoke or noise.", "visible_as": "Pink stone houses scattered through green gardens, thickening into linked palaces around open squares.", "source": {"ref": "gilman1915", "where": "Chapter 2, Rash Advances"}, "confidence": "high"}
       ]
     },
     "property": {
       "status": "stated",
       "stance": "The land is treated as belonging to the whole people. No private estates, rents or inheritance are described.",
       "decisions": [
+        {"id": "gil-rooms", "question": "How do people get a home?", "answer": "Every child has a separate bedroom with its own washing facilities. An outer room for receiving friends is added as a mark of coming of age. Couples and families have no separate houses. No payment for a home is mentioned.", "parameter": {"value": "homes are shared out, with nothing to pay", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Many small, equal apartments and no family houses.", "source": {"ref": "gilman1915", "where": "Chapter 11, Our Difficulties"}, "confidence": "medium"},
         {"id": "gil-land", "question": "Who owns the land?", "answer": "The women regard the country as theirs together and plan its use as one unit. The book describes no legal title and no private holdings.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "medium"}
       ]
     },

@@ -28,7 +28,7 @@
     membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'houses by the hundred', 'an island filled to its shores'],
     settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail'],
     property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'open grassland with no fences'],
-    allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue'],
+    allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue', 'an open hall beside a market stall'],
     governance: ['a ring of seats in the open', 'an assembly hall with a flag', 'a tall tower', 'a palace', null, 'a few seats around a ballot urn'],
     kinship_care: [null, 'a small school', 'a children\u2019s house', 'a large children\u2019s house'],
     nature: ['deep forest', 'groves beside the fields', 'orchards in rows and no wild land'],
@@ -149,6 +149,7 @@
     if (G === 1) put('allocation', -0.15, 0.09, '<path class="wall" d="M-17 0v-13h34v13z"/><path class="roof roof-0" d="M-19 -13h38l-4 -6h-30z"/><path class="ink-fill" d="M-13 0v-8h7v8zM-3.500 0v-8h7v8zM6 0v-8h7v8z"/>');
     if (G === 2) put('allocation', -0.15, 0.09, '<path class="roof roof-0" d="M-19 -13L0 -21L19 -13z"/><path class="ink" d="M-16 0v-13M-5 0v-13M5 0v-13M16 0v-13"/><path class="accent" d="M-14 -4h7v4h-7zM-3 -4h6v4h-6zM7 -4h7v4h-7z"/>');
     if (G === 3) put('allocation', -0.15, 0.09, '<path class="wall" d="M-18 0v-15h17v15z"/><path class="roof roof-0" d="M-20 -15h21l-4 -6h-13z"/><path class="ink-fill" d="M-12 0v-8h6v8z"/>' + [3, 8, 13, 18].map(x => `<circle class="ink-fill" cx="${x}" cy="-7" r="1.700"/><path class="ink-fill" d="M${x - 1.8} 0l.6 -5h2.400l.6 5z"/>`).join(''));
+    if (G === 4) put('allocation', -0.15, 0.09, '<path class="roof roof-0" d="M-22 -13L-9 -21L4 -13z"/><path class="ink" d="M-19 0v-13M-9 0v-13M1 0v-13"/><path class="accent" d="M-17 -4h6v4h-6zM-7 -4h6v4h-6z"/><path class="paper" d="M9 0v-7h10v7z"/><path class="accent" d="M8 -7l2 -6h8l2 6z"/><path class="stripe" d="M12 -7l1 -6M16 -7l-1 -6"/>');
     const V = ix('governance');
     if (V === 0) put('governance', 0, -0.1, '<ellipse class="paper" cx="0" cy="-3" rx="16" ry="8"/>' + Array.from({ length: 11 }, (_, i) => { const t = (i / 11) * 6.283; return `<circle class="accent" cx="${f(16 * Math.cos(t))}" cy="${f(-3 + 8 * Math.sin(t))}" r="2.200"/>`; }).join(''));
     if (V === 1) put('governance', 0, -0.1, '<path class="wall" d="M-14 0v-11h28v11z"/><path class="roof roof-0" d="M-9 -11a9 9 0 0 1 18 0z"/><path class="ink" d="M-9 0v-11M-3 0v-11M3 0v-11M9 0v-11M0 -20v-11"/><path class="accent" d="M0 -31h9v5h-9z"/>');

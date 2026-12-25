@@ -79,6 +79,7 @@
     return `Now ${now}${unit ? ' ' + unit : ''}. ${rest}`;
   }
   const removeDecision = (doc, slot, id) => change(doc, slot, ds => ds.filter(d => d.id !== id));
+  const restore = (doc, slot, d, at) => change(doc, slot, ds => { ds.splice(at, 0, clone(d)); });
   function addDecision(doc, slot, question, text) {
     let n = 1; const ids = new Set(Object.values(doc.slots).flatMap(s => (s.decisions || []).map(d => d.id))); while (ids.has(`my-rule-${n}`)) n++;
     change(doc, slot, ds => { ds.push({ id: `my-rule-${n}`, question, answer: text, source: { ...ME }, confidence: 'high' }); });
@@ -86,26 +87,32 @@
 
   // Every piece of text in a utopia, so the author can search it and see what a change left behind.
   function lines(doc) {
-    const out = [];
+    const out = []; if (doc.kind === 'personal' && doc.summary) out.push({ kind: 'about', id: 'summary', head: 'Its description', text: doc.summary });
     for (const s of D.slots) for (const d of doc.slots[s.id]?.decisions || []) out.push({ kind: 'rule', slot: s.id, id: d.id, head: d.question, text: says(d) });
     doc.roles.forEach((r, i) => out.push({ kind: 'role', i, id: r.id, head: r.name, text: [r.situation, r.gains.length ? 'Good: ' + r.gains.join('; ') + '.' : '', r.costs.length ? 'Costs: ' + r.costs.join('; ') + '.' : ''].filter(Boolean).join(' ') }));
     doc.constraints.assumptions.forEach((a, i) => out.push({ kind: 'assumption', i, id: a.id, head: 'It assumes', text: a.statement }));
     doc.constraints.stress_events.forEach((a, i) => out.push({ kind: 'event', i, id: a.id, head: a.event, text: a.response }));
     return out;
   }
+  const DULL = new Set('about after again all allowed also always and another any anyone anything are because been before being between both but can cannot could day days did does done each either else enough even ever every everyone everything few first for from gets give given goes had has have her here him his how into its just keep kept less like live made make many may more most much must need never not nobody nothing now off once one only other others our out over own people person place same say set she should some still such take than that the their them then there these they thing things this those through too under until use used very want was way were what when where which while who whole will with without work would year years yes yet you your two three hours hour town towns'.split(' '));
   // Words that often go together, so a search for one can suggest the others. A help, not a dictionary: the page says it can miss things.
   const KIN = [['slave', 'bond', 'enslav', 'captive', 'chain'], ['soldier', 'war', 'army', 'auxiliar', 'defend', 'guard', 'fight', 'weapon'], ['poet', 'poem', 'censor', 'stories', 'story', 'music', 'myth', 'fable'], ['money', 'coin', 'gold', 'wage', 'pay', 'price', 'credit'], ['tax', 'rent', 'dues', 'revenue'], ['king', 'prince', 'ruler', 'monarch', 'magistrate', 'official'], ['god', 'priest', 'temple', 'worship', 'religio', 'creed', 'pray'], ['child', 'children', 'mother', 'father', 'parent', 'baby', 'infant', 'birth'], ['marriage', 'marry', 'wife', 'wives', 'husband', 'mating', 'divorce'], ['prison', 'punish', 'crime', 'death', 'execut', 'exile', 'banish'], ['women', 'woman', 'wife', 'girl', 'female'], ['school', 'teach', 'taught', 'learn', 'education', 'study'], ['sick', 'ill', 'doctor', 'nurse', 'hospital', 'old age', 'elder'], ['travel', 'leave', 'visitor', 'foreign', 'stranger', 'border'], ['hours', 'working day', 'overtime', 'leisure'], ['home', 'house', 'housing', 'rent', 'lodging'], ['class', 'caste', 'rank', 'worker', 'craftsm', 'farmer']];
   const kin = (word, doc) => { const w = word.toLowerCase().replace(/s$/, ''); const text = doc && lines(doc).map(l => l.head + ' ' + l.text).join(' ').toLowerCase(); return [...new Set(KIN.filter(k => k.some(x => x.startsWith(w) || w.startsWith(x))).flat())].filter(x => !x.startsWith(w) && !w.startsWith(x) && (!text || new RegExp('\\b' + x).test(text))); };
   const hasWord = (l, words) => words.some(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(l.head + ' ' + l.text));
-  // What each area is usually about. Used to find other lines that a change may have left out of date.
-  const TOPIC = { membership_scale: ['population', 'households', 'colon'], settlement: ['town', 'village', 'cities'], property: ['property', 'own', 'land', 'rent'], allocation: ['money', 'market', 'buy', 'sell', 'credit', 'stores'], public_finance: ['tax', 'rent', 'revenue'], work: ['hours', 'idle', 'labour', 'trades'], governance: ['elect', 'vote', 'ruler', 'rulers', 'magistrate', 'assembly', 'govern'], kinship_care: ['child', 'parent', 'mother', 'marri', 'nurs'], education_knowledge: ['censor', 'poet', 'stories', 'taught', 'speech', 'books'], nature: ['forest', 'animal', 'wild'], mobility_outside: ['travel', 'leave', 'permission', 'foreign', 'war'], meaning_culture: ['god', 'priest', 'worship', 'religio', 'creed', 'belief'] };
-  function echoes(doc, rule, slot) {
-    const q = ALL.find(x => x.question === rule.question), extra = q && q.id === 'shared-care' ? ['sick', 'old age', 'nurs', 'ill'] : q && q.id === 'shared-homes' ? ['home', 'house', 'rent'] : null;
-    return lines(doc).filter(l => l.id !== rule.id && !l.id.startsWith('my-') && hasWord(l, extra || TOPIC[slot] || []));
+  // Lines a change may have left behind. was: the rule before the change ({question, answer, pick}); now: its new text, or '' if it was removed.
+  // Looks for the subject of the rule, and for words the old answer had and the new one does not.
+  function leftovers(doc, was, now, id) {
+    const words = t => (String(t).toLowerCase().match(/[a-z\u00e0-\u024f]{3,}/g) || []), head = was.question.toLowerCase(), shared = ALL.find(q => q.question === was.question), kept = new Set(words(now));
+    const topics = shared ? [] : KIN.filter(k => words(was.question).some(w => k[0] === w || k[0] + 's' === w || (k.includes(w) && w.length > 4))).flat();
+    const old = (was.pick ? (NUM[was.pick] ? [NUM[was.pick]] : words(was.pick)) : []).concat(words(was.answer).length <= 30 ? words(was.answer) : []).filter(w => w.length > 2 && !kept.has(w) && !DULL.has(w) && !head.includes(w));
+    const find = [...new Set([...topics.filter(w => now === '' || !shared), ...old])], out = [];
+    if (find.length) for (const l of lines(doc)) if (l.id !== id && hasWord(l, find)) out.push(l);
+    // too many hits means the words were ordinary ones: keep the lines that share the most
+    const score = l => find.filter(w => hasWord(l, [w])).length; return { words: find, lines: out.sort((a, b) => score(b) - score(a)).slice(0, 12) };
   }
   // What a fork changed: by rule, person, assumption and event.
   function diff(doc, parent) {
-    const a = new Map(lines(parent).map(l => [l.kind + l.id, l])), b = new Map(lines(doc).map(l => [l.kind + l.id, l])), out = { changed: [], removed: [], added: [] };
+    const ls = d => lines(d).filter(l => l.kind !== 'about'), a = new Map(ls(parent).map(l => [l.kind + l.id, l])), b = new Map(ls(doc).map(l => [l.kind + l.id, l])), out = { changed: [], removed: [], added: [] };
     const byQ = q => [...a.values()].find(l => l.kind === 'rule' && l.head === q), used = new Set();
     for (const [k, l] of b) { const was = a.get(k) || (l.kind === 'rule' && byQ(l.head)); if (!was) out.added.push({ now: l }); else { used.add(was.kind + was.id); if (was.text !== l.text || was.head !== l.head) out.changed.push({ was, now: l }); } }
     for (const [k, l] of a) if (!used.has(k)) out.removed.push({ was: l });
@@ -132,31 +139,21 @@
     return { doc: d, gaps };
   }
 
-  // Steps on a scale can be near each other. Other answers are the same or they are not.
-  const SCALE = new Set(['shared-membership-scale']);
   const strip = s => JSON.stringify((s?.decisions || []).map(d => [d.question, d.answer, d.parameter?.value]));
   function compare(a, b) {
     return ALL.map(q => {
       const x = answer(a, q), y = answer(b, q), known = !!(x && y && x.value !== undefined && y.value !== undefined && !x.guess && !y.guess);
       const alike = x && y ? says(x.decision) === says(y.decision) : !x && !y && a.slots[q.slot]?.status === 'stated' && strip(a.slots[q.slot]) === strip(b.slots[q.slot]);
-      const gap = known ? (q.options ? (SCALE.has(q.id) ? Math.abs(q.options.indexOf(x.value) - q.options.indexOf(y.value)) : x.value === y.value ? 0 : 9) : Math.abs(x.value - y.value)) : null;
-      const near = known && gap > 0 && gap <= 1;
-      return { q, a: x, b: y, near: known ? (SCALE.has(q.id) || !q.options ? Math.max(0, 1 - gap / 4) : gap ? 0 : 1) : 0, result: known ? (gap === 0 ? 'same' : near ? 'close' : 'different') : alike ? 'alike' : x && y ? 'words' : x || y ? 'one' : 'unknown' };
+      const close = known && !q.options && x.value !== y.value && Math.abs(x.value - y.value) <= 1;
+      return { q, a: x, b: y, result: known ? (x.value === y.value ? 'same' : close ? 'close' : 'different') : alike ? 'alike' : x && y ? 'words' : x || y ? 'one' : 'unknown' };
     });
   }
   // Rules that answer none of the shared questions, so nothing above can match them.
   const extras = doc => D.slots.flatMap(s => (doc.slots[s.id]?.decisions || []).filter(d => !ALL.some(q => q.question === d.question)).map(d => ({ slot: s.id, d })));
-  // Rules in the same area that bear on a question the utopia does not answer in so many words.
-  const NEAR = { 'shared-care': /\b(sick|ill|old|aged|elder|infirm|disab|disease|doctor|medic|nurs|health|die)/i, 'shared-homes': /\b(home|hous|dwell|lodg|rent|lease)/i, 'shared-hours': /\b(hours?|working day|rest|leisure)\b/i, 'shared-kinship-care': /\b(child|raise|rear|infant|parent|mother|famil|marr)/i };
-  const nearby = (doc, q) => (doc.slots[q.slot]?.decisions || []).filter(d => !ALL.some(x => x.question === d.question) && (!NEAR[q.id] || NEAR[q.id].test(d.question + ' ' + d.answer)));
-  // Closest first. Each answer in common counts one, or three if the author said it matters most; one step apart on a scale counts for part.
-  // Three made-up disagreements are added to every book, so one that says very little cannot come top on two lucky matches.
-  function closest(doc, stars = [], list = D.utopias) {
-    return list.filter(u => u.id !== doc.id).map(u => {
-      const r = compare(doc, u).filter(x => ['same', 'close', 'different'].includes(x.result)), w = x => (stars.includes(x.q.id) ? 3 : 1), sum = f => r.reduce((n, x) => n + f(x), 0);
-      return { utopia: u, both: r.length, same: r.filter(x => x.result === 'same').length, agree: r.filter(x => x.result !== 'different').map(x => x.q), differ: r.filter(x => x.result === 'different').map(x => x.q), score: sum(x => w(x) * x.near) / (sum(w) + 3) };
-    }).sort((x, y) => (y.both >= 4) - (x.both >= 4) || y.score - x.score || (x.utopia.id < y.utopia.id ? -1 : 1));
-  }
+  // The collected utopias that give the same answer to one question. For hours: every one that gives a number.
+  const agree = (q, v, list = D.utopias) => list.filter(u => { const a = answer(u, q); return a && a.value !== undefined && !a.guess && (q.options ? a.value === v : true); });
+  // One to compare with first: most answers in common. Only a starting point, so the site does not call it the closest.
+  const startWith = (doc, list = D.utopias) => list.filter(u => u.id !== doc.id).map(u => ({ u, n: compare(doc, u).filter(r => r.result === 'same').length })).sort((x, y) => y.n - x.n)[0]?.u;
 
   const b64 = u8 => { let s = ''; for (const b of u8) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const pipe = async (u8, st) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());
@@ -193,14 +190,20 @@
 
   // An assistant sometimes invents an option. The words are kept and the invented option is dropped, and the author is told.
   function mend(doc) {
-    const notes = []; for (const s of Object.values(doc?.slots || {})) for (const d of Array.isArray(s?.decisions) ? s.decisions : []) {
+    const notes = [], shape = blank(), c = (doc.constraints && typeof doc.constraints === 'object' && doc.constraints) || {};
+    for (const k of ['schema_version', 'id', 'kind', 'name', 'summary', 'authors', 'forked_from', 'sources', 'slots', 'roles', 'open_questions']) if (doc[k] == null) doc[k] = shape[k];
+    doc.constraints = { ...shape.constraints, ...c }; if (doc.slots && typeof doc.slots === 'object') for (const s of D.slots) if (!doc.slots[s.id]) { doc.slots[s.id] = { status: 'silent', note: 'The author gave no view.' }; notes.push({ missing: s.id }); }
+    for (const s of Object.values(doc?.slots || {})) for (const d of Array.isArray(s?.decisions) ? s.decisions : []) if (d && typeof d === 'object') { if (!d.source) d.source = { ...ME }; if (!d.confidence) d.confidence = 'high'; } for (const s of Object.values(doc?.slots || {})) for (const d of Array.isArray(s?.decisions) ? s.decisions : []) {
       const q = ALL.find(x => x.question === d?.question), p = d?.parameter; if (!q || !p || typeof p !== 'object') continue;
       const m = q.options && typeof p.value === 'string' && q.options.find(o => bare(o) === bare(p.value));
-      if (m) p.value = m; else if (q.options ? !q.options.includes(p.value) : typeof p.value !== 'number' || p.value < q.min || p.value > q.max) { if (bare(d.answer || '') === bare(p.value) || !d.answer) d.answer = cap(String(p.value)) + '.'; notes.push({ q, said: String(p.value) }); delete d.parameter; continue; }
+      if (m) p.value = m; else if (q.options ? !q.options.includes(p.value) : typeof p.value !== 'number' || p.value < q.min || p.value > q.max) { if (!bare(d.answer || '').includes(bare(p.value))) d.answer = cap(String(p.value)) + '. ' + (d.answer || ''); d.answer = d.answer.trim(); notes.push({ q, said: String(p.value) }); delete d.parameter; continue; }
       p.domain = q.options ? { options: q.options.slice() } : { min: q.min, max: q.max };
     }
     return notes;
   }
+
+  // What the builder on the site also leaves open, so a reply without it is still worth opening.
+  const canWait = e => { const p = e.path.join('/'); return ['roles', 'constraints/tech/mode', 'constraints/tech/value', 'name', 'summary', 'authors', 'authors/0', 'sources/0/author'].includes(p); };
 
   function prompt(start, mode = 'new') {
     const eg = blank(); eg.id = 'short-name-in-lowercase-ab12'; eg.name = 'Name of the utopia'; eg.summary = 'Two sentences, under 400 characters.'; eg.authors = ['What the person wants to be called']; eg.sources[0].author = 'same as authors';
@@ -215,7 +218,7 @@
 
 HOW TO INTERVIEW ME
 - Ask one short question at a time and wait for my answer. Use plain words. No lectures.
-- Go through the twelve areas below. For each, ask its main questions, offer the listed options, and ask a follow-up if my answer is vague. If I have no view, move on.
+- Go through the twelve areas below${mode === 'talked' ? ', skipping whatever we have already settled' : ''}. For each area${mode === 'talked' ? ' still open' : ''}, ask its main questions, offer the listed options, and ask a follow-up if my answer is vague. If I have no view, move on.
 - Then ask: What technology may it use? What are you assuming about people? What could go wrong, and what happens then?
 - Then ask who lives there. I need at least three people, and one must be whoever has it hardest. If I say nobody has it hard, push back once.
 - Write what I decide, not what you would choose. If I pick an option you suggested, that counts. Never fill a gap to make it look complete.
@@ -245,5 +248,5 @@ ${JSON.stringify(start)}`}
 ${mode === 'talked' ? 'Start now: list in a few lines what you understood me to have decided, then ask your first question about what is missing.' : 'Start now with your first question.'}`;
   }
 
-  root.Model = { init, blank, fork, shared: ALL, inSlot, answer, show, setAnswer, lines, echoes, diff, editDecision, removeDecision, addDecision, finish, compare, closest, restate, extras, nearby, says, picked, kin, hasWord, mend, tailOf, pack, unpack, readJSON, prompt, slug, seedOf, clone, cap, question: s => bySlot[s] };
+  root.Model = { init, blank, fork, shared: ALL, inSlot, answer, show, setAnswer, lines, diff, editDecision, removeDecision, restore, addDecision, finish, compare, agree, startWith, restate, extras, says, picked, leftovers, kin, hasWord, mend, canWait, tailOf, pack, unpack, readJSON, prompt, slug, seedOf, clone, cap, question: s => bySlot[s] };
 })(typeof window !== 'undefined' ? window : globalThis);
