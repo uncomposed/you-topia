@@ -368,7 +368,7 @@
  },
  "summer-camp-forever": {
   "shared-membership-scale": {
-   "note": "The author names about 150 people as a direction, not a set size, so none of the listed sizes was picked.",
+   "note": "Communities may be any size, up to a metropolis, so none of the listed sizes was picked.",
    "rules": [
     "scf-community-size"
    ]
@@ -380,8 +380,9 @@
    ]
   },
   "shared-allocation": {
-   "note": "The source describes delivery, not who gets what or on what terms.",
+   "note": "Everyone is sure of a minimum, but it is not said how people get it or the rest.",
    "rules": [
+    "scf-minimum",
     "scf-channels"
    ]
   },
@@ -389,8 +390,9 @@
    "note": "The paper gives a service-cost equation but does not say who pays."
   },
   "shared-work": {
-   "note": "The source does not say whether people must work.",
+   "note": "The factories need no workers, but it is not said whether people must work at anything else.",
    "rules": [
+    "scf-factory-work",
     "scf-automation"
    ]
   },
@@ -413,7 +415,10 @@
    ]
   },
   "shared-mobility-outside": {
-   "note": "Moving is part of the design, but the source states no rule on who may leave."
+   "note": "Each nation decides, so no single answer fits.",
+   "rules": [
+    "scf-shared-leave"
+   ]
   },
   "shared-meaning-culture": {
    "note": "The source does not discuss belief."
@@ -429,6 +434,12 @@
   },
   "shared-hours": {
    "note": "No hours are given."
+  },
+  "shared-settlement": {
+   "note": "It is meant to serve every kind of place, so none of the listed ones was picked.",
+   "rules": [
+    "scf-shared-place"
+   ]
   }
  }
 }

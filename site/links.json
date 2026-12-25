@@ -1381,7 +1381,8 @@
    "scf-nomadic": "The design case is people who are nomadic",
    "scf-migration": "before people and lily pads move",
    "scf-place": "temporary or seasonally best",
-   "scf-sea": "part of the hardest case the design targets"
+   "scf-sea": "part of the hardest case the design targets",
+   "scf-range": "From one household to a metropolis"
   },
   "scf-layers": {
    "scf-lilypad-size": "A lily pad stays with one to twelve people",
@@ -1394,17 +1395,19 @@
    "scf-city": "The same layers"
   },
   "scf-nomadic": {
-   "scf-shared-place": "always on the move",
+   "scf-shared-place": "Nomads are the hardest case",
    "scf-migration": "before people and lily pads move",
    "scf-place": "temporary or seasonally best",
-   "scf-sea": "Someone living on a boat far from any road"
+   "scf-sea": "Someone living on a boat far from any road",
+   "scf-minimum": "Small groups on the move"
   },
   "scf-channels": {
    "scf-s2": "Drones are grounded"
   },
   "scf-automation": {
    "scf-a2": "Automation can let service infrastructure stay concentrated",
-   "scf-a3": "Robotic food preparation is achievable"
+   "scf-a3": "Robotic food preparation is achievable",
+   "scf-factory-work": "fully automated"
   },
   "scf-medical": {
    "scf-experience": "nearby medical capability",
@@ -1438,7 +1441,14 @@
   },
   "scf-nation": {
    "scf-shared-rules": "inside a small nation",
-   "scf-infrastructure-owner": "Each nation chooses"
+   "scf-infrastructure-owner": "Each nation chooses",
+   "scf-equality": "Each nation decides",
+   "scf-shared-leave": "Each nation decides"
+  },
+  "scf-range": {
+   "scf-shared-place": "cities, towns and people on the move",
+   "scf-metropolis": "metropolises",
+   "scf-city": "embedded by district"
   }
  }
 }

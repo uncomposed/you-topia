@@ -1326,10 +1326,10 @@
    }
   },
   "summer-camp-forever": {
-   "key": "Technology lets people live in small communities without giving up what a city offers.",
+   "key": "Automation makes sure of a minimum of goods and services everywhere, from big cities to people on the move.",
    "problem": {
     "option": null,
-    "text": "Living somewhere remote, or on the move, means giving up the services of a city.",
+    "text": "City services do not reach people who live somewhere remote or on the move.",
     "rests": [
      "scf-place",
      "scf-nomadic"
@@ -1337,9 +1337,10 @@
    },
    "lever": {
     "option": "the equipment people live with",
-    "text": "Shared factories, movable stations and small home units bring the services to the people. Nations shrink to a few jobs, and communities run themselves.",
+    "text": "Automated factories, movable stations and small home units bring the services to people wherever they live. Nations keep only a few jobs, and communities run themselves.",
     "rests": [
      "scf-layers",
+     "scf-minimum",
      "scf-shared-rules",
      "scf-nation"
     ]
@@ -1355,9 +1356,9 @@
    },
    "tech": {
     "option": "it is built around its own equipment",
-    "text": "Automation runs the kitchens, repairs, labs and delivery while people live in small groups. It is not a return to simpler tools, though some communities might choose that.",
+    "text": "The factories are fully automated, and machines run the kitchens, repairs, labs and delivery. It is not a return to simpler tools, though some communities might choose that.",
     "rests": [
-     "scf-a2",
+     "scf-factory-work",
      "scf-automation",
      "scf-primitive"
     ]
@@ -1393,19 +1394,26 @@
     },
     "equal": {
      "at": null,
-     "why": "It does not say how people stand to one another.",
-     "rests": []
+     "chosen": "each nation decides",
+     "why": "Each nation decides whether there are ranks. The author would much prefer equality, with protections.",
+     "rests": [
+      "scf-equality"
+     ]
     },
     "sex": {
      "at": null,
-     "why": "It says nothing about this.",
-     "rests": []
+     "chosen": "each nation decides",
+     "why": "Each nation decides. The author would much prefer equal treatment, with protections.",
+     "rests": [
+      "scf-equality"
+     ]
     },
     "move": {
      "at": null,
-     "why": "It is designed for people on the move, but says nothing about leaving a community.",
+     "chosen": "each nation decides",
+     "why": "Each nation decides whether people may leave their community. The author hopes they may.",
      "rests": [
-      "scf-nomadic"
+      "scf-shared-leave"
      ]
     },
     "tech": {
@@ -1417,10 +1425,10 @@
     },
     "change": {
      "at": 3,
-     "why": "Nations shrink to a few jobs, and people live in small communities. The paper alone only adds new services.",
+     "why": "Nations keep only a few jobs, and basic goods and services reach people anywhere. The paper alone only adds the services.",
      "rests": [
       "scf-nation",
-      "scf-community-size"
+      "scf-minimum"
      ]
     }
    }

@@ -3,6 +3,7 @@
 // Structure carries meaning (boundaries, repetition, layout). Colour comes from CSS variables, so a theme can change it.
 (function (root) {
   const SHARED = {};
+  const ANYWHERE = 'anywhere, from a city to the open road';
   function answers(doc) {
     const out = {};
     for (const [slot, s] of Object.entries(doc.slots || {}))
@@ -11,6 +12,8 @@
         if (q && d.question === q.question && d.parameter && q.options.includes(d.parameter.value))
           out[slot] = { index: q.options.indexOf(d.parameter.value), value: d.parameter.value, decision: d };
       }
+    // A utopia for every kind of place has no single answer to the shared question, so it is drawn as a city with camps beyond it.
+    if (!out.settlement) { const d = (doc.slots?.settlement?.decisions || []).find(x => x.parameter?.value === ANYWHERE); if (d) out.settlement = { index: 5, value: ANYWHERE, decision: d }; }
     return out;
   }
   function setQuestions(qs) { for (const q of qs) SHARED[q.slot] = q; }
@@ -26,7 +29,7 @@
   // What each answer looks like, in words. Used for the key beside the map and by screen readers.
   const SEEN = {
     membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'houses by the hundred', 'an island filled to its shores'],
-    settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail'],
+    settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail', 'a tall city, with camps and wagons beyond it'],
     property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'open grassland with no fences', 'plots with the town\u2019s notice on each, and no fence'],
     allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue', 'an open hall beside a market stall'],
     governance: ['a ring of seats in the open', 'an assembly hall with a flag', 'a tall tower', 'a palace', null, 'a few seats around a ballot urn'],
@@ -76,6 +79,10 @@
     else if (place === 4) {
       built = 0; villages = [[-0.52, 0.2], [0.5, -0.1], [0.12, 0.6]].map(([x, y]) => [x * base, y * base]);
       villages.forEach(([x, y], i) => { const m = Math.min(4 + i * 2, 7); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283; houses.push([x + 0.12 * Math.cos(t), y + 0.13 * Math.sin(t)]); } });
+    } else if (place === 5) {
+      built = 0; villages = [[0.6, 0.02], [0.2, 0.6]].map(([x, y]) => [x * base, y * base]);
+      for (let y = -0.5; y <= 0.5; y += 0.15) for (let x = -0.68; x <= -0.05; x += 0.095) if (Math.hypot(x + 0.4, y + 0.08) < 0.36 && Math.hypot(x, y) > core && inside(x, y, 0.86)) houses.push([x, y, 'tall']);
+      villages.forEach(([x, y], i) => { for (let k = 0; k < 4 + i; k++) { const t = (k / (4 + i)) * 6.283; houses.push([x + 0.12 * Math.cos(t), y + 0.13 * Math.sin(t), 'tent']); } });
     } else {
       const rings = n > 30 ? 3 : 2; built = 0.3 + rings * 0.085;
       for (let r = 0; r < rings; r++) { const q = 0.33 + r * 0.095, m = Math.round((n / rings) * (0.75 + r * 0.25)); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283 + r * 0.2; if (inside(q * Math.cos(t), q * Math.sin(t), 0.9)) houses.push([q * Math.cos(t), q * Math.sin(t)]); } }
@@ -103,7 +110,7 @@
           const lerp = (p, r, t) => [p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t];
           if (kind < 3) { let s = ''; const m = 3 + kind; for (let k = 1; k < m; k++) { const e = kind === 1 ? [lerp(q[0], q[3], k / m), lerp(q[1], q[2], k / m)] : [lerp(q[0], q[1], k / m), lerp(q[3], q[2], k / m)]; s += 'M' + pt(...e[0]) + 'L' + pt(...e[1]); } ground.push(`<path class="furrow" d="${s}"/>`); }
           ground.push(`<path class="hedge" d="${d}"/>`);
-          if (place !== 3 && place !== 4 && R() < 0.4 && fieldOK(cx, cy) && far(cx, cy, 0.1)) houses.push([cx, cy + 0.03]);
+          if (place < 3 && R() < 0.4 && fieldOK(cx, cy) && far(cx, cy, 0.1)) houses.push([cx, cy + 0.03]);
         } else if (own === 1) {
           let s = ''; for (let k = 1; k < 4; k++) s += 'M' + pt(q[0][0] + (c * k) / 4, q[0][1]) + 'L' + pt(q[3][0] + (c * k) / 4, q[3][1]);
           ground.push(`<path class="plot plot-0" d="${d}"/><path class="furrow" d="${s}"/><path class="gridline" d="${d}"/>`);
@@ -134,14 +141,14 @@
 
     // ---- houses
     layer('houses');
-    const uniform = own === 1 || own === 3, s0 = place === 3 ? 0.82 : 1;
-    for (const [x, y] of houses) {
-      if (place === 4) { put('settlement', x, y, '<path class="tent" d="M0 -15L9 0H-9z"/><path class="ink" d="M0 -15L0 0M-2 -18L0 -15L2 -18"/>'); continue; }
-      const v = [R(), R(), R(), R()], w = (uniform ? 9 : 7 + v[0] * 5) * s0, tall = place === 3 ? 12 + (uniform ? 4 : v[1] * 11) : uniform ? 7 : 5 + v[1] * 4, r = (uniform ? 5 : 4 + v[2] * 3) * s0;
+    const uniform = own === 1 || own === 3;
+    for (const [x, y, kind = place === 3 ? 'tall' : place === 4 ? 'tent' : ''] of houses) {
+      const s0 = kind === 'tall' ? 0.82 : 1; if (kind === 'tent') { put('settlement', x, y, '<path class="tent" d="M0 -15L9 0H-9z"/><path class="ink" d="M0 -15L0 0M-2 -18L0 -15L2 -18"/>'); continue; }
+      const v = [R(), R(), R(), R()], w = (uniform ? 9 : 7 + v[0] * 5) * s0, tall = kind === 'tall' ? 12 + (uniform ? 4 : v[1] * 11) : uniform ? 7 : 5 + v[1] * 4, r = (uniform ? 5 : 4 + v[2] * 3) * s0;
       const roof = own === 0 || own === 4 || own === -1 ? Math.floor(v[3] * 3) : 0;
-      put('settlement', x, y, `<path class="wall" d="M${f(-w / 2)} 0v${f(-tall)}h${f(w)}v${f(tall)}z"/><path class="roof roof-${roof}" d="M${f(-w / 2 - 1.5)} ${f(-tall)}L0 ${f(-tall - r)}L${f(w / 2 + 1.5)} ${f(-tall)}z"/>${place === 3 ? `<path class="ink thin" d="M${f(-w / 4)} ${f(-tall + 4)}h${f(w / 2)}M${f(-w / 4)} ${f(-tall + 8)}h${f(w / 2)}"/>` : ''}`);
+      put('settlement', x, y, `<path class="wall" d="M${f(-w / 2)} 0v${f(-tall)}h${f(w)}v${f(tall)}z"/><path class="roof roof-${roof}" d="M${f(-w / 2 - 1.5)} ${f(-tall)}L0 ${f(-tall - r)}L${f(w / 2 + 1.5)} ${f(-tall)}z"/>${kind === 'tall' ? `<path class="ink thin" d="M${f(-w / 4)} ${f(-tall + 4)}h${f(w / 2)}M${f(-w / 4)} ${f(-tall + 8)}h${f(w / 2)}"/>` : ''}`);
     }
-    if (place === 4) put('settlement', 0.3 * base, 0.32 * base, '<path class="wall" d="M-10 -11q10 -8 20 0v6h-20z"/><circle class="paper" cx="-6" cy="-3" r="3.500"/><circle class="paper" cx="6" cy="-3" r="3.500"/>');
+    if (place >= 4) put('settlement', 0.3 * base, 0.32 * base, '<path class="wall" d="M-10 -11q10 -8 20 0v6h-20z"/><circle class="paper" cx="-6" cy="-3" r="3.500"/><circle class="paper" cx="6" cy="-3" r="3.500"/>');
 
     // ---- the middle: how goods move, who rules, who raises children, what people believe
     const G = ix('allocation');

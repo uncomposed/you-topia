@@ -3,7 +3,7 @@
   "id": "summer-camp-forever",
   "name": "Summer Camp Forever",
   "kind": "seed",
-  "summary": "A three-layer infrastructure concept (factory, satellite, lily pad) meant to let people live dispersed or nomadic at near-city quality of life, using only technology that exists or has been demonstrated.",
+  "summary": "A three-layer supply system (factory, satellite, lily pad) meant to bring near-city services to people wherever they live. It is designed around the hardest case, people on the move, and uses only technology that exists or has been demonstrated.",
   "authors": ["uncomposed (drafted with Claude)"],
   "forked_from": null,
   "sources": [
@@ -32,9 +32,9 @@
   "slots": {
     "membership_scale": {
       "status": "stated",
-      "stance": "Small communities, multiplied rather than enlarged; who belongs is not addressed.",
+      "stance": "From one household to a metropolis, by adding units rather than enlarging one; who belongs is not addressed.",
       "decisions": [
-        {"id": "scf-community-size", "question": "How large is one community?", "answer": "Closer to Dunbar's number, which is about 150 people. No exact size is set.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
+        {"id": "scf-community-size", "question": "How large is one community?", "answer": "It varies, up to a metropolis. The author hopes technology will let more people live closer to Dunbar's number, which is about 150 people. No exact size is set.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
         {"id": "scf-lilypad-size", "question": "How many people does the smallest unit serve?", "answer": "A lily pad stays with one to twelve people.", "parameter": {"value": 12, "unit": "people, maximum", "domain": {"min": 1, "max": 50}}, "visible_as": "Small clusters of shelters, vehicles or boats.", "source": {"ref": "scf2026", "where": "Section 3.3"}, "confidence": "high"},
         {"id": "scf-scaling", "question": "How does it grow?", "answer": "By adding satellites, not by enlarging one hub: a federated mesh at around 120,000 people, and satellites embedded by district in a metropolis.", "source": {"ref": "scf2026", "where": "Section 13"}, "confidence": "high"},
         {"id": "scf-coverage", "question": "Who is it meant to reach?", "answer": "About 99 percent of humanity where they are, treated as a target to measure against and not a claim.", "source": {"ref": "scf2026", "where": "README; Section 10.1"}, "confidence": "high"}
@@ -42,9 +42,11 @@
     },
     "settlement": {
       "status": "stated",
-      "stance": "Concentrate precision and shared capital; disperse people.",
+      "stance": "One system for cities, towns and people on the move: concentrate shared capital so that people are free to spread out.",
       "decisions": [
-        {"id": "scf-shared-place", "question": "What kind of place do most people live in?", "answer": "People on the move, on land or at sea, are the design case. Staying put is allowed and treated as the easier case.", "parameter": {"value": "always on the move", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "source": {"ref": "scf2026", "where": "README; Section 16"}, "confidence": "high"},
+        {"id": "scf-shared-place", "question": "What kind of place do most people live in?", "answer": "No one kind. The same system is meant to serve cities, towns and people on the move. Nomads are the hardest case it is designed around, and nobody has to move.", "source": {"ref": "scf2026", "where": "README; Section 13; Section 16"}, "confidence": "high"},
+        {"id": "scf-range", "question": "How wide a range of places must it serve?", "answer": "From one household to a metropolis, with the same three layers. Pipes and lifts do in a dense city what vehicles do for people on the move.", "parameter": {"value": "anywhere, from a city to the open road", "domain": {"options": ["one kind of place", "anywhere, from a city to the open road"]}}, "visible_as": "A tall city on one side, with camps and wagons beyond it.", "source": {"ref": "scf2026", "where": "Section 13"}, "confidence": "high"},
+        {"id": "scf-metropolis", "question": "What are the big cities for?", "answer": "The author expects the factories to pair well with metropolises, which are also where science, technology and culture can develop.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
         {"id": "scf-layers", "question": "Where does infrastructure sit?", "answer": "In three layers. Factories make precision components, mobile satellites pool food, fabrication, water, labs, repair and logistics, and lily pads keep immediate life support beside people.", "visible_as": "A distant factory, a movable hub of container modules, and small dwellings spread across open country.", "source": {"ref": "scf2026", "where": "Section 3"}, "confidence": "high"},
         {"id": "scf-nomadic", "question": "Do people stay put?", "answer": "They need not. The design case is people who are nomadic on land or at sea; stationary communities are the easier case.", "parameter": {"value": "nomadic allowed", "domain": {"options": ["stationary only", "seasonal migration", "nomadic allowed"]}}, "source": {"ref": "scf2026", "where": "README; Section 16"}, "confidence": "high"},
         {"id": "scf-migration", "question": "How does a community move?", "answer": "Like a blue/green deployment: services are set up and validated at the destination before people and lily pads move.", "visible_as": "A second, empty camp being readied ahead of the move.", "source": {"ref": "scf2026", "where": "Section 10"}, "confidence": "high"}
@@ -60,9 +62,10 @@
     },
     "allocation": {
       "status": "stated",
-      "stance": "Physical routing is specified in detail; who gets what, and on what terms, is not.",
+      "stance": "Everyone is meant to get a minimum of goods and services; what is in it, and on what terms, is not stated.",
       "decisions": [
         {"id": "scf-channels", "question": "How do goods physically reach people?", "answer": "Mass moves through bulk channels, urgency through direct low-latency channels such as drones, and information moves first.", "visible_as": "Small drones overhead and trucks on the few roads.", "source": {"ref": "scf2026", "where": "Section 5"}, "confidence": "high"},
+        {"id": "scf-minimum", "question": "What is everyone sure of?", "answer": "A minimum set of goods and services. Small groups on the move are the hardest to supply, so the plan is built around them to make sure of it. What is in the set is not listed.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
         {"id": "scf-fractionation", "question": "How is food packaged?", "answer": "Bulk inputs are split at the satellite into tracked, reusable containers that are returned, cleaned and recirculated.", "source": {"ref": "scf2026", "where": "Section 6.4"}, "confidence": "high"}
       ]
     },
@@ -74,15 +77,17 @@
       "status": "stated",
       "stance": "Recurring human labour is designed out wherever possible.",
       "decisions": [
-        {"id": "scf-automation", "question": "Who does the routine work?", "answer": "Machines: automated kitchens, warehousing, cleaning, calibration, delivery and repair. Maintenance labour per service is a tracked metric.", "source": {"ref": "scf2026", "where": "Sections 6, 7, 14"}, "confidence": "high"}
+        {"id": "scf-automation", "question": "Who does the routine work?", "answer": "Machines: automated kitchens, warehousing, cleaning, calibration, delivery and repair. Maintenance labour per service is a tracked metric.", "source": {"ref": "scf2026", "where": "Sections 6, 7, 14"}, "confidence": "high"},
+        {"id": "scf-factory-work", "question": "Who works in the factories?", "answer": "Nobody. They are fully automated.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
       ]
     },
     "governance": {
       "status": "stated",
-      "stance": "Communities run themselves inside minimal nations. How either one reaches a decision is not addressed.",
+      "stance": "Communities run themselves inside minimal nations, which differ. How either one reaches a decision is not addressed.",
       "decisions": [
         {"id": "scf-shared-rules", "question": "Who makes the rules?", "answer": "Each community decides for itself, inside a small nation that decides only a few things.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
-        {"id": "scf-nation", "question": "What does the nation decide?", "answer": "Very little. It decides on pollution and land use, and makes sure the factories can keep working.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
+        {"id": "scf-nation", "question": "What does the nation decide?", "answer": "Very little. It decides on pollution and land use, and makes sure the factories can keep working.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
+        {"id": "scf-equality", "question": "Do people have ranks, and are women and men treated alike?", "answer": "Each nation decides. The author much prefers equal treatment, with protections, but does not make it a rule.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
       ]
     },
     "kinship_care": {
@@ -107,7 +112,8 @@
       "decisions": [
         {"id": "scf-sovereignty", "question": "How independent is a community?", "answer": "Selectively. It can run critical services alone for a while and repair common failures, but it imports precision goods and does not aim at self-sufficiency.", "source": {"ref": "scf2026", "where": "Section 3.1; Section 16"}, "confidence": "high"},
         {"id": "scf-lilypad-buffer", "question": "How long can a household last without resupply?", "answer": "About 72 hours of ordinary continuity, as a starting hypothesis.", "parameter": {"value": 72, "unit": "hours", "domain": {"min": 12, "max": 720}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"},
-        {"id": "scf-satellite-buffer", "question": "How long can a satellite last without upstream supply?", "answer": "About seven days of critical services, as a starting hypothesis.", "parameter": {"value": 7, "unit": "days", "domain": {"min": 1, "max": 60}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"}
+        {"id": "scf-satellite-buffer", "question": "How long can a satellite last without upstream supply?", "answer": "About seven days of critical services, as a starting hypothesis.", "parameter": {"value": 7, "unit": "days", "domain": {"min": 1, "max": 60}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"},
+        {"id": "scf-shared-leave", "question": "May people travel or leave?", "answer": "Each nation decides whether a person may leave their community. The author hopes they may, but does not make it a rule.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
       ]
     },
     "meaning_culture": {
@@ -128,9 +134,10 @@
   ],
   "open_questions": [
     "Public finance and education are silent: the paper is an infrastructure concept, not a full society.",
+    "What the minimum set of goods and services holds is not stated, nor whether being free to leave and being treated as equals belong in it.",
     "On what terms communities get service, and whether an owner or a nation may cut one off, is not stated.",
     "How a community or a nation reaches its decisions is not stated.",
     "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea.",
-    "Most questions are left out: the source describes logistics and neither it nor the author has yet said who pays, teaches or raises children, or whether people may leave."
+    "Most questions are left out: the source describes logistics and neither it nor the author has yet said who pays, teaches or raises children."
   ]
 }
