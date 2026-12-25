@@ -1,0 +1,151 @@
+{
+ "bellamy-looking-backward": {
+  "bel-care": "346973c60569",
+  "bel-credit": "8867c65b290a",
+  "bel-crime": "21b3e7fb1a49",
+  "bel-hours": "a9b083b220dd",
+  "bel-invalid": "3c40b40e2c2a",
+  "bel-laborers": "8a24c48c6bb0",
+  "bel-leave": "cf7f8f354a6a",
+  "bel-mustwork": "0da918cf143b",
+  "bel-president": "cf594ca79d9a",
+  "bel-refusal": "13cfe7422122",
+  "bel-term": "d994605c491e",
+  "bel-women": "edf077fc9be8"
+ },
+ "campanella-city-of-the-sun": {
+  "cam-a1": "43ed0ddd6e0c",
+  "cam-absorbed": "e52ced654d8b",
+  "cam-breeding": "91117b7b2a21",
+  "cam-captives": "416acf0f9cf0",
+  "cam-cosmetics": "98696b320811",
+  "cam-council": "4fc08d907101",
+  "cam-courts": "159e66665ac1",
+  "cam-death-penalty": "a532c430a5a3",
+  "cam-disabled": "890f380264a1",
+  "cam-hoh": "86ccddb8bb53",
+  "cam-must-work": "3c5a96013ff0",
+  "cam-rulers": "b535f339b02c",
+  "cam-s2": "f0acb83f858e"
+ },
+ "george-single-tax": {
+  "geo-dependents": "628f9e7956c7",
+  "geo-must-work": "b06fa89a2c21",
+  "geo-rules": "d64c38d85280",
+  "geo-surplus": "1c75952b953f",
+  "geo-titles": "c7e28d7fd9b9",
+  "geo-wages": "21ce40e43201"
+ },
+ "gilman-herland": {
+  "gil-children": "d5e4f0d108c5",
+  "gil-contact": "974d3c781738",
+  "gil-eating": "0e56fd575e47",
+  "gil-expulsion": "4cb559bb7b7f",
+  "gil-outsiders": "33254bdb5294",
+  "gil-poverty": "c7e7a9927738",
+  "gil-punishment": "7e2ac8160b15",
+  "gil-rearing": "3941192252c7",
+  "gil-rooms": "6affd47e1e3c",
+  "gil-unfit": "62815dc7a477",
+  "gil-work": "450efb3d8931"
+ },
+ "howard-garden-city": {
+  "how-charities": "3331c4a998e2",
+  "how-employers": "a4353062bc5a",
+  "how-farm-tenure": "e8084ee8de3b",
+  "how-finance": "c9bb381779cd",
+  "how-governance": "60c9c604c2b1",
+  "how-houses": "b0a33a6d1ea6",
+  "how-mobility": "45ec9167bf8f",
+  "how-pensions": "6b9291e3ce80",
+  "how-shop-staff": "7955313d407f",
+  "how-shops": "ad64cd5606a4"
+ },
+ "kropotkin-commune": {
+  "kro-countryside": "235639403900",
+  "kro-duty": "9bda8c4f5994",
+  "kro-entry": "97a21612fbe1",
+  "kro-exclusion": "6ceaf971b6f5",
+  "kro-houses": "f1e85fd3be6b",
+  "kro-leaving": "a586b18a4cfc",
+  "kro-refusers": "5e055ab7a484",
+  "kro-rules": "f2b3c2e59321",
+  "kro-taking": "ec2d635ace26"
+ },
+ "marx-engels-manifesto": {
+  "mar-emigrants-rebels": "ce9c55f6630a",
+  "mar-personal-goods": "fe54e489fffa",
+  "mar-revolution": "5090840689de",
+  "mar-ruling-class": "06af3f70bb08",
+  "mar-s1": "eeede34fd650"
+ },
+ "more-utopia": {
+  "more-adultery": "9bdf1a22677d",
+  "more-butchery": "6833452d6d1f",
+  "more-colonies": "7273ac422856",
+  "more-exempt": "be66a3b34731",
+  "more-homes": "bc14d2095db5",
+  "more-passport": "b16f0ea3586a",
+  "more-rotation": "f7764137764c",
+  "more-shared-goods": "2c8ea691fecc",
+  "more-syphogrant": "bfa2b5a60a97",
+  "more-unbelief": "7a6ba429385f"
+ },
+ "morris-nowhere": {
+  "mor-duty": "8c4db09cbd39",
+  "mor-goods": "782069dc33b8",
+  "mor-housework": "2fdfc138f70f",
+  "mor-marriage": "7ee684caa563",
+  "mor-money": "4808988beec8",
+  "mor-mote": "f8e868ff0574",
+  "mor-prisons": "ea79ac6cae2e",
+  "mor-rules": "e1f348499964",
+  "mor-travel": "69a9fdd06961",
+  "mor-violence": "baa7dd4b1f98"
+ },
+ "nozick-framework": {
+  "noz-inside-rules": "117ab3ecddc8",
+  "noz-minimal": "bcbe83951eb7",
+  "noz-no-guarantee": "2c731a9cab5c",
+  "noz-patterns": "2dafc0317861",
+  "noz-shared-leave": "2d9dc3032fc5",
+  "noz-socialism-inside": "ad65f9725b05",
+  "noz-tax": "873b9cd6e06f",
+  "noz-voluntary": "22ce6c494624",
+  "noz-work": "a6811835a885"
+ },
+ "plato-republic": {
+  "plato-common-families": "23e26c01a896",
+  "plato-cowards": "afcbc25d2991",
+  "plato-incurable": "f9c4ef59e45d",
+  "plato-nurseries": "0cf142758226",
+  "plato-one-job": "ff7a6d7e686f",
+  "plato-philosopher-rulers": "9c0e17fd92be",
+  "plato-poets": "2a9ad0b35984",
+  "plato-rigged-lots": "5724654617ad",
+  "plato-ruler-training": "9deee0396bda",
+  "plato-ruling-age": "3be4462ce1c0",
+  "plato-upkeep": "5c670bb21929",
+  "plato-wealth-limits": "c41394db87bd",
+  "plato-women": "1678855f6f21"
+ },
+ "rousseau-republic": {
+  "rou-civil-creed": "593d0a0fa8ac",
+  "rou-consent": "c96f85a2ee06",
+  "rou-death-penalty": "02c6eab1ea27",
+  "rou-lawmaking": "69ea5206392f",
+  "rou-leave": "264b80204682",
+  "rou-parties": "c9f0994b13b6",
+  "rou-service": "068c078caef2",
+  "rou-wealth-gap": "fbed352bcb60"
+ },
+ "summer-camp-forever": {
+  "scf-equality": "6834a4d2c8eb",
+  "scf-lilypad-buffer": "a1c37e4de840",
+  "scf-medical": "c1f11c9168c0",
+  "scf-minimum": "3a72a8b26304",
+  "scf-s5": "14b1dc234da4",
+  "scf-shared-leave": "f29f087cbf79",
+  "scf-shared-rules": "80a96820cb26"
+ }
+}

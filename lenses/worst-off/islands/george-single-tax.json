@@ -1,0 +1,103 @@
+{
+ "utopia": "george-single-tax",
+ "everyone": {
+  "need": {
+   "verdict": "strings",
+   "why": "High wages and steady work are expected. Neither is promised.",
+   "because": [
+    "geo-wages",
+    "geo-surplus"
+   ]
+  },
+  "safety": {
+   "verdict": "unknown",
+   "why": "Crime is expected to fade. We recorded no rule on what the state may do to a person.",
+   "silence": "entry"
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "Every man has an equal voice, and officials depend on the vote.",
+   "because": [
+    "geo-rules"
+   ]
+  },
+  "go": {
+   "verdict": "unknown",
+   "why": "Moving about is treated as already won. No rule is given.",
+   "silence": "book"
+  },
+  "choice": {
+   "verdict": "yes",
+   "why": "Nobody is forced to work, and new land gives them the option of working for themselves.",
+   "because": [
+    "geo-must-work",
+    "geo-wages"
+   ]
+  }
+ },
+ "people": {
+  "geo-labourer": {},
+  "geo-farmer": {},
+  "geo-ground-rent": {
+   "need": {
+    "verdict": "strings",
+    "why": "They keep their buildings and savings, and must live on those or on work.",
+    "because": [
+     "geo-titles"
+    ],
+    "reading": true
+   },
+   "misses": "They lose nearly all their income, with no compensation. No check here counts losing money, and the author says they are not really harmed."
+  },
+  "geo-disabled": {
+   "need": {
+    "verdict": "strings",
+    "why": "An equal share of public benefits, as a right. Those named are things like libraries and baths. Food, rent and nursing are not.",
+    "because": [
+     "geo-dependents"
+    ]
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not say what choices they would have.",
+    "silence": "entry"
+   }
+  },
+  "geo-woman": {
+   "say": {
+    "verdict": "no",
+    "why": "The equal voice belongs to “every man”. Votes for women never come up.",
+    "because": [
+     "geo-rules"
+    ],
+    "reading": true
+   }
+  },
+  "geo-native": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The plan does not say what they would get.",
+    "silence": "entry"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "The book does not say whether the vote includes them.",
+    "silence": "entry"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not say.",
+    "silence": "entry"
+   },
+   "misses": "The book says settlers cheat and abuse them, but proposes giving no land back. It also still calls them one of the “inferior races”. None of the five checks asks about stolen land."
+  }
+ },
+ "reply": {
+  "text": "He gives people who cannot work an equal share of the land’s rent, and says that is only fair. Land is worth more because of everyone, so everyone is owed, strong or weak.",
+  "where": "Book IX, Chapter II",
+  "opens": "In this all would share equally"
+ },
+ "not_listed": [
+  "The clerks, lawyers and jailers whose jobs disappear."
+ ]
+}

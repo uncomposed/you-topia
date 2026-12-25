@@ -1,0 +1,129 @@
+{
+ "utopia": "marx-engels-manifesto",
+ "everyone": {
+  "need": {
+   "verdict": "strings",
+   "why": "What their work earns them to live on is theirs. Nothing is promised to someone who earns nothing.",
+   "because": [
+    "mar-personal-goods"
+   ]
+  },
+  "safety": {
+   "verdict": "unknown",
+   "why": "Power is taken by force. The text sets no rule on soldiers, prison or punishment.",
+   "silence": "book"
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "The working class rules. How it votes is not said.",
+   "because": [
+    "mar-ruling-class"
+   ]
+  },
+  "go": {
+   "verdict": "no",
+   "why": "Anyone who emigrates loses everything they own.",
+   "because": [
+    "mar-emigrants-rebels"
+   ]
+  },
+  "choice": {
+   "verdict": "unknown",
+   "why": "Everyone must work, and “industrial armies” are set up. Who picks your job is not said.",
+   "silence": "book"
+  }
+ },
+ "people": {
+  "mar-worker": {},
+  "mar-owner": {
+   "safety": {
+    "verdict": "no",
+    "why": "Their class is overthrown by force.",
+    "because": [
+     "mar-revolution",
+     "mar-s1"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "They are ruled by another class, until classes are gone.",
+    "because": [
+     "mar-ruling-class"
+    ]
+   }
+  },
+  "mar-rebel": {
+   "need": {
+    "verdict": "no",
+    "why": "All their property is taken. No way back is mentioned.",
+    "because": [
+     "mar-emigrants-rebels"
+    ]
+   },
+   "safety": {
+    "verdict": "unknown",
+    "why": "The measure takes their property. It does not say what else happens to them.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "No hearing or appeal is mentioned either way.",
+    "silence": "book"
+   }
+  },
+  "mar-peasant": {
+   "say": {
+    "verdict": "unknown",
+    "why": "The working class rules. The text does not say whether a small farmer counts.",
+    "silence": "book"
+   },
+   "misses": "They may lose their land. One line ends property in land, while another says there is no need to abolish the small peasant’s kind. None of the five checks asks about land."
+  },
+  "mar-woman": {
+   "say": {
+    "verdict": "unknown",
+    "why": "The working class rules, but no vote or legal right for women is spelled out.",
+    "silence": "book"
+   },
+   "misses": "Who will do the housework and mind the babies is not said."
+  },
+  "mar-unable": {
+   "need": {
+    "verdict": "unknown",
+    "why": "Everyone must work, and people who cannot are never mentioned.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "People who cannot work are never mentioned.",
+    "silence": "book"
+   }
+  },
+  "mar-periphery": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The ten measures are for the most advanced countries. Nothing is said about this one.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "The leading industrial countries are to act together. This country’s part is not described.",
+    "silence": "book"
+   },
+   "go": {
+    "verdict": "unknown",
+    "why": "The penalty for emigrating belongs to the ten measures, which are for other countries.",
+    "silence": "book"
+   }
+  }
+ },
+ "reply": {
+  "text": "They would call this the wrong question. They mock earlier reformers for seeing workers only as “the most suffering class”. In their view the workers are not there to be pitied. They are the ones who will change things.",
+  "where": "Section III, on critical-utopian socialism",
+  "opens": "Only from the point of view of being the most suffering class"
+ },
+ "not_listed": [
+  "The poorest of the poor, whom the text calls “social scum” and expects to take bribes to work against the revolution."
+ ],
+ "note": "Most of the rules here are for a transition. The classless society that is meant to follow gets only a few sentences."
+}

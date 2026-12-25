@@ -1,0 +1,180 @@
+{
+ "utopia": "bellamy-looking-backward",
+ "everyone": {
+  "need": {
+   "verdict": "strings",
+   "why": "Everyone gets the same yearly credit, as long as they serve.",
+   "because": [
+    "bel-credit",
+    "bel-mustwork"
+   ]
+  },
+  "safety": {
+   "verdict": "strings",
+   "why": "There are said to be no jails. But anyone who can work and keeps refusing is locked up alone.",
+   "because": [
+    "bel-crime",
+    "bel-refusal"
+   ]
+  },
+  "say": {
+   "verdict": "no",
+   "why": "Nobody serving in the industrial army may vote for President.",
+   "because": [
+    "bel-president"
+   ]
+  },
+  "go": {
+   "verdict": "yes",
+   "why": "Anyone may emigrate at any time.",
+   "because": [
+    "bel-leave"
+   ]
+  },
+  "choice": {
+   "verdict": "strings",
+   "why": "They choose a trade, if there is room, after three years at whatever they are told to do.",
+   "because": [
+    "bel-laborers",
+    "bel-hours"
+   ]
+  }
+ },
+ "people": {
+  "bel-recruit": {
+   "choice": {
+    "verdict": "no",
+    "why": "For three years they do any job they are given.",
+    "because": [
+     "bel-laborers"
+    ]
+   }
+  },
+  "bel-private": {
+   "choice": {
+    "verdict": "strings",
+    "why": "They may ask to change trade, under rules. Within it, they get last pick of the tasks.",
+    "because": [
+     {
+      "where": "Chapter VII",
+      "opens": "to volunteer for another industry"
+     }
+    ]
+   }
+  },
+  "bel-refuser": {
+   "need": {
+    "verdict": "strings",
+    "why": "Bread and water, until they agree to work.",
+    "because": [
+     "bel-refusal"
+    ]
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "They are locked up alone until they give in.",
+    "because": [
+     "bel-refusal"
+    ]
+   },
+   "go": {
+    "verdict": "strings",
+    "why": "Anyone may emigrate. The book does not say how someone does it from a cell.",
+    "because": [
+     "bel-leave",
+     "bel-refusal"
+    ],
+    "reading": true
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "Work is the one thing they may not say no to.",
+    "because": [
+     "bel-refusal"
+    ]
+   }
+  },
+  "bel-woman": {
+   "say": {
+    "verdict": "no",
+    "why": "The President is elected by “all the men” who have left the army. Women choose the head of their own army.",
+    "because": [
+     {
+      "where": "Chapter XVII",
+      "opens": "elected by vote of all the men of the nation"
+     }
+    ]
+   },
+   "choice": {
+    "verdict": "strings",
+    "why": "She chooses her husband freely. Jobs thought wrong for a woman are closed to her.",
+    "because": [
+     "bel-women"
+    ]
+   }
+  },
+  "bel-invalid-member": {
+   "need": {
+    "verdict": "yes",
+    "why": "The same income as everyone, as a right, whether they work or not.",
+    "because": [
+     "bel-invalid"
+    ]
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "They are outside the main ranks of the army. Whether they may vote is not said.",
+    "silence": "entry"
+   },
+   "go": {
+    "verdict": "strings",
+    "why": "Free to go, except people judged unable to manage. Their own nation must promise to support them first.",
+    "because": [
+     "bel-leave"
+    ]
+   },
+   "choice": {
+    "verdict": "strings",
+    "why": "Light work that suits their strength, or none.",
+    "because": [
+     "bel-invalid"
+    ]
+   },
+   "misses": "Dr. Leete expects there to be fewer and fewer people like them, and means it as good news."
+  },
+  "bel-bachelor": {
+   "misses": "No rule keeps him single. Women are taught from childhood to avoid men like him."
+  },
+  "bel-retired": {
+   "need": {
+    "verdict": "yes",
+    "why": "Full credit for life.",
+    "because": [
+     "bel-care"
+    ]
+   },
+   "say": {
+    "verdict": "yes",
+    "why": "Men who have left the army elect the President.",
+    "because": [
+     "bel-president"
+    ]
+   },
+   "choice": {
+    "verdict": "yes",
+    "why": "After forty-five their time is their own. They can be called back, but almost never are.",
+    "because": [
+     "bel-term"
+    ]
+   }
+  }
+ },
+ "reply": {
+  "text": "Asked by what right each person gets a share, the book’s guide answers: because they are human. That goes for people who cannot work at all. It does not go for people who can and won’t.",
+  "where": "Chapter IX",
+  "opens": "The basis of his claim is the fact that he is a man"
+ },
+ "not_listed": [
+  "Someone treated as a criminal, who is held in a hospital until “cured”."
+ ]
+}

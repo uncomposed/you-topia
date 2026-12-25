@@ -1,0 +1,186 @@
+{
+ "utopia": "more-utopia",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "Food comes from the storehouse and houses are shared out. Nobody pays.",
+   "because": [
+    "more-shared-goods",
+    "more-homes"
+   ]
+  },
+  "safety": {
+   "verdict": "strings",
+   "why": "Safe while they keep the rules. Adultery means slavery, and so does travelling without leave a second time.",
+   "because": [
+    "more-adultery",
+    "more-passport"
+   ]
+  },
+  "say": {
+   "verdict": "strings",
+   "why": "Every thirty families choose a magistrate each year. But meeting to discuss politics outside the council or assembly means death.",
+   "because": [
+    "more-syphogrant",
+    {
+     "where": "Of Their Magistrates",
+     "opens": "It is death for any to meet and consult concerning the State"
+    }
+   ]
+  },
+  "go": {
+   "verdict": "no",
+   "why": "They need leave to travel, and the passport fixes the day they return. Caught without one twice, they are made a slave.",
+   "because": [
+    "more-passport"
+   ]
+  },
+  "choice": {
+   "verdict": "strings",
+   "why": "They can switch to a trade they like better, but must go and farm when their turn comes.",
+   "because": [
+    "more-rotation",
+    {
+     "where": "Of Their Trades, and Manner of Life",
+     "opens": "by adoption, translated into a family"
+    }
+   ]
+  }
+ },
+ "people": {
+  "more-citizen": {
+   "misses": "If the householder is a wife, she must serve her husband, and he may punish her. These checks ask about rules for a position, so rules inside a family are easy to miss."
+  },
+  "more-scholar": {
+   "say": {
+    "verdict": "strings",
+    "why": "Top officials are chosen from the scholars. But meeting to discuss politics outside the council or assembly means death.",
+    "because": [
+     {
+      "where": "Of Their Trades, and Manner of Life",
+      "opens": "Out of these they choose their ambassadors"
+     },
+     {
+      "where": "Of Their Magistrates",
+      "opens": "It is death for any to meet and consult concerning the State"
+     }
+    ]
+   },
+   "choice": {
+    "verdict": "strings",
+    "why": "They may study all day, as long as the priests recommend it and a secret vote agrees.",
+    "because": [
+     "more-exempt"
+    ]
+   }
+  },
+  "more-slave": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The book says how they are worked and chained. We found no line on how they are fed or housed.",
+    "silence": "entry"
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "Convicts are always chained, and any who refuse the work are put to death.",
+    "because": [
+     {
+      "where": "Of Their Slaves, and of Their Marriages",
+      "opens": "are always chained"
+     },
+     {
+      "where": "Of Their Slaves, and of Their Marriages",
+      "opens": "treated as wild beasts that cannot be kept in order"
+     }
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "Families choose the magistrates. Slaves are counted separately from the family they work for.",
+    "because": [
+     "more-syphogrant"
+    ],
+    "reading": true
+   },
+   "go": {
+    "verdict": "no",
+    "why": "Convicts cannot leave. Poor foreigners who volunteered may go home, and are given something to take.",
+    "because": [
+     {
+      "where": "Of Their Slaves, and of Their Marriages",
+      "opens": "they do not force them to stay"
+     }
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "They work without end at jobs citizens are kept away from, such as killing animals.",
+    "because": [
+     {
+      "where": "Of Their Slaves, and of Their Marriages",
+      "opens": "They are kept at perpetual labour"
+     },
+     "more-butchery"
+    ]
+   },
+   "misses": "“Slave” covers two very different people here. A volunteer from a poor country is treated almost like a citizen. A convict is chained, though good behaviour can win freedom."
+  },
+  "more-unbeliever": {
+   "say": {
+    "verdict": "strings",
+    "why": "They may hold no office and may not argue their view in public.",
+    "because": [
+     "more-unbelief"
+    ]
+   }
+  },
+  "more-native": {
+   "need": {
+    "verdict": "strings",
+    "why": "If they join the colony and live by its laws, they share in everything.",
+    "because": [
+     {
+      "where": "Of Their Traffic",
+      "opens": "taking the inhabitants into their society"
+     }
+    ]
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "If they refuse the laws they are driven out, by force if they resist.",
+    "because": [
+     "more-colonies"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "They can take Utopian laws as they stand, or go.",
+    "because": [
+     "more-colonies"
+    ],
+    "reading": true
+   },
+   "go": {
+    "verdict": "no",
+    "why": "They may not stay on their own land and keep their own laws.",
+    "because": [
+     "more-colonies"
+    ]
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not follow them into the colony, so we cannot see.",
+    "silence": "entry"
+   }
+  }
+ },
+ "reply": {
+  "text": "The convict slave is worse off on purpose. The book argues that hard labour is more useful to everyone than an execution, and that the sight of it scares others more.",
+  "where": "Of Their Slaves, and of Their Marriages",
+  "opens": "slavery is the punishment even of the greatest crimes"
+ },
+ "not_listed": [
+  "The hired soldiers, the Zapolets. They are sent where the danger is worst, and the book says killing them off does the world a favour.",
+  "A wife, as a person of her own."
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "utopia": "rousseau-republic",
+ "everyone": {
+  "need": {
+   "verdict": "strings",
+   "why": "The law should stop anyone being so poor that they must sell themselves. No help for the sick or old is mentioned.",
+   "because": [
+    "rou-wealth-gap"
+   ]
+  },
+  "safety": {
+   "verdict": "no",
+   "why": "They must risk their life, and even give it up, when the state says it needs that.",
+   "because": [
+    "rou-death-penalty",
+    "rou-service"
+   ]
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "They vote on every law in person.",
+   "because": [
+    "rou-lawmaking"
+   ]
+  },
+  "go": {
+   "verdict": "strings",
+   "why": "They may leave, but not to dodge service when the country needs them.",
+   "because": [
+    "rou-leave"
+   ]
+  },
+  "choice": {
+   "verdict": "unknown",
+   "why": "The book sets no rule about jobs, and none about choosing a partner.",
+   "silence": "book"
+  }
+ },
+ "people": {
+  "rou-citizen": {},
+  "rou-magistrate": {},
+  "rou-unbeliever": {
+   "safety": {
+    "verdict": "no",
+    "why": "If they swear the creed and then act as if they do not believe it, they are put to death.",
+    "because": [
+     "rou-civil-creed"
+    ]
+   },
+   "say": {
+    "verdict": "strings",
+    "why": "Only if they profess the state’s creed.",
+    "because": [
+     "rou-civil-creed"
+    ],
+    "reading": true
+   },
+   "go": {
+    "verdict": "no",
+    "why": "They can be banished for not believing.",
+    "because": [
+     "rou-civil-creed"
+    ]
+   }
+  },
+  "rou-woman": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The book says nothing about this for women.",
+    "silence": "book"
+   },
+   "safety": {
+    "verdict": "unknown",
+    "why": "The book says nothing about this for women.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "The book never says whether she has a vote. It does leave women out when it counts the citizens of Rome.",
+    "silence": "book"
+   },
+   "go": {
+    "verdict": "unknown",
+    "why": "The book says nothing about this for women.",
+    "silence": "book"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book says nothing about this for women. Even children are discussed through the father alone.",
+    "silence": "book"
+   },
+   "misses": "Five “can’t tell”s are not five passes. The book answers four of these questions for a citizen, and none for her."
+  },
+  "rou-objector": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The book does not say what is owed to someone outside the pact.",
+    "silence": "entry"
+   },
+   "safety": {
+    "verdict": "unknown",
+    "why": "The book does not say how they are protected.",
+    "silence": "entry"
+   },
+   "say": {
+    "verdict": "no",
+    "why": "They count as a foreigner among citizens.",
+    "because": [
+     "rou-consent"
+    ]
+   },
+   "go": {
+    "verdict": "strings",
+    "why": "They may go. If they stay on, that counts as agreeing to be ruled.",
+    "because": [
+     "rou-consent",
+     "rou-leave"
+    ]
+   }
+  },
+  "rou-organiser": {
+   "say": {
+    "verdict": "strings",
+    "why": "They have one vote, but there should be no parties, so they may not build one.",
+    "because": [
+     "rou-lawmaking",
+     "rou-parties"
+    ]
+   }
+  }
+ },
+ "reply": {
+  "text": "He would say the citizen who must obey is not worse off at all. Being made to follow the law you all share protects you from being under any one person’s thumb. In his famous phrase, you are “forced to be free”.",
+  "where": "Book I, chapter VII",
+  "opens": "he will be forced to be free"
+ },
+ "not_listed": [
+  "A convicted lawbreaker, who stops being a member and may be exiled or killed.",
+  "A believer who says only their own church can save you. They are to be driven out."
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "utopia": "nozick-framework",
+ "everyone": {
+  "need": {
+   "verdict": "local",
+   "why": "A community may share everything. Nobody can be taxed to make sure you eat.",
+   "because": [
+    "noz-socialism-inside",
+    "noz-tax"
+   ]
+  },
+  "safety": {
+   "verdict": "yes",
+   "why": "The framework protects every person’s rights, property and contracts.",
+   "because": [
+    "noz-minimal"
+   ]
+  },
+  "say": {
+   "verdict": "local",
+   "why": "Each community sets its own rules, even strict ones, for people who chose to join.",
+   "because": [
+    "noz-inside-rules"
+   ],
+   "reading": true
+  },
+  "go": {
+   "verdict": "strings",
+   "why": "They can always leave. They can only enter somewhere that will have them.",
+   "because": [
+    "noz-shared-leave"
+   ]
+  },
+  "choice": {
+   "verdict": "yes",
+   "why": "Nobody can be made to join, stay or work.",
+   "because": [
+    "noz-voluntary",
+    "noz-work"
+   ],
+   "reading": true
+  }
+ },
+ "people": {
+  "noz-founder": {},
+  "noz-leaver": {},
+  "noz-child": {
+   "need": {
+    "verdict": "unknown",
+    "why": "What we read does not discuss children.",
+    "silence": "secondary"
+   },
+   "say": {
+    "verdict": "na",
+    "why": "We don’t ask this one about children."
+   },
+   "go": {
+    "verdict": "unknown",
+    "why": "The whole plan rests on being free to leave. What we read never says how a child does that.",
+    "silence": "secondary"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "What we read does not discuss children.",
+    "silence": "secondary"
+   }
+  },
+  "noz-unwanted": {
+   "need": {
+    "verdict": "no",
+    "why": "No community has to take them in, and nobody may be taxed to help them.",
+    "because": [
+     "noz-no-guarantee",
+     "noz-tax"
+    ],
+    "reading": true
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "Rules are made inside communities. What we read does not say what someone outside all of them can do.",
+    "silence": "secondary"
+   }
+  },
+  "noz-imperialist": {
+   "choice": {
+    "verdict": "strings",
+    "why": "They may live as they like and argue for it. They may not make others join.",
+    "because": [
+     "noz-voluntary"
+    ]
+   }
+  }
+ },
+ "reply": {
+  "text": "He would refuse to start from who has least. If everyone got what they have fairly, by free exchange and gifts, then keeping any set pattern would mean interfering with people’s lives over and over.",
+  "rests": "noz-patterns"
+ },
+ "not_listed": [],
+ "note": "Everything here comes from an encyclopedia article about the book. We have not read the book itself."
+}

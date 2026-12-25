@@ -1,0 +1,125 @@
+{
+ "utopia": "howard-garden-city",
+ "everyone": {
+  "need": {
+   "verdict": "strings",
+   "why": "They have a home while they can pay for it. The book has no plan for someone who cannot.",
+   "because": [
+    "how-houses",
+    "how-finance"
+   ]
+  },
+  "safety": {
+   "verdict": "unknown",
+   "why": "Police and national law stay as they are, outside the plan.",
+   "silence": "book"
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "Whoever pays the rent votes for the town’s managers.",
+   "because": [
+    "how-governance"
+   ]
+  },
+  "go": {
+   "verdict": "yes",
+   "why": "Moving is ordinary. Nobody is kept.",
+   "because": [
+    "how-mobility"
+   ],
+   "reading": true
+  },
+  "choice": {
+   "verdict": "yes",
+   "why": "There are many employers to choose from, though any of them can still fire people.",
+   "because": [
+    "how-employers",
+    "how-shop-staff"
+   ],
+   "reading": true
+  }
+ },
+ "people": {
+  "how-worker": {},
+  "how-farmer": {
+   "go": {
+    "verdict": "strings",
+    "why": "If a rival offers more, they can stay by paying what the rival offers, less about ten per cent.",
+    "because": [
+     "how-farm-tenure"
+    ]
+   }
+  },
+  "how-shopkeeper": {
+   "choice": {
+    "verdict": "strings",
+    "why": "They run the shop as they like, while customers are happy. Enough complaints bring in a rival.",
+    "because": [
+     "how-shops"
+    ]
+   }
+  },
+  "how-dependent": {
+   "need": {
+    "verdict": "strings",
+    "why": "Charities help at first. Pensions come once the land is paid off, planned to take thirty years.",
+    "because": [
+     "how-pensions",
+     "how-charities"
+    ]
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "People who pay rent vote. The book does not say what happens to those who pay none.",
+    "silence": "book"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not say what choices they would have.",
+    "silence": "entry"
+   }
+  },
+  "how-displaced": {
+   "need": {
+    "verdict": "unknown",
+    "why": "No new home is described for them.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "Nobody is said to have asked them.",
+    "silence": "book"
+   },
+   "go": {
+    "verdict": "no",
+    "why": "The town is built where they live, so they have to go.",
+    "because": [
+     "role"
+    ]
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not follow them.",
+    "silence": "book"
+   }
+  },
+  "how-londoner": {
+   "need": {
+    "verdict": "unknown",
+    "why": "Their rent is expected to fall. That is a forecast, and nobody is promising it.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "The plan is for the new towns. How London is run is left alone.",
+    "silence": "book"
+   },
+   "misses": "They are left to pay off London’s debt with fewer people to share it."
+  }
+ },
+ "reply": null,
+ "not_listed": [
+  "A lodger, who pays rent to a tenant and so seems to have no vote.",
+  "A Londoner too poorly paid to afford the move."
+ ]
+}

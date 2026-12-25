@@ -1,0 +1,90 @@
+{
+ "utopia": "morris-nowhere",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "They take what they want from the shops, and nobody pays.",
+   "because": [
+    "mor-goods",
+    "mor-money"
+   ]
+  },
+  "safety": {
+   "verdict": "yes",
+   "why": "No prisons and no punishments. Someone sick or mad who does harm is held only until they are well.",
+   "because": [
+    "mor-prisons",
+    "mor-violence"
+   ]
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "They vote with their neighbours at the Mote, the local meeting.",
+   "because": [
+    "mor-rules",
+    "mor-mote"
+   ]
+  },
+  "go": {
+   "verdict": "yes",
+   "why": "They are free to move about.",
+   "because": [
+    "mor-travel"
+   ]
+  },
+  "choice": {
+   "verdict": "yes",
+   "why": "They pick their own work, and may leave a partner when the love is gone.",
+   "because": [
+    "mor-duty",
+    "mor-marriage"
+   ]
+  }
+ },
+ "people": {
+  "mor-craftsman": {},
+  "mor-housekeeper": {
+   "choice": {
+    "verdict": "strings",
+    "why": "She is free to leave a partner or a job. But serving at table still falls to women.",
+    "because": [
+     "mor-housework"
+    ],
+    "reading": true
+   }
+  },
+  "mor-slayer": {
+   "misses": "He passes all five, and his friends fear he will kill himself. No rule did this to him, so a check on rules cannot see it."
+  },
+  "mor-grumbler": {
+   "misses": "No rule is against him. He just feels looked down on."
+  },
+  "mor-idler": {
+   "safety": {
+    "verdict": "unknown",
+    "why": "Their “disease” is said to have been “treated sharply”. The book does not say how.",
+    "silence": "book"
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "They are said to have been made to serve in shops, though that is long over.",
+    "because": [
+     "mor-duty",
+     "mor-goods"
+    ]
+   }
+  },
+  "mor-ellen": {
+   "misses": "She moved house because men would not leave her alone. No rule made her go."
+  }
+ },
+ "reply": {
+  "text": "Old Hammond says punishment was only ever a way for rulers to show their fear. People who are free and equal do not need it, he says, because remorse does the work.",
+  "where": "Chapter XII",
+  "opens": "what was it but the expression of their fear"
+ },
+ "not_listed": [
+  "The young woman two men fight over, in the killing near Maple-Durham. She is left terrified."
+ ],
+ "note": "We see this place through one visitor, over a few June days, and one old man who loves it does most of the explaining."
+}

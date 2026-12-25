@@ -1,0 +1,26 @@
+{
+ "id": "worst-off",
+ "version": "0.1.0",
+ "question": "Who has it worst in paradise?",
+ "asks": "How does the worst-off person fare?",
+ "checks": [
+  {"id": "need", "short": "Needs", "question": "Are food, shelter and care promised to them?", "strings": "Only if they do something, or only if there is enough to go round."},
+  {"id": "safety", "short": "Safety", "question": "Are they safe from being killed, hurt, locked up or sent to fight?", "strings": "Safe as long as they keep a law that covers everyone."},
+  {"id": "say", "short": "Say", "question": "Do they have a say in the rules they live under?", "strings": "Some say, with a limit a rule puts on it."},
+  {"id": "go", "short": "Stay or go", "question": "May they stay, and may they leave, as they choose?", "strings": "Yes, on terms that someone else sets."},
+  {"id": "choice", "short": "Choice", "question": "Do they choose their own work, and who they share their life with?", "strings": "They choose, inside limits that someone else sets."}
+ ],
+ "verdicts": {
+  "yes": {"label": "Yes", "means": "A rule gives them this, and no rule takes any of it away."},
+  "strings": {"label": "With strings", "means": "They have it on a condition."},
+  "no": {"label": "No", "means": "A rule takes it away, or gives it to others and not to them."},
+  "local": {"label": "Up to each place", "means": "The plan hands this to each community or nation on purpose. That is an answer, and not a gap."},
+  "unknown": {"label": "Can’t tell", "means": "Nothing we have settles it. It is never counted as a yes or a no."},
+  "na": {"label": "Not asked", "means": "The question makes no sense for this person, such as a vote for a newborn."}
+ },
+ "silences": {
+  "book": "The source was read, and it leaves this open.",
+  "entry": "Our entry does not record an answer. The book might have one.",
+  "secondary": "We have only read about this book, and that did not say."
+ }
+}

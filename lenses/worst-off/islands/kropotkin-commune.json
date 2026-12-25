@@ -1,0 +1,127 @@
+{
+ "utopia": "kropotkin-commune",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "Food, clothes and a home are free. When something runs short, the sick, children and the old come first.",
+   "because": [
+    "kro-taking",
+    "kro-houses"
+   ]
+  },
+  "safety": {
+   "verdict": "yes",
+   "why": "No fines, no prisons, no penalties. A group can only ask them to leave it.",
+   "because": [
+    "kro-exclusion"
+   ]
+  },
+  "say": {
+   "verdict": "yes",
+   "why": "There is no government. The people concerned settle things by agreement.",
+   "because": [
+    "kro-rules"
+   ]
+  },
+  "go": {
+   "verdict": "yes",
+   "why": "They may go anywhere, or start something new.",
+   "because": [
+    "kro-leaving"
+   ]
+  },
+  "choice": {
+   "verdict": "yes",
+   "why": "They pick a group and a kind of work. Nobody is forced.",
+   "because": [
+    "kro-duty",
+    "kro-entry"
+   ]
+  }
+ },
+ "people": {
+  "kro-worker": {},
+  "kro-mother": {
+   "misses": "No rule makes her raise the children alone, but the book never asks the fathers to help."
+  },
+  "kro-unwanted": {
+   "need": {
+    "verdict": "strings",
+    "why": "They have a right to live, and are fed gladly “if we are rich enough”.",
+    "because": [
+     "kro-refusers"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "Decisions are made inside groups, and no group will have them.",
+    "because": [
+     "kro-rules",
+     "kro-entry"
+    ],
+    "reading": true
+   },
+   "choice": {
+    "verdict": "strings",
+    "why": "Every group may turn them away. They may start their own.",
+    "because": [
+     "kro-entry"
+    ]
+   },
+   "misses": "These terms come from a sample contract. The book offers it only in case idlers become too many, and doubts they will."
+  },
+  "kro-sick": {},
+  "kro-landlord": {
+   "safety": {
+    "verdict": "no",
+    "why": "The book expects revenge on hated people in the first days, and calls it a detail of the struggle.",
+    "because": [
+     {
+      "where": "Chapter II, section II",
+      "opens": "Doubtless there will be acts of vengeance"
+     }
+    ]
+   }
+  },
+  "kro-peasant": {
+   "need": {
+    "verdict": "strings",
+    "why": "They trade food for tools and clothes. If they will not trade, the city learns to manage without them.",
+    "because": [
+     "kro-countryside"
+    ]
+   },
+   "safety": {
+    "verdict": "yes",
+    "why": "Nobody comes to take the harvest by force.",
+    "because": [
+     "kro-countryside"
+    ]
+   },
+   "say": {
+    "verdict": "yes",
+    "why": "They have not joined, so they run their own affairs.",
+    "because": [
+     "kro-countryside"
+    ],
+    "reading": true
+   },
+   "choice": {
+    "verdict": "yes",
+    "why": "They carry on in their own way.",
+    "because": [
+     "kro-countryside"
+    ],
+    "reading": true
+   }
+  }
+ },
+ "reply": {
+  "text": "The person nobody wants is told: “You are a man, and you have the right to live.” Then they are told their neighbours will probably treat them as a ghost of the old society.",
+  "where": "Chapter XII, section III",
+  "opens": "You are a man, and you have the right to live"
+ },
+ "not_listed": [
+  "People in the colonies, whose harvests feed Paris before the revolution. The book expects them to free themselves."
+ ]
+}

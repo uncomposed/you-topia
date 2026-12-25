@@ -1,0 +1,235 @@
+{
+ "utopia": "plato-republic",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "The other citizens feed and house them every year.",
+   "because": [
+    "plato-upkeep"
+   ]
+  },
+  "safety": {
+   "verdict": "strings",
+   "why": "Safe unless judges decide their soul is beyond cure. Then they are put to death.",
+   "because": [
+    "plato-incurable"
+   ]
+  },
+  "say": {
+   "verdict": "no",
+   "why": "Only philosophers rule. Everyone else is expected to agree to it.",
+   "because": [
+    "plato-philosopher-rulers"
+   ]
+  },
+  "go": {
+   "verdict": "unknown",
+   "why": "Merchants go abroad, but the book has no rule about citizens leaving.",
+   "silence": "book"
+  },
+  "choice": {
+   "verdict": "no",
+   "why": "They get the one job that suits their nature, for life.",
+   "because": [
+    "plato-one-job"
+   ]
+  }
+ },
+ "people": {
+  "plato-producer": {
+   "need": {
+    "verdict": "strings",
+    "why": "Rulers must keep poverty out of the city, but the book never says how.",
+    "because": [
+     "plato-wealth-limits"
+    ]
+   }
+  },
+  "plato-guardian-woman": {
+   "safety": {
+    "verdict": "no",
+    "why": "She is sent to war. On campaign she may not refuse a kiss from a soldier honoured for bravery.",
+    "because": [
+     "plato-women",
+     {
+      "where": "Book V, on honours in war",
+      "opens": "Let no one whom he has a mind to kiss refuse to be kissed"
+     }
+    ]
+   },
+   "say": {
+    "verdict": "strings",
+    "why": "If she passes every test, she rules from the age of fifty. Until then, no.",
+    "because": [
+     "plato-women",
+     "plato-ruling-age"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "Rulers secretly fix who her partner is, and she may not know which child is hers.",
+    "because": [
+     "plato-rigged-lots",
+     "plato-nurseries"
+    ]
+   }
+  },
+  "plato-soldier": {
+   "safety": {
+    "verdict": "no",
+    "why": "They are sent to war, and left to the enemy if they let themselves be captured.",
+    "because": [
+     "plato-cowards"
+    ]
+   },
+   "say": {
+    "verdict": "strings",
+    "why": "If they pass every test, they rule from the age of fifty. Until then, no.",
+    "because": [
+     "plato-ruler-training",
+     "plato-ruling-age"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "Rulers secretly fix who their partner is, and they keep one job for life.",
+    "because": [
+     "plato-rigged-lots",
+     "plato-one-job"
+    ]
+   }
+  },
+  "plato-philosopher": {
+   "safety": {
+    "verdict": "unknown",
+    "why": "No rule we recorded says what can be done to a ruler.",
+    "silence": "entry"
+   },
+   "say": {
+    "verdict": "yes",
+    "why": "They are the rulers.",
+    "because": [
+     "plato-philosopher-rulers"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "They must leave their books to govern, and may have no family of their own.",
+    "because": [
+     "plato-ruling-age",
+     "plato-common-families"
+    ]
+   }
+  },
+  "plato-infant": {
+   "need": {
+    "verdict": "no",
+    "why": "They are not raised with the others, and nothing says anyone feeds them.",
+    "because": [
+     "plato-nurseries"
+    ]
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "They are put away in a secret, unknown place. Many readers take that to mean left to die.",
+    "because": [
+     "plato-nurseries"
+    ]
+   },
+   "say": {
+    "verdict": "na",
+    "why": "A newborn has no use for a vote."
+   },
+   "go": {
+    "verdict": "na",
+    "why": "A newborn cannot come or go."
+   },
+   "choice": {
+    "verdict": "na",
+    "why": "A newborn cannot choose a job or a partner."
+   }
+  },
+  "plato-sick": {
+   "need": {
+    "verdict": "no",
+    "why": "They get a quick cure or nothing. If the illness drags on, they are left to die.",
+    "because": [
+     "plato-incurable"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "They get one job for life, and a life spent nursing an illness is said to be no use to them or to the city.",
+    "because": [
+     "plato-one-job",
+     "plato-incurable"
+    ]
+   }
+  },
+  "plato-slave": {
+   "need": {
+    "verdict": "unknown",
+    "why": "Slaves are mentioned in passing. Nothing says how they live.",
+    "silence": "book"
+   },
+   "safety": {
+    "verdict": "unknown",
+    "why": "Nothing says what may or may not be done to them. The ban on enslaving people covers Greeks only.",
+    "silence": "book"
+   },
+   "go": {
+    "verdict": "no",
+    "why": "Nothing frees them, and a slave cannot walk away.",
+    "because": [
+     "role"
+    ],
+    "reading": true
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "Others decide what a slave does.",
+    "because": [
+     "role"
+    ],
+    "reading": true
+   }
+  },
+  "plato-poet": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The book does not say what they live on.",
+    "silence": "entry"
+   },
+   "safety": {
+    "verdict": "yes",
+    "why": "They are honoured with myrrh and a garland on the way out. Nobody harms them.",
+    "because": [
+     "plato-poets"
+    ]
+   },
+   "go": {
+    "verdict": "no",
+    "why": "They are sent away to another city.",
+    "because": [
+     "plato-poets"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "The thing they are best at is not allowed.",
+    "because": [
+     "plato-poets"
+    ]
+   }
+  }
+ },
+ "reply": {
+  "text": "Someone in the book makes almost this complaint, about the soldiers. Socrates answers that the city was not built to make any one group especially happy, but to make the whole city as happy as possible.",
+  "where": "Book IV, opening",
+  "opens": "our aim in founding the State was not the disproportionate happiness"
+ },
+ "not_listed": [
+  "The adults sent out into the country when the city is founded. Their children are taken from them, and the book says nothing more about them.",
+  "The hired labourer, who sells bodily strength and is said to be hardly fit company."
+ ]
+}

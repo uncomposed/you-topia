@@ -1,0 +1,74 @@
+{
+ "utopia": "summer-camp-forever",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "Everyone is sure of a minimum set of goods and services. What is in the set has not been listed.",
+   "because": [
+    "scf-minimum"
+   ],
+   "reading": true
+  },
+  "safety": {
+   "verdict": "local",
+   "why": "Each nation decides what protections people have. The author prefers equal ones, but does not make it a rule.",
+   "because": [
+    "scf-equality"
+   ],
+   "reading": true
+  },
+  "say": {
+   "verdict": "local",
+   "why": "Each community decides for itself, inside a small nation.",
+   "because": [
+    "scf-shared-rules"
+   ]
+  },
+  "go": {
+   "verdict": "local",
+   "why": "Each nation decides. The author hopes people may leave, but does not make it a rule.",
+   "because": [
+    "scf-shared-leave"
+   ]
+  },
+  "choice": {
+   "verdict": "unknown",
+   "why": "Factories run themselves. Whether people must work, or choose their work, is not said.",
+   "silence": "book"
+  }
+ },
+ "people": {
+  "scf-resident": {},
+  "scf-cutoff": {
+   "need": {
+    "verdict": "strings",
+    "why": "About 72 hours of supplies. After that it depends on the weather.",
+    "because": [
+     "scf-lilypad-buffer",
+     "scf-s5"
+    ]
+   }
+  },
+  "scf-patient": {
+   "need": {
+    "verdict": "strings",
+    "why": "Advice arrives at once. Advanced care means being moved to it, and air rescue is planned for later.",
+    "because": [
+     "scf-medical"
+    ]
+   }
+  },
+  "scf-sea": {
+   "misses": "The plan calls people on the move its hardest case, then says it has barely worked out life at sea."
+  },
+  "scf-city": {}
+ },
+ "reply": {
+  "text": "This plan starts from a hard case on purpose. Small groups on the move are the hardest to supply, so it is designed around them, to make sure everyone gets the minimum.",
+  "rests": "scf-minimum"
+ },
+ "not_listed": [
+  "Someone whose supplies are cut off on purpose. Whether an owner or a nation may do that is not stated."
+ ],
+ "note": "Some of this comes from what the author said on 25 December 2026, and is not in the paper."
+}

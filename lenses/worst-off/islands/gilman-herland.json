@@ -1,0 +1,146 @@
+{
+ "utopia": "gilman-herland",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "Nobody is poor. Everyone has a room, and meals are there for the taking.",
+   "because": [
+    "gil-poverty",
+    "gil-eating",
+    "gil-rooms"
+   ]
+  },
+  "safety": {
+   "verdict": "strings",
+   "why": "No punishment, they say. Someone who does wrong is treated, and that can mean being kept apart.",
+   "because": [
+    "gil-punishment"
+   ]
+  },
+  "say": {
+   "verdict": "unknown",
+   "why": "Leaders are “chosen”. The book does not say who chooses.",
+   "silence": "book"
+  },
+  "go": {
+   "verdict": "strings",
+   "why": "One woman leaves, and the council approves. For everyone else the country stays closed.",
+   "because": [
+    "gil-contact"
+   ]
+  },
+  "choice": {
+   "verdict": "strings",
+   "why": "She picks her own work. But most women may have only one child.",
+   "because": [
+    "gil-work",
+    "gil-children"
+   ]
+  }
+ },
+ "people": {
+  "gil-citizen": {},
+  "gil-unfit-person": {
+   "choice": {
+    "verdict": "no",
+    "why": "She is pressed not to have a child, and if she has one, she may not raise it.",
+    "because": [
+     "gil-unfit"
+    ]
+   }
+  },
+  "gil-overmother": {
+   "choice": {
+    "verdict": "strings",
+    "why": "She may have more children than others. She may raise them only if judged fit.",
+    "because": [
+     "gil-rearing"
+    ]
+   }
+  },
+  "gil-child": {
+   "say": {
+    "verdict": "na",
+    "why": "We don’t ask this one about children."
+   }
+  },
+  "gil-alima": {
+   "safety": {
+    "verdict": "yes",
+    "why": "Women came when she called, and the court sent him away.",
+    "because": [
+     "gil-expulsion"
+    ]
+   },
+   "misses": "She was attacked first. And the court seemed to weigh it by the harm to the country’s hope of fathers."
+  },
+  "gil-outsider": {
+   "safety": {
+    "verdict": "no",
+    "why": "Drugged, locked in a fortress for six months, then watched.",
+    "because": [
+     "gil-outsiders"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "The council decides about him, not with him.",
+    "because": [
+     "gil-outsiders",
+     "gil-contact"
+    ],
+    "reading": true
+   },
+   "go": {
+    "verdict": "no",
+    "why": "Held at first. One man who would not keep the secret was told he would stay a prisoner for ever.",
+    "because": [
+     "gil-outsiders",
+     "gil-contact"
+    ]
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "All three visitors marry. What work they could choose is not said.",
+    "silence": "book"
+   }
+  },
+  "gil-below": {
+   "need": {
+    "verdict": "unknown",
+    "why": "The book does not say how they live.",
+    "silence": "book"
+   },
+   "safety": {
+    "verdict": "unknown",
+    "why": "The women leave them alone. The book says no more.",
+    "silence": "book"
+   },
+   "say": {
+    "verdict": "unknown",
+    "why": "The book does not say how they run things.",
+    "silence": "book"
+   },
+   "go": {
+    "verdict": "unknown",
+    "why": "The book does not say.",
+    "silence": "book"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "The book does not say.",
+    "silence": "book"
+   },
+   "misses": "A rich country sits on the cliff above them and has never offered help. No rule was broken, so nothing shows up here."
+  }
+ },
+ "reply": {
+  "text": "They would say she agreed. They asked her to give up having children for everyone’s sake, and the narrator calls it the hardest thing they could have been asked.",
+  "where": "Chapter 7",
+  "opens": "we appealed to her, by that, to renounce motherhood"
+ },
+ "not_listed": [
+  "Old and disabled women. One visitor wonders aloud why they have not seen any. Nobody ever answers."
+ ],
+ "note": "The story is told by a man who admits he lost his notes."
+}

@@ -1,0 +1,180 @@
+{
+ "utopia": "campanella-city-of-the-sun",
+ "everyone": {
+  "need": {
+   "verdict": "yes",
+   "why": "The community supplies everyone, and nothing necessary is refused.",
+   "because": [
+    {
+     "where": "Reply on magistrates and mode of living",
+     "opens": "nothing necessary is denied to anyone"
+    }
+   ]
+  },
+  "safety": {
+   "verdict": "strings",
+   "why": "Safe while they keep the laws. Penalties include flogging, exile and death.",
+   "because": [
+    "cam-courts",
+    "cam-death-penalty"
+   ]
+  },
+  "say": {
+   "verdict": "strings",
+   "why": "Twice a month they can say which officials do badly. The top four cannot be removed.",
+   "because": [
+    "cam-council"
+   ]
+  },
+  "go": {
+   "verdict": "unknown",
+   "why": "Exile is a punishment. Nothing says whether an ordinary citizen may choose to leave.",
+   "silence": "book"
+  },
+  "choice": {
+   "verdict": "no",
+   "why": "Officials decide their work, and who they have children with.",
+   "because": [
+    "cam-breeding",
+    "cam-must-work"
+   ]
+  }
+ },
+ "people": {
+  "cam-worker": {
+   "safety": {
+    "verdict": "no",
+    "why": "He must fight. If he disobeys an order, he is put in with lions and bears.",
+    "because": [
+     "cam-s2"
+    ]
+   }
+  },
+  "cam-woman": {
+   "safety": {
+    "verdict": "no",
+    "why": "Death for painting her face or wearing high heels, a law made for women only.",
+    "because": [
+     "cam-cosmetics"
+    ]
+   },
+   "misses": "The English translation we link leaves out harsher rules for women who cannot have children. They are in the Italian text."
+  },
+  "cam-captive": {
+   "need": {
+    "verdict": "unknown",
+    "why": "Nothing says how they are fed or housed.",
+    "silence": "entry"
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "They are sold at the gates, or kept to dig ditches.",
+    "because": [
+     "cam-captives"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "They are kept outside the city, away from its council.",
+    "because": [
+     "cam-captives"
+    ],
+    "reading": true
+   },
+   "go": {
+    "verdict": "no",
+    "why": "They are sold, or held to work.",
+    "because": [
+     "cam-captives"
+    ]
+   },
+   "choice": {
+    "verdict": "no",
+    "why": "They get digging and other hard work.",
+    "because": [
+     "cam-captives"
+    ]
+   }
+  },
+  "cam-disabled-person": {
+   "choice": {
+    "verdict": "no",
+    "why": "Officials give them work that fits whichever senses and limbs still serve.",
+    "because": [
+     "cam-disabled"
+    ]
+   }
+  },
+  "cam-lovers": {
+   "choice": {
+    "verdict": "no",
+    "why": "They may talk and swap garlands. If officials think a child of theirs would weaken the race, that is all.",
+    "because": [
+     "cam-breeding"
+    ]
+   }
+  },
+  "cam-neighbour": {
+   "need": {
+    "verdict": "yes",
+    "why": "All goods are held in common at once.",
+    "because": [
+     "cam-absorbed"
+    ],
+    "reading": true
+   },
+   "safety": {
+    "verdict": "no",
+    "why": "Their state is defeated in war and gets a foreign garrison.",
+    "because": [
+     "cam-absorbed"
+    ]
+   },
+   "say": {
+    "verdict": "no",
+    "why": "Their new magistrates are sent from the City of the Sun.",
+    "because": [
+     "cam-absorbed"
+    ]
+   },
+   "go": {
+    "verdict": "unknown",
+    "why": "The book does not say whether they may leave.",
+    "silence": "entry"
+   },
+   "choice": {
+    "verdict": "unknown",
+    "why": "They are brought to the city’s ways “by degrees”. How far that goes is not said.",
+    "silence": "entry"
+   }
+  },
+  "cam-hoh-person": {
+   "safety": {
+    "verdict": "unknown",
+    "why": "We recorded no rule on what can be done to Hoh.",
+    "silence": "entry"
+   },
+   "say": {
+    "verdict": "yes",
+    "why": "Hoh has the last word on everything.",
+    "because": [
+     "cam-rulers"
+    ]
+   },
+   "choice": {
+    "verdict": "strings",
+    "why": "Hoh holds office for life, unless giving it up to someone wiser.",
+    "because": [
+     "cam-hoh"
+    ]
+   }
+  }
+ },
+ "reply": {
+  "text": "The Captain would say you have the wrong worry. In his view selfishness starts with having your own home, partner and children. Take those away, and only love for the city is left.",
+  "rests": "cam-a1"
+ },
+ "not_listed": [
+  "A woman who cannot have children. In the Italian text she loses her place of honour and may be shared among men. The English translation leaves this out."
+ ]
+}
