@@ -53,8 +53,8 @@
   // Where each one stands on the axes, and which others stand nearest and furthest. A null place means the source does not say.
   const AXES = D.ideas.axes, known = u => AXES.filter(a => ideaOf(u, 'axes')?.[a.id].at != null);
   const gaps = (u, v) => known(u).filter(a => known(v).includes(a)).map(a => ({ a, gap: Math.abs(ideaOf(u, 'axes')[a.id].at - ideaOf(v, 'axes')[a.id].at) }));
-  function ranked(u) { // compared only with those placed on enough of the same axes to make it fair
-    const need = Math.min(6, known(u).length); return D.utopias.filter(v => v.id !== u.id).map(v => ({ v, g: gaps(u, v) })).filter(x => x.g.length >= need).map(x => ({ ...x, far: x.g.reduce((n, y) => n + y.gap, 0) / x.g.length })).sort((x, y) => x.far - y.far);
+  function ranked(u) { // compared only with those placed on at least five of the same axes, so some get no match at all
+    const need = 5; return D.utopias.filter(v => v.id !== u.id).map(v => ({ v, g: gaps(u, v) })).filter(x => x.g.length >= need).map(x => ({ ...x, far: x.g.reduce((n, y) => n + y.gap, 0) / x.g.length })).sort((x, y) => x.far - y.far);
   }
   const axisNames = l => l.map(x => x.a.name.toLowerCase()).join(', ');
   const pip = (at, cls) => `<i class="${cls}" style="left:${at * 25}%"></i>`;
@@ -65,10 +65,10 @@
       ${said ? `<p class="hint">Same place: ${esc(same.join(', ') || 'none of the others')}.</p>` : ''}${end.length ? `<p class="hint">At the far end: ${esc(end.join(', '))}.</p>` : ''}</details>`;
   }
   function axesHTML(u) {
-    if (!ideaOf(u, 'axes')) return ''; const r = ranked(u), near = r[0], far = r[r.length - 1], tied = x => r.filter(y => y !== x && Math.abs(y.far - x.far) < 1e-9).map(y => nameOf(y.v)), also = x => (tied(x).length ? ` Tied with ${tied(x).join(' and ')}.` : ''), alike = near.g.filter(x => x.gap === 0), split = [...near.g].sort((x, y) => y.gap - x.gap)[0], worst = [...far.g].sort((x, y) => y.gap - x.gap).filter(x => x.gap >= 2).slice(0, 4);
+    if (!ideaOf(u, 'axes')) return ''; const r = ranked(u), none = !r.length, near = r[0] || { v: u, g: [], far: 0 }, far = r[r.length - 1] || near, tied = x => r.filter(y => y !== x && Math.abs(y.far - x.far) < 1e-9).map(y => nameOf(y.v)), also = x => (tied(x).length ? ` Tied with ${tied(x).join(' and ')}.` : ''), alike = near.g.filter(x => x.gap === 0), split = [...near.g].sort((x, y) => y.gap - x.gap)[0] || { gap: 0 }, worst = [...far.g].sort((x, y) => y.gap - x.gap).filter(x => x.gap >= 2).slice(0, 4);
     const card = (t, v, why) => `<a href="#/compare/${encodeURIComponent(u.id)}/${encodeURIComponent(v.id)}"><small>${t}</small><b>${esc(nameOf(v))}</b><span>${esc(why)}</span></a>`;
-    return `<section class="stands"><h2>Most like, most unlike</h2><div class="kin">${card('Most like', near.v, `${alike.length ? `Same place on: ${axisNames(alike)}. ` : ''}${split.gap ? `Furthest apart on: ${axisNames([split])}.` : ''}${also(near)}`)}${card('Most unlike', far.v, `Furthest apart on: ${axisNames(worst)}.${also(far)}`)}</div>
-      ${known(u).length < AXES.length ? `<p class="hint">Compared on only ${known(u).length} of the ${AXES.length} lines below, because the source does not settle the others.</p>` : ''}
+    return `<section class="stands"><h2>Most like, most unlike</h2>${none ? `<p>We can't say. The source settles only ${known(u).length} of the ${AXES.length} lines below, and a fair match needs at least 5.</p>` : `<div class="kin">${card(near.far > 0.75 ? 'Nearest, but not close' : 'Most like', near.v, `${alike.length ? `Same place on: ${axisNames(alike)}. ` : ''}${split.gap ? `Furthest apart on: ${axisNames([split])}.` : ''}${also(near)}`)}${card('Most unlike', far.v, `Furthest apart on: ${axisNames(worst)}.${also(far)}`)}</div>`}
+      ${!none && known(u).length < AXES.length ? `<p class="hint">Compared on only ${known(u).length} of the ${AXES.length} lines below, because the source does not settle the others.</p>` : ''}
       <h2>Where it stands</h2><p class="hint">The large dot is ${esc(nameOf(u))}. The small ones are the others. Tap a line for the reason.</p>
       ${AXES.map(a => axisHTML(u, a)).join('')}
       <p class="hint">These places are our reading of the sources, in five steps. An AI, Claude, chose them, and no scholar has checked them.</p></section>`;
@@ -77,7 +77,7 @@
   const twoAxes = (A, B) => AXES.map(a => { const [x, y] = [A, B].map(u => ideaOf(u, 'axes')[a.id]); return { a, x, y, gap: x.at === null || y.at === null ? -1 : Math.abs(x.at - y.at) }; }).sort((p, q) => q.gap - p.gap).map(({ a, x, y, gap }) => `<details class="axis"><summary><b>${esc(a.name)}</b> <em>${gap < 0 ? 'cannot be compared' : gap === 0 ? 'same place' : gap === 1 ? 'close' : gap === 2 ? 'apart' : 'far apart'}</em><span class="track" aria-hidden="true">${x.at === null ? '' : pip(x.at, gap === 0 ? 'me left' : 'me')}${y.at === null ? '' : pip(y.at, gap === 0 ? 'me two right' : 'me two')}</span><span class="ends"><span>${esc(a.low)}</span><span>${esc(a.high)}</span></span></summary>${[[A, x], [B, y]].map(([u, z]) => `<p><b>${esc(nameOf(u))}:</b> ${esc(z.why)}</p>`).join('')}</details>`).join('');
   function ideasHTML(u) {
     const quiet = D.slots.filter(s => u.slots[s.id]?.status === 'silent').map(s => PLAIN[s.id].toLowerCase()), t = u.constraints.tech, has = ideaOf(u, 'problem'), as = u.constraints.assumptions;
-    const row = i => { const x = ideaOf(u, i.id), n = sharing(u, i.id).length; return `<div id="idea-${i.id}"><dt>${esc(i.brief)}</dt><dd><b>${esc(M.cap(x.option))}</b><p>${esc(x.text)}</p><p>${n === 1 ? `<span class="alone">The only one of the ${D.utopias.length} like this.</span>` : `${n} of the ${D.utopias.length} share this.`} <button class="link" data-by="idea-${i.id}">See all, grouped by this</button></p></dd></div>`; };
+    const row = i => { const x = ideaOf(u, i.id), n = sharing(u, i.id).length; return `<div id="idea-${i.id}"><dt>${esc(i.brief)}</dt><dd><b>${esc(M.cap(x.option))}</b><p>${esc(x.text)}</p><p>${n > 1 ? `We sorted ${n} of the ${D.utopias.length} this way. ` : ''}<button class="link" data-by="idea-${i.id}">See all, grouped by this</button></p></dd></div>`; };
     if (!has && !as.length && !t.mode) return '';
     return `<section class="ideas"><h2>${has ? 'What sets it apart' : 'What it counts on'}</h2><dl>
       ${has ? `<div><dt>The problem it sees</dt><dd><b>${esc(has.text)}</b></dd></div>${IDEAS.map(row).join('')}` : t.mode ? `<div><dt>Technology</dt><dd><b>${esc(techOf(u))}</b>${t.note ? `<p>${esc(t.note)}</p>` : ''}</dd></div>` : ''}

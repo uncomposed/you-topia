@@ -90,9 +90,10 @@
     },
     "kinship_care": {
       "status": "stated",
-      "stance": "Strict marriage rules enforced by slavery; public hospitals; sanctioned voluntary death.",
+      "stance": "Husbands rule their wives; strict marriage rules enforced by slavery; public hospitals; sanctioned voluntary death.",
       "decisions": [
         {"id": "more-marriage-age", "question": "When may people marry?", "answer": "Women not before eighteen, men not before twenty-two.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
+        {"id": "more-wives", "question": "How do husbands and wives stand to each other?", "answer": "Wives serve their husbands, and the oldest man governs the family. Husbands may punish their wives, unless the fault is grave enough for public punishment.", "source": {"ref": "more1516", "where": "Of Their Traffic; Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
         {"id": "more-divorce", "question": "Can a marriage end?", "answer": "The Senate dissolves a marriage for adultery or insufferable perverseness. A couple who do not get on may also separate by mutual consent and remarry, but only with the Senate's leave after a strict inquiry.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
         {"id": "more-adultery", "question": "What happens to adulterers?", "answer": "They are condemned to slavery; a second offence after pardon is punished with death.", "source": {"ref": "more1516", "where": "Of Their Slaves, and of Their Marriages"}, "confidence": "high"},
         {"id": "more-hospitals", "question": "Where are the sick cared for?", "answer": "Each town has four hospitals outside its walls, large enough to pass for little towns.", "parameter": {"value": 4, "unit": "hospitals per town", "domain": {"min": 0, "max": 20}}, "visible_as": "Four large compounds just outside each city wall.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
