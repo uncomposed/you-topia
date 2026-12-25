@@ -45,8 +45,10 @@ The site used to name the utopia most like and most unlike each one. It put Rous
 
 We then tested whether it could come back. The null hypothesis was that a nearest match on the new scales is not robust. The bar was set before running it: at least six shared scales, no tie, and the same match when any one scale is dropped or any one of the island's own places moves one step. If fewer than half passed, the label stayed out.
 
-- **Five of thirteen passed:** Plato (Campanella), Marx and Engels (Kropotkin), George (Howard), Howard (George), Morris (Kropotkin). For two there was too little to compare.
+- **Five of the first thirteen passed:** Plato (Campanella), Marx and Engels (Kropotkin), George (Howard), Howard (George), Morris (Kropotkin). For two there was too little to compare.
 - **One of those five fails against the books.** Marx and Engels come out closest of all to Kropotkin, but only because the *Manifesto* does not settle the three scales about government. Its first stage puts production "in the hands of the State" (Section II). Kropotkin wants "Communism without government" (Chapter III). The match hides the thing they are best known for disagreeing about.
+
+- **With all twenty-three it does worse: four hold.** Marx and Engels (Kropotkin), George (Howard), Howard (George), Morris (Kropotkin). Plato's match moved from Campanella to Cavendish once more islands were added.
 
 So it stays out. `python scripts/likeness.py` repeats the test. Run it again if the scales or the collection change, and even if it passes, read the books before showing anything.
 
@@ -64,3 +66,16 @@ The same goes for "the only one". Each big idea allows one answer per utopia, so
 - **Howard, *Moving around* at 3.** Read from the plan for the railways. No rule says it.
 - **Morris, *Leaving* at 4.** Inferred from there being no authority to stop anyone and from people having settled abroad. No rule says it.
 - **Nozick, all places.** Taken from a secondary source. His book has not been read.
+
+From the ten added on 2026-12-25:
+
+- **Winstanley, *Ranks* at 0.** Lawbreakers can be made servants, in one case for life. The book never calls them slaves.
+- **Winstanley and Harrington, *Women and men* at 0.** Their orders speak only of men. Neither book argues for shutting women out.
+- **Andreae, *Women and men* at 0.** Girls go to school and women teach, but women have no voice in church or council.
+- **Cavendish, *Women and men* at 0.** An Empress holds all the power. Other women are kept out of government and public worship.
+- **Hossain, *Daily life* at 1 and *Moving around* at 0.** Both follow the men, who are kept indoors. The women would stand much higher.
+- **Bacon, *Making the laws* at 0 and *Machines* at 3.** The laws came from a founder king, and the unfinished book never says how they are made now. The machines rest on what the college is for.
+- **Mercier, *Making the laws* and *Being in charge* at 2.** The book does not say how the members of the estates are chosen.
+- **Owen, *How far the rules reach* at 3.** 4 is arguable, since the village also raises the children.
+- **Fourier, *How far the rules reach* at 3.** Custom and rivalry do most of what officials do elsewhere.
+- **Wells, *Machines* at 4.** 3 is arguable.
