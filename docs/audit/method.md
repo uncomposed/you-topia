@@ -76,3 +76,5 @@ Written on 2026-12-25 after the rounds above, and before this one started. The s
 - **The eleven** get a third round with one auditor each. Their half-life is fitted again to all three rounds, whatever comes out, with a range from resampling islands.
 - Briefs, definitions, confirming and fixing stay the same. Each island of the eleven gets one planted error instead of two, because only one unused one was left. Harrington gets two.
 - Since the rounds were extended after seeing the counts, the new half-life is less trustworthy than one planned from the start.
+
+Afterwards: Plato got no planted error, because its spare one no longer matched the corrected text, and the eleven had no made-up findings left. Scratch folders from earlier rounds were cleared first, and the file watch ran throughout and showed no auditor or confirmer opening the repo, the answer keys or the project notes.

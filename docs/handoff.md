@@ -20,7 +20,7 @@ To publish the site: the owner sets *Settings > Pages > Source* to *GitHub Actio
 | Python and browser validators agree | Script, 49 documents, 26 of them broken on purpose or edge cases | Pass |
 | Passage links | Script, against the online books | Every phrase is in the book |
 | First eleven books against their entries | AI, one fresh reader per book, in English translation; George's Books I to V only searched | **Every entry had errors.** The clear ones are corrected |
-| Twenty-one entries, read again by fresh AI auditors (not Nozick or Summer Camp Forever) | Three rounds for the ten newest, two for the older eleven, clear errors fixed between rounds. Method and numbers in `docs/audit/` | New clear errors fell 49, 21, 8 and 25, 10. Harrington has not settled. Same model throughout, so **shared mistakes are still there** |
+| Twenty-one entries, read again by fresh AI auditors (not Nozick or Summer Camp Forever) | Three rounds each, and a fourth for Harrington, clear errors fixed between rounds. Method and numbers in `docs/audit/` | New clear errors fell 49, 21, 8 in the ten newest and 25, 10, 9 in the others. Same model throughout, so **shared mistakes are still there** |
 | Any rule, by a scholar or any other person | Nobody | Not done |
 | Main journeys on the site | Script in Chromium, 1366x768 and 390x844 | Pass |
 | Can a stranger use it? | AI reviewers playing first-time visitors, three per round | See *Reviews* |
@@ -77,7 +77,6 @@ Known and not fixed:
 
 ## Can be done now
 
-- **Audit Harrington again**, and perhaps More and Morris. See `docs/audit/results.md`.
 - **Bring the reasons beside the scales up to date.** `docs/audit/results.md` lists the ones that lag behind corrected rules.
 - **Work through the debatable points** in `docs/audit/findings.json`, one book per pull request.
 - **Read what was only searched:** George's Books I to V, and Nozick's book if a copy can be had.

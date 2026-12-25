@@ -120,7 +120,7 @@
       "decisions": [
         {"id": "more-shared-wild", "question": "How is wild land treated?", "answer": "Poor soil is improved, and whole woods are dug up in one place and planted in another so that timber grows near towns and water.", "parameter": {"value": "turned to human use", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"},
         {"id": "more-butchery", "question": "Who kills animals for food?", "answer": "Slaves, outside the towns beside running water. Citizens may not, because killing cattle is thought to wear away pity.", "visible_as": "Slaughter yards by a stream outside the walls.", "source": {"ref": "more1516", "where": "Of Their Traffic"}, "confidence": "high"},
-        {"id": "more-hunting", "question": "Is hunting allowed?", "answer": "It is left to the butchers, who are all slaves, and looked on as the lowest part of their work. Taking pleasure in it is seen as a sign of cruelty.", "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"}
+        {"id": "more-hunting", "question": "Is hunting allowed?", "answer": "It is left to the butchers, who are all slaves, and looked on as one of the lowest parts of their work. Taking pleasure in it is seen as a sign of cruelty.", "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"}
       ]
     },
     "mobility_outside": {

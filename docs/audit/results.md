@@ -1,12 +1,13 @@
 # How fast the audits stopped finding errors
 
-Run on 2026-12-25 under [the method](method.md), which was committed before the first round. Every finding, with its ruling, is in [findings.json](findings.json).
+Run on 2026-12-25 under [the method](method.md), which was committed before the first round. Every finding, with its ruling, is in [findings.json](findings.json). One more round, for Harrington and the older eleven, was added after the first results were in; the method page says why.
 
 ## In short
 
 - In the ten islands added last, new clear errors went **49, 21, 8** over three rounds. The half-life is about **0.8 rounds** (95% range 0.5 to 1.2).
-- The older eleven went **25, 10** over two rounds. Two points are too few to claim a half-life.
-- Auditors missed only 2 of 164 planted errors (1.2%). **That number is far too flattering.** In round 1, two auditors reading the same island together missed at least 37% of the real errors we now know were there.
+- The older eleven went **25, 10, 9**. The fitted half-life is about **1.2 rounds** (95% range 0.7 to 5.4), but nearly all the fall came after round 1. Six of the last nine had already been raised by an earlier auditor and ruled debatable then.
+- Harrington's extra round found no clear errors, after 7, 6 and 4.
+- Auditors missed only 4 of 178 planted errors (2.2%). **That number is far too flattering.** In round 1, two auditors reading the same island together missed at least 37% of the real errors we now know were there.
 - The auditors, confirmers, planters and author are the same AI model. A falling count means this method is running out of errors it can see, not that the islands are right. No person who knows the books has checked anything.
 
 ## New errors per round
@@ -16,29 +17,29 @@ Run on 2026-12-25 under [the method](method.md), which was committed before the 
 | The ten: clear errors | 49 | 21 | 8 |
 | of these, major | 12 | 1 | 1 |
 | The ten: wrong chapter or place names | 15 | 7 | 2 |
-| The eleven: clear errors | 25 | 10 | not run |
-| of these, major | 5 | 0 | not run |
-| The eleven: wrong chapter or place names | 4 | 0 | not run |
+| The eleven: clear errors | 25 | 10 | 9 (extra round) |
+| of these, major | 5 | 0 | 0 |
+| The eleven: wrong chapter or place names | 4 | 0 | 3 |
 
-The ten had two auditors each round, the eleven had one. Planted errors are not counted. The ten stopped after round 3, because 8 is less than a fifth of 49. The eleven stopped after their two planned rounds, with round 2 still at 40% of round 1.
+The ten had two auditors each round, the eleven had one. Planted errors are not counted. The ten stopped after round 3, because 8 is less than a fifth of 49. The eleven were planned for two rounds and got a third.
 
 Clear errors by island:
 
-| The ten | Rounds 1, 2, 3 | The eleven | Rounds 1, 2 |
+| The ten | Rounds 1, 2, 3 | The eleven | Rounds 1, 2, 3 |
 |---|---|---|---|
-| Andreae | 3, 2, 0 | Bellamy | 1, 0 |
-| Bacon | 5, 0, 0 | Campanella | 4, 0 |
-| Cavendish | 7, 3, 0 | George | 0, 1 |
-| Fourier | 4, 3, 1 | Gilman | 1, 0 |
-| **Harrington** | **7, 6, 4** | Howard | 1, 1 |
-| Hossain | 8, 0, 1 | Kropotkin | 0, 1 |
-| Mercier | 5, 1, 1 | Marx and Engels | 2, 0 |
-| Owen | 2, 2, 0 | More | 8, 2 |
-| Wells | 4, 4, 1 | **Morris** | **2, 3** |
-| Winstanley | 4, 0, 0 | Plato | 4, 1 |
-| | | Rousseau | 2, 1 |
+| Andreae | 3, 2, 0 | Bellamy | 1, 0, 0 |
+| Bacon | 5, 0, 0 | Campanella | 4, 0, 0 |
+| Cavendish | 7, 3, 0 | George | 0, 1, 0 |
+| Fourier | 4, 3, 1 | Gilman | 1, 0, 1 |
+| Harrington | 7, 6, 4, then 0 | Howard | 1, 1, 0 |
+| Hossain | 8, 0, 1 | Kropotkin | 0, 1, 1 |
+| Mercier | 5, 1, 1 | Marx and Engels | 2, 0, 1 |
+| Owen | 2, 2, 0 | More | 8, 2, 1 |
+| Wells | 4, 4, 1 | Morris | 2, 3, 1 |
+| Winstanley | 4, 0, 0 | Plato | 4, 1, 1 |
+| | | Rousseau | 2, 1, 3 |
 
-**Harrington has not settled.** It gave half of round 3's errors. Morris did not fall either, though its numbers are small. More had many in round 1 and still had two.
+**Harrington** gave half of the ten's round 3 errors, then none in its fourth round from two auditors, who also caught both planted errors. That is one quiet round, not proof that it is clean. **Rousseau** is the only island that gave more in its last round than before, and all three had been raised earlier as debatable.
 
 ## The half-life
 
@@ -46,21 +47,24 @@ Clear errors by island:
 |---|---|---|
 | The ten, three rounds | 0.78 | 0.49 to 1.22 |
 | The ten, only errors no earlier auditor had raised (49, 13, 5) | 0.57 | not worked out |
-| The eleven, two rounds | 0.76 | 0.42 to 4.5; not supported |
+| The eleven, three rounds | 1.21 | 0.67 to 5.4 |
+| The eleven, only errors no earlier auditor had raised (25, 7, 3) | 0.61 | not worked out |
 
-A constant rate was fitted to the counts, and the range comes from resampling islands. If the rate held, about five or six more errors would turn up in the ten. That is a guess about what this method can still find, not about what is wrong.
+A constant rate was fitted to the counts, and the range comes from resampling islands. If the rates held, about five or six more errors would turn up in the ten and about ten in the eleven. That is a guess about what this method can still find, not about what is wrong.
 
-Two things blur it:
+The eleven's figure is the weaker one. Its third round was added after the first two were known, there was one auditor per island, and rounds 2 and 3 are about level. When the islands are resampled, round 3 is no lower than round 2 in 45% of the draws.
 
-- **Part of the tail is changed minds.** Of the ten's later errors, 8 of 21 in round 2 and 3 of 8 in round 3 had already been raised by an earlier auditor and ruled debatable by that round's confirmer. In the eleven it was 3 of 10.
-- **Debatable points did not fall.** The ten had 57, 44 and 48 per round and the eleven 39 and 43. They were not applied, so many come up again each round.
+Two things blur both figures:
+
+- **Part of the tail is changed minds.** Of the ten's later errors, 8 of 21 in round 2 and 3 of 8 in round 3 had already been raised by an earlier auditor and ruled debatable by that round's confirmer. In the eleven it was 3 of 10 in round 2 and 6 of 9 in round 3. By then the rounds were mostly drawing the line in a different place, not finding new faults.
+- **Debatable points did not fall.** The ten had 57, 44 and 48 per round and the eleven 39, 43 and 47. They were not applied, so many come up again each round.
 
 ## How much gets missed
 
 | Measure | Result |
 |---|---|
-| Planted errors missed by an auditor | 2 of 164 (1.2%) |
-| Planted errors missed by both of a pair | 0 of 60 |
+| Planted errors missed by an auditor | 4 of 178 (2.2%) |
+| Planted errors missed by both of a pair | 0 of 62 |
 | Real round 1 errors in the ten that the pair failed to establish | at least 29 of 78 (37%) |
 | The same, not even raised as debatable | at least 18 of 78 (23%) |
 
@@ -72,9 +76,9 @@ The 78 counts every later error as present in round 1. One known exception, in P
 
 ## Other measures
 
-- **False findings:** confirmers rejected 12 of 663 real findings (1.8%), and all 51 made-up ones. Confirmers are the same model, so a wrong finding that sounds right could pass both.
+- **False findings:** confirmers rejected 12 of 740 real findings (1.6%), and all 52 made-up ones. Confirmers are the same model, so a wrong finding that sounds right could pass both.
 - **Errors introduced by our fixes:** one clear error (a Plato note on care, since corrected) and two wrong places (Fourier and Wells, both corrected).
-- **Last corrections:** no later round read these, so three fresh sessions checked the 25 corrected statements. None was clearly wrong, 20 were right and 5 were debatable: one each in Harrington, Fourier and Plato, and two in Rousseau.
+- **Last corrections:** no later round read these, so three fresh sessions checked the 25 corrected statements. None was clearly wrong, 20 were right and 5 were debatable: one each in Harrington, Fourier and Plato, and two in Rousseau. After the extra round, 14 more were checked: 13 right, 1 debatable (Kropotkin).
 
 ## The worst errors, all corrected
 
@@ -108,4 +112,4 @@ The 78 counts every later error as present in round 1. One known exception, in P
 
 ## What to do next
 
-Another round with the same model would mostly find fewer of the same kind of error. It is worth it for Harrington, and perhaps More and Morris. For the rest, a different reader, best of all a person who knows the book, would tell us more.
+Stop auditing with this model. The last rounds found only minor errors in the eleven, and mostly ones already on the debatable list. A different reader, best of all a person who knows the book, would tell us more, and the debatable list is where they should start.
