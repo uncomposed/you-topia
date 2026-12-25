@@ -454,7 +454,7 @@
         {
           "id": "and-council",
           "question": "Who sits on the council?",
-          "answer": "Twenty-four citizens known for piety, honesty and hard work, eight from each of three orders. The book does not say who picks them or the three leaders.",
+          "answer": "Twenty-four citizens known for piety, honesty and hard work, eight from each of three orders. The book says the citizens raised them to this place, but not how. It does not say who picks the three leaders.",
           "parameter": {
             "value": 24,
             "domain": {
@@ -875,7 +875,7 @@
     }
   ],
   "open_questions": [
-    "Who chooses the three leaders and the twenty-four councillors, and can they be removed by the people?",
+    "How are the councillors chosen, who picks the three leaders, and can the people remove any of them?",
     "Who owns the land, and on what terms is the yearly tribute owed, and to whom?",
     "May a citizen leave the island?",
     "What happens to someone born in the city who does not believe?",

@@ -518,10 +518,10 @@
         {
           "id": "win-free-again",
           "question": "Can lost freedom be won back?",
-          "answer": "Yes, after at least twelve months of service and signs of obedience, if the judge's sentence has run. Those who keep resisting serve another term.",
+          "answer": "Yes, after at least twelve months of service and signs of obedience, if the judge's sentence has run. Those who keep resisting serve another term. One law goes further: someone who goes on spreading tales or false reports after three punishments is a servant for ever.",
           "source": {
             "ref": "winstanley1652",
-            "where": "Chapter VI, laws 50 to 52"
+            "where": "Chapter VI, laws 12 and 50 to 52"
           },
           "confidence": "high"
         }

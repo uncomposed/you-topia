@@ -10,7 +10,9 @@
     "who rules",
     "how children are raised",
     "each group makes its own rules",
-    "the equipment people live with"
+    "the equipment people live with",
+    "how work is organised",
+    "what people know"
    ]
   },
   {
@@ -39,6 +41,7 @@
     "it makes wealth, but cannot end poverty alone",
     "it is a helper, not the point",
     "only for work nobody enjoys",
+    "finding it out is the point",
     "it hardly comes up"
    ],
    "quiet": [
@@ -966,10 +969,13 @@
     },
     "standing": {
      "at": 3,
-     "why": "Everyone has an equal right to land. But incomes still differ, and women's place is not mentioned.",
+     "why": "Everyone has an equal right to land. But incomes still differ, women's place is not mentioned, and it writes of \"inferior races\".",
      "rests": [
       "geo-birthright",
-      "geo-two-shares"
+      "geo-two-shares",
+      {
+       "where": "Book X, Chapter II"
+      }
      ]
     },
     "sexes": {
@@ -1066,7 +1072,7 @@
     },
     "charge": {
      "at": 2,
-     "why": "The President is elected, but workers may not vote until they leave the army of workers.",
+     "why": "The President is elected, but only by men who have left the army of workers or were never in it. Workers and women have no vote for him.",
      "rests": [
       "bel-president"
      ]
@@ -1931,6 +1937,1389 @@
       "scf-place",
       "scf-automation",
       "scf-nation"
+     ]
+    }
+   }
+  },
+  "cavendish-blazing-world": {
+   "key": "One absolute Empress and one religion keep the peace, while each kind of animal-person runs its own branch of science.",
+   "problem": {
+    "option": null,
+    "text": "Many rulers, many religions and many laws split a people into factions and war.",
+    "rests": [
+     "cav-a1",
+     "cav-a2"
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "One sovereign holds all the power, with one religion, one law and one language.",
+    "rests": [
+     "cav-shared-rules",
+     "cav-undo"
+    ]
+   },
+   "people": {
+    "option": "they are born for different work",
+    "text": "Each kind of creature suits a kind of work. People also quarrel and covet without limit.",
+    "rests": [
+     "cav-a5",
+     "cav-a3",
+     "cav-a6"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "Science fills the societies and wins the war abroad, but the peace at home rests on one ruler and one faith.",
+    "rests": [
+     "cav-species-work",
+     "cav-war"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 0,
+     "why": "One Empress has absolute power to rule as she pleases.",
+     "rests": [
+      "cav-shared-rules"
+     ]
+    },
+    "charge": {
+     "at": 0,
+     "why": "The Emperor hands power to the Empress. Priests and governors come only from the imperial family.",
+     "rests": [
+      "cav-shared-rules",
+      "cav-officials"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "There are few laws. But she brings everyone to one religion, by persuasion and not force. Only the imperial family may wear gold, and priests and governors are kept from marrying.",
+     "rests": [
+      "cav-shared-belief",
+      "cav-gold",
+      "cav-marriage",
+      "cav-few-laws"
+     ]
+    },
+    "own": {
+     "at": null,
+     "why": "Goods are traded without coin. Who owns the land is not said.",
+     "rests": [
+      "cav-shared-goods"
+     ]
+    },
+    "choice": {
+     "at": null,
+     "why": "Your work follows from what kind of creature you are. Whether you may choose anything else, or whom you marry, is not said.",
+     "rests": [
+      "cav-species-work"
+     ]
+    },
+    "standing": {
+     "at": 1,
+     "why": "The imperial family are the only nobles, and only they hold office or wear gold.",
+     "rests": [
+      "cav-gold",
+      "cav-officials"
+     ]
+    },
+    "sexes": {
+     "at": 0,
+     "why": "The ruler is a woman with absolute power. Yet other women may hold no public post, and at first may not pray alongside men.",
+     "rests": [
+      "cav-officials",
+      "cav-women-worship"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "There is no rule on travel.",
+     "rests": []
+    },
+    "leave": {
+     "at": null,
+     "why": "There is one narrow way out, and it is often frozen. Whether subjects may use it is not said.",
+     "rests": [
+      "cav-one-way"
+     ]
+    },
+    "tech": {
+     "at": 1,
+     "why": "Submarines and burning stones win the war abroad. The peace at home rests on one ruler and one religion.",
+     "rests": [
+      "cav-war",
+      "cav-shared-rules"
+     ]
+    },
+    "remade": {
+     "at": 2,
+     "parts": [
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "Each kind of creature has its own field of study, one ruler and one religion replace many, and priests and governors may not marry. The author's own England had a king too, but not one this absolute.",
+     "rests": [
+      "cav-species-work",
+      "cav-shared-rules",
+      "cav-marriage"
+     ]
+    }
+   }
+  },
+  "winstanley-law-of-freedom": {
+   "key": "Nobody buys, sells or hires, so the earth feeds everyone, and short strict laws keep it that way.",
+   "problem": {
+    "option": null,
+    "text": "Buying and selling the earth shuts most people out of it, which breeds poverty and war.",
+    "rests": [
+     "win-a1"
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "The land and its fruits become a common stock, with no buying, selling or wages.",
+    "rests": [
+     "win-shared-land",
+     "win-no-sale",
+     "win-hire"
+    ]
+   },
+   "people": {
+    "option": "they need teaching or guiding",
+    "text": "Some are wise and some idle or greedy, so children are trained and everyone is held to known laws.",
+    "rests": [
+     "win-a3",
+     "win-school",
+     "win-idle"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "New inventions are encouraged and honoured, but the plan rests on free land and everyone working.",
+    "rests": [
+     "win-invent",
+     "win-a5"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 2,
+     "why": "A Parliament elected every year makes the laws. It publishes some drafts first, and a month without objection counts as consent.",
+     "rests": [
+      "win-shared-rules"
+     ]
+    },
+    "charge": {
+     "at": 2,
+     "why": "Every officer is chosen again each year. The voting law speaks of men only, and shuts out the King's supporters for now.",
+     "rests": [
+      "win-term",
+      "win-vote"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The law makes people work, forbids buying and selling, and keeps the common stores. It leaves religion and the choice of partner alone.",
+     "rests": [
+      "win-shared-work",
+      "win-no-sale",
+      "win-shared-belief",
+      "win-marry"
+     ]
+    },
+    "own": {
+     "at": 3,
+     "why": "Land and its harvest belong to everyone. A family's house, furniture and what it has fetched home are its own.",
+     "rests": [
+      "win-shared-land",
+      "win-house"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "You marry whom you love and believe what you like. But you must learn a trade and work until forty, and you serve seven years before heading a home.",
+     "rests": [
+      "win-marry",
+      "win-shared-work",
+      "win-apprentice"
+     ]
+    },
+    "standing": {
+     "at": 0,
+     "why": "It wants to end slavery. But people who break the laws can lose their freedom, and in one case for life. They must work for any free person who asks, and are killed if they run away.",
+     "rests": [
+      "win-hard",
+      "win-punish",
+      "win-free-again"
+     ]
+    },
+    "sexes": {
+     "at": 0,
+     "why": "The laws on voting and office speak only of men. Girls are taught reading, music and what it calls easy work. Women do choose their own husbands.",
+     "rests": [
+      "win-vote",
+      "win-stand",
+      "win-girls"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "Nothing is said about ordinary people moving about.",
+     "rests": []
+    },
+    "leave": {
+     "at": null,
+     "why": "Running away from a trial or a sentence means death. Nothing is said about anyone else leaving.",
+     "rests": [
+      "win-punish"
+     ]
+    },
+    "tech": {
+     "at": 1,
+     "why": "New inventions are welcomed and honoured. But the plenty comes from free land and everyone working.",
+     "rests": [
+      "win-invent",
+      "win-a2"
+     ]
+    },
+    "remade": {
+     "at": 2,
+     "parts": [
+      "own",
+      "work",
+      "rule"
+     ],
+     "why": "Land and goods are held in common, nobody works for pay, and every officer is elected each year. Families stay much as they were, under the father.",
+     "rests": [
+      "win-shared-land",
+      "win-hire",
+      "win-term",
+      "win-father"
+     ]
+    }
+   }
+  },
+  "mercier-year-2440": {
+   "key": "The king obeys the law, and honour and shame keep everyone else in line, even in paying their taxes.",
+   "problem": {
+    "option": null,
+    "text": "Arbitrary power, luxury and bad laws crush most people and make them wicked.",
+    "rests": [
+     "mer-a1"
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "Absolute rule ends. An assembly makes the laws, a senate runs them and the king is bound by them.",
+    "rests": [
+     "mer-rules",
+     "mer-a2"
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Bad laws made people wicked. Shown their true interest, they become just.",
+    "rests": [
+     "mer-a1"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "New cures and machines are welcome, but the change comes from reason, law and printing.",
+    "rests": [
+     "mer-science",
+     "mer-a2"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 2,
+     "why": "An assembly meets every two years and makes laws by majority vote. How its members are chosen is not said.",
+     "rests": [
+      "mer-rules"
+     ]
+    },
+    "charge": {
+     "at": 2,
+     "why": "The king inherits the throne and gives it up at seventy. The assembly fills other posts by vote, and king and senate must answer to it. Who may vote for the assembly is not said.",
+     "rests": [
+      "mer-heir",
+      "mer-rules",
+      {
+       "where": "Vol. 2, ch. 9 (The Form of Government)"
+      }
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The state keeps bread cheap and bans some goods. It also enforces belief in God, and presses writers to take back ideas judged dangerous.",
+     "rests": [
+      "mer-bread",
+      "mer-imports",
+      "mer-faith",
+      "mer-press"
+     ]
+    },
+    "own": {
+     "at": 1,
+     "why": "Land and goods are private. Laws hold back luxury, and great fortunes have shrunk.",
+     "rests": [
+      "mer-land",
+      "mer-equality"
+     ]
+    },
+    "choice": {
+     "at": 3,
+     "why": "People choose their trade and may marry across ranks. But unbelief is not allowed, and wives are expected to obey.",
+     "rests": [
+      "mer-trades",
+      "mer-marriage",
+      "mer-faith",
+      "mer-women"
+     ]
+    },
+    "standing": {
+     "at": 1,
+     "why": "Nobles are gone, and merit brings honour. But animals are killed by foreigners who are not counted as citizens, and wives must obey husbands.",
+     "rests": [
+      "mer-hat",
+      "mer-butchers",
+      "mer-women"
+     ]
+    },
+    "sexes": {
+     "at": 1,
+     "why": "Wives are expected to obey their husbands and stay at home. They may choose whom to marry, and divorce.",
+     "rests": [
+      "mer-women",
+      "mer-marriage",
+      "mer-divorce"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "Nearly everyone goes on foot. Whether people may move or travel freely is not said.",
+     "rests": [
+      "mer-traffic"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Criminals can be banished. Whether anyone else may leave is not said.",
+     "rests": [
+      "mer-banish"
+     ]
+    },
+    "tech": {
+     "at": 1,
+     "why": "New cures and machines are welcome. But the change comes from better laws, reason and printing.",
+     "rests": [
+      "mer-science",
+      "mer-a2"
+     ]
+    },
+    "remade": {
+     "at": 3,
+     "parts": [
+      "place",
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "Compared with the France of 1771: Paris is rebuilt, trades are open to all, the king is bound by law, and marriage has no dowry and can end. Land stays private.",
+     "rests": [
+      "mer-city",
+      "mer-trades",
+      "mer-rules",
+      "mer-divorce",
+      "mer-land"
+     ]
+    }
+   }
+  },
+  "bacon-new-atlantis": {
+   "key": "A college of researchers finds out how nature works, and decides what everyone else gets to know.",
+   "problem": {
+    "option": null,
+    "text": "A happy country can be spoiled by strangers' novelties, so it shuts its doors but still sends for knowledge.",
+    "rests": [
+     {
+      "where": "The Governor's account of King Solamona's laws"
+     }
+    ]
+   },
+   "lever": {
+    "option": "what people know",
+    "text": "Study nature in an organised way and use what is found.",
+    "rests": [
+     "na-purpose",
+     "na-offices"
+    ]
+   },
+   "people": {
+    "option": "they need teaching or guiding",
+    "text": "Fathers direct their families and an old lawgiver's rules keep manners good.",
+    "rests": [
+     "na-tirsan-rule",
+     "na-lawgiver"
+    ]
+   },
+   "tech": {
+    "option": "finding it out is the point",
+    "text": "Inventing is the work of the country's most honoured body.",
+    "rests": [
+     "na-purpose",
+     "na-inventor-reward"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 0,
+     "why": "The basic laws came from one king nineteen centuries ago, and still hold. The book stops before saying who makes new ones.",
+     "rests": [
+      "na-lawgiver"
+     ]
+    },
+    "charge": {
+     "at": null,
+     "why": "There is a king, and cities have governors. How they get the post, or lose it, is not said.",
+     "rests": [
+      "na-king"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The state sets waiting times for marriage, cuts what the children of an unapproved marriage may inherit, and enforces a father's orders to his family. Who runs work and goods is not said.",
+     "rests": [
+      "na-marriage-wait",
+      "na-parent-consent",
+      "na-tirsan-rule"
+     ]
+    },
+    "own": {
+     "at": null,
+     "why": "Families pass on inheritances. Who owns the land, and on what terms, is not said.",
+     "rests": [
+      "na-inheritance"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "You may marry against your parents' wishes, but your children lose most of their inheritance. The head of a great family can direct your marriage and way of life. Nothing is said about choosing work.",
+     "rests": [
+      "na-parent-consent",
+      "na-tirsan-rule"
+     ]
+    },
+    "standing": {
+     "at": 2,
+     "why": "Only sons can be given the family's jewel of honour, and women stand against the wall at the feast. Servants are mentioned, but not how they live.",
+     "rests": [
+      "na-women-feast",
+      "na-offices"
+     ]
+    },
+    "sexes": {
+     "at": 1,
+     "why": "The head of a family is a man. The mother of the whole line sits unseen behind a screen. Women do work as attendants at the research college.",
+     "rests": [
+      "na-women-feast",
+      "na-offices"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "Visitors are kept near the city. Nothing is said about how its own people move about.",
+     "rests": [
+      "na-guest-limit"
+     ]
+    },
+    "leave": {
+     "at": 0,
+     "why": "The king forbade his people to sail anywhere outside his lands. Only a few researchers go abroad, in secret. Shipwrecked strangers may leave.",
+     "rests": [
+      "na-shared-mobility-outside",
+      "na-missions",
+      "na-strangers-stay"
+     ]
+    },
+    "tech": {
+     "at": 3,
+     "why": "Its great college runs on furnaces, engines and instruments, and exists to invent more. The families and old laws could stand without them.",
+     "rests": [
+      "na-offices",
+      "na-purpose"
+     ]
+    },
+    "remade": {
+     "at": 2,
+     "parts": [
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "A state college decides what is discovered and what is made known, research becomes a sworn profession, and the state honours large families and regulates marriage. A king still reigns.",
+     "rests": [
+      "na-secrets",
+      "na-offices",
+      "na-feast",
+      "na-marriage-wait"
+     ]
+    }
+   }
+  },
+  "andreae-christianopolis": {
+   "key": "A small Christian city where educated people all work with their hands, share what they make and live by one faith.",
+   "problem": {
+    "option": null,
+    "text": "Churches, courts and universities call themselves Christian while ruled by greed, pride and idleness.",
+    "rests": [
+     {
+      "where": "Preface to the Christian reader"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "The most proven people govern by Christian rules, alongside schooling for every child and shared stores.",
+    "rests": [
+     "and-rule",
+     "and-school",
+     "and-share"
+    ]
+   },
+   "people": {
+    "option": "they need teaching or guiding",
+    "text": "People are not untamable, but need early teaching, watching, correction and the removal of temptation.",
+    "rests": [
+     "and-a1",
+     "and-a2"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "Crafts and experiments are prized and taught, but the aim of the city is a devout life. Short hours are credited to everyone working, not to machines.",
+    "rests": [
+     "and-science",
+     "and-a3"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 0,
+     "why": "Three leaders decide, together with their councils. A single king is rejected, but nothing gives ordinary people a vote.",
+     "rests": [
+      "and-rule"
+     ]
+    },
+    "charge": {
+     "at": null,
+     "why": "The citizens are said to have raised twenty-four councillors to their place. Who picks the three leaders, and whether anyone can remove them, is not said.",
+     "rests": [
+      "and-council"
+     ]
+    },
+    "reach": {
+     "at": 4,
+     "why": "The city hands out food and homes, sets the work, takes over children at six, and expects everyone at prayers three times a day.",
+     "rests": [
+      "and-share",
+      "and-homes",
+      "and-must",
+      "and-children",
+      "and-prayer"
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "Nobody owns a house or has money. Furniture, tools and food come from the city. It never says in law who owns the land.",
+     "rests": [
+      "and-homes",
+      "and-money",
+      "and-share",
+      "and-land"
+     ]
+    },
+    "choice": {
+     "at": 1,
+     "why": "Prayers, work, clothes and free time are all laid down, and the city can move you to another home. You may choose whom to marry, if your parents and the law approve.",
+     "rests": [
+      "and-prayer",
+      "and-clothes",
+      "and-leisure",
+      "and-homes",
+      "and-marry"
+     ]
+    },
+    "standing": {
+     "at": 2,
+     "why": "Birth gives nobody a higher rank, and craftsmen are well educated. But women have no voice in church or council.",
+     "rests": [
+      "and-rank",
+      "and-crafts",
+      "and-women-voice"
+     ]
+    },
+    "sexes": {
+     "at": 0,
+     "why": "Girls get the same schooling as boys, and some women teach. But women have no voice in church or council, and husbands are expected to decide.",
+     "rests": [
+      "and-school",
+      "and-women-voice"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "There is no rule on travel. The city can move people to another home.",
+     "rests": [
+      "and-homes"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Stubborn offenders are expelled. Whether anyone may choose to leave is not said.",
+     "rests": [
+      "and-expel",
+      "and-leaving"
+     ]
+    },
+    "tech": {
+     "at": 1,
+     "why": "Experiments and skilled crafts are prized. But the short day comes from everyone working, not from machines.",
+     "rests": [
+      "and-science",
+      "and-a3"
+     ]
+    },
+    "remade": {
+     "at": 4,
+     "parts": [
+      "place",
+      "own",
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "A planned city, no private homes or money, scholars who work with their hands, rule by the most proven, and children raised by the state from six.",
+     "rests": [
+      "and-place",
+      "and-homes",
+      "and-crafts",
+      "and-rule",
+      "and-children"
+     ]
+    }
+   }
+  },
+  "wells-modern-utopia": {
+   "key": "Let one World State guarantee a decent life, and have volunteers under a strict Rule run it.",
+   "problem": {
+    "option": null,
+    "text": "A muddled world of poverty, rival nations and waste, with no common will to put it right.",
+    "rests": [
+     {
+      "where": "Chapter 5, Section 8; Chapter 11"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "An order anyone qualified may join holds the offices and the vote, over a state that owns the land and employs whoever needs work.",
+    "rests": [
+     "wel-governance",
+     "wel-property",
+     "wel-reserve"
+    ]
+   },
+   "people": {
+    "option": "they differ, so let them choose",
+    "text": "People are as flawed and various as ours. They sort themselves by temperament, and only some will take on the discipline of ruling.",
+    "rests": [
+     "wel-a1",
+     "wel-a2",
+     "wel-a4"
+    ]
+   },
+   "tech": {
+    "option": "it needs modern industry to work",
+    "text": "Machines and electric power are what make a servant class unnecessary.",
+    "rests": [
+     "wel-drudgery",
+     "wel-energy",
+     "tech"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 2,
+     "why": "Only the samurai, volunteers under a strict code, vote. The top assembly must take at least a tenth of its members from outside them.",
+     "rests": [
+      "wel-governance",
+      "wel-outsiders"
+     ]
+    },
+    "charge": {
+     "at": 2,
+     "why": "Officials are elected, and face removal every three years. But only samurai vote and sit on the juries. Anyone who qualifies may join.",
+     "rests": [
+      "wel-recall",
+      "wel-governance",
+      "wel-join"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The state decides who may have children, keeps a record of everyone and runs shared services. Most business stays private, and so do belief and love.",
+     "rests": [
+      "wel-licence",
+      "wel-index",
+      "wel-enterprise",
+      "wel-belief",
+      "wel-private"
+     ]
+    },
+    "own": {
+     "at": 2,
+     "why": "The World State owns all the land. Homes, belongings and businesses can be private, though most business wealth goes to the state at death.",
+     "rests": [
+      "wel-property",
+      "wel-personal",
+      "wel-inherit"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "You choose your work, home, travel and beliefs. But you need permission to have children, and without money you must take a job.",
+     "rests": [
+      "wel-licence",
+      "wel-work",
+      "wel-mobility",
+      "wel-belief"
+     ]
+    },
+    "standing": {
+     "at": 1,
+     "why": "People judged unfit are shut away and may not have children, and some newborns are killed. Only samurai vote. Races are treated alike in law, though the book toys with some being inferior.",
+     "rests": [
+      "wel-newborn",
+      "wel-licence",
+      "wel-governance",
+      "wel-races",
+      "wel-inferior",
+      {
+       "where": "Chapter 5, Section 2"
+      }
+     ]
+    },
+    "sexes": {
+     "at": 2,
+     "why": "Women can rule, and mothers are paid. But mothers are mostly barred from industrial work, and a wife's affair ends a marriage when a husband's need not.",
+     "rests": [
+      "wel-join",
+      "wel-motherpay",
+      "wel-divorce"
+     ]
+    },
+    "travel": {
+     "at": 4,
+     "why": "People go and live anywhere on the planet, cheaply, though every journey can be traced. Those exiled to islands may not.",
+     "rests": [
+      "wel-mobility",
+      "wel-migrate"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "One state covers the whole world, so there is nowhere else to go. Exiles cannot leave their islands.",
+     "rests": [
+      "wel-scale",
+      "wel-exile"
+     ]
+    },
+    "tech": {
+     "at": 4,
+     "why": "Machines do the drudgery, and that is why nobody has to be a servant. Fast trains make one world state possible to live in.",
+     "rests": [
+      "wel-drudgery",
+      "wel-migrate",
+      {
+       "where": "Chapter 3, Section 6"
+      }
+     ]
+    },
+    "remade": {
+     "at": 4,
+     "parts": [
+      "place",
+      "own",
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "People live and move across one world, the state owns the land, everyone is sure of work at a decent wage, volunteers rule, and having children needs a licence.",
+     "rests": [
+      "wel-migrate",
+      "wel-property",
+      "wel-reserve",
+      "wel-governance",
+      "wel-licence"
+     ]
+    }
+   }
+  },
+  "harrington-oceana": {
+   "key": "Cap how much land anyone can own, and make office rotate by secret ballot, so that no few can take over.",
+   "problem": {
+    "option": null,
+    "text": "When land gathers in a few hands, power follows it, and the government falls out of step with who owns what.",
+    "rests": [
+     "oce-a1"
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "A ceiling on land keeps ownership spread. Rotation and the ballot do the same for office.",
+    "rests": [
+     "oce-agrarian",
+     "oce-rotation",
+     "oce-ballot"
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Good arrangements make people good, it says, and not the other way round. It also thinks a wiser few should propose and the many should decide.",
+    "rests": [
+     "oce-a2",
+     "oce-a4"
+    ]
+   },
+   "tech": {
+    "option": "it hardly comes up",
+    "text": "The plan rests on land, arms and voting procedure, with balls and boxes as its only equipment.",
+    "rests": [
+     "tech"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 2,
+     "why": "An elected Senate of richer men writes the laws. An elected assembly votes yes or no without debating. The whole system was first laid down by one man.",
+     "rests": [
+      "oce-shared-rules",
+      "oce-two-houses",
+      "oce-founding"
+     ]
+    },
+    "charge": {
+     "at": 2,
+     "why": "Officials are elected by secret ballot and must take turns. Servants have no vote, and nothing gives women one.",
+     "rests": [
+      "oce-ballot",
+      "oce-rotation",
+      "oce-servants"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "Most work and trade are left alone. But childless husbands and older single men pay double tax, sons must go to school, and Jews and Catholics may not worship freely.",
+     "rests": [
+      "oce-children-tax",
+      "oce-schools",
+      "oce-shared-belief"
+     ]
+    },
+    "own": {
+     "at": 1,
+     "why": "Land is private, with a limit on how much one person can build up.",
+     "rests": [
+      "oce-shared-land",
+      "oce-agrarian"
+     ]
+    },
+    "choice": {
+     "at": 3,
+     "why": "No rule makes adults work, and most ways of life are left alone. Young men can be drawn by lot for the army, and parents choose a son's trade.",
+     "rests": [
+      "oce-service",
+      "oce-schooling-end"
+     ]
+    },
+    "standing": {
+     "at": 1,
+     "why": "Servants are not citizens, and richer men alone may be senators. Scotland and Ireland are ruled as provinces, under armies they pay for.",
+     "rests": [
+      "oce-servants",
+      "oce-classes",
+      "oce-provinces"
+     ]
+    },
+    "sexes": {
+     "at": 0,
+     "why": "Every rule on voting, office and arms speaks of men. No rule bans women in words. Limits on dowries are said to be for women's good.",
+     "rests": [
+      "oce-classes",
+      "oce-senators",
+      "oce-portions"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "The pass that people need is for going abroad. Nothing is said about moving around at home.",
+     "rests": [
+      "oce-shared-travel"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Those who reject the new government have three years to go, with their property. After that, only trips with a pass are mentioned.",
+     "rests": [
+      "oce-objectors",
+      "oce-shared-travel"
+     ]
+    },
+    "tech": {
+     "at": 0,
+     "why": "It rests on land, arms and voting. Its only equipment is ballot boxes and pellets.",
+     "rests": [
+      "oce-ballot",
+      "oce-agrarian"
+     ]
+    },
+    "remade": {
+     "at": 1,
+     "parts": [
+      "own",
+      "rule"
+     ],
+     "why": "Big estates are broken up, and an elected republic replaces the king. Work, trade and most of family life carry on.",
+     "rests": [
+      "oce-agrarian",
+      "oce-shared-rules",
+      "oce-shared-goods"
+     ]
+    }
+   }
+  },
+  "owen-villages": {
+   "key": "Shape the surroundings people grow up in, in planned villages, and poverty and crime are meant to stop.",
+   "problem": {
+    "option": null,
+    "text": "Machines have made plenty possible, yet working people are out of work and in want, and are punished for what their upbringing made of them.",
+    "rests": [
+     {
+      "where": "County of Lanark report, Part I"
+     },
+     "owe-a1"
+    ]
+   },
+   "lever": {
+    "option": "how children are raised",
+    "text": "Children are brought up together from the age of two, inside villages where homes, work and meals are all arranged to form good habits.",
+    "rests": [
+     "owe-square",
+     "owe-children",
+     "owe-schools"
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Nobody forms their own character, so praise, blame and punishment are mistakes.",
+    "rests": [
+     "owe-a1",
+     "owe-no-prizes"
+    ]
+   },
+   "tech": {
+    "option": "it makes wealth, but cannot end poverty alone",
+    "text": "Steam and spinning machines can make plenty, but under the old arrangements they brought distress. The villages also choose the spade over the plough.",
+    "rests": [
+     "owe-a4",
+     "owe-spade",
+     "owe-machines"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": null,
+     "chosen": "it depends on who pays for the village",
+     "why": "If landowners or a parish pay for a village, they set its rules. If working people start one, all members of a certain age decide together.",
+     "rests": [
+      "owe-governance",
+      "owe-age-committee"
+     ]
+    },
+    "charge": {
+     "at": null,
+     "chosen": "it depends on who pays for the village",
+     "why": "In some villages the founders choose who is in charge. In others every member has a turn, at a set age, without elections.",
+     "rests": [
+      "owe-governance",
+      "owe-age-committee"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The village arranges work, meals, clothing and the raising of children. Belief is free, and nobody is to be punished.",
+     "rests": [
+      "owe-rotation",
+      "owe-meals",
+      "owe-dress",
+      "owe-children",
+      "owe-belief"
+     ]
+    },
+    "own": {
+     "at": null,
+     "chosen": "it depends on who pays for the village",
+     "why": "The land belongs to whoever founds the village, which may be its own members. Inside, people take what they need from a shared store.",
+     "rests": [
+      "owe-land",
+      "owe-allocation"
+     ]
+    },
+    "choice": {
+     "at": 1,
+     "why": "Meals, clothes, the changing round of jobs and children's upbringing all follow one plan. People have private rooms, and no duty to work is stated.",
+     "rests": [
+      "owe-meals",
+      "owe-dress",
+      "owe-rotation",
+      "owe-children",
+      "owe-homes"
+     ]
+    },
+    "standing": {
+     "at": 2,
+     "why": "Inside a village only age counts. But people in a village paid for by others have no say in it, and the ranks outside stay.",
+     "rests": [
+      "owe-rank",
+      "owe-governance"
+     ]
+    },
+    "sexes": {
+     "at": 2,
+     "why": "Both go to school. Girls also learn to sew, cook and keep house, and boys to use weapons. Whether women sit on the village committee is not said.",
+     "rests": [
+      "owe-girls",
+      "owe-age-committee"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "There is an inn for strangers. Nothing is said about villagers travelling.",
+     "rests": [
+      "owe-strangers"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Joining is by choice. Nothing is said about leaving.",
+     "rests": [
+      "owe-joining"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Machines have made plenty possible, it says. But the villages rest on spades and shared living.",
+     "rests": [
+      "owe-a4",
+      "owe-spade"
+     ]
+    },
+    "remade": {
+     "at": 3,
+     "parts": [
+      "place",
+      "own",
+      "work",
+      "family"
+     ],
+     "why": "New villages, food from a shared store, farm and workshop jobs in turn, and children raised together. The country's rulers and ranks stay.",
+     "rests": [
+      "owe-square",
+      "owe-allocation",
+      "owe-rotation",
+      "owe-children",
+      "owe-rank"
+     ]
+    }
+   }
+  },
+  "fourier-phalanx": {
+   "key": "Unequal people share one great building as shareholders, and work changes every two hours so that it draws them without force.",
+   "problem": {
+    "option": null,
+    "text": "Work done household by household is wasteful and hateful, so poverty grows out of plenty.",
+    "rests": [
+     "fou-a2",
+     "fou-a4"
+    ]
+   },
+   "lever": {
+    "option": "how work is organised",
+    "text": "Work is split into short, chosen spells in small rival teams, inside one shared building. Every worker becomes a partner and shareholder.",
+    "rests": [
+     "fou-series",
+     "fou-sessions",
+     "fou-shares",
+     "fou-dividend"
+    ]
+   },
+   "people": {
+    "option": "they differ, so let them choose",
+    "text": "Passions and tastes differ and are good. Arrange work around them instead of changing people.",
+    "rests": [
+     "fou-a1",
+     "fou-a3"
+    ]
+   },
+   "tech": {
+    "option": "it makes wealth, but cannot end poverty alone",
+    "text": "Industry creates the makings of happiness, he says, but not happiness itself. That takes a new way of organising work.",
+    "rests": [
+     "fou-attract",
+     "fou-minimum"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": null,
+     "why": "A council of experts directs the community, with its elders. Who makes its rules, and how its members are chosen, is not said.",
+     "rests": [
+      "fou-areopagus"
+     ]
+    },
+    "charge": {
+     "at": null,
+     "why": "Poor members can earn a vote in the council by saving. How the council itself is chosen is not said.",
+     "rests": [
+      "fou-areopagus"
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The community owns the workshops, lends a basic living to the poor and brings up the children. But nobody is made to work, and teams run themselves.",
+     "rests": [
+      "fou-shares",
+      "fou-minimum",
+      "fou-children",
+      "fou-attract"
+     ]
+    },
+    "own": {
+     "at": 1,
+     "why": "Land and buildings belong to a company, and members hold unequal shares. Sharing everything equally is rejected.",
+     "rests": [
+      "fou-shares",
+      "fou-nocommon"
+     ]
+    },
+    "choice": {
+     "at": 3,
+     "why": "You pick your work and change it every two hours. Marriage is to be loosened only by degrees.",
+     "rests": [
+      "fou-attract",
+      "fou-sessions",
+      "fou-marriage"
+     ]
+    },
+    "standing": {
+     "at": 2,
+     "why": "Nobody is another person's servant. But rich and poor eat at different tables, on purpose. A footnote also attacks Jews and wants their numbers limited.",
+     "rests": [
+      "fou-servants",
+      "fou-minimum",
+      "fou-nocommon",
+      "fou-jews"
+     ]
+    },
+    "sexes": {
+     "at": 3,
+     "why": "Women's freedom is called the measure of progress, and women are paid partners. But fathers and husbands help decide when marriage may change.",
+     "rests": [
+      "fou-women",
+      "fou-marriage"
+     ]
+    },
+    "travel": {
+     "at": null,
+     "why": "Visitors have a guest wing. There is no rule on members travelling.",
+     "rests": [
+      "fou-guests"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Members can cash in their shares at any time. Whether they may leave is not discussed.",
+     "rests": [
+      "fou-exit"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Working on a large scale is said to let machines help more. But the plan rests on making work attractive, not on any machine.",
+     "rests": [
+      "tech",
+      "fou-a2",
+      {
+       "where": "Chapter 10, Of Association"
+      }
+     ]
+    },
+    "remade": {
+     "at": 3,
+     "parts": [
+      "place",
+      "own",
+      "work",
+      "family"
+     ],
+     "why": "One great building replaces the town, shares replace wages, work is broken into short spells, and the community brings up children. How the country is ruled is left alone.",
+     "rests": [
+      "fou-phalanstery",
+      "fou-shares",
+      "fou-sessions",
+      "fou-children"
+     ]
+    }
+   }
+  },
+  "hossain-sultanas-dream": {
+   "key": "A country where the seclusion of women is turned round: men stay indoors and women study, govern and run public life.",
+   "problem": {
+    "option": null,
+    "text": "Men, who can do harm, go free while harmless women are shut away with no say in their own affairs.",
+    "rests": [
+     "hos-seclude",
+     "hos-a2"
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "Men are kept indoors, and women, educated by the Queen's order, take over public life.",
+    "rests": [
+     "hos-seclude",
+     "hos-schools",
+     "hos-rules"
+    ]
+   },
+   "people": {
+    "option": "they are born for different work",
+    "text": "It says women's brains are quicker and men are the source of mischief, so each is given a different place. The story may be saying this to mock the same claims made about women.",
+    "rests": [
+     "hos-a1",
+     "hos-a2"
+    ]
+   },
+   "tech": {
+    "option": "it is built around its own equipment",
+    "text": "Stored sun heat, drawn rain and electricity do the hard work, and sun heat wins the war.",
+    "rests": [
+     "tech",
+     "hos-war-science",
+     "hos-sun",
+     "hos-water"
+    ]
+   },
+   "axes": {
+    "laws": {
+     "at": 0,
+     "why": "The Queen gives the orders, and sometimes asks wise women for advice.",
+     "rests": [
+      "hos-rules"
+     ]
+    },
+    "charge": {
+     "at": 0,
+     "why": "The Queen inherited the throne. Nobody is said to be able to remove her.",
+     "rests": [
+      "hos-rules",
+      {
+       "where": "The talk in the kitchen"
+      }
+     ]
+    },
+    "reach": {
+     "at": 3,
+     "why": "The Queen's order keeps every man at home. Early marriage is stopped, and lying can get you sent away for good. Little is said about goods.",
+     "rests": [
+      "hos-seclude",
+      "hos-marriage",
+      "hos-liar"
+     ]
+    },
+    "own": {
+     "at": null,
+     "why": "The story does not say who owns anything.",
+     "rests": []
+    },
+    "choice": {
+     "at": 1,
+     "why": "Men must stay indoors, minding babies and keeping house. Women study, invent and go out as they please. This place follows the men, who are about half the people.",
+     "rests": [
+      "hos-seclude",
+      "hos-men-work",
+      "hos-women-work"
+     ]
+    },
+    "standing": {
+     "at": 1,
+     "why": "Men are ranked below women as a group. Nothing is said about ranks among women.",
+     "rests": [
+      "hos-seclude",
+      "hos-members"
+     ]
+    },
+    "sexes": {
+     "at": 0,
+     "why": "Men are shut out of public life. The story turns round what was done to women where its visitor comes from.",
+     "rests": [
+      "hos-seclude",
+      "hos-members"
+     ]
+    },
+    "travel": {
+     "at": 0,
+     "why": "Men may not go out. Women walk and fly about freely.",
+     "rests": [
+      "hos-move",
+      "hos-seclude"
+     ]
+    },
+    "leave": {
+     "at": null,
+     "why": "Liars are told to go for good. Whether anyone else may leave the country is not said.",
+     "rests": [
+      "hos-liar",
+      "hos-move"
+     ]
+    },
+    "tech": {
+     "at": 4,
+     "why": "Stored sunlight cooks the food and wins the war, a balloon supplies the rain, and electricity ploughs the fields.",
+     "rests": [
+      "hos-sun",
+      "hos-water",
+      "hos-heavy",
+      "hos-war-science"
+     ]
+    },
+    "remade": {
+     "at": 3,
+     "parts": [
+      "place",
+      "work",
+      "rule",
+      "family"
+     ],
+     "why": "Compared with the India its visitor knows: the country is one garden, women do the public work, a Queen keeps men indoors, and men mind the babies. Who owns things is not said.",
+     "rests": [
+      "hos-wild",
+      "hos-women-work",
+      "hos-seclude",
+      "hos-children"
      ]
     }
    }

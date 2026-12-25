@@ -1458,7 +1458,8 @@
   "scf-automation": {
    "scf-a2": "Automation can let service infrastructure stay concentrated",
    "scf-a3": "Robotic food preparation is achievable",
-   "scf-factory-work": "fully automated"
+   "scf-factory-work": "fully automated",
+   "scf-computing": "fixed, predictable machinery"
   },
   "scf-medical": {
    "scf-experience": "nearby medical capability",
@@ -1500,6 +1501,806 @@
    "scf-shared-place": "cities, towns and people on the move",
    "scf-metropolis": "metropolises",
    "scf-city": "embedded by district"
+  },
+  "scf-two-suppliers": {
+   "scf-minimum": "A minimum set of goods and services",
+   "scf-s1": "Upstream freight is lost"
+  }
+ },
+ "cavendish-blazing-world": {
+  "cav-shared-rules": {
+   "cav-societies": "The Empress founds schools",
+   "cav-undo": "going back to one sovereign",
+   "cav-a1": "should have one head",
+   "cav-subject": "No part in making rules",
+   "cav-scholar": "The ruler can order",
+   "cav-s3": "old single order"
+  },
+  "cav-species-work": {
+   "cav-scholar": "The field follows from what kind of creature you are",
+   "cav-a5": "work that suits its nature",
+   "cav-kinds": "bear-, fox-, bird-"
+  },
+  "cav-societies": {
+   "cav-scholar": "your society dissolved",
+   "cav-undo": "closing the societies",
+   "cav-s3": "closing the societies"
+  },
+  "cav-officials": {
+   "cav-eunuch": "Made a eunuch",
+   "cav-marriage": "Priests and governors are made eunuchs",
+   "cav-woman": "No public employment"
+  },
+  "cav-marriage": {
+   "cav-eunuch": "so as not to marry",
+   "cav-officials": "so that they will not marry"
+  },
+  "cav-gold": {
+   "cav-subject": "May not wear gold or jewels",
+   "cav-eunuch": "the right to wear gold"
+  },
+  "cav-shared-speech": {
+   "cav-scholar": "dispute inside the schools",
+   "cav-s1": "quarrels stay in the schools"
+  },
+  "cav-shared-belief": {
+   "cav-s2": "her religion",
+   "cav-chapels": "belief",
+   "cav-women-worship": "worship"
+  },
+  "cav-women-worship": {
+   "cav-woman": "Gets a congregation of her own"
+  },
+  "cav-war": {
+   "cav-resisting-nation": "houses set on fire",
+   "cav-s4": "destroys fleets and towns"
+  }
+ },
+ "winstanley-law-of-freedom": {
+  "win-shared-land": {
+   "win-no-sale": "land or its fruits",
+   "win-claim": "claims land as their own",
+   "win-a1": "buying and selling the earth",
+   "win-unwilling": "freed common land"
+  },
+  "win-no-sale": {
+   "win-claim": "taskmaster",
+   "win-unwilling": "Selling land or its fruits",
+   "win-punish": "selling land",
+   "win-a1": "buying and selling"
+  },
+  "win-shared-goods": {
+   "win-money": "Not at home",
+   "win-first-hands": "storehouses",
+   "win-young": "free",
+   "win-woman": "common stock",
+   "win-waste": "No quota"
+  },
+  "win-money": {
+   "win-trade": "buying and selling",
+   "win-shared-goods": "without money"
+  },
+  "win-shared-finance": {
+   "win-care": "take no fee",
+   "win-young": "No rent, tithes"
+  },
+  "win-shared-work": {
+   "win-idle": "A private warning",
+   "win-retire": "nobody need labour",
+   "win-young": "Must work until forty",
+   "win-s4": "refuses to work",
+   "win-a2": "everyone working until forty"
+  },
+  "win-retire": {
+   "win-elder": "No labour unless he wants it",
+   "win-young": "until forty",
+   "win-a2": "until forty"
+  },
+  "win-idle": {
+   "win-s4": "a whipping"
+  },
+  "win-hire": {
+   "win-young": "wage labour",
+   "win-hard": "a free person asks for"
+  },
+  "win-hard": {
+   "win-bond": "Does the hardest work"
+  },
+  "win-apprentice": {
+   "win-young": "Seven years under a master"
+  },
+  "win-shared-rules": {
+   "win-term": "choose"
+  },
+  "win-term": {
+   "win-elder": "One-year terms"
+  },
+  "win-vote": {
+   "win-young": "A vote from twenty",
+   "win-woman": "No vote",
+   "win-royalist": "No vote"
+  },
+  "win-stand": {
+   "win-elder": "May hold office",
+   "win-woman": "no office",
+   "win-retire": "officers are drawn from this age group"
+  },
+  "win-elders": {
+   "win-elder": "after sixty may oversee"
+  },
+  "win-punish": {
+   "win-bond": "Put to death for running away",
+   "win-claim": "means death",
+   "win-force": "put to death",
+   "win-s4": "forced work"
+  },
+  "win-free-again": {
+   "win-bond": "restored after at least a year"
+  },
+  "win-marry": {
+   "win-woman": "Chooses whom to marry"
+  },
+  "win-child": {
+   "win-woman": "he must marry her"
+  },
+  "win-force": {
+   "win-woman": "Rape is a capital crime"
+  },
+  "win-father": {
+   "win-woman": "Lives under a father or master"
+  },
+  "win-girls": {
+   "win-woman": "Schooled only in reading"
+  },
+  "win-shared-belief": {
+   "win-rest-day": "A minister",
+   "win-burial": "No minister"
+  }
+ },
+ "mercier-year-2440": {
+  "mer-rules": {
+   "mer-a2": "gave up absolute power",
+   "mer-audience": "king"
+  },
+  "mer-audience": {
+   "mer-s2": "weekly audience",
+   "mer-tables": "audiences"
+  },
+  "mer-tables": {
+   "mer-s2": "pantler gives bread",
+   "mer-strangers": "open tables"
+  },
+  "mer-bread": {
+   "mer-s1": "public granaries",
+   "mer-labourer": "Bread at a steady price"
+  },
+  "mer-tax": {
+   "mer-labourer": "Pays no tax",
+   "mer-gifts": "tax",
+   "mer-a5": "pay"
+  },
+  "mer-nonpay": {
+   "mer-a5": "honour and public esteem"
+  },
+  "mer-butchers": {
+   "mer-butcher": "killing animals",
+   "mer-animals": "slaughter"
+  },
+  "mer-banish": {
+   "mer-banished": "Banishment",
+   "mer-s4": "banishment"
+  },
+  "mer-punish": {
+   "mer-s4": "Counsel and solitude"
+  },
+  "mer-women": {
+   "mer-wife": "Expected to obey her husband",
+   "mer-a4": "home and children"
+  },
+  "mer-children": {
+   "mer-wife": "teaches the children"
+  },
+  "mer-divorce": {
+   "mer-wife": "divorce"
+  },
+  "mer-marriage": {
+   "mer-wife": "A say in whom she marries"
+  },
+  "mer-physic": {
+   "mer-labourer": "A doctor paid by the state"
+  },
+  "mer-land": {
+   "mer-labourer": "Has no land"
+  },
+  "mer-press": {
+   "mer-author": "mask"
+  },
+  "mer-faith": {
+   "mer-atheist": "Banishment",
+   "mer-a3": "no rival religions"
+  }
+ },
+ "bacon-new-atlantis": {
+  "na-strangers-licence": {
+   "na-stranger": "admitted by licence",
+   "na-s1": "kept offshore until questioned and sworn"
+  },
+  "na-strangers-stay": {
+   "na-stranger": "May go home, or stay with a good living"
+  },
+  "na-inheritance": {
+   "na-parent-consent": "a third of their parents' portion",
+   "na-unapproved": "inherit no more than a third"
+  },
+  "na-guest-fund": {
+   "na-stranger": "at state cost",
+   "na-s1": "at state cost"
+  },
+  "na-feast-cost": {
+   "na-tirsan": "A feast paid for by the state"
+  },
+  "na-offices": {
+   "na-fellow": "Vast workshops",
+   "na-circuits": "Fellows travel round"
+  },
+  "na-king": {
+   "na-tirsan": "under the king's charter"
+  },
+  "na-secrets": {
+   "na-fellow": "decides to keep secret",
+   "na-a4": "decide which discoveries others learn",
+   "na-circuits": "the useful inventions they think good"
+  },
+  "na-feast": {
+   "na-tirsan": "thirty living descendants",
+   "na-feast-cost": "Feast of the Family"
+  },
+  "na-tirsan-rule": {
+   "na-tirsan": "Authority over the family",
+   "na-woman": "family orders, which the governor can enforce",
+   "na-relief": "family council"
+  },
+  "na-women-feast": {
+   "na-woman": "Stands against the wall"
+  },
+  "na-one-spouse": {
+   "na-woman": "Only one spouse is allowed"
+  },
+  "na-parent-consent": {
+   "na-inheritance": "without the parents' consent",
+   "na-unapproved": "no more than a third"
+  },
+  "na-chastity": {
+   "na-woman": "there are no brothels",
+   "na-a1": "stay chaste without brothels"
+  },
+  "na-purpose": {
+   "na-a3": "ever more power over nature"
+  },
+  "na-circuits": {
+   "na-s2": "on their circuits"
+  },
+  "na-shared-mobility-outside": {
+   "na-missions": "ships leave",
+   "na-a2": "strangers' new customs are kept out"
+  },
+  "na-missions": {
+   "na-fellow": "Some are sent abroad"
+  },
+  "na-guest-limit": {
+   "na-stranger": "kept near the city",
+   "na-s1": "held indoors for three days"
+  }
+ },
+ "andreae-christianopolis": {
+  "and-homes": {
+   "and-craftsman": "May be moved to another home",
+   "and-widows": "leaves the house for the widows' home"
+  },
+  "and-share": {
+   "and-craftsman": "A house, food and tools from the city",
+   "and-s1": "Food is divided in proportion"
+  },
+  "and-money": {
+   "and-finance": "Citizens have no money to tax"
+  },
+  "and-meals": {
+   "and-wife": "washing and cooking"
+  },
+  "and-must": {
+   "and-craftsman": "Told what to make",
+   "and-old": "Can no longer work"
+  },
+  "and-hours": {
+   "and-craftsman": "Short hours and time for study"
+  },
+  "and-women-work": {
+   "and-wife": "Does the sewing, washing and cooking"
+  },
+  "and-women-voice": {
+   "and-wife": "No voice in church or council"
+  },
+  "and-school": {
+   "and-wife": "Was educated alongside",
+   "and-child": "Full schooling"
+  },
+  "and-children": {
+   "and-child": "Handed over to the state"
+  },
+  "and-punish": {
+   "and-doubter": "May be banned",
+   "and-s3": "hardest labour or blows",
+   "and-child": "Can be punished"
+  },
+  "and-expel": {
+   "and-doubter": "beaten and expelled",
+   "and-s3": "they are expelled"
+  },
+  "and-speech": {
+   "and-doubter": "Cannot print doubts"
+  },
+  "and-prayer": {
+   "and-craftsman": "Prayers three times a day"
+  },
+  "and-entry": {
+   "and-stranger": "Is examined on morals and learning"
+  },
+  "and-strangers": {
+   "and-stranger": "Food, clothes and shelter"
+  },
+  "and-care": {
+   "and-old": "Hospitals and medicine",
+   "and-s2": "care are given to all"
+  },
+  "and-defence": {
+   "and-s5": "Households already hold weapons"
+  }
+ },
+ "wells-modern-utopia": {
+  "wel-scale": {
+   "wel-war": "One state covers the world",
+   "wel-mobility": "all over the world",
+   "wel-races": "All races live in the one state",
+   "wel-property": "The World State is the only owner of land",
+   "wel-idler": "Free to travel",
+   "wel-scorned": "The same schooling, standard of life and law as anyone"
+  },
+  "wel-races": {
+   "wel-scorned": "May marry someone of any race",
+   "wel-inferior": "the same marriage and wage laws"
+  },
+  "wel-inferior": {
+   "wel-scorned": "The book accepts that a truly inferior people should be made to die out"
+  },
+  "wel-index": {
+   "wel-s4": "identified by thumbprint",
+   "wel-mobility": "Every journey can be traced"
+  },
+  "wel-migrate": {
+   "wel-mobility": "all over the world",
+   "wel-idler": "Free to travel",
+   "wel-worker": "cheap travel"
+  },
+  "wel-homes-shared": {
+   "wel-children": "in their own home or club",
+   "wel-get-home": "live in a club",
+   "wel-worker": "living at an inn"
+  },
+  "wel-property": {
+   "wel-lease": "leased to people or companies",
+   "wel-finance": "rent for land",
+   "wel-farming": "pay the state a share of the produce"
+  },
+  "wel-inherit": {
+   "wel-finance": "taxes on death and transfers",
+   "wel-idler": "Little of the fortune can be left to heirs"
+  },
+  "wel-personal": {
+   "wel-private-tax": "Personal possessions are free of tax",
+   "wel-get-home": "own a house as private property"
+  },
+  "wel-walls": {
+   "wel-private-tax": "Walls and private grounds can be taxed heavily"
+  },
+  "wel-allocation": {
+   "wel-energy-money": "Gold coin for now",
+   "wel-minwage": "covers a decent life",
+   "wel-idler": "Privacy and space that money can buy"
+  },
+  "wel-standard": {
+   "wel-reserve": "public works at the minimum wage",
+   "wel-s3": "pulls down an unfit house",
+   "wel-s4": "given fare and lodging money",
+   "wel-worker": "a wage that covers a decent life"
+  },
+  "wel-enterprise": {
+   "wel-samurai": "May still grow rich by invention or earlier trade"
+  },
+  "wel-finance": {
+   "wel-private-tax": "free of tax",
+   "wel-inherit": "the state takes most of what was not set aside"
+  },
+  "wel-work": {
+   "wel-standard": "is lent money and is found work",
+   "wel-worker": "food and shelter only at the price of freedom",
+   "wel-idler": "made enough money to stop working"
+  },
+  "wel-reserve": {
+   "wel-s1": "starts long public works at the minimum wage",
+   "wel-s4": "sent where work is wanted",
+   "wel-worker": "Work is always there",
+   "wel-standard": "is found work"
+  },
+  "wel-minwage": {
+   "wel-reserve": "public works at the minimum wage",
+   "wel-licence": "must earn above the minimum wage",
+   "wel-motherpay": "paid enough to keep mother and child independent",
+   "wel-worker": "May not have a child while on the minimum wage",
+   "wel-s1": "at the minimum wage",
+   "wel-scorned": "childless and on the minimum wage"
+  },
+  "wel-drudgery": {
+   "wel-rulelife": "having or being servants",
+   "wel-samurai": "acting or servants"
+  },
+  "wel-governance": {
+   "wel-join": "Any healthy adult of 25 or over",
+   "wel-rulelife": "Alcohol, tobacco, drugs",
+   "wel-recall": "a jury drawn by lot from the samurai",
+   "wel-outsiders": "from outside the order",
+   "wel-samurai": "A vote and a share in office",
+   "wel-worker": "No vote unless they join the samurai",
+   "wel-islander": "No vote or say in the World State is described",
+   "wel-solitude": "every samurai",
+   "wel-a4": "to run the world well"
+  },
+  "wel-join": {
+   "wel-samurai": "open to anyone who qualifies",
+   "wel-worker": "which takes an examination",
+   "wel-scorned": "join the samurai"
+  },
+  "wel-rulelife": {
+   "wel-samurai": "No alcohol, tobacco, betting, acting or servants",
+   "wel-a4": "give up pleasures"
+  },
+  "wel-exile": {
+   "wel-s2": "sent to a guarded island",
+   "wel-islander": "Removed for repeated crime",
+   "wel-mobility": "those confined on islands cannot leave them"
+  },
+  "wel-nodeath": {
+   "wel-islander": "Not jailed or put to death",
+   "wel-newborn": "It is killed"
+  },
+  "wel-children": {
+   "wel-motherpay": "paid enough to keep mother and child independent",
+   "wel-mother": "An income of her own"
+  },
+  "wel-licence": {
+   "wel-unlicensed": "a child is born without permission",
+   "wel-worker": "May not have a child",
+   "wel-unfit": "Not allowed children",
+   "wel-divorce": "a childless marriage"
+  },
+  "wel-unlicensed": {
+   "wel-islander": "Prevented from having children"
+  },
+  "wel-newborn": {
+   "wel-nodeath": "newborns judged badly deformed or diseased, who are killed",
+   "wel-mother": "A newborn judged badly deformed or diseased is killed",
+   "wel-unfit": "may be killed at birth"
+  },
+  "wel-motherpay": {
+   "wel-children": "The state pays the mother",
+   "wel-mother": "Barred from industrial work",
+   "wel-a2": "steer who has children"
+  },
+  "wel-divorce": {
+   "wel-mother": "Her infidelity ends the marriage as a public offence",
+   "wel-samurai": "keep both marriage and membership"
+  },
+  "wel-private": {
+   "wel-unlicensed": "born without permission"
+  },
+  "wel-care": {
+   "wel-minwage": "insurance against illness and old age",
+   "wel-worker": "Insured against illness and old age"
+  },
+  "wel-school": {
+   "wel-join": "passed the college examination",
+   "wel-scorned": "The same schooling"
+  },
+  "wel-nature": {
+   "wel-solitude": "into wild country",
+   "wel-samurai": "A week alone in wild country"
+  },
+  "wel-mobility": {
+   "wel-migrate": "Households move",
+   "wel-idler": "Free to travel",
+   "wel-worker": "cheap travel",
+   "wel-islander": "may move between islands"
+  },
+  "wel-solitude": {
+   "wel-samurai": "A week alone in wild country every year"
+  }
+ },
+ "harrington-oceana": {
+  "oce-agrarian": {
+   "oce-shared-land": "A limit on each estate",
+   "oce-a2": "break the land limit",
+   "oce-portions": "Unless she is an heiress"
+  },
+  "oce-shared-land": {
+   "oce-agrarian": "An owner of more than £2,000 a year in land"
+  },
+  "oce-servants": {
+   "oce-service": "servants are outside it"
+  },
+  "oce-shared-rules": {
+   "oce-two-houses": "The people's assembly then votes without debate",
+   "oce-dictator": "The Senate may add nine members"
+  },
+  "oce-two-houses": {
+   "oce-debate-ban": "bring debate into a popular assembly",
+   "oce-shared-speech": "starting a debate in a popular assembly is a crime"
+  },
+  "oce-shared-money": {
+   "oce-salaries": "Senators get £500 a year"
+  },
+  "oce-shared-children": {
+   "oce-schools": "must send each to a school"
+  },
+  "oce-shared-belief": {
+   "oce-pastors": "Members of separate congregations need take no part"
+  }
+ },
+ "owen-villages": {
+  "owe-scale": {
+   "owe-population": "300 is the least and 2,000 the most",
+   "owe-land-use": "for 1,200 people"
+  },
+  "owe-population": {
+   "owe-scale": "800 to 1,200 thought best",
+   "owe-land-use": "for 1,200 people"
+  },
+  "owe-spread": {
+   "owe-joining": "Others in the old society may join",
+   "owe-a5": "others will take up the plan"
+  },
+  "owe-settlement": {
+   "owe-square": "Gardens lie just outside",
+   "owe-land-use": "From half an acre"
+  },
+  "owe-square": {
+   "owe-homes": "in the sides of the square",
+   "owe-care": "the square has an infirmary",
+   "owe-strangers": "The square includes an inn"
+  },
+  "owe-land": {
+   "owe-capital": "Landowners or large capitalists",
+   "owe-governance": "It depends on who paid",
+   "owe-repay": "the people who paid for the village",
+   "pauper": "founded by the parish or county"
+  },
+  "owe-homes": {
+   "owe-square": "Homes line the sides",
+   "woman": "No separate household kitchen"
+  },
+  "owe-repay": {
+   "pauper": "Expected to earn the interest"
+  },
+  "owe-accumulate": {
+   "owe-a2": "the wish to pile up wealth"
+  },
+  "owe-allocation": {
+   "owe-accumulate": "everyone's needs are easily met",
+   "pauper": "food, lodging",
+   "woman": "Food and lodging for all members"
+  },
+  "owe-meals": {
+   "owe-square": "Kitchen, eating rooms",
+   "owe-homes": "with no kitchen",
+   "woman": "No separate household kitchen",
+   "pauper": "Meals, dress and the raising of children"
+  },
+  "owe-finance": {
+   "owe-war": "villages would probably pay money"
+  },
+  "owe-capital": {
+   "owe-land": "It depends on who founds the village",
+   "owe-governance": "A village founded by landowners",
+   "pauper": "founded by the parish or county"
+  },
+  "owe-spade": {
+   "owe-rotation": "farming and gardening",
+   "owe-land-use": "From half an acre",
+   "owe-a3": "Digging by spade yields enough more"
+  },
+  "owe-rotation": {
+   "child": "training for many kinds of work"
+  },
+  "owe-machines": {
+   "owe-a4": "everyone can be kept in comfort by short and easy work"
+  },
+  "owe-governance": {
+   "owe-age-committee": "a self-governing village",
+   "pauper": "No say in the rules"
+  },
+  "owe-age-committee": {
+   "owe-governance": "all members of a certain age",
+   "owe-rank": "the only distinction is age",
+   "woman": "Not said whether she sits on the governing committee",
+   "old-member": "Power passes to each age group"
+  },
+  "owe-punishment": {
+   "pauper": "without courts or punishment",
+   "owe-a1": "any community can be given any general character"
+  },
+  "owe-rank": {
+   "old-member": "Natural respect for age",
+   "outsider": "The old ranks and privileges stay"
+  },
+  "owe-children": {
+   "woman": "Her children sleep in shared quarters",
+   "child": "Sleeps apart from the parents",
+   "pauper": "the raising of children follow the common plan"
+  },
+  "owe-care": {
+   "old-member": "care from the community",
+   "pauper": "an infirmary"
+  },
+  "owe-dress": {
+   "pauper": "Meals, dress"
+  },
+  "owe-schools": {
+   "child": "Schooling to age twelve",
+   "woman": "school for her children",
+   "pauper": "Children schooled from the age of two",
+   "owe-children": "while under tuition",
+   "owe-square": "schools and places of worship"
+  },
+  "owe-no-prizes": {
+   "child": "no punishments, prizes or rivalry",
+   "owe-a1": "formed for them"
+  },
+  "owe-girls": {
+   "woman": "Girls, unlike boys",
+   "child": "Boys are drilled for defence",
+   "owe-war": "Children's drill"
+  },
+  "owe-war": {
+   "child": "Boys are drilled for defence"
+  },
+  "owe-joining": {
+   "owe-repay": "because they had no work",
+   "pauper": "The plan starts with people like this",
+   "outsider": "May join once persuaded",
+   "owe-spread": "join only when what they see persuades them"
+  },
+  "owe-belief": {
+   "owe-square": "places of worship"
+  },
+  "owe-public-works": {
+   "outsider": "public work if jobs run out",
+   "owe-s3": "useful public work"
+  }
+ },
+ "fourier-phalanx": {
+  "fou-size": {
+   "poor": "openly unequal neighbours"
+  },
+  "fou-shares": {
+   "rich": "Can cash shares",
+   "fou-s3": "cash their shares"
+  },
+  "fou-exit": {
+   "rich": "Can cash shares at once",
+   "fou-s3": "cash their shares"
+  },
+  "fou-nocommon": {
+   "fou-a3": "groups of equals do not work",
+   "poor": "openly unequal neighbours"
+  },
+  "fou-minimum": {
+   "poor": "advanced minimum",
+   "fou-s4": "live on the minimum"
+  },
+  "fou-dividend": {
+   "rich": "Four twelfths of the product goes to capital",
+   "woman": "Paid as a partner"
+  },
+  "fou-ranks": {
+   "fou-s1": "ranked higher"
+  },
+  "fou-counting": {
+   "merchant": "Loses custom to the shared storehouse"
+  },
+  "fou-attract": {
+   "fou-a2": "need no compulsion",
+   "fou-s4": "rather live on the minimum than work"
+  },
+  "fou-sessions": {
+   "fou-a2": "short, varied"
+  },
+  "fou-series": {
+   "fou-s2": "already belong to other series",
+   "fou-a2": "among rivals and friends"
+  },
+  "fou-dirty": {
+   "child": "Does the unclean work"
+  },
+  "fou-servants": {
+   "rich": "Has no private servants"
+  },
+  "fou-areopagus": {
+   "poor": "earn a vote"
+  },
+  "fou-marriage": {
+   "woman": "Changes to marriage are voted by government"
+  },
+  "fou-women": {
+   "woman": "her freedom is praised"
+  },
+  "fou-population": {
+   "woman": "two thirds of women"
+  },
+  "fou-guests": {
+   "visitor": "guest wing"
+  },
+  "fou-jews": {
+   "jew": "cap on their numbers"
+  }
+ },
+ "hossain-sultanas-dream": {
+  "hos-seclude": {
+   "hos-members": "men are kept indoors",
+   "hos-men-work": "Men stay indoors",
+   "hos-move": "Men are kept indoors",
+   "hos-children": "inside the closed quarters",
+   "hos-man": "Kept indoors",
+   "hos-s3": "they stay where they are",
+   "hos-a3": "Men will accept seclusion",
+   "hos-police": "since the men were secluded"
+  },
+  "hos-men-work": {
+   "hos-children": "The men",
+   "hos-man": "doing the housework"
+  },
+  "hos-women-work": {
+   "hos-scientist": "two hours a day",
+   "hos-leisure": "Short working hours"
+  },
+  "hos-rules": {
+   "hos-s3": "The Queen writes",
+   "hos-s1": "The Queen calls"
+  },
+  "hos-schools": {
+   "hos-universities": "Women"
+  },
+  "hos-universities": {
+   "hos-scientist": "no man may enter",
+   "hos-war-science": "head of one university"
+  },
+  "hos-war-science": {
+   "hos-s1": "stored sunlight and heat",
+   "hos-man": "not been attacked"
+  },
+  "hos-police": {
+   "hos-offender": "no magistrates",
+   "hos-a2": "there is no more crime"
+  },
+  "hos-marriage": {
+   "hos-scientist": "before twenty-one"
+  },
+  "hos-kin": {
+   "hos-scientist": "no men but relatives"
+  },
+  "hos-water": {
+   "hos-s2": "water balloon"
+  },
+  "hos-refuge": {
+   "hos-refugee": "taken in",
+   "hos-s1": "over the refugees"
   }
  }
 }
