@@ -24,7 +24,7 @@ A person wants to add their own utopia, or to fork an existing one. They may not
 4. Ask who has it hardest in their utopia. Write at least three roles, and include the hardest one.
 5. Create `utopias/<id>/utopia.json` with `"kind": "personal"`. The `id` is lowercase words joined by hyphens and must equal the folder name.
 6. Run `python scripts/validate.py` and fix every error.
-7. Open a pull request. In the description, summarise the utopia in two or three sentences.
+7. Outside contributions are closed until the owner chooses a license, so only do this step for the owner: open a pull request. In the description, summarise the utopia in two or three sentences.
 
 ### Forking a utopia
 

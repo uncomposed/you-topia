@@ -74,7 +74,9 @@ An AI (Claude) wrote these from the sources. **No scholar has checked them.** Ea
 
 ## Adding your own utopia
 
-Build it on the site, then open *Put it in the public collection* on its page. Or ask an AI agent that can use GitHub: point it at this repo and say you want to add a utopia. `AGENTS.md` tells it what to do, including how to interview you.
+**The collection is not open to outside contributions yet**, because no license has been chosen. You can build a utopia on the site and share it by link. Once it opens, the owner of this repo approves each one, and it will work like this.
+
+Ask an AI agent that can use GitHub: point it at this repo and say you want to add a utopia. `AGENTS.md` tells it what to do, including how to interview you.
 
 By hand: copy a folder in `utopias/`, rename it, edit `utopia.json`, run the validator, and open a pull request.
 
@@ -85,4 +87,4 @@ python scripts/validate.py
 
 ## License
 
-No license has been chosen yet. Until one is, the contents are not licensed for reuse, and the terms for contributions are undecided.
+No license has been chosen yet. Until one is, the contents are not licensed for reuse, and the collection takes no contributions from outside.

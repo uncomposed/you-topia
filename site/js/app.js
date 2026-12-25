@@ -1,5 +1,7 @@
 (function () {
   const D = window.YT_DATA; D.utopias.sort((a, b) => a.sources[0].year - b.sources[0].year); const M = window.Model, PREVIEW = !!window.YT_PREVIEW, REPO = 'https://github.com/uncomposed/you-topia';
+  // Closed until a license is chosen, so that people know the terms they send their work in under. Then the owner approves each one.
+  const COLLECTION_OPEN = false;
   M.init(D); Island.setQuestions(D.shared.questions);
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $('#main'), SLOT = Object.fromEntries(D.slots.map(s => [s.id, s]));
@@ -481,8 +483,8 @@
       ${doc.forked_from ? `<div class="gaps"><p><b>Does it still hold together?</b> The site can miss lines that contradict what you changed. Your AI can read all of it for you.</p><p class="row"><button class="btn quiet" id="holds">Copy a message for my AI</button></p></div>` : ''}
       <h2>Who agrees with you</h2>${agreeHTML(doc)}
       <h2>Add more, if you like</h2><ul class="plain"><li><a href="${at('p0')}">Say who lives there</a>, so visitors can be given a random life in it${doc.roles.length ? ` (${doc.roles.length} so far)` : ''}</li><li><a href="${at('tech')}">Say what it needs to work</a>, and what happens when things go wrong</li></ul>
-      <details class="fold"><summary><h2>Put it in the public collection</h2></summary><p>The collection is the set of islands on the front page. Adding yours means sending it to GitHub, a site where the collection is kept. You need a free account there, and what you send is public at once. Someone then reviews it before it appears here. The terms for others reusing it have not been decided yet.</p>
-        ${gaps.length ? `<p>It needs a little more first:</p><ul class="plain">${gaps.map(g => `<li><a href="${at(g.step)}">${esc(g.text)}</a></li>`).join('')}</ul>` : errs.length ? problems(errs) : '<p class="row"><button class="btn quiet" data-share="public">Send it to GitHub</button></p>'}</details></div></div>`);
+      ${COLLECTION_OPEN ? `<details class="fold"><summary><h2>Put it in the public collection</h2></summary><p>The collection is the set of islands on the front page. Adding yours means sending it to GitHub, a site where the collection is kept. You need a free account there, and what you send is public at once. Someone then reviews it before it appears here. The terms for others reusing it have not been decided yet.</p>
+        ${gaps.length ? `<p>It needs a little more first:</p><ul class="plain">${gaps.map(g => `<li><a href="${at(g.step)}">${esc(g.text)}</a></li>`).join('')}</ul>` : errs.length ? problems(errs) : '<p class="row"><button class="btn quiet" data-share="public">Send it to GitHub</button></p>'}</details>` : '<h2>The public collection</h2><p>The islands on the front page are a fixed set for now. Yours is saved here, and you can share it with a link.</p>'}</div></div>`);
     wireShare(doc);
     if (stale.length) wireFits($('#stale'), doc, () => { island.open = doc.id; island(doc, gaps); island.open = null; $('#stale summary')?.focus(); });
     if (about) $('#right').onclick = () => { setMemo('about', doc, mark(doc)); island(doc, gaps); say('Good.'); };

@@ -8,7 +8,7 @@ Updated 2026-12-25 for whoever picks this up next, human or agent. Read `docs/de
 - **Built:** thirteen seeds, fifteen shared questions, the site, an MCP server that only reads, tests, a workflow that checks every pull request, and one that can publish to GitHub Pages.
 - **Not built:** lenses, modules, merging, recorded pitches, submitting through the server.
 - **Not switched on:** GitHub Pages, and any host for the MCP server. Do not publish anywhere without the owner's go-ahead.
-- **License:** deliberately undecided. Do not add one.
+- **License:** the owner chose to wait. Do not add one. The public collection stays closed until there is one; then set `COLLECTION_OPEN` in `site/js/app.js`.
 
 To publish the site: the owner sets *Settings > Pages > Source* to *GitHub Actions*, then runs the *publish* workflow by hand.
 
@@ -63,7 +63,7 @@ Known and not fixed:
 ## Next steps, in order
 
 1. **The owner tries the built site cold**, then two or three people who have never seen it, with their own ideas.
-2. **License and moderation** (open questions 7 and 8). Nothing should be accepted from strangers before these are settled.
+2. **License** (open question 8). Accept nothing from strangers before it is settled. After that the owner approves each entry.
 3. **The owner's own utopia**, through the site or an interview.
 4. **Publish**, then try the AI route with real assistants.
 5. **Settle lens depth** (open question 1), then write one lens as a spec. "How does the worst-off person fare" is the simplest candidate, since every seed already lists people with gains and costs.

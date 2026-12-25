@@ -16,6 +16,8 @@ Last updated 2026-12-25.
 10. **Hosting.** The repo is the source of truth. A static site can be served from GitHub Pages. An MCP server needs a live host and would run on a VPS. Submissions through the server become pull requests.
 11. **Building comes before the owner's own utopia.** On 2026-12-25 the owner asked for the whole plan to be built, including the site, and for well-known utopias from philosophers and politicians to be added.
 12. **With or without an AI.** A stranger must be able to explore and build with their own AI, and ideally without one.
+13. **No license yet** (2026-12-25). The owner chose to wait, knowing the public collection stays closed until there is one.
+14. **Moderation** (2026-12-25). Once the collection opens, the owner approves each utopia, through its pull request.
 
 ## Choices made while building
 
@@ -36,8 +38,8 @@ The owner has not ruled on these. They can be changed.
 4. **Merging.** How conflicts between two utopias are detected and shown.
 5. **Visual channels.** Nine areas have fixed drawings now, with ownership shown by boundaries. A rule with no fitting drawing gets a signpost. Whether people read the drawings as meant has only been tested with AI readers.
 6. **Which thinkers are lenses, not utopias.** Rawls, utilitarianism, Nozick's voluntariness test and the capabilities approach judge societies and may fit better as lenses.
-7. **Moderation.** Who reviews what people send in, and by what rule.
-8. **License.** Until one is chosen, nobody may reuse the contents, and the site tells contributors that the terms are undecided.
+7. **Moderation rule.** The owner approves each entry. What gets refused has not been written down.
+8. **License.** Until one is chosen, nobody may reuse the contents, and the collection is closed (`COLLECTION_OPEN` in `site/js/app.js`).
 9. **Name.** Other products use similar names. Whether you-topia.dev is available has not been checked.
 
 ## What the first three seeds showed
