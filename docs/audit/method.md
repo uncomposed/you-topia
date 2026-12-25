@@ -56,3 +56,14 @@ Every auditor, confirmer and planter starts from the same reminder of a real mis
 ## What the numbers can't show
 
 The auditors, the confirmers, the planters and the author are the same AI model. A mistake they all make is never found, however many rounds are run, and planted errors are invented by that model too, so they may be easier to catch than real ones. A falling count means this method is running out of errors it can see. It doesn't mean the islands are right. The books are read in English, mostly in one edition, and some are uncorrected scans.
+
+## Changes and departures
+
+Added after the rounds, on 2026-12-25.
+
+- **The blindness check was weaker than promised.** Session logs could not be searched, because they are not kept where the audit ran. From the round 1 confirming step on, a file watch covered the repo, the answer keys and the project notes. It showed no auditor opening them in rounds 2 and 3. Round 1's auditors were not watched, so for them there is only their instructions and their own reports.
+- **Two leaks are known.** In round 1, one Christianopolis auditor saw the first lines of the other's script, about a planted error it had already written up. In round 2, the Owen confirmer saw a few lines of raw findings. Auditors shared a scratch folder in round 1 and had their own after that. Some confirmers' scratch folders from earlier rounds were still on the machine in round 3; nothing suggests they were read, but nobody was watching those.
+- **Planted errors were reselected once,** before any auditor ran, because the first draw followed the order of the list.
+- **One fault in both a planted and a real statement counts as a real error too.** This happened three times.
+- **An extra step was added:** a fresh check of the last corrections, since no later round reads them.
+- **Two planted errors were ruled debatable** by the confirmers (More and Marx). They count as caught, because the auditors raised them.
