@@ -3,11 +3,12 @@
 Those rows have a reason and what it rests on, but not who a rule covers or which answer it gives.
 So only the lost-reason test runs on them, never contradictions or holes."""
 import json
+from pathlib import Path
+
+import clingo
 
 from .language import WORLD
 from .solve import RULES, q
-
-import clingo
 
 CODE = {v["code"]: k for k, v in WORLD["assumptions"].items()}
 ENDS = {"FAIR", "GOODLIFE", "ORDER"}
@@ -15,7 +16,7 @@ ENDS = {"FAIR", "GOODLIFE", "ORDER"}
 
 def load_rows(path):
     rows = []
-    for n, line in enumerate(open(path), 1):
+    for n, line in enumerate(Path(path).read_text().splitlines(), 1):
         if not line.strip():
             continue
         try:

@@ -48,17 +48,19 @@ def find_tensions(args):
     r = solve.run(u)
     tensions, holes = solve.tensions(u, r), solve.holes(u, r)
     if "--json" in args:
-        print(json.dumps({"tensions": tensions, "holes": holes, "repair": solve.repair(u), "unkept": solve.unkept(u), "caveat": solve.CAVEAT}, indent=1, ensure_ascii=False))
+        print(json.dumps({"tensions": tensions, "holes": holes, "repairs": solve.repairs(u), "unkept": solve.unkept(u), "warnings": solve.warnings(u, r), "caveat": solve.CAVEAT}, indent=1, ensure_ascii=False))
         return 0
     print(f"Contradictions: {len(tensions)}")
     for t in tensions:
         only = f" (for {', '.join(t['only'])})" if t["only"] else ""
         print(f"  {t['matter']}: {' + '.join(t['rules'])}\n    {t['why']} For example, {t['example']}{only}.")
     if tensions:
-        print("  Fewest rules to reconsider: " + ", ".join(solve.repair(u) or ["the assumption itself"]))
+        print("  Fewest to reconsider: " + ("; or ".join(" and ".join(x) for x in solve.repairs(u)) or "the assumption itself"))
     print(f"Holes: {len(holes)}, most serious first")
     for h in holes:
         print(f"  {'!' * h['severity']:<3} {h['matter']}: {'; '.join(h['who'])}. {'The source was checked and does not say.' if h['looked'] else 'NOBODY HAS LOOKED.'}")
+    for w in solve.warnings(u, r):
+        print(f"Read together: {'; '.join(w['who'])}. {w['text']}")
     print("Promises that name nobody to keep them: " + (", ".join(solve.unkept(u)) or "none"))
     print(solve.CAVEAT)
     return 0

@@ -1,0 +1,140 @@
+utopia marx-engels-manifesto "The Communist Manifesto"
+reading settled
+source book "Marx and Engels, The Communist Manifesto, English edition of 1888, Project Gutenberg 61"
+
+# Finished society only. The ten measures belong to the transition and are left out.
+
+assume machines = yes
+  source book at "III.3 Critical-Utopian Socialism" quote "the economic situation, as they find it, does not as yet offer to them the material conditions for the emancipation"
+
+assume work_needed = yes
+  source book at "II. Proletarians and Communists" quote "only by the united action of all members of society, can it be set in motion."
+
+assume scarce = no
+  source book at "I. Bourgeois and Proletarians" quote "there is too much civilisation, too much means of subsistence, too much industry, too much commerce."
+
+assume people_shaped = yes
+  source book at "II. Proletarians and Communists" quote "consciousness, changes with every change in the conditions of his material existence, in his social relations"
+
+assume enemies = no
+  source book at "II. Proletarians and Communists" quote "the hostility of one nation to another will come to an end."
+
+rule enough-by-industry
+  on enough must machines
+  because "modern industry produces the conditions for emancipation" rests_on machines
+  source book at "III.3 Critical-Utopian Socialism" quote "conditions that had yet to be produced, and could be produced by the impending bourgeois epoch alone"
+
+rule enough-unfettered
+  on enough must organised_differently
+  because "bourgeois conditions are too narrow to hold the wealth they create" rests_on machines, value good_life
+  source book at "I. Bourgeois and Proletarians" quote "The conditions of bourgeois society are too narrow to comprise the wealth created by them."
+
+# Neither reader answered this. "Vast association of the whole nation" could read as one public owner; the explicit words on property are used.
+rule capital-common
+  on owners must everyone
+  because "capital is made and set in motion only by all members of society together" rests_on work_needed, value fairness
+  source book at "II. Proletarians and Communists" quote "capital is converted into common property, into the property of all members of society"
+
+rule no-buying-and-selling
+  on essentials never earn_or_buy
+  source book at "II. Proletarians and Communists" quote "the Communistic abolition of buying and selling, of the bourgeois conditions of production"
+
+rule more-than-bare-existence
+  on essentials never minimum_only
+  because "the labourer should not live merely to increase capital" value good_life
+  source book at "II. Proletarians and Communists" quote "All that we want to do away with, is the miserable character of this appropriation"
+
+rule no-one-shut-out
+  on essentials never nothing
+  source book at "II. Proletarians and Communists" quote "Communism deprives no man of the power to appropriate the products of society"
+
+rule social-education
+  who age=child
+  on raising must community
+  because "to rescue education from the influence of the ruling class" rests_on people_shaped, value other
+  source book at "II. Proletarians and Communists" quote "we destroy the most hallowed of relations, when we replace home education by social."
+
+silent shares
+  on essentials
+  nearby "It rules out buying, bare subsistence and exclusion, but never says how anyone receives what they need"
+
+# Overrules B (nobody owns) and A (never a person): both rested on measure 1.
+silent home-ground
+  on ground
+  nearby "Abolition of property in land is a transition measure; the finished society speaks of capital as common property, not home ground"
+
+# Overrules both readers: shared duty rested on measure 8.
+silent work-at-the-end
+  on work_duty
+  nearby "Equal liability of all to labour is a transition measure; the finished association states no duty"
+
+# Overrules both readers: leaving with nothing rested on measure 4.
+silent departing
+  on leave
+  nearby "Confiscating emigrants' property is a transition measure; nothing on leaving the finished society"
+
+silent never-works
+  on refuse
+  nearby "Answers the laziness objection without saying what happens to someone who does not work"
+
+silent hard-work
+  on upkeep
+  nearby "Industrial armies are a road measure; nothing says who does unpleasant work at the end"
+
+silent new-rules
+  on lawmaker
+  nearby "Public power loses its political character in an association of the whole nation; no way of deciding is given"
+
+silent voice
+  on say
+  nearby "Speaks of winning the battle of democracy during the revolution, not of votes afterwards"
+
+silent minority
+  on outvoted
+  nearby "Speaks of a movement of the immense majority, not of dissenters afterwards"
+
+silent rethink
+  on change
+  nearby "Holds that social forms change in history but gives the finished society no means of changing"
+
+silent other-rules
+  on different
+  nearby "Rejects isolated model colonies as a method; says nothing about different rules inside the end state"
+
+silent wrongdoer
+  on harm
+  nearby "No crime or punishment in the finished society"
+
+silent mistreated
+  on abuse
+  nearby "Condemns exploitation of children by parents but names nobody who must step in"
+
+silent dissent
+  on speak
+  nearby "Despotic inroads are on property in the transition; public dissent afterwards is not discussed"
+
+silent faith
+  on religion
+  nearby "Reports the charge that Communism abolishes all religion and speaks of a radical rupture with traditional ideas; no rule for a believer"
+
+silent sick
+  who health=ill
+  on care
+  nearby "Nothing on people who can no longer work"
+
+silent leading
+  on top_job
+  nearby "Class distinctions disappear, but no offices or how they are filled are described"
+
+silent newcomer
+  who standing=stranger
+  on join
+  nearby "Working men have no country; nothing on admitting a stranger"
+
+silent supplies
+  on shortage
+  nearby "Describes commercial crises under the bourgeoisie, not supply failures afterwards"
+
+silent refusal-of-essentials
+  on cut_off
+  nearby "Production is in the hands of an association of the whole nation; no word on refusing a community"

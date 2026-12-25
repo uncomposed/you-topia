@@ -1,0 +1,122 @@
+utopia summer-camp-forever "Summer Camp Forever"
+reading settled
+source paper "Summer Camp Forever white paper, October 2026"
+source author "Said by the author on 25 December 2026, not in the paper"
+
+assume machines = yes
+  source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
+assume machines = yes
+  source author at "Statement 5" quote "Factories are fully automated and pair well with metropolises"
+# Little work is not no work. The author's "fully automated" is about the factories, so this is not a contradiction.
+assume work_needed = yes
+  source paper at "12. Recursive Economics; 14. Service-Level Measurement" quote "high utilization, low recurring labor, long equipment life"
+
+rule plenty-by-automation
+  on enough must machines
+  because "automated logistics and production reinforce each other" rests_on machines
+  source paper at "12. Recursive Economics" quote "Automated logistics and automated production reinforce each other."
+
+rule plenty-near-dunbar
+  on enough must machines
+  because "technology gives its benefits while people live in small groups" rests_on machines, value good_life
+  source author at "Statement 3" quote "Technology gives its benefits while people live closer to Dunbar's number"
+
+rule machines-run-services
+  on upkeep must machines
+  because "capital stays concentrated and used while people spread out" rests_on machines
+  source paper at "16. Conclusion" quote "inventory handling, repair, utilities, and selected diagnostics become increasingly automated, capital can remain concentrated and highly utilized"
+
+rule factories-automated
+  on upkeep must machines
+  by nation
+  source author at "Statements 1 and 5" quote "Factories are fully automated"
+
+# Reader b wrote this, reader a left it silent. The statement is a floor, so b was right.
+rule guaranteed-minimum
+  who standing=member
+  on essentials must minimum_only
+  source author at "Statement 4" quote "to ensure a minimum set of goods and services"
+silent minimum-for-convicts
+  who standing=convict
+  on essentials
+  nearby "The minimum is meant to be ensured, with no word on whether someone being punished still gets it"
+
+# Both readers found no place for these two statements. The matter 'owners' was added to the model for them.
+open owner-of-shared-equipment
+  on owners
+  to nation
+  source author at "Statement 2" quote "up to the nation"
+rule two-suppliers
+  on owners must several_owners
+  because "a community should not depend on one supplier" value fairness
+  source author at "Statement 8 (worded by an AI, agreed by the author)" quote "at least two suppliers that don't share an owner"
+
+rule short-outage-stores
+  when outage=3-days|7-days
+  on shortage must lives_on_stores
+  because "local buffers make interruptions tolerable" value good_life
+  source paper at "11. Reliability and Graceful Degradation" quote "seven days of satellite critical-service autonomy"
+silent long-outage
+  when outage=longer
+  on shortage
+  nearby "Seven days is the design target. Repairing common failures locally is mentioned, but not what people live on from day eight"
+
+# Reader b wrote 'yes'. The nations' powers over pollution and land use still apply, so reader a's 'within limits' stands.
+rule communities-differ
+  on different may within_limits
+  source author at "Statements 1 and 3" quote "some communities could practice it. Communities near that size run themselves."
+
+open leaving
+  on leave
+  to nation
+  source author at "Statement 6" quote "depends on the nation but I would hope so"
+open women-and-men-and-ranks
+  on top_job
+  to nation
+  source author at "Statement 7" quote "nation dependent but I much prefer equal with protections"
+
+silent ground
+  on ground
+  nearby "Nations decide land use, but who owns the ground is not said"
+silent work-duty
+  on work_duty
+  nearby "Little recurring labor is the aim. Who does what is left is not said"
+silent refusing-work
+  on refuse
+  nearby "Nothing on a person who could work and never does"
+silent lawmaker
+  on lawmaker
+  nearby "Minimal nations decide pollution and land use, but not who decides inside a nation"
+silent say
+  on say
+  nearby "Communities near 150 run themselves. Who takes part is not said"
+silent outvoted
+  on outvoted
+  nearby "Communities run themselves, with no way of deciding given"
+silent change
+  on change
+  nearby "Nothing on replacing the whole set-up"
+silent harm
+  on harm
+  nearby "Safety here means food, equipment and weather, not one person hurting another"
+silent abuse
+  on abuse
+  nearby "Protections are a preference. Who would enforce them is unanswered"
+silent speak
+  on speak
+  nearby "Nothing on public dissent"
+silent religion
+  on religion
+  nearby "Nothing on religion"
+silent raising
+  on raising
+  nearby "A lily pad holds one to twelve people. Children are never mentioned"
+silent care
+  on care
+  nearby "Emergency medicine is described in detail, but not lifelong care"
+silent join
+  on join
+  nearby "Nothing on newcomers"
+silent cut-off
+  on cut_off
+  nearby "Two suppliers would make it harder. Whether refusing a community is allowed is unanswered"

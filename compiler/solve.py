@@ -189,6 +189,7 @@ KINDS = {
     "fixed_but_allowed_otherwise": "One says it always goes one way, the other allows another way, and neither is marked as the exception.",
     "handed_over_but_fixed": "The choice is handed to someone else, and a rule has already made it.",
     "clash": "The two answers cannot both be true.",
+    "no_choice": "The choice is handed to someone else, and rules forbid all but one answer.",
     "nothing_left": "Together these rules forbid every possible answer.",
     "broken": "The rule cannot be carried out for this person.",
     "torn": "The utopia assumes this is true and also that it is false.",
@@ -217,6 +218,9 @@ def tensions(u, facts_out=None):
             if b.id in live and b.matter == m and b.mode == "never":
                 first.setdefault(b.answer, b.id)
         add("nothing_left", first.values(), p, s)
+    for i, p, s in r.get("no_choice", []):
+        live = {x[0] for x in r["live"] if x[1] == p and x[2] == s}
+        add("no_choice", [i] + [b.id for b in u.rules if b.id in live and b.matter == blocks[i].matter and b.mode == "never"], p, s)
     for i, p, s in r.get("broken", []):
         why = next(c["why"] for c in WORLD["cannot_happen"] if c["matter"] == blocks[i].matter and c["answer"] == blocks[i].answer)
         add("broken", (i,), p, s, KINDS["broken"] + f" In this case {why}.")
@@ -279,18 +283,39 @@ def reasons(u, switch=None):
     return {"lost": one("lost"), "stands": one("stands"), "no_reason_given": one("unreasoned")}
 
 
-def repair(u):
-    """The fewest rules to reconsider so that no contradiction is left."""
+def repairs(u):
+    """Every smallest choice of statements to reconsider so that no contradiction is left (at most eight are listed)."""
     sets = [t["rules"] for t in tensions(u) if t["kind"] != "torn"]
     if not sets:
         return []
-    ctl = clingo.Control(["--opt-mode=opt", "--warn=none"])
+    ctl = clingo.Control(["--opt-mode=optN", "--warn=none", "0"])
     prog = "".join("1 { drop(X) : in(%d,X) }.\n" % n + "".join(f"in({n},{q(x)})." for x in s) for n, s in enumerate(sets))
     ctl.add("base", [], prog + "\n#minimize { 1,X : drop(X) }. #show drop/1.")
     ctl.ground([("base", [])])
-    best = []
-    ctl.solve(on_model=lambda m: best.__setitem__(slice(None), [s.arguments[0].string for s in m.symbols(shown=True)]))
-    return sorted(best)
+    found = set()
+    with ctl.solve(yield_=True) as handle:
+        for m in handle:
+            if m.optimality_proven:
+                found.add(tuple(sorted(s.arguments[0].string for s in m.symbols(shown=True))))
+            if len(found) == 8:
+                break
+    return [list(x) for x in sorted(found)]
+
+
+def repair(u):
+    return (repairs(u) or [[]])[0]
+
+
+def warnings(u, facts_out=None):
+    """Gaps that only show when two matters are read together."""
+    r, out = facts_out or run(u), []
+    if r.get("trapped"):
+        ps = [r["who"][x[0]] for x in r["trapped"]]
+        out.append({"kind": "trapped", "who": [say(c, "everyone") for c in describe(ps, cases_of("leave", bool(u.lower_group)))],
+                    "text": "If the people running their community mistreat them, nobody must step in, and no rule says they may leave."})
+    if "unmanned" in r:
+        out.append({"kind": "unmanned", "who": ["the whole place"], "text": "It assumes some human work is needed, and no rule says who does it."})
+    return out
 
 
 def unkept(u):

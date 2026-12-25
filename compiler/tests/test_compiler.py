@@ -1,0 +1,214 @@
+"""python -m unittest compiler.tests.test_compiler"""
+import json
+import random
+import tempfile
+import unittest
+from itertools import combinations
+from pathlib import Path
+
+from compiler import language, reasons, solve
+
+HERE = Path(__file__).parent.parent
+S = '  source book at "1" quote "x"\n'
+HEAD = 'utopia t "T"\nsource book "B"\ngroup lower "servants"\n'
+
+
+def make(body, head=HEAD):
+    """Rules written as 'name | who | on ...| extra lines' to keep tests short."""
+    text = head
+    for line in body.strip().splitlines():
+        rid, who, on, *extra = [x.strip() for x in line.split("|")]
+        text += f"rule {rid}\n" + (f"  who {who.replace('/', '|')}\n" if who else "") + f"  on {on}\n" + "".join(f"  {e}\n" for e in extra) + S
+    return language.parse(text)
+
+
+def kinds(u):
+    return {(t["kind"], tuple(t["rules"])) for t in solve.tensions(u)}
+
+
+class Compiles(unittest.TestCase):
+    def errors(self, text):
+        with self.assertRaises(language.CompileError) as e:
+            language.parse(text)
+        return "\n".join(map(str, e.exception.problems))
+
+    def test_suggests_the_word_meant(self):
+        self.assertIn("line 4: There is no matter called 'work_dut'. Did you mean 'work_duty'?", self.errors('utopia t "T"\nsource book "B"\nrule a\n  on work_dut must shared_duty\n' + S))
+
+    def test_rule_that_can_never_apply(self):
+        self.assertIn("can never apply", self.errors(HEAD + "rule a\n  who age=child\n  on refuse must cut_off\n" + S))
+
+    def test_circle_of_overrides(self):
+        self.assertIn("circle", self.errors(HEAD + "rule a\n  on refuse must cut_off\n  overrides b\n" + S + "rule b\n  on refuse must shut_out\n  overrides a\n" + S))
+
+    def test_same_name_missing_source_and_unknown_source(self):
+        text = self.errors(HEAD + "rule a\n  on leave may needs_permission\nrule a\n  on leave may needs_permission\n  source nook at \"1\" quote \"x\"\n")
+        for part in ("already used", "has no source", "Did you mean 'book'"):
+            self.assertIn(part, text)
+
+    def test_quotes_are_looked_up(self):
+        u = make("a || leave may needs_permission")
+        with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+            f.write("nothing here"); f.flush()
+            self.assertEqual(len(language.check_quotes(u, {"book": f.name})[1]), 1)
+
+    def test_every_encoding_compiles(self):
+        for p in [*HERE.glob("encodings/**/*.utopia"), *HERE.glob("lenses/*.utopia"), *HERE.glob("modules/*.utopia")]:
+            with self.subTest(p.name):
+                language.load(p)
+
+
+class Broken(unittest.TestCase):
+    """Utopias broken on purpose. Each must be caught."""
+
+    def test_two_orders(self):
+        self.assertIn(("two_orders", ("a", "b")), kinds(make("a | age=adult | work_duty must shared_duty\nb | sex=woman | work_duty must excused")))
+
+    def test_only_reports_people_in_both(self):
+        t = solve.tensions(make("a | age=adult standing=member | work_duty must shared_duty\nb | sex=woman | work_duty must excused"))[0]
+        self.assertEqual(t["example"], "a woman")
+
+    def test_every_answer_forbidden(self):
+        body = "\n".join(f"n{i} || join never {a}" for i, a in enumerate(language.WORLD["matters"]["join"]["answers"]))
+        self.assertIn("nothing_left", {k for k, _ in kinds(make(body))})
+
+    def test_orphan_sent_to_dead_parents(self):
+        t = [t for t in solve.tensions(make("a || raising must parents_alone")) if t["kind"] == "broken"]
+        self.assertIn("orphan", t[0]["example"])
+
+    def test_vote_for_everyone_but_women(self):
+        self.assertIn(("clash", ("a", "b")), kinds(make("a || lawmaker must everyone_votes\nb | sex=woman | say must no")))
+
+    def test_handed_over_but_fixed(self):
+        u = language.parse(HEAD + "rule a\n  on leave must not_allowed\n" + S + "open b\n  on leave\n  to nation\n" + S)
+        self.assertIn(("handed_over_but_fixed", ("a", "b")), kinds(u))
+
+    def test_assumes_both(self):
+        u = language.parse(HEAD + "assume scarce = yes\n" + S + "assume scarce = no\n" + S)
+        self.assertEqual(solve.tensions(u)[0]["kind"], "torn")
+
+    def test_hidden_exception_still_checked_against_other_exceptions(self):
+        u = make('a || refuse must cut_off\nb || refuse must same_as_all | only "monks"\n')
+        t = solve.tensions(u)
+        self.assertEqual((t[0]["kind"], t[0]["only"]), ("two_orders", ["monks"]))
+
+    def test_repair_is_smallest(self):
+        u = make("a || refuse must cut_off\nb || refuse must shut_out\nc || refuse must same_as_all\nd | sex=woman | leave must not_allowed")
+        self.assertEqual(len(solve.repair(u)), 2)
+
+
+class Valid(unittest.TestCase):
+    """Sound utopias. None may be flagged."""
+
+    def test_exceptions(self):
+        for body in ("a || refuse must cut_off\nb | sex=woman | refuse must same_as_all | overrides a",
+                     'a || refuse must cut_off\nb || refuse must same_as_all | only "monks" | overrides a',
+                     "a | sex=man | refuse must cut_off\nb | sex=woman | refuse must same_as_all",
+                     "a || leave may goes_with_nothing\nb || leave may needs_permission",
+                     "a || enough must machines\nb || enough must wanting_less",
+                     "a | family=parents | raising must parents_alone\nb | family=orphan | raising must community"):
+            with self.subTest(body):
+                self.assertEqual(solve.tensions(make(body)), [])
+
+    def test_no_holes_when_everything_is_answered(self):
+        body = "\n".join(f"r{i} || {m} must {d['answers'][-1]}" for i, (m, d) in enumerate(language.WORLD["matters"].items()))
+        self.assertEqual(solve.holes(make(body)), [])
+
+
+class Meaning(unittest.TestCase):
+    def test_silent_open_and_unread_stay_different(self):
+        u = language.parse(HEAD + "silent a\n  on leave\nopen b\n  on refuse\n  to nation\n" + S)
+        h = {x["matter"]: x["looked"] for x in solve.holes(u)}
+        self.assertIs(h["leave"], True)
+        self.assertIs(h["join"], False)
+        self.assertNotIn("refuse", h)
+
+    def test_only_forbidding_leaves_a_hole(self):
+        self.assertIn("refuse", {h["matter"] for h in solve.holes(make("a || refuse never cut_off"))})
+
+    def test_hidden_exception_does_not_fill_a_hole(self):
+        self.assertIn("refuse", {h["matter"] for h in solve.holes(make('a || refuse must cut_off | only "monks"'))})
+
+    def test_lost_reasons(self):
+        u = make('a || refuse must cut_off | because "r" rests_on work_needed\n'
+                 'b || leave must not_allowed | because "r" rests_on work_needed | because "s" value order\n'
+                 'c || join must joins\nd || cut_off must never | because "x" rests_on scarce=no')
+        r = solve.reasons(u, {"work_needed": "no"})
+        self.assertEqual((r["lost"], r["stands"], r["no_reason_given"]), (["a"], ["b", "d"], ["c"]))
+        self.assertEqual(solve.reasons(u)["lost"], [])
+
+    def test_compare_sorts_by_cause(self):
+        def u(w, answer, why):
+            return language.parse(HEAD + f"assume work_needed = {w}\n" + S + f"rule a\n  on refuse must {answer}\n  because \"r\" {why}\n" + S + f"rule b\n  on leave must {'not_allowed' if w == 'yes' else 'goes_with_nothing'}\n  because \"r\" value order\n" + S)
+        d = solve.compare(u("yes", "punished_or_forced", "rests_on work_needed"), u("no", "same_as_all", "rests_on work_needed=no"))
+        self.assertEqual({x["matter"]: x["why"] for x in d["differences"]}, {"refuse": "assumptions", "leave": "choice"})
+
+    def test_equality_is_never_claimed(self):
+        w = [x for x in solve.quiz(make("a || say must yes")) if x["q"] == "Worse"][0]
+        self.assertEqual(w["status"], "not determined")
+
+    def test_import(self):
+        rows = [{"id": "a", "rule": "x", "rests_on": ["LABOR"], "reason_quote": "q", "needs_work": "gone"},
+                {"id": "b", "rule": "x", "rests_on": ["FAIR"], "reason_quote": "q", "needs_work": "holds"},
+                {"id": "c", "rule": "x", "rests_on": [], "reason_quote": None, "needs_work": "no-reason-given"}]
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
+            f.write("\n".join(map(json.dumps, rows))); f.flush()
+            r = reasons.test_rows(reasons.load_rows(f.name))
+        self.assertEqual((r["lost"], r["stands"], r["no_reason_given"], r["differs_from_coder"]), (["a"], 1, 1, []))
+
+
+class AgainstASecondDefinition(unittest.TestCase):
+    """Random utopias, checked by a different method: try every possible set of permitted answers.
+    A person's rules are consistent exactly when some non-empty set of permitted answers satisfies them all."""
+
+    def consistent(self, m, live, handed):
+        d = language.WORLD["matters"][m]
+        for n in range(1, len(d["answers"]) + 1):
+            for allowed in map(set, combinations(d["answers"], n)):
+                ok = all((b.answer in allowed and (d.get("many") or len(allowed) == 1)) if b.mode == "must"
+                         else (b.answer in allowed) == (b.mode == "may") for b in live)
+                if ok and not (handed and len(allowed) < 2):
+                    return True
+        return False
+
+    def test_random(self):
+        rng, flagged, clean = random.Random(7), 0, 0
+        people = language.WORLD["people"]
+        for _ in range(150):
+            m = rng.choice(["refuse", "harm", "enough", "join", "leave", "care"])
+            d, text = language.WORLD["matters"][m], HEAD
+            for i in range(rng.randint(1, 5)):
+                text += f"rule r{i}\n"
+                if d["about"] != "place" and rng.random() < .7:
+                    k = rng.choice(["sex", "belief"])
+                    text += f"  who {k}={rng.choice(people[k])}\n"
+                text += f"  on {m} {rng.choice(['must', 'may', 'may', 'never'])} {rng.choice(d['answers'])}\n"
+                if i and rng.random() < .3:
+                    text += f"  overrides r{rng.randrange(i)}\n"
+                text += S
+            if rng.random() < .3:
+                text += f"open o\n  on {m}\n  to nation\n" + S
+            u = language.parse(text)
+            r = solve.run(u)
+            bad = {x[3] for x in r.get("conflict", [])} | {x[1] for x in r.get("nothing_left", []) + r.get("no_choice", [])}
+            for p in solve.cases_of(m, True):
+                applies = [b for b in u.rules if all(p.get(k) in v for k, v in b.who.items())]
+                live = []
+                for b in reversed(applies):  # overrides only point backwards here
+                    if not any(b.id in x.overrides for x in live):
+                        live.append(b)
+                good = self.consistent(m, live, bool(u.of("open")))
+                self.assertEqual(good, solve.name(p) not in bad, text + str(p))
+                flagged, clean = flagged + (not good), clean + good
+        self.assertGreater(min(flagged, clean), 500)
+
+    def test_descriptions_are_exact(self):
+        rng, everyone = random.Random(3), solve.cases_of("work_duty", True)
+        for _ in range(12):
+            want = [p for p in everyone if rng.random() < .5 or p["sex"] == "woman"]
+            cubes = solve.describe(want, everyone)
+            self.assertEqual([p for p in everyone if any(all(p.get(k) in v for k, v in c.items()) for c in cubes)], want)
+
+
+if __name__ == "__main__":
+    unittest.main()
