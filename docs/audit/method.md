@@ -67,3 +67,12 @@ Added after the rounds, on 2026-12-25.
 - **One fault in both a planted and a real statement counts as a real error too.** This happened three times.
 - **An extra step was added:** a fresh check of the last corrections, since no later round reads them.
 - **Two planted errors were ruled debatable** by the confirmers (More and Marx). They count as caught, because the auditors raised them.
+
+## Extension: one more round, decided after seeing the results
+
+Written on 2026-12-25 after the rounds above, and before this one started. The stopping rules had been met, so this round is an addition and not part of the original plan. The project's coordinator asked for it, because Harrington had not settled and the eleven had too few rounds for a half-life.
+
+- **Harrington** gets a fourth round with two auditors. The other nine do not, so the ten's half-life stays the one from rounds 1 to 3. Harrington's counts are reported on their own.
+- **The eleven** get a third round with one auditor each. Their half-life is fitted again to all three rounds, whatever comes out, with a range from resampling islands.
+- Briefs, definitions, confirming and fixing stay the same. Each island of the eleven gets one planted error instead of two, because only one unused one was left. Harrington gets two.
+- Since the rounds were extended after seeing the counts, the new half-life is less trustworthy than one planned from the start.
