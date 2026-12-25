@@ -39,11 +39,33 @@
 
   const BRIEF = { 'shared-membership-scale': 'Community size', 'shared-settlement': 'Where people live', 'shared-property': 'Who owns the land', 'shared-homes': 'Getting a home', 'shared-allocation': 'Goods', 'shared-public-finance': 'Shared things are paid for by', 'shared-work': 'Having to work', 'shared-hours': 'Working day', 'shared-governance': 'Who makes the rules', 'shared-kinship-care': 'Who raises children', 'shared-care': 'Care when sick or old', 'shared-education-knowledge': 'What may be taught or said', 'shared-nature': 'Wild land', 'shared-mobility-outside': 'Travelling or leaving', 'shared-meaning-culture': 'What people may believe' };
 
+  // ---------------------------------------------------------------- the 3D world behind the pages
+  // Each page says what the world should show. Without the world, nothing here does anything and the flat drawings are used.
+  const root = document.documentElement, World = window.World, live = () => root.classList.contains('w3'); let onSlot = null, staged = null;
+  const item = u => ({ id: u.kind === 'seed' ? u.id : 'p' + M.tailOf(u), doc: u, seed: M.seedOf(u), hours: M.answer(u, D.shared.numbers[0])?.value });
+  const pinsOf = u => Island.describe(u).filter(x => x.seen || x.sign).map(x => { const a = M.answer(u, M.question(x.slot)); return { slot: x.slot, label: a?.value !== undefined ? M.show(M.question(x.slot), a.value) : PLAIN[x.slot] }; });
+  function stage(v, slotFn) { onSlot = slotFn || null; staged = v; if (!live()) return; root.dataset.stage = v.kind; fitPad(); World.show(v); }
+  function fitPad() { const phone = innerWidth <= 960, k = root.dataset.stage, m = main.getBoundingClientRect(), folded = root.classList.contains('folded'); World.pad(folded ? { t: 60 } : k === 'sea' ? { t: phone ? 60 : 40, l: phone || $('.grouped') ? 0 : 420 } : phone ? { b: innerHeight - Math.min(m.top, innerHeight), t: 80 } : { r: innerWidth - m.left, t: 50 }); }
+  function wake() {
+    const cv = $('#world'), force = /[?&]3d\b/.test(location.search); if (!World || (get('flat', false) && !force)) return; World.stubborn = force; cv.hidden = false; root.classList.add('w3');
+    const ok = World.start(cv, $('#pins'), { open: id => { const u = all().find(x => item(x).id === id); if (u) location.hash = url(u); }, slot: s => onSlot && onSlot(s), off: why => { sleep(); if (why !== 'asked') say('Showing the flat version, because the 3D one was too much for this device.'); route(); },
+      clock: (t, what, night) => { $('#clock').textContent = what ? `${t} ${what}` : t; const b = $('#dusk'); b.setAttribute('aria-label', night ? 'Skip to morning' : 'Skip to night'); b.className = night ? 'to-day' : 'to-night'; } });
+    if (!ok) return sleep(); $('#hud').hidden = false; $('#flat').textContent = 'Use the flat version'; addEventListener('resize', () => live() && fitPad());
+    $('#dusk').onclick = () => World.dusk(); $('#sound').onclick = e => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); World.sound(on); };
+    $('#fold').onclick = e => { const f = root.classList.toggle('folded'); e.currentTarget.setAttribute('aria-expanded', !f); e.currentTarget.setAttribute('aria-label', f ? 'Show the page' : 'Hide the page and look around'); fitPad(); if (staged && staged.kind !== 'sea' && staged.kind !== 'life') World.back(); };
+    main.addEventListener('focusin', e => { const a = e.target.closest('.isle'); if (a && root.dataset.stage === 'sea' && a.matches(':focus-visible')) World.highlight(a.dataset.id); });
+  }
+  function sleep() { root.classList.remove('w3', 'folded'); delete root.dataset.stage; $('#world').hidden = true; $('#hud').hidden = true; $('#pins').replaceChildren(); $('#flat').textContent = 'Use the 3D version'; }
+  $('#flat').onclick = () => { if (live()) { set('flat', true); World.off('asked'); } else { set('flat', false); location.reload(); } };
+
   // ---------------------------------------------------------------- explore
   function home() {
     shared = null;
     const mine = get('mine', []), by = get('group', '');
-    const card = u => `<li><a class="isle" href="${url(u)}">${draw(u)}<b>${esc(nameOf(u))}</b><span>${esc(tag(u) || 'Open it to see how it works')}</span><small>${esc(source(u))}</small></a></li>`;
+    const card = u => `<li><a class="isle" data-id="${esc(item(u).id)}" href="${url(u)}">${live() ? '' : draw(u)}<b>${esc(nameOf(u))}</b><span>${esc(tag(u) || 'Open it to see how it works')}</span><small>${esc(source(u))}</small></a></li>`;
+    const sea = () => { const q = M.shared.find(x => x.id === $('#group').value), us = all(), val = u => { const a = M.answer(u, q); return a && !a.guess ? a.value : undefined; }; let groups = null;
+      if (q) { const opts = q.options || [...new Set(us.map(val).filter(v => v !== undefined))].sort((x, y) => x - y); groups = [...opts.map(o => ({ label: M.show(q, o), ids: us.filter(u => val(u) === o).map(u => item(u).id) })), { label: 'No clear answer', ids: us.filter(u => val(u) === undefined).map(u => item(u).id) }].filter(g => g.ids.length); }
+      stage({ kind: 'sea', groups, list: us.map(u => ({ ...item(u), name: nameOf(u), line: tag(u) })) }); };
     const groups = () => {
       const s = $('#group') ? $('#group').value : by, q = M.shared.find(x => x.id === s); if (!q) return `<ul class="sea">${all().map(card).join('')}</ul>`;
       const val = u => { const a = M.answer(u, q); return a && !a.guess ? a.value : undefined; }, opts = q.options || [...new Set(all().map(val).filter(v => v !== undefined))].sort((x, y) => x - y);
@@ -57,8 +79,8 @@
       <div class="sorter"><label for="group">Group the islands by</label>
         <select id="group"><option value="">nothing</option>${M.shared.map(q => `<option value="${q.id}"${q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</select></div></div>
       <div id="sea">${groups()}</div></div>${mine.length ? '' : '<p class="note">Utopias you build show up here too.</p>'}`);
-    $('#group').onchange = e => { set('group', e.target.value); $('#sea').innerHTML = groups(); $('.shore').classList.toggle('grouped', !!e.target.value); };
-    $('.shore').classList.toggle('grouped', !!by);
+    $('#group').onchange = e => { set('group', e.target.value); $('#sea').innerHTML = groups(); $('.shore').classList.toggle('grouped', !!e.target.value); sea(); };
+    $('.shore').classList.toggle('grouped', !!by); sea();
   }
 
   // ---------------------------------------------------------------- one utopia
@@ -125,7 +147,8 @@
     };
     $$('[data-rule]').forEach(b => (b.onclick = () => { const d = u.slots[b.dataset.in].decisions.find(x => x.id === b.dataset.rule); $('#read').innerHTML = `${decisionHTML(u, d)}<p><button class="link" data-area="${b.dataset.in}">See all rules on ${esc(PLAIN[b.dataset.in].toLowerCase())}</button></p>`; $('#read').scrollIntoView({ block: 'nearest' }); }));
     $('#map').onclick = e => { const g = e.target.closest('[data-slot]'); if (g) show(g.dataset.slot); };
-    $$('[data-see]').forEach(b => (b.onclick = () => show(b.dataset.see)));
+    $$('[data-see]').forEach(b => (b.onclick = () => { show(b.dataset.see); if (live()) World.look(b.dataset.see); }));
+    stage({ kind: 'isle', item: item(u), pins: pinsOf(u) }, s => { root.classList.remove('folded'); fitPad(); show(s); });
     $('#read').onclick = e => { const a = e.target.closest('[data-area]'); if (!a) return; const x = $('#a-' + a.dataset.area); x.open = true; x.scrollIntoView({ block: 'start' }); $('summary', x)?.focus({ preventScroll: true }); };
     if ($('#jump')) $('#jump').onclick = () => { $('#diff').open = true; $('#diff').scrollIntoView(); $('#diff summary').focus({ preventScroll: true }); };
     if ($('#keep')) $('#keep').onclick = e => { store(u); e.target.closest('.sent').innerHTML = '<span>Saved. You will find it under Saved.</span>'; };
@@ -151,12 +174,14 @@
       <p class="summary">${esc(r.situation)}</p>${lists(r)}
       <div id="choice"><h2>Would you stay?</h2><p class="row"><button class="btn" data-stay="1">I would stay</button> <button class="btn" data-stay="0">I would leave</button></p>
       <p class="hint">You did not choose this life, and nor does anyone born there. Each person described is equally likely to come up; we ${u.kind === 'seed' ? 'rarely know' : 'do not know'} how many there are of each.</p></div></div></div>`);
+    stage({ kind: 'life', item: item(u), where: /captive|slave|serf|convict|farm|peasant|field|labour|land/i.test(r.name + ' ' + r.situation) ? 'field' : /sail|merchant|travel|visitor|newcomer|foreign|outsider/i.test(r.name) ? 'shore' : 'square' });
     $('#choice').onclick = e => {
       const b = e.target.closest('[data-stay]'); if (!b) return; const stay = b.dataset.stay === '1';
       set('lives', { ...get('lives', {}), [key(u, r)]: stay }); const go = M.answer(u, M.question('mobility_outside')), left = pool.reduce((n, x) => n + x.roles.filter(y => !(key(x, y) in get('lives', {}))).length, 0);
       $('#choice').innerHTML = `<h2 tabindex="-1">${stay ? 'You stay.' : 'You would leave.'}</h2>
         <p>${stay ? 'Now ask whether the others there would say the same.' : go ? `May you? ${go.value ? `<b>${esc(M.cap(go.value))}.</b> ` : ''}${go.value && go.decision.answer === M.cap(go.value) + '.' ? '' : esc(go.decision.answer)}` : `${u.kind === 'seed' ? 'The source' : 'The author'} does not say whether you may.`}</p>
         <p class="row">${left ? '<button class="btn" id="again">Give me another life</button>' : ''} <a class="btn quiet" href="#/lives${id ? '/' + encodeURIComponent(id) : ''}">See my choices so far</a> <a class="btn quiet" href="${url(u)}">Read how it works</a></p>`;
+      if (live()) { if (stay) World.stay(); else World.leave(go?.value === undefined ? undefined : M.question('mobility_outside').options.indexOf(go.value)); }
       $('#choice h2').focus(); if ($('#again')) $('#again').onclick = () => role(id);
     };
   }
@@ -195,6 +220,7 @@
       <div class="rows">${rowsHTML(rows.filter(r => !thin.includes(r)))}</div>${thin.length ? `<details class="fold"><summary><h2>Questions that only one of them answers, or neither: ${thin.length}</h2></summary><div class="rows">${rowsHTML(thin)}</div></details>` : ''}
       <section id="more-rules" tabindex="-1"><h2>Other rules, which nothing above compares</h2><p>Each society also has rules that answer none of the ${rows.length} questions.${ex[0].length - left.length ? ` ${plural(ex[0].length - left.length, 'rule')} they share word for word ${ex[0].length - left.length === 1 ? 'is' : 'are'} left out here.` : ''}</p><div class="pair">${more(A, left)}${more(B, right)}</div></section>`);
     if ($('#tomore')) $('#tomore').onclick = () => { $('#more-rules').scrollIntoView(); $('#more-rules').focus({ preventScroll: true }); };
+    stage({ kind: 'pair', both: [A, B].map(u => ({ ...item(u), name: nameOf(u) })) });
     const go = e => { const id = e.target.id; history.replaceState(null, '', `#/compare/${encodeURIComponent($('#ca').value)}/${encodeURIComponent($('#cb').value)}`); compare($('#ca').value, $('#cb').value); $('#' + id).focus({ preventScroll: true }); };
     $('#ca').onchange = go; $('#cb').onchange = go; $('#only').onchange = e => $('.rows').classList.toggle('only', e.target.checked);
   }
@@ -236,7 +262,7 @@
       <p class="row nav">${prev ? `<a class="btn quiet" href="#/build/${prev}">Back</a>` : ''}<button class="btn" type="submit">${single ? 'Back to the list' : next === 'done' ? 'See my island' : 'Next'}</button>${isExtra && next !== 'done' ? '<a class="btn quiet" href="#/build/done">Skip the rest</a>' : ''}</p></form></div>`);
     $('#form').onsubmit = e => { e.preventDefault(); if (isSlot && !takeRule(slot)) return; location.hash = '#/build/' + next; };
     if (isSlot) $('#form').addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && !takeRule(slot)) e.preventDefault(); });
-    const redraw = () => { keepDraft(); $('#map').innerHTML = draw(draft, 'Your island so far'); if (isSlot) { const s = st.id === slot && Island.describe(draft).find(x => x.slot === slot); $('#seen').textContent = s?.seen ? `On your island: ${s.seen}.` : s?.sign ? 'On your island: a signpost with your words.' : s && !M.answer(draft, st.q) ? '' : 'This one is not drawn on the island.'; } };
+    const redraw = () => { keepDraft(); stage({ kind: 'build', item: item(draft), pins: pinsOf(draft), slot: isSlot ? slot : undefined }); $('#map').innerHTML = draw(draft, 'Your island so far'); if (isSlot) { const s = st.id === slot && Island.describe(draft).find(x => x.slot === slot); $('#seen').textContent = s?.seen ? `On your island: ${s.seen}.` : s?.sign ? 'On your island: a signpost with your words.' : s && !M.answer(draft, st.q) ? '' : 'This one is not drawn on the island.'; } };
     redraw();
     if (isSlot) wireSlot(st, redraw); else if (/^p\d$/.test(st.id)) wirePeople(redraw, st.id); else if (st.id === 'name') wireName(redraw); else wireExtra(redraw);
   }
@@ -355,7 +381,7 @@
     const invented = get('mended', []).filter(m => m.said), absent = get('mended', []).filter(m => m.missing && (m.missing === 'roles' ? !draft.roles.length : draft.slots[m.missing]?.status === 'silent'));
     if (fresh && absent.length) $('#notes').innerHTML = `<div class="gaps"><p>Your AI left out: ${absent.map(m => (m.missing === 'roles' ? '<a href="#/build/p0">the people who live there</a>' : `<a href="#/build/${m.missing}/ai">${esc(PLAIN[m.missing].toLowerCase())}</a>`)).join(', ')}. You can answer here.</p><p class="hint">Without people, nobody can be given a random life there.</p></div>`;
     if (fresh && invented.length) $('#notes').innerHTML += `<div class="gaps"><p>Your AI used answers that are not on our list, so we kept them as your own words:</p><ul class="plain">${invented.map(m => `<li><b>${esc(m.question)}</b> ${esc(m.said)}</li>`).join('')}</ul><p>That is fine as it is. Press Change beside one if a listed answer fits; only listed answers are drawn and compared.</p></div>`;
-    const where = l => (l.kind === 'rule' ? PLAIN[l.slot] : l.kind === 'role' ? 'People' : l.kind === 'event' ? 'When things go wrong' : l.kind === 'about' ? 'Description' : 'What it assumes'), key = l => l.kind + l.id, redraw = () => keepDraft();
+    const where = l => (l.kind === 'rule' ? PLAIN[l.slot] : l.kind === 'role' ? 'People' : l.kind === 'event' ? 'When things go wrong' : l.kind === 'about' ? 'Description' : 'What it assumes'), key = l => l.kind + l.id, redraw = () => { keepDraft(); stage({ kind: 'build', item: item(draft), pins: pinsOf(draft) }); };
     const words = () => { const t = $('#q').value.trim().toLowerCase(); return t.includes(',') ? t.split(',').map(x => x.trim()).filter(Boolean) : t ? [t] : []; };
     const list = focus => {
       const w = words(), ls = M.lines(draft), hit = ls.filter(l => (only ? l.id === only : !w.length || M.hasWord(l, w))); $('#count').textContent = only ? '1 line shown' : w.length ? `${plural(hit.length, 'line')} of ${ls.length}` : plural(ls.length, 'line');
@@ -391,7 +417,7 @@
         $('[data-orig]', row).onclick = () => { const src = l.kind === 'rule' ? parent.slots[l.slot].decisions : { role: parent.roles, assumption: parent.constraints.assumptions, event: parent.constraints.stress_events }[l.kind], it = M.clone(src.find(y => y.id === p.id)); if (l.kind === 'rule') { const at = draft.slots[l.slot].decisions.findIndex(y => y.id === l.id); M.removeDecision(draft, l.slot, l.id); M.restore(draft, l.slot, it, at); } else arr.splice(arr.findIndex(y => y.id === l.id), 1, it); only = null; keepDraft(); list(p.kind + p.id); say('Put back.'); };
       }
     };
-    list(); $('#q').oninput = () => { only = null; list(); };
+    list(); redraw(); $('#q').oninput = () => { only = null; list(); };
     $('#kin').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'showall') only = null; else $('#q').value = [...words(), b.dataset.kin].join(', '); list(); $('#q').focus({ preventScroll: true }); };
     $('#lines').onclick = e => {
       const b = e.target.closest('[data-do]'); if (!b) return; const row = b.closest('.line'), l = M.lines(draft).find(x => key(x) === row.dataset.key); if (b.dataset.do === 'edit') return edit(row, l);
@@ -485,7 +511,7 @@
       <h2>Add more, if you like</h2><ul class="plain"><li><a href="${at('p0')}">Say who lives there</a>, so visitors can be given a random life in it${doc.roles.length ? ` (${doc.roles.length} so far)` : ''}</li><li><a href="${at('tech')}">Say what it needs to work</a>, and what happens when things go wrong</li></ul>
       ${COLLECTION_OPEN ? `<details class="fold"><summary><h2>Put it in the public collection</h2></summary><p>The collection is the set of islands on the front page. Adding yours means sending it to GitHub, a site where the collection is kept. You need a free account there, and what you send is public at once. Someone then reviews it before it appears here. The terms for others reusing it have not been decided yet.</p>
         ${gaps.length ? `<p>It needs a little more first:</p><ul class="plain">${gaps.map(g => `<li><a href="${at(g.step)}">${esc(g.text)}</a></li>`).join('')}</ul>` : errs.length ? problems(errs) : '<p class="row"><button class="btn quiet" data-share="public">Send it to GitHub</button></p>'}</details>` : '<h2>The public collection</h2><p>The islands on the front page are a fixed set for now. Yours is saved here, and you can share it with a link.</p>'}</div></div>`);
-    wireShare(doc);
+    wireShare(doc); stage({ kind: 'build', item: item(doc), pins: pinsOf(doc), recentre: true });
     if (stale.length) wireFits($('#stale'), doc, () => { island.open = doc.id; island(doc, gaps); island.open = null; $('#stale summary')?.focus(); });
     if (about) $('#right').onclick = () => { setMemo('about', doc, mark(doc)); island(doc, gaps); say('Good.'); };
     if (sentOld) $('#resend').onclick = () => shareLink(doc, $('#manual'));
@@ -571,8 +597,8 @@
   // ---------------------------------------------------------------- pages
   let first = true;
   function page(title, html) {
-    main.innerHTML = html; if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'YOU-topia' : title + ' | YOU-topia';
-    if (!first) { window.scrollTo(0, 0); const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } first = false;
+    main.innerHTML = html; root.classList.remove('folded'); if (live() && !/^#\/(u|s|role|build|fork|edit|yours|compare)?(\/|$)/.test(location.hash || '#/')) stage({ kind: 'idle' }); if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'YOU-topia' : title + ' | YOU-topia';
+    if (!first) { window.scrollTo(0, 0); main.scrollTop = 0; const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } first = false;
   }
   function route() {
     const [, name = '', a, b] = location.hash.split('/'), d = x => { try { return x && decodeURIComponent(x); } catch { return x; } };
@@ -588,5 +614,5 @@
   }
   $('.skip').onclick = e => { e.preventDefault(); main.focus(); main.scrollIntoView(); };
   const th = $('#theme'); th.value = get('theme', 'chart'); const paint = () => (document.documentElement.dataset.theme = th.value); paint(); th.onchange = () => { set('theme', th.value); paint(); };
-  addEventListener('hashchange', route); route();
+  addEventListener('hashchange', route); wake(); route();
 })();

@@ -8,10 +8,11 @@ People think different things are important, so their utopias emphasise differen
 
 ## What a visitor can do
 
-- Look around thirteen utopias, each rule tied to where it comes from in the book.
+- Sail a living 3D sea of thirteen utopias. Tap one to fly down to it, watch people go about a day as long as its rules make it, and tap a building to read the rule behind it.
+- Find where in the book each rule comes from.
 - Be given a random life in one of them, and say whether they would stay.
 - Compare two of them question by question.
-- Build their own: fifteen questions with an answer to pick or their own words, no account and no AI needed.
+- Build their own, and watch the island change with every answer: fifteen questions with an answer to pick or their own words, no account and no AI needed.
 - Start from an existing one and change it. The site shows what changed and lists lines that may still describe the old rule.
 - Do the same by talking to their own AI (ChatGPT, Claude or another), and paste back what it writes.
 - Send the result as a link that holds the whole utopia. Nothing is uploaded.
@@ -25,12 +26,13 @@ People think different things are important, so their utopias emphasise differen
 | `schema/slots.json` | The twelve areas every utopia covers, or admits it does not |
 | `schema/shared-questions.json` | Fifteen questions asked the same way of every utopia. They drive the map, comparing and building |
 | `schema/utopia.schema.json` | The format of a utopia document |
-| `site/` | The website: plain HTML, CSS and JavaScript, no framework |
+| `site/` | The website: plain HTML, CSS and JavaScript. One library, three.js, for the 3D world |
+| `site/js/world/` | The 3D world: `kit.js` makes the shapes, `isle.js` turns a utopia into an island, `scene.js` runs the sea, sky, people, camera and sound. `site/js/island.js` draws the flat version |
 | `site/captions.json`, `site/gaps.json` | A one-line description of each collected utopia, and why a book has no clear answer to a question |
 | `site/links.json` | Which lines of a collected utopia would be wrong if a rule were changed |
 | `mcp/` | A server for AI agents ([how to run it](mcp/README.md)) |
 | `scripts/` | `validate.py` checks utopias, `build_site.py` builds the site, `check_passages.py` checks the passage links against the books |
-| `tests/` | `test_all.py` checks the data code, `flow.js` walks the site in a real browser |
+| `tests/` | `test_all.py` checks the data code, `flow.js` walks the flat site in a real browser, `world.js` walks the 3D one |
 | `docs/` | `decisions.md`: what is decided and open. `handoff.md`: state, what is unverified, next steps |
 | `AGENTS.md` | Instructions for AI agents working in this repo |
 

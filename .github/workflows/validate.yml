@@ -29,3 +29,4 @@ jobs:
           python -m http.server 8123 -d dist >/dev/null 2>&1 &
           sleep 2
           node tests/flow.js http://localhost:8123/
+          node tests/world.js http://localhost:8123/ phone

@@ -18,6 +18,7 @@ Last updated 2026-12-25.
 12. **With or without an AI.** A stranger must be able to explore and build with their own AI, and ideally without one.
 13. **No license yet** (2026-12-25). The owner chose to wait, knowing the public collection stays closed until there is one.
 14. **Moderation** (2026-12-25). Once the collection opens, the owner approves each utopia, through its pull request.
+15. **An immersive 3D experience** (2026-12-25). The owner asked for the site to be "closer to a AAA interactive web experience". The flat drawings stay as the fallback.
 
 ## Choices made while building
 
@@ -28,7 +29,8 @@ The owner has not ruled on these. They can be changed.
 3. **Only what was read in the book is counted** when comparing. Readings and guesses are labelled and shown for the visitor to judge.
 4. **Leftovers.** After a change to a collected utopia, the site lists the lines that rest on the old rule. They come from a list an AI made by reading every line (`site/links.json`), because matching words gave too many false alarms and missed real ones. For a utopia a visitor wrote, there is no such list, so it still matches words. After any change the site asks whether the description is still right.
 5. **A link holds the whole utopia.** Nothing is stored on a server. Links are long, and a sent link keeps showing the version it was made from.
-6. **The server only reads.** It can hand out the interview, check a draft and make a link. It cannot submit one.
+6. **3D rules.** A rule is shown by shape and layout, as in the flat drawings. Colours, trees and building style only give each island its own look. The world runs in the browser with three.js, makes its own sound, and downloads no models. A device that cannot run it, or a visitor who turns it off, gets the flat version.
+7. **The server only reads.** It can hand out the interview, check a draft and make a link. It cannot submit one.
 
 ## Open
 

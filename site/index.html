@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YOU-topia</title>
 <meta name="description" content="Explore other people's ideas of a perfect society, get dealt a life in one, and build your own.">
 <link rel="stylesheet" href="css/island.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/world.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="world" tabindex="-1" aria-hidden="true" hidden></canvas>
+<div id="pins" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#/">YOU-topia</a>
   <nav aria-label="Main">
@@ -20,10 +23,12 @@
     <a href="#/mine" data-nav="mine">Saved</a>
   </nav>
 </header>
+<div id="hud" hidden><span id="clock" aria-hidden="true"></span><button type="button" id="dusk" class="to-night" aria-label="Skip to night"></button><button type="button" id="sound" aria-pressed="false" aria-label="Sound"></button><button type="button" id="fold" aria-expanded="true" aria-label="Hide the page and look around"></button></div>
 <main id="main" tabindex="-1"><noscript><p>This site draws its islands with JavaScript. Turn it on to see them, or read the utopias at github.com/uncomposed/you-topia.</p></noscript></main>
 <div id="say" class="toast" role="status" aria-live="polite"></div>
 <footer class="foot">
   <label>Map style <select id="theme"><option value="chart">Sea chart</option><option value="night">Night</option><option value="woodcut">Woodcut</option></select></label>
+  <p><button type="button" class="link" id="flat">Use the flat version</button></p>
   <p>The style changes colours only. Fences, buildings and layout always mean the same thing.</p>
   <p><a href="https://github.com/uncomposed/you-topia">Sources and data on GitHub</a></p>
 </footer>
@@ -32,6 +37,10 @@
 <script src="js/island.js"></script>
 <script src="js/validate.js"></script>
 <script src="js/model.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/world/kit.js"></script>
+<script src="js/world/isle.js"></script>
+<script src="js/world/scene.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

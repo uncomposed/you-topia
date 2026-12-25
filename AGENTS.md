@@ -50,6 +50,7 @@ Lenses, modules, merging two utopias, recorded pitches and submitting through th
 
 ## Changing the site or the server
 
-- Run `python scripts/validate.py`, `python tests/test_all.py` and, after building, `node tests/flow.js` before and after.
+- Run `python scripts/validate.py`, `python tests/test_all.py` and, after building, `node tests/flow.js` and `node tests/world.js` before and after.
+- A drawn meaning must be the same in `site/js/island.js` (flat) and `site/js/world/isle.js` (3D). Change both.
 - `scripts/validate.py` and `site/js/validate.js` must agree. `tests/test_all.py` checks that they do.
 - Never fill a gap for the visitor, never lose their words, and never show a guess as a fact.

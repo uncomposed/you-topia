@@ -24,6 +24,9 @@ To publish the site: the owner sets *Settings > Pages > Source* to *GitHub Actio
 | Main journeys on the site | Script in Chromium, 1366x768 and 390x844 | Pass |
 | Can a stranger use it? | AI reviewers playing first-time visitors, three per round | See *Reviews* |
 | Can a person use it? | Nobody | **Not done. This is the biggest gap** |
+| 3D world: journeys | `tests/world.js`, Chromium without a graphics card, laptop and phone size | Pass |
+| 3D world: smoothness | Nobody has run it on a real phone or graphics card. It draws about 430,000 triangles at phone size on the open sea and 77,000 on an island, lowers its own detail when slow, and gives way to the flat version if very slow | **Not measured** |
+| 3D world: use by a stranger, or by AI reviewers | Nobody | Not done. All four review rounds saw the flat version |
 | Real phones, Safari, Firefox, a real screen reader | Nobody | Not done |
 | The "use your AI" route with a real ChatGPT or Gemini | Nobody; reviewers played the assistant | Not done |
 | MCP server | Script, on the same computer | Pass. Over HTTP: not tested |
