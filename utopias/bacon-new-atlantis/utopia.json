@@ -1,0 +1,671 @@
+{
+  "schema_version": "0.1.0",
+  "id": "bacon-new-atlantis",
+  "name": "Bacon's New Atlantis",
+  "kind": "seed",
+  "summary": "A hidden Christian island kingdom where a sworn house of researchers studies nature to widen human power, and chooses what to reveal. Fathers head large families, citizens may not sail abroad, and strangers in distress are cared for at state cost.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "bacon1627",
+      "title": "New Atlantis (Project Gutenberg eBook 2434)",
+      "author": "Francis Bacon",
+      "year": 1627,
+      "url": "https://www.gutenberg.org/ebooks/2434",
+      "access": "read_in_full",
+      "note": "The whole of Bacon's text read; he left it unfinished and it was published after his death. The editor's introductory note was not used as evidence, and no other work by Bacon was read."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "unlimited",
+      "value": "Arts imagined in the 1620s, far beyond what then existed",
+      "note": "Among them: flight in some degree, boats that go under water, new kinds of animals, and perpetual motions. The book presents these as achieved, not as possible without limit."
+    },
+    "assumptions": [
+      {
+        "id": "na-a1",
+        "statement": "People who respect themselves can stay chaste without brothels or other outlets.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "Joabin on chastity and marriage"
+        }
+      },
+      {
+        "id": "na-a2",
+        "statement": "A good way of life lasts longer if strangers' new customs are kept out.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "The Governor's account of King Solamona's laws"
+        }
+      },
+      {
+        "id": "na-a3",
+        "statement": "Organised study can find the causes of things and give people ever more power over nature.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "Salomon's House: the end of our foundation and its instruments"
+        }
+      },
+      {
+        "id": "na-a4",
+        "statement": "A sworn body of researchers can be left to decide which discoveries others learn. The book takes this for granted and does not argue it.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "Salomon's House: employments and offices"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "na-s1",
+        "event": "A ship of starving, sick strangers arrives",
+        "response": "They are kept offshore until questioned and sworn, then lodged, fed and treated at state cost, held indoors for three days and kept near the city.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "The arrival and the Strangers' House; The Governor's offer to the strangers"
+        }
+      },
+      {
+        "id": "na-s2",
+        "event": "Plague, swarms, scarcity, storms or earthquakes threaten",
+        "response": "Fellows of Salomon's House forecast them on their circuits and advise what people should do to prevent or remedy them.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "Salomon's House: ordinances and rites"
+        }
+      },
+      {
+        "id": "na-s3",
+        "event": "Invasion (long ago, from across the South Sea)",
+        "response": "King Altabin cut the invaders' army off from its ships, made them surrender without a blow, and sent them home on an oath not to fight him again.",
+        "source": {
+          "ref": "bacon1627",
+          "where": "The Governor's account of the old sea trade"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "An island kingdom that keeps to itself; strangers enter only by licence.",
+      "decisions": [
+        {
+          "id": "na-shared-membership-scale",
+          "question": "How large is one community?",
+          "answer": "A whole kingdom: a large island and some small ones near it under the same crown. No population is given.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          }
+        },
+        {
+          "id": "na-strangers-licence",
+          "question": "Who may come in?",
+          "answer": "No stranger may enter without licence. Ships in distress are offered water, food, repairs and care. Before landing, these strangers were asked if they were Christians and swore they were not pirates and had shed no blood in the last forty days.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The arrival and the Strangers' House; The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high",
+          "visible_as": "A ship waiting offshore for leave to land."
+        },
+        {
+          "id": "na-strangers-stay",
+          "question": "May a stranger stay or go home?",
+          "answer": "Strangers let in may leave whenever they wish. Those who stay are given very good conditions and a living by the state. Only thirteen people have ever chosen to be sent home in Bensalem's ships.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Well-kept cities with governors; the book does not say how most people live.",
+      "decisions": [
+        {
+          "id": "na-cities",
+          "question": "What places does the visitor see?",
+          "answer": "A port city, not large but well built, with fair streets and a house of brick for strangers. Other cities are named or mentioned, but nothing says what share of people live in them.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The arrival and the Strangers' House"
+          },
+          "confidence": "medium",
+          "visible_as": "A walled harbour city of blue-tinged brick."
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Families pass on inheritances; who owns the land is never said.",
+      "decisions": [
+        {
+          "id": "na-inheritance",
+          "question": "Is there inheritance?",
+          "answer": "Yes. Children inherit from their parents, and a child who marries without the parents' consent may inherit no more than a third of their share.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "There are merchants and gold, and the state pays for guests; how goods reach most people is not said.",
+      "decisions": [
+        {
+          "id": "na-trade",
+          "question": "Is there trade and money?",
+          "answer": "There is at least one merchant, the state has gold and silver, and strangers may be paid for their cargo in goods or in coin. Trade with other countries is for knowledge, not goods.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's offer to the strangers; The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-foreign-trade",
+          "question": "What does the kingdom seek abroad?",
+          "answer": "Not gold, silk, spices or other goods, only light: knowledge of the sciences, arts and inventions of the world.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "The state pays for guests, feasts and rewards; where its money comes from is not said.",
+      "decisions": [
+        {
+          "id": "na-guest-fund",
+          "question": "Who pays for distressed strangers?",
+          "answer": "The state. The Strangers' House has its own revenue, saved up over the thirty-seven years since a stranger last came.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's offer to the strangers"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-feast-cost",
+          "question": "Who pays for family feasts?",
+          "answer": "The state pays for the Feast of the Family, and the king's charter gives the father gifts of revenue and privileges.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-inventor-reward",
+          "question": "How are inventors rewarded?",
+          "answer": "Each valuable inventor gets a statue and a generous reward.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: ordinances and rites"
+          },
+          "confidence": "high",
+          "visible_as": "A long gallery of statues of inventors."
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "A sworn house of researchers with set tasks; no rule on who else must work, or for how long.",
+      "decisions": [
+        {
+          "id": "na-offices",
+          "question": "How is research divided?",
+          "answer": "Thirty-six named fellows work in nine offices, from collecting experiments abroad and in books to running new ones and drawing general laws from them. Novices, apprentices and many servants and attendants, men and women, work under them.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: employments and offices"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": 36,
+            "domain": {
+              "min": 0,
+              "max": 500
+            },
+            "unit": "fellows in named offices"
+          },
+          "visible_as": "A great college with workshops, towers, caves and orchards."
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "A kingdom under an old king's basic laws; a research house chooses what even the state may know.",
+      "decisions": [
+        {
+          "id": "na-king",
+          "question": "Who is at the head of the state?",
+          "answer": "A king, who grants charters under a golden seal. The book does not show the present king or say how laws are made now.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-lawgiver",
+          "question": "Where do the basic laws come from?",
+          "answer": "King Solamona, about nineteen hundred years before the story, laid down the fundamental laws, including those on strangers and the founding of Salomon's House, to make a happy state last.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-secrets",
+          "question": "Who decides what is made known?",
+          "answer": "Salomon's House. Its fellows consult on which discoveries to publish and swear to keep the others secret. Some secrets they tell the state and some they do not.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: employments and offices"
+          },
+          "confidence": "high",
+          "visible_as": "Closed doors inside the college."
+        },
+        {
+          "id": "na-no-bribes",
+          "question": "May officials take gifts?",
+          "answer": "No. An officer who takes a reward is called twice paid, and the narrator takes it that the state pays them enough.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The arrival and the Strangers' House"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Large families led by the father, one spouse only, and a state feast for the man with thirty living descendants.",
+      "decisions": [
+        {
+          "id": "na-feast",
+          "question": "What honour does a large family get?",
+          "answer": "A man who lives to see thirty of his descendants alive together, all over three years old, is given a feast by the state as head of the family, called the Tirsan.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": 30,
+            "domain": {
+              "min": 2,
+              "max": 200
+            },
+            "unit": "living descendants"
+          },
+          "visible_as": "A hall with an ivy canopy over the father's chair."
+        },
+        {
+          "id": "na-tirsan-rule",
+          "question": "What power does the head of the family have?",
+          "answer": "For two days before the feast the Tirsan settles quarrels, rebukes vice and directs marriages and ways of life for the family. The city's governor can enforce these orders with public authority, though that is seldom needed.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-relief",
+          "question": "Who helps a relative who has fallen on hard times?",
+          "answer": "At the family council, anyone distressed or decayed is given relief and enough to live on.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-women-feast",
+          "question": "How do women and men stand at the feast?",
+          "answer": "The head of the family is a man. Sons serve him on their knees while the women stand against the wall. The mother of the whole line, if there is one, sits unseen behind a screen. Daughters are blessed as sons are, but only sons, two at most, can receive the jewel of merit.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Feast of the Family"
+          },
+          "confidence": "high",
+          "visible_as": "A carved window above the hall, with someone behind it."
+        },
+        {
+          "id": "na-one-spouse",
+          "question": "How many spouses may a person have?",
+          "answer": "One. Polygamy is not allowed.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-marriage-wait",
+          "question": "May people marry at once?",
+          "answer": "No. A month must pass between a couple's first meeting and their contract.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": 1,
+            "domain": {
+              "min": 0,
+              "max": 24
+            },
+            "unit": "months"
+          }
+        },
+        {
+          "id": "na-parent-consent",
+          "question": "May people marry without their parents' consent?",
+          "answer": "The marriage stands, but its children may inherit no more than a third of their parents' portion.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-bathing",
+          "question": "How is a partner's body checked?",
+          "answer": "Near every town are two pools where a friend of each side may watch the man or the woman bathe naked, separately, before they contract.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high",
+          "visible_as": "Two screened pools outside the town."
+        },
+        {
+          "id": "na-chastity",
+          "question": "How is sex outside marriage treated?",
+          "answer": "There are no brothels or courtesans, and unchastity is held to destroy self-respect. Joabin says there is no love between men at all. No penalty is described.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Joabin on chastity and marriage"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Knowledge is pursued by a state-founded house that chooses what to publish.",
+      "decisions": [
+        {
+          "id": "na-purpose",
+          "question": "What is research for?",
+          "answer": "To know the causes of things and to enlarge human power, to the effecting of all things possible.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: the end of our foundation and its instruments"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-circuits",
+          "question": "How does new knowledge reach people?",
+          "answer": "Fellows travel round the chief cities, publish the useful inventions they think good, forecast plagues, scarcity, storms and earthquakes, and advise what to do.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: ordinances and rites"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "na-no-fraud",
+          "question": "May researchers dress up their results?",
+          "answer": "No. Passing off a natural work as a marvel is forbidden under pain of disgrace and fines.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: the end of our foundation and its instruments"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Nature is studied to be reshaped, including living animals.",
+      "decisions": [
+        {
+          "id": "na-breeding",
+          "question": "May living things be remade?",
+          "answer": "Yes. Plants and animals are made larger, smaller, fruitful, barren or changed in colour and shape, and new kinds are bred.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: the end of our foundation and its instruments"
+          },
+          "confidence": "high",
+          "visible_as": "Orchards in fruit out of season and pens of unfamiliar beasts."
+        },
+        {
+          "id": "na-animals",
+          "question": "What may be done to animals?",
+          "answer": "They are kept for dissection and trials, so as to learn what may be done to the human body, and poisons and medicines are tried on them.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "Salomon's House: the end of our foundation and its instruments"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Citizens may not sail abroad; secret missions bring knowledge home.",
+      "decisions": [
+        {
+          "id": "na-shared-mobility-outside",
+          "question": "May people travel or leave?",
+          "answer": "Not for the people of Bensalem: the king forbade all his people to sail to any place not under his crown. Strangers who have been let in may leave when they wish.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": "not normally",
+            "domain": {
+              "options": [
+                "freely",
+                "with permission",
+                "not normally"
+              ]
+            }
+          },
+          "visible_as": "Ships that only fish and trade between home ports."
+        },
+        {
+          "id": "na-missions",
+          "question": "Who does go abroad?",
+          "answer": "Every twelve years two ships leave, each carrying three fellows of Salomon's House, who live abroad under the names of other nations until the next mission.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of King Solamona's laws"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": 12,
+            "domain": {
+              "min": 1,
+              "max": 100
+            },
+            "unit": "years between missions"
+          }
+        },
+        {
+          "id": "na-guest-limit",
+          "question": "Where may visitors go?",
+          "answer": "They stay indoors for three days, then may go no more than about a mile and a half from the city walls without special leave. Their licence is for six weeks and can be extended.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's offer to the strangers"
+          },
+          "confidence": "high",
+          "parameter": {
+            "value": 1.5,
+            "domain": {
+              "min": 0,
+              "max": 100
+            },
+            "unit": "miles from the walls"
+          },
+          "visible_as": "A boundary marker on the road out of the city."
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "A devout Christian people who also leave their Jews their own religion.",
+      "decisions": [
+        {
+          "id": "na-faith",
+          "question": "What faith do people hold?",
+          "answer": "The country is Christian. Its account is that an ark with the scriptures came to it by a miracle about twenty years after Christ's ascension.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The Governor's account of the conversion"
+          },
+          "confidence": "high",
+          "visible_as": "Churches, and a memorial of a pillar of light over the sea."
+        },
+        {
+          "id": "na-jews",
+          "question": "May others keep their own religion?",
+          "answer": "The few Jews still there are left to their own religion. The narrator explains this by their high regard for Christ and for Bensalem, unlike Jews elsewhere, whom the book speaks of with prejudice. Nothing is said about other faiths today.",
+          "source": {
+            "ref": "bacon1627",
+            "where": "The narrator's meeting with Joabin"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "na-fellow",
+      "name": "Fellow of Salomon's House",
+      "situation": "One of the researchers, addressed as brethren and fathers, so apparently all men.",
+      "gains": [
+        "Vast workshops, orchards, towers and caves to study with",
+        "Great public honour, and a say in what is made known",
+        "Some are sent abroad to learn"
+      ],
+      "costs": [
+        "An oath to keep what the house decides to keep secret",
+        "Those sent abroad live for years under another nation's name"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "na-tirsan",
+      "name": "Head of a large family (Tirsan)",
+      "situation": "A man who has thirty living descendants.",
+      "gains": [
+        "A feast paid for by the state",
+        "Gifts, privileges and honours under the king's charter",
+        "Authority over the family, backed by the city's governor"
+      ],
+      "costs": [
+        "The honour needs thirty living descendants, and the book shows no other head of family being feasted"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "na-woman",
+      "name": "Woman in a family",
+      "situation": "A daughter, wife or mother in one of the great families.",
+      "gains": [
+        "Blessed by name at the feast, as sons are",
+        "Only one spouse is allowed, and there are no brothels"
+      ],
+      "costs": [
+        "Cannot be Tirsan",
+        "Stands against the wall while sons serve the father; the founding mother sits unseen behind a screen",
+        "Bound by the father's family orders, which the governor can enforce"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "na-unapproved",
+      "name": "Child who marries without consent",
+      "situation": "Someone who marries though their parents have not agreed.",
+      "gains": [
+        "The marriage is not undone"
+      ],
+      "costs": [
+        "Their children may inherit no more than a third of the parents' portion"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "na-servant",
+      "name": "Servant or attendant",
+      "situation": "One of the men and women who serve Salomon's House; the lowest rank the book mentions there.",
+      "gains": [
+        "The book names no particular gain"
+      ],
+      "costs": [
+        "The book says nothing about their pay, hours, choice of work or whether they may share what they see"
+      ],
+      "addressed": "no"
+    },
+    {
+      "id": "na-stranger",
+      "name": "Shipwrecked stranger",
+      "situation": "A foreigner let in after landing in distress.",
+      "gains": [
+        "Food, lodging and medicine at state cost",
+        "May go home, or stay with a good living"
+      ],
+      "costs": [
+        "Must be admitted by licence after questions and an oath",
+        "Held indoors for three days and kept near the city without special leave"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "The book is unfinished: it ends after the account of Salomon's House, with a note that the rest was not completed. Law, government, the economy and schooling may be silent for that reason.",
+    "Left out because the text gives no clear answer: where most people live, who owns land, how people get homes, how most goods reach people, what pays for shared things, whether people must work and for how long, who makes the rules now, who raises children, who cares for the sick and old, what may be said, how wild land is treated, and what people may believe in general.",
+    "The book shows nobody poor, punished or in the lowest work, apart from a few passing words. That is not evidence that there are none.",
+    "The book calls Bensalem perfectly chaste and denies that men there love men. It describes no place for anyone who does."
+  ]
+}
