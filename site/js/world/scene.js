@@ -110,6 +110,7 @@
     const group = new T.Group(); group.add(body, head); n.group.add(group); crowd = { n, group, body, head, list, R };
   }
   // The working day starts at seven and lasts as long as the rules say. After it, people drift to the square and the shore. At night they go home.
+  // When the source gives no hours, the figures still keep a day of eight, but the clock says nothing about work.
   const busy = (h, hours) => (h < 6.2 || h > 22 ? 'home' : h >= 7 && h < 7 + (hours ?? 8) ? 'work' : 'free');
   function placeFor(p, what, s, R) { const j = r => (R() - 0.5) * r; if (what === 'home') return p.home; if (what === 'work' && p.field) return [p.field[0] + j(0.1), p.field[1] + j(0.1)]; const c = s.villages.length && !s.town && R() < 0.7 ? s.villages[Math.floor(R() * s.villages.length)] : [0, 0]; if (R() < 0.12 && s.travel !== 2) return [s.harbour[0] * 0.9 + j(0.08), s.harbour[1] * 0.9 + j(0.08)]; const t = R() * TAU, r = 0.03 + Math.sqrt(R()) * 0.19; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; }
   function step(dt) {
@@ -292,7 +293,7 @@
   }
   const queue = []; // islands still to be built, nearest first, one per frame so the page never freezes
   function update(dt) {
-    const n = queue.shift(); if (n && nodes.get(n.id) === n) { dress(n, n === focus || !coarse ? 1 : 0); if (n === focus) after(); }
+    const n = queue.shift(); if (n && nodes.get(n.id) === n) { dress(n, n === focus ? 1 : coarse ? 0 : 0.5); if (n === focus) after(); }
     daylight(dt); let moving = false;
     for (const q of nodes.values()) { const d = q.goal.distanceTo(q.pos); if (d > 0.02) { moving = true; q.pos.lerp(q.goal, 1 - Math.exp(-dt * (calm.matches ? 99 : 2.1))); } q.group.position.set(q.pos.x, 0, q.pos.z); if (q.growing) { q.grow.value += dt; if (q.grow.value > 2.6) { q.growing = false; q.grow.value = 9; } }
       if (q.boats && q.isle) for (const b of q.boats) { const s = q.isle, t = U.time.value * 0.045 + b.i * 2.1, a = 1.15 + (b.i ? 0.45 : 0.2) + (s.travel === 0 && b.i ? t : 0), k = s.coast(a) * S * (b.i ? 1.3 + b.i * 0.1 : 1.13); if (!(sail && q === focus && b.i === 0)) { b.m.position.set(Math.cos(a) * k, 0.02 + Math.sin(U.time.value * 1.4 + b.i) * 0.03, Math.sin(a) * k); b.m.rotation.set(Math.sin(U.time.value * 1.1 + b.i) * 0.05, -a - Math.PI / 2, Math.sin(U.time.value * 0.9 + b.i) * 0.04); } } }
@@ -305,7 +306,7 @@
     birds.visible = U.night.value < 0.6; for (let i = 0; i < 14; i++) { const t = U.time.value * (0.16 + (i % 4) * 0.02) + i * 1.7, r = 7 + (i % 5) * 2.2; V3.set(pose.x + Math.cos(t) * r, 5.5 + (i % 3) * 1.4 + Math.sin(t * 2.3) * 0.6, pose.z + Math.sin(t) * r); Q.setFromAxisAngle(UP, -t); ONE.setScalar(1.1); M4.compose(V3, Q, ONE); birds.setMatrixAt(i, M4); } birds.instanceMatrix.needsUpdate = true;
     const reach = view.kind === 'sea' ? clamp(pose.dist * 0.75, 30, 90) : view.kind === 'pair' ? 30 : view.kind === 'life' ? 8 : 14; const c = sunLight.shadow.camera; if (Math.abs(c.right - reach) > reach * 0.05) { c.left = c.bottom = -reach; c.right = c.top = reach; c.updateProjectionMatrix(); sunLight.shadow.normalBias = reach * 0.0016; }
     const snap = (reach * 2) / sunLight.shadow.mapSize.x * 4, cx = Math.round((focus && view.kind !== 'sea' && view.kind !== 'life' && view.kind !== 'pair' ? focus.group.position.x : pose.x) / snap) * snap, cz = Math.round((focus && view.kind !== 'sea' && view.kind !== 'life' && view.kind !== 'pair' ? focus.group.position.z : pose.z) / snap) * snap; sunLight.target.position.set(cx, 0, cz); sunLight.position.copy(U.sun.value).multiplyScalar(110).add(sunLight.target.position); sunLight.target.updateMatrixWorld();
-    skyMesh.position.copy(cam.position); seaMesh.position.set(Math.round(cam.position.x), 0, Math.round(cam.position.z)); place(); if (tick % 12 === 0) { hear(); handlers.clock?.(clock(), focus?.isle ? { home: 'People are at home', work: 'People are at work', free: 'People are free' }[busy(hour, focus.isle.hours)] : '', U.night.value > 0.5); }
+    skyMesh.position.copy(cam.position); seaMesh.position.set(Math.round(cam.position.x), 0, Math.round(cam.position.z)); place(); if (tick % 12 === 0) { hear(); handlers.clock?.(clock(), focus?.isle ? (focus.isle.hours == null ? 'No working hours given' : { home: 'People are at home', work: 'People are at work', free: 'People are free' }[busy(hour, focus.isle.hours)]) : '', U.night.value > 0.5); }
   }
   let skyMesh, seaMesh;
   // The side from which no house stands between the camera and the person.
@@ -336,7 +337,7 @@
       if (v.kind === 'pair') { focus = null; people(null); chimneys(null); const ns = v.both.map(x => ensure(x)); if (ns[0] && ns[1]) { for (const n of ns) if (n.sig !== sigOf(n.v)) queue.unshift(n); const f = free(), up = f.w / f.h < 1; const a = berth(); a.z += 60; ns[0].goal.set(a.x - (up ? 0 : 12), 0, a.z - (up ? 12 : 0)); ns[1].goal.set(a.x + (up ? 0 : 12), 0, a.z + (up ? 12 : 0)); fly({ x: a.x, y: 0, z: a.z, yaw: 0, pitch: 0.75, dist: up ? fit(11, 21) : fit(23, 9), track: null }); } relabel(); return; }
       const n = ensure(v.item), same = focus === n && old.kind === v.kind; view.fresh = !same || v.recentre; if (focus !== n) { people(null); chimneys(null); } focus = n; if (!n.sig && v.kind === 'build') n.rises = true;
       const changed = n.sig !== sigOf(n.v); if (same && !changed && n.isle && !v.recentre) { if (v.slot && v.slot !== old.slot) look(v.slot); return; }
-      if (changed || !n.isle || (coarse && !n.detail)) { queue.unshift(n); if (same && n.isle) note(5); } else after();
+      if (changed || !n.isle || n.detail < 1) { queue.unshift(n); if (same && n.isle) note(5); } else after();
       if (view.fresh && !n.isle) fly({ x: n.goal.x, y: 0.6, z: n.goal.z, yaw: 0.32, pitch: 0.56, dist: 40, track: { x: 0, z: 0 } });
     },
     run(s) { while (queue.length) update(0.02); for (let t = 0; t < s; t += 0.05) update(0.05); draw(); }, // jump ahead; the tests use it

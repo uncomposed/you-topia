@@ -66,6 +66,7 @@
       "decisions": [
         {"id": "scf-channels", "question": "How do goods physically reach people?", "answer": "Mass moves through bulk channels, urgency through direct low-latency channels such as drones, and information moves first.", "visible_as": "Small drones overhead and trucks on the few roads.", "source": {"ref": "scf2026", "where": "Section 5"}, "confidence": "high"},
         {"id": "scf-minimum", "question": "What is everyone sure of?", "answer": "A minimum set of goods and services. Small groups on the move are the hardest to supply, so the plan is built around them to make sure of it. What is in the set is not listed.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
+        {"id": "scf-two-suppliers", "question": "Can a community be cut off?", "answer": "It should be hard to do. Every community can get its essentials from at least two suppliers that do not share an owner. Who enforces this is not said.", "source": {"ref": "scf-author", "where": "Suggested and worded by an AI while building this site, and agreed to by the author on 25 December 2026. Not in the paper"}, "confidence": "high"},
         {"id": "scf-fractionation", "question": "How is food packaged?", "answer": "Bulk inputs are split at the satellite into tracked, reusable containers that are returned, cleaned and recirculated.", "source": {"ref": "scf2026", "where": "Section 6.4"}, "confidence": "high"}
       ]
     },
@@ -78,7 +79,8 @@
       "stance": "Recurring human labour is designed out wherever possible.",
       "decisions": [
         {"id": "scf-automation", "question": "Who does the routine work?", "answer": "Machines: automated kitchens, warehousing, cleaning, calibration, delivery and repair. Maintenance labour per service is a tracked metric.", "source": {"ref": "scf2026", "where": "Sections 6, 7, 14"}, "confidence": "high"},
-        {"id": "scf-factory-work", "question": "Who works in the factories?", "answer": "Nobody. They are fully automated.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
+        {"id": "scf-factory-work", "question": "Who works in the factories?", "answer": "Nobody. They are fully automated.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"},
+        {"id": "scf-computing", "question": "How clever are the machines?", "answer": "Mostly not very. The author wants little advanced AI and as much fixed, predictable machinery as possible. Where that falls short, there would be small programs running on the spot, or perhaps the opposite: large central ones that need the network.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "medium"}
       ]
     },
     "governance": {
@@ -113,6 +115,8 @@
         {"id": "scf-sovereignty", "question": "How independent is a community?", "answer": "Selectively. It can run critical services alone for a while and repair common failures, but it imports precision goods and does not aim at self-sufficiency.", "source": {"ref": "scf2026", "where": "Section 3.1; Section 16"}, "confidence": "high"},
         {"id": "scf-lilypad-buffer", "question": "How long can a household last without resupply?", "answer": "About 72 hours of ordinary continuity, as a starting hypothesis.", "parameter": {"value": 72, "unit": "hours", "domain": {"min": 12, "max": 720}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"},
         {"id": "scf-satellite-buffer", "question": "How long can a satellite last without upstream supply?", "answer": "About seven days of critical services, as a starting hypothesis.", "parameter": {"value": 7, "unit": "days", "domain": {"min": 1, "max": 60}}, "source": {"ref": "scf2026", "where": "Section 11"}, "confidence": "high"},
+        {"id": "scf-steady", "question": "What stage of the future is this?", "answer": "A settled one, after industry is well established on the Moon. By then neither Earth nor the Moon would depend on the other.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "medium"},
+        {"id": "scf-moon-cutoff", "question": "What keeps the Moon's industry in check?", "answer": "Ways to shut it down are built in at several places, and outsiders can check that they are there. No single person holds a key.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "medium"},
         {"id": "scf-shared-leave", "question": "May people travel or leave?", "answer": "Each nation decides whether a person may leave their community. The author hopes they may, but does not make it a rule.", "source": {"ref": "scf-author", "where": "Said by the author on 25 December 2026, not in the paper"}, "confidence": "high"}
       ]
     },
@@ -135,7 +139,8 @@
   "open_questions": [
     "Public finance and education are silent: the paper is an infrastructure concept, not a full society.",
     "What the minimum set of goods and services holds is not stated, nor whether being free to leave and being treated as equals belong in it.",
-    "On what terms communities get service, and whether an owner or a nation may cut one off, is not stated.",
+    "Each community is meant to have two suppliers, but who enforces that, and what happens if a nation or both suppliers cut it off, is not stated.",
+    "The author says the factories are fully automated, but the paper still counts maintenance labour. Who does that work is not stated.",
     "How a community or a nation reaches its decisions is not stated.",
     "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea.",
     "Most questions are left out: the source describes logistics and neither it nor the author has yet said who pays, teaches or raises children."

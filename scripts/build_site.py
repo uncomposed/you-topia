@@ -38,7 +38,7 @@ def main():
         def js(m):
             t = data_js() if m[1] == "js/data.js" else (SITE / m[1]).read_text()
             return "<script>" + t + "</script>"
-        html = html.replace("</title>", '</title><meta name="claude:search" content="A 3D sea of imagined perfect societies. Thirteen utopias from books are islands to fly to; visitors read how each works, are dealt a random life there, compare two, and build their own by answering fifteen questions.">', 1)
+        html = html.replace("</title>", '</title><meta name="claude:search" content="A 3D sea of imagined perfect societies. Utopias from books are islands to fly to; visitors read how each works, are dealt a random life there, compare two, and build their own by answering fifteen questions.">', 1)
         html = html.replace("<!--config-->", "<script>window.YT_PREVIEW = true;</script>")
         html = re.sub(r'<script src="([^"]+)"></script>', js, html)
         (DIST / "single.html").write_text(html)

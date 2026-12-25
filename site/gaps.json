@@ -82,7 +82,7 @@
    ]
   },
   "shared-care": {
-   "note": "A visitor asks what is done with the old and the disabled, and gets no direct answer."
+   "note": "A visitor wonders what is done with the old and the disabled, and the book never says."
   },
   "shared-hours": {
    "note": "No length is given for a working day."
@@ -110,6 +110,12 @@
   },
   "shared-hours": {
    "note": "The text condemns excessive hours but gives no figure."
+  },
+  "shared-homes": {
+   "note": "Howard hopes workers will build with loans, but expects that private builders may do it. No one way is the rule.",
+   "rules": [
+    "how-houses"
+   ]
   }
  },
  "kropotkin-commune": {
@@ -185,12 +191,6 @@
   }
  },
  "more-utopia": {
-  "shared-public-finance": {
-   "note": "The text describes a war reserve, but never says how ordinary shared costs are met.",
-   "rules": [
-    "more-reserve"
-   ]
-  },
   "shared-kinship-care": {
    "note": "Mothers nurse and children eat in the common halls, but none of the listed answers clearly fits."
   },
@@ -440,6 +440,414 @@
    "rules": [
     "scf-shared-place"
    ]
+  }
+ },
+ "cavendish-blazing-world": {
+  "shared-settlement": {
+   "note": "Cities line the river, but the book does not say where most people live.",
+   "rules": [
+    "cav-cities"
+   ]
+  },
+  "shared-property": {
+   "note": "The book does not say who owns the land."
+  },
+  "shared-work": {
+   "note": "Each kind has its profession, but nothing says whether anyone must work.",
+   "rules": [
+    "cav-species-work"
+   ]
+  },
+  "shared-hours": {
+   "note": "No working hours are given."
+  },
+  "shared-public-finance": {
+   "note": "No tax or due on the Blazing World's own people is described."
+  },
+  "shared-homes": {
+   "note": "The book does not say how people get a home."
+  },
+  "shared-kinship-care": {
+   "note": "The book does not say who raises children."
+  },
+  "shared-care": {
+   "note": "Physicians are mentioned, but not who looks after the sick or old."
+  },
+  "shared-nature": {
+   "note": "The land is described as fruitful, with no rule about wild land."
+  },
+  "shared-mobility-outside": {
+   "note": "There is one hard way out, but no rule about whether subjects may use it.",
+   "rules": [
+    "cav-one-way"
+   ]
+  }
+ },
+ "winstanley-law-of-freedom": {
+  "shared-membership-scale": {
+   "note": "The book builds up from family to parish to the whole land, and gives no size for any community.",
+   "rules": [
+    "win-levels"
+   ]
+  },
+  "shared-settlement": {
+   "note": "It mentions country parishes, towns and cities, but never says where most people live."
+  },
+  "shared-hours": {
+   "note": "No usual working day is given."
+  },
+  "shared-mobility-outside": {
+   "note": "Running away from trial or servitude means death, but nothing says whether ordinary people may move or go abroad.",
+   "rules": [
+    "win-steps",
+    "win-punish"
+   ]
+  },
+  "shared-homes": {
+   "note": "Families live apart in their own houses and may build, with nothing bought or rented. The book does not say how an existing house is passed on.",
+   "rules": [
+    "win-homes"
+   ]
+  },
+  "shared-care": {
+   "note": "Surgeons come free when sent for. The book does not say who nurses the sick or old.",
+   "rules": [
+    "win-care"
+   ]
+  }
+ },
+ "mercier-year-2440": {
+  "shared-settlement": {
+   "note": "The city is rebuilt and almost everyone is said to farm, but the book does not say where most people live.",
+   "rules": [
+    "mer-city",
+    "mer-country"
+   ]
+  },
+  "shared-governance": {
+   "note": "An assembly, a senate and a king share the power, and the book does not say how the first two are chosen.",
+   "rules": [
+    "mer-rules"
+   ]
+  },
+  "shared-hours": {
+   "note": "A few hours a day are enough, with no number given.",
+   "rules": [
+    "mer-hours"
+   ]
+  },
+  "shared-homes": {
+   "note": "Building a house is honoured, but the book does not say how most people get one."
+  },
+  "shared-care": {
+   "note": "Physicians and small hospitals are described, but not who looks after the old.",
+   "rules": [
+    "mer-physic"
+   ]
+  },
+  "shared-nature": {
+   "note": "The land is said to be all farmed, yet forests remain, with no rule about wild land.",
+   "rules": [
+    "mer-fields"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "Visitors arrive and ships go out, but nothing says whether ordinary citizens may leave.",
+   "rules": [
+    "mer-voyages"
+   ]
+  }
+ },
+ "bacon-new-atlantis": {
+  "shared-settlement": {
+   "note": "The book shows a port city and mentions others, but never says where most people live.",
+   "rules": [
+    "na-cities"
+   ]
+  },
+  "shared-property": {
+   "note": "The book mentions inheritance but never says who owns the land.",
+   "rules": [
+    "na-inheritance"
+   ]
+  },
+  "shared-allocation": {
+   "note": "There are merchants and coin, but nothing says how most goods reach people.",
+   "rules": [
+    "na-trade"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "The state pays for guests and feasts, but nothing says where its money comes from.",
+   "rules": [
+    "na-guest-fund",
+    "na-feast-cost"
+   ]
+  },
+  "shared-work": {
+   "note": "The book never says whether people must work."
+  },
+  "shared-hours": {
+   "note": "No working day is described."
+  },
+  "shared-governance": {
+   "note": "There is a king and there are city governors, but the book stops before saying how rules are made now.",
+   "rules": [
+    "na-king",
+    "na-lawgiver"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "Families are described, but nothing says who raises the children.",
+   "rules": [
+    "na-tirsan-rule"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "Researchers choose what to publish, but no rule about what people may say or teach is stated.",
+   "rules": [
+    "na-secrets"
+   ]
+  },
+  "shared-nature": {
+   "note": "Living things are remade for research; nothing says how wild land is treated.",
+   "rules": [
+    "na-breeding",
+    "na-animals"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "The country is Christian and leaves its few Jews their religion; nothing says what others may believe.",
+   "rules": [
+    "na-faith",
+    "na-jews"
+   ]
+  },
+  "shared-homes": {
+   "note": "The book does not say how people get homes."
+  },
+  "shared-care": {
+   "note": "Guests who fall sick are nursed and needy relatives are helped, but nothing says who looks after the sick or old in general.",
+   "rules": [
+    "na-relief"
+   ]
+  }
+ },
+ "andreae-christianopolis": {
+  "shared-mobility-outside": {
+   "note": "A visitor is told to go where they like and to return with friends. Nothing says whether citizens may travel or leave.",
+   "rules": [
+    "and-leaving"
+   ]
+  }
+ },
+ "wells-modern-utopia": {
+  "shared-public-finance": {
+   "note": "Rents, royalties, fees and death duties are all listed, and none is named as the main one.",
+   "rules": [
+    "wel-finance"
+   ]
+  },
+  "shared-work": {
+   "note": "No law orders work, but anyone without money must earn to eat. None of the listed answers says both.",
+   "rules": [
+    "wel-work"
+   ]
+  },
+  "shared-homes": {
+   "note": "People may own, rent or live in clubs, and no one way is the rule.",
+   "rules": [
+    "wel-get-home"
+   ]
+  },
+  "shared-hours": {
+   "note": "The narrator works five hours a day carving toys. No usual figure is given for everyone.",
+   "rules": [
+    "wel-reserve"
+   ]
+  }
+ },
+ "harrington-oceana": {
+  "shared-settlement": {
+   "note": "No rule says what kind of place most people live in.",
+   "rules": [
+    "oce-parishes"
+   ]
+  },
+  "shared-work": {
+   "note": "No rule says whether adults must work.",
+   "rules": [
+    "oce-schooling-end",
+    "oce-service"
+   ]
+  },
+  "shared-hours": {
+   "note": "The book gives no working day."
+  },
+  "shared-nature": {
+   "note": "The orders do not discuss wild land."
+  },
+  "shared-homes": {
+   "note": "The orders do not say how people get a home."
+  },
+  "shared-care": {
+   "note": "The orders do not say who looks after the sick or old."
+  }
+ },
+ "owen-villages": {
+  "shared-membership-scale": {
+   "note": "A range of 300 to 2,000, best at 800 to 1,200, which straddles two of the options.",
+   "rules": [
+    "owe-scale"
+   ]
+  },
+  "shared-property": {
+   "note": "The owner depends on who founds the village.",
+   "rules": [
+    "owe-land"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "Common work inside the village, and ordinary taxes paid to the state.",
+   "rules": [
+    "owe-finance"
+   ]
+  },
+  "shared-homes": {
+   "note": "Apartments are provided, but no price or rent is mentioned either way.",
+   "rules": [
+    "owe-homes"
+   ]
+  },
+  "shared-work": {
+   "note": "The village plan gives work to all but states no duty to do it, and does not say what happens to someone who refuses."
+  },
+  "shared-governance": {
+   "note": "It depends on who paid for the village.",
+   "rules": [
+    "owe-governance"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "The texts say what should be taught, not what is forbidden.",
+   "rules": [
+    "owe-schools"
+   ]
+  },
+  "shared-nature": {
+   "note": "The texts deal with farmland and say nothing about wild land."
+  },
+  "shared-mobility-outside": {
+   "note": "Nothing is said about leaving a village.",
+   "rules": [
+    "owe-joining"
+   ]
+  },
+  "shared-hours": {
+   "note": "No length is given for a working day in a village. The ten and three quarter hours at New Lanark describe the existing mill."
+  }
+ },
+ "fourier-phalanx": {
+  "shared-public-finance": {
+   "note": "The phalanx pays state taxes and equips its work groups from common funds, but the selection does not say what mainly pays for shared things.",
+   "rules": [
+    "fou-tax"
+   ]
+  },
+  "shared-hours": {
+   "note": "Single spells last up to two hours. No total for a working day is given, and the sample days fill nearly all waking time with changing activities.",
+   "rules": [
+    "fou-sessions"
+   ]
+  },
+  "shared-governance": {
+   "note": "A council of experts directs, votes can be earned with capital, and work teams run themselves. No option fits, and how the council is chosen is not said.",
+   "rules": [
+    "fou-areopagus"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "The selection says what children learn first, not what may be said or taught."
+  },
+  "shared-mobility-outside": {
+   "note": "Shares can be cashed at any time and visitors have a guest wing, but no rule on leaving or travel is stated.",
+   "rules": [
+    "fou-exit",
+    "fou-guests"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "Public worship is expected. Whether other faiths or none are allowed in a phalanx is not said.",
+   "rules": [
+    "fou-worship"
+   ]
+  }
+ },
+ "hossain-sultanas-dream": {
+  "shared-membership-scale": {
+   "note": "It is a country with a capital, but no number of people is given."
+  },
+  "shared-settlement": {
+   "note": "A town and a capital appear, with no word on where most people live.",
+   "rules": [
+    "hos-town"
+   ]
+  },
+  "shared-property": {
+   "note": "Houses and gardens are described, with no word on who owns land."
+  },
+  "shared-allocation": {
+   "note": "The story never says how goods reach people."
+  },
+  "shared-public-finance": {
+   "note": "The government pays for girls' schools. Where its money comes from is never said.",
+   "rules": [
+    "hos-schools"
+   ]
+  },
+  "shared-work": {
+   "note": "People are said never to sit idle and men are given the housework, but no rule about having to work is stated.",
+   "rules": [
+    "hos-men-work",
+    "hos-leisure"
+   ]
+  },
+  "shared-hours": {
+   "note": "One woman says laboratory work takes two hours. No ordinary working day is given.",
+   "rules": [
+    "hos-women-work"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "Men mind the babies indoors. What part mothers play is not said.",
+   "rules": [
+    "hos-children"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "All women are to be educated. No rule is stated on what may be taught or said, though lying is punished.",
+   "rules": [
+    "hos-schools",
+    "hos-liar"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "It differs by sex: women go about freely and men are kept indoors. No rule is given on leaving the country.",
+   "rules": [
+    "hos-move"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "A religion of love and truth is described. Whether other beliefs are allowed is not said.",
+   "rules": [
+    "hos-faith"
+   ]
+  },
+  "shared-homes": {
+   "note": "How people get a home is not said."
+  },
+  "shared-care": {
+   "note": "Nothing is said about who looks after the sick or old."
   }
  }
 }

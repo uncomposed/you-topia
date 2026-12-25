@@ -1,0 +1,540 @@
+{
+  "schema_version": "0.1.0",
+  "id": "hossain-sultanas-dream",
+  "name": "Hossain's Sultana's Dream",
+  "kind": "seed",
+  "summary": "Ladyland, a garden country ruled by a Queen, where women study, govern and invent, and men are kept indoors to mind babies and keep house. Sun heat, drawn rain and electricity do the hard work. A narrator from a society that secludes women is shown round in a dream.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "hossain1905",
+      "title": "Sultana's Dream (A Celebration of Women Writers, University of Pennsylvania)",
+      "author": "Rokeya Sakhawat Hossain",
+      "year": 1905,
+      "url": "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+      "access": "read_in_full",
+      "note": "Written in English and first published in The Indian Ladies' Magazine, Madras, 1905. The whole story was read in this online text. It was also compared word by word with the text at marxists.org, taken from a 1993 Bangla Academy collection, which differs only in small spellings and words. The 1905 printing was not seen. The story has no chapters, so places are named by the scene."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "unlimited",
+      "value": "inventions of the women's universities",
+      "note": "Stored sun heat, a balloon that draws water from the sky, electric ploughs and air-cars lifted by hydrogen balls. The story was published in 1905 and tells them as part of a dream."
+    },
+    "assumptions": [
+      {
+        "id": "hos-a1",
+        "statement": "Women's brains are somewhat quicker than men's, and brain can do what strength of arm cannot.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The talk in the kitchen"
+        }
+      },
+      {
+        "id": "hos-a2",
+        "statement": "Men are the source of mischief and crime. With men secluded, there is no more crime.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The talk at Sister Sara's house; and The talk after the war, about crime and farming"
+        }
+      },
+      {
+        "id": "hos-a3",
+        "statement": "Men will accept seclusion, and in time stop minding it.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The account of the war"
+        }
+      },
+      {
+        "id": "hos-a4",
+        "statement": "Knowledge used to draw more from nature can give a country all it needs, leaving no cause to covet other people's land.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The talk after the war, about crime and farming; and The visit to the Queen"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "hos-s1",
+        "event": "A king declares war over the refugees, the army is beaten and the enemy comes within twenty-five miles of the capital",
+        "response": "The Queen calls wise women to advise. All men are called indoors, and a university head leads two thousand students who turn stored sunlight and heat on the enemy, who flee.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The account of the war"
+        }
+      },
+      {
+        "id": "hos-s2",
+        "event": "Too little rain, a flood or a storm",
+        "response": "The water balloon draws as much water as is wanted, and because no cloud gathers there is no rain to flood.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The talk after the war, about crime and farming"
+        }
+      },
+      {
+        "id": "hos-s3",
+        "event": "Men ask to be let out",
+        "response": "The Queen writes that they will be sent for if their services are needed, and that until then they stay where they are.",
+        "source": {
+          "ref": "hossain1905",
+          "where": "The account of the war"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A country ruled by a Queen, where women move about freely and men are kept indoors. No population is given. Refugees are taken in and not handed back.",
+      "decisions": [
+        {
+          "id": "hos-members",
+          "question": "Who has the run of public life?",
+          "answer": "Women. The visitor passes more than a hundred women in the street and sees no man, because the men are kept indoors.",
+          "visible_as": "Busy streets with only women in them, and men at the windows of closed houses.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "Meeting in Calcutta and the walk through the city"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-refuge",
+          "question": "Who is let in from outside?",
+          "answer": "People from a neighbouring country who were in trouble over a political offence took shelter here. Their king asked for them back and the Queen refused, holding that refugees are not to be turned out. He declared war.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The account of the war"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "A capital and a garden-like town, no paved streets and no railway.",
+      "decisions": [
+        {
+          "id": "hos-town",
+          "question": "What is the town like?",
+          "answer": "A busy town that looks like one garden, with paths covered in moss and flowers and a house with a corrugated iron roof set in its own garden. The visitor compares it to what Calcutta could be.",
+          "visible_as": "Flowered paths instead of roads, and small houses each in a garden.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "Meeting in Calcutta and the walk through the city"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-transport",
+          "question": "How do people get about?",
+          "answer": "On foot, or by electric air-car lifted by hydrogen balls. There is no railway and no paved street.",
+          "visible_as": "Small flying platforms crossing over the gardens.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "silent",
+      "note": "Sister Sara's house and garden and the Queen's garden are described, but nothing says who owns land, houses or workshops."
+    },
+    "allocation": {
+      "status": "silent",
+      "note": "The visitor remarks that these people lack nothing, and the Queen speaks of trade, but the story never says how goods reach anyone or whether there is money."
+    },
+    "public_finance": {
+      "status": "silent",
+      "note": "Girls' schools are said to be founded and supported by the government. How the government is paid for is never said."
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Women do science, office work and public life. Men mind the babies, cook and do the housework. Electricity does the heavy work.",
+      "decisions": [
+        {
+          "id": "hos-men-work",
+          "question": "What work do men do?",
+          "answer": "Men stay indoors to look after babies, cook and do all the household work. The women do not trust them with embroidery, saying they lack the patience.",
+          "visible_as": "Men cooking and rocking cradles behind garden walls.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk about religion and visitors; and The talk at Sister Sara's house"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-women-work",
+          "question": "How long do women work?",
+          "answer": "Sister Sara says they finish their laboratory work in two hours, and argues that the men who used to work seven hour days spent most of it smoking. No rule for everyone is given.",
+          "visible_as": "Laboratories that empty early, and women at needlework in the afternoon.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk at Sister Sara's house"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-heavy",
+          "question": "Who does the hard physical work?",
+          "answer": "Electricity drives the ploughs and does the other heavy work, and also powers the air-cars.",
+          "visible_as": "Fields being ploughed with nobody straining at the plough.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "A Queen rules and gives orders, advised by wise women and the heads of the two women's universities. Men have no say, and they stay indoors by her order.",
+      "decisions": [
+        {
+          "id": "hos-rules",
+          "question": "Who makes the rules?",
+          "answer": "The Queen. She orders the schooling of women and the men into seclusion, and refuses their plea to come out. In the war she calls a meeting of wise women for advice.",
+          "parameter": {
+            "value": "one ruler",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves",
+                "people picked by lottery"
+              ]
+            }
+          },
+          "visible_as": "A palace garden where the Queen walks and is spoken to without ceremony.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The account of the war; and The talk in the kitchen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-seclude",
+          "question": "What happens to men?",
+          "answer": "They are kept indoors, as women are in the zenana the visitor knows. The Queen called them all in during a war that was nearly lost, and afterwards did not let them out. Officials asked to return to their posts and were told they would be sent for if needed.",
+          "visible_as": "Every man behind a door, and every office held by a woman.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The account of the war"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-police",
+          "question": "Are there police and courts?",
+          "answer": "No. Sister Sara says there has been no crime since the men were secluded, so no police or magistrates are needed. The only penalty the story names is for lying.",
+          "visible_as": "No police post or court anywhere in the town.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-liar",
+          "question": "What happens to someone who lies?",
+          "answer": "A liar, woman or man, is told to leave the country for good, and may be forgiven if truly sorry. Nobody is put to death.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk about religion and visitors"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Women may not marry before twenty-one. Men mind the babies indoors. Men and women meet only among relatives, counted very widely.",
+      "decisions": [
+        {
+          "id": "hos-marriage",
+          "question": "When may people marry?",
+          "answer": "Early marriage was stopped. No woman may marry before she is twenty-one. No age is given for men.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk in the kitchen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-children",
+          "question": "Who looks after babies?",
+          "answer": "The men, inside the closed quarters of the house. The story does not say who else has a part in raising children.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk about religion and visitors"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-kin",
+          "question": "Whom may a woman meet?",
+          "answer": "No man but those counted as sacred relations. The circle is much wider than the visitor's own, so that a distant cousin counts as a brother.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk about religion and visitors"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "All women are educated by order of the Queen, with universities that admit no men. Their science gives the country its water and heat.",
+      "decisions": [
+        {
+          "id": "hos-schools",
+          "question": "Who is taught?",
+          "answer": "The Queen ordered that all the women be educated, and girls' schools were founded and paid for by the government. The story does not say what boys or men are taught.",
+          "visible_as": "Girls' schools in every quarter.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk in the kitchen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-universities",
+          "question": "Who may study at the universities?",
+          "answer": "Women. The two universities in the capital admit no men, and compete with each other in invention.",
+          "visible_as": "Two great colleges with laboratories and observatories, and no man inside.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk in the kitchen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-war-science",
+          "question": "How is the country defended?",
+          "answer": "With knowledge. After the men's army is beaten, the head of one university leads two thousand students who turn gathered sunlight and heat on the enemy. The invaders flee, and no one has attacked since. The story adds that they were burnt down by the same heat, which may mean the men or the guns they left behind.",
+          "visible_as": "Great mirrors or lenses standing ready at the edge of the capital.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The account of the war"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "The Queen wants the whole country to become one garden. Sun heat does the cooking, and a balloon draws rain out of the clouds on demand.",
+      "decisions": [
+        {
+          "id": "hos-wild",
+          "question": "How is wild land treated?",
+          "answer": "The people work to make nature yield all it can, and the Queen's aim is to turn the whole country into one great garden.",
+          "parameter": {
+            "value": "turned to human use",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "visible_as": "Planted ground to the horizon, with no wild corner.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-sun",
+          "question": "Where does heat come from?",
+          "answer": "Concentrated sunlight, gathered and stored by one of the universities and piped to where it is needed. It cooks food and warms rooms, with no coal or smoke.",
+          "visible_as": "Kitchens with pipes of light and no chimneys.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk in the kitchen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-water",
+          "question": "How is water got?",
+          "answer": "A captive balloon above the clouds draws water from the air as needed. It ends floods and storms. In hot weather the ground is showered from artificial fountains.",
+          "visible_as": "A balloon tethered high over the town, with pipes hanging from it.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk in the kitchen; and The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-food",
+          "question": "What do people eat?",
+          "answer": "Chiefly fruit.",
+          "visible_as": "Orchards and vegetable beds beside each kitchen.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Women go about freely and men stay indoors. The Queen allows trade but will not deal with countries that shut their women away, and covets nobody's land.",
+      "decisions": [
+        {
+          "id": "hos-move",
+          "question": "May people travel or leave?",
+          "answer": "Women walk and fly about freely. Men are kept indoors. No rule is given on whether anyone may move away from the country.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "Meeting in Calcutta and the walk through the city; and The account of the war"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-trade",
+          "question": "Whom will they trade with?",
+          "answer": "The Queen has no objection to trade, but says none is possible where women are kept in seclusion and cannot come to trade, and that they dislike dealing with men.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The visit to the Queen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-peace",
+          "question": "Do they seek other people's land or riches?",
+          "answer": "No. The Queen says they do not covet other people's land or fight over jewels or thrones, and seek knowledge instead.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The visit to the Queen"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "A religion of love and truth, in which loving one another and telling the truth are duties. Gardens, needlework and study fill the day.",
+      "decisions": [
+        {
+          "id": "hos-faith",
+          "question": "What may people believe?",
+          "answer": "Sister Sara says their religion is based on love and truth, and that it is a religious duty to love one another and be wholly truthful. Nothing is said about people who believe otherwise.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk about religion and visitors"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "hos-leisure",
+          "question": "What do people do with their time?",
+          "answer": "Short working hours leave time for needlework, gardens and talk. Sister Sara says they are never idle and so find no time to quarrel.",
+          "visible_as": "Women talking over embroidery in garden houses.",
+          "source": {
+            "ref": "hossain1905",
+            "where": "The talk at Sister Sara's house; and The talk after the war, about crime and farming"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "hos-man",
+      "name": "A man of Ladyland",
+      "situation": "Kept indoors, minding babies and doing the housework, by an order first given in wartime and never lifted.",
+      "gains": [
+        "The country has not been attacked since the war",
+        "He lives where the story says there is no epidemic disease and almost nobody dies young"
+      ],
+      "costs": [
+        "He may not go out",
+        "He has no say in the rules and no public office",
+        "Women say he is fit for nothing and of lower morals",
+        "No man speaks to the visitor, so that he no longer minds is only a woman's report"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "hos-official",
+      "name": "A former magistrate",
+      "situation": "Held a public post before the war. Asked the Queen to let him return, since it was the army that failed.",
+      "gains": [
+        "Spared the prison he said the army officers deserved"
+      ],
+      "costs": [
+        "His post is gone",
+        "He is told to wait indoors until he is sent for"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "hos-scientist",
+      "name": "A woman at the university",
+      "situation": "Studies and invents at a university no man may enter.",
+      "gains": [
+        "Public life, study and the streets are hers",
+        "Her own account of laboratory work is two hours a day"
+      ],
+      "costs": [
+        "She may meet no men but relatives",
+        "She may not marry before twenty-one"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "hos-offender",
+      "name": "Someone caught lying",
+      "situation": "Has broken the duty of truthfulness.",
+      "gains": [
+        "May be forgiven on sincere repentance",
+        "Will not be put to death"
+      ],
+      "costs": [
+        "Told to leave the country for good",
+        "The story does not say who judges, given there are no magistrates"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "hos-refugee",
+      "name": "A political refugee",
+      "situation": "Fled a neighbouring kingdom and was taken in.",
+      "gains": [
+        "The Queen went to war before handing refugees back"
+      ],
+      "costs": [
+        "Nothing is said of how refugees live afterwards, or whether men among them are secluded"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "The story turns the seclusion of women on its head. Is Ladyland meant as a society to build, or as a mirror held up to the narrator's own?",
+    "Men never speak. What would a man who still wanted to go out be able to do?",
+    "What happens to a man who refuses to stay indoors? No penalty is named.",
+    "Who becomes Queen, and what stops a bad one? The story mentions the Queen's young daughter and no limit on the throne.",
+    "Who owns the land and the inventions, and how do goods reach people?",
+    "Who looks after the sick and the old?",
+    "The visitor's home has men-servants. The story never says whether Ladyland has servants, or classes among women."
+  ]
+}

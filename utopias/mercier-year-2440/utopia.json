@@ -1,0 +1,890 @@
+{
+  "schema_version": "0.1.0",
+  "id": "mercier-year-2440",
+  "name": "Mercier's Paris of 2440",
+  "kind": "seed",
+  "summary": "A man dreams he wakes in Paris centuries ahead, in a book of 1771. A king bound by law, a light income tax people pay unasked, one simple faith, rebuilt streets and no standing army. Old books were burned, and wives are expected to obey.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "mercier1772",
+      "title": "Memoirs of the Year Two Thousand Five Hundred, translated by W. Hooper (London, 1772; two volumes, Internet Archive)",
+      "author": "Louis-Sébastien Mercier",
+      "year": 1772,
+      "url": "https://archive.org/details/memoirsofyeartwo01merc",
+      "access": "read_in_full",
+      "note": "Public-domain English translation of L'An 2440 (1771). Both volumes were read in full in an uncorrected machine scan. The translator changed the year to 2500, and some footnotes are the translator's; no decision rests on a footnote unless the main text supports it. The French original and Mercier's much longer later editions were not read. Volume 2 is at archive.org/details/memoirsofyeartwo02merc. 'Find the passage' links open a 1795 Philadelphia printing of the same translation."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "2440, as imagined in 1771",
+      "note": "New cures and inoculation, machines for heavy lifting, water power, telescopes, microscopes and imitated sounds. Travel is still on foot, by cart and by ship."
+    },
+    "assumptions": [
+      {
+        "id": "mer-a1",
+        "statement": "People are not bad by nature. Bad laws made them so, and once they see their true interest they become just.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 2, ch. 9 (The Form of Government)"
+        }
+      },
+      {
+        "id": "mer-a2",
+        "statement": "Reason and print spread until rulers and people accept it. A prince gave up absolute power of his own accord, without violence.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 2, ch. 9 (The Form of Government); Vol. 1, ch. 26 (The Lamps)"
+        }
+      },
+      {
+        "id": "mer-a3",
+        "statement": "Everyone can agree on the existence of God and the basics of morality, so no rival religions are needed.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 1, ch. 19 (The Temple); Vol. 1, ch. 21 (Communion of the two Infinites)"
+        }
+      },
+      {
+        "id": "mer-a4",
+        "statement": "Women are by nature dependent on men and suited to home and children.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 2, ch. 11 (The Women); Vol. 1, ch. 4 (The Porters of Paris)"
+        }
+      },
+      {
+        "id": "mer-a5",
+        "statement": "People care enough about honour and public esteem to pay, serve and behave without being forced.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 2, ch. 12 (The Taxes); Vol. 1, ch. 6 (The Embroidered Hat)"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "mer-s1",
+        "event": "A bad harvest",
+        "response": "The public granaries are opened, so scarcity does not cost lives.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 1, ch. 23 (The Bread, the Wine)"
+        }
+      },
+      {
+        "id": "mer-s2",
+        "event": "Hardship reaches the people",
+        "response": "The king's pantler gives bread to all who ask at the weekly audience. If the basket is ever found empty, the ministers are dismissed and punished.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 2, ch. 8 (The Hall of Audience)"
+        }
+      },
+      {
+        "id": "mer-s3",
+        "event": "A minister turns the power entrusted to him against the people",
+        "response": "He gets no pardon, and the punishment follows the crime.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 1, ch. 15 (Theology and Jurisprudence)"
+        }
+      },
+      {
+        "id": "mer-s4",
+        "event": "Someone refuses to live by the rules",
+        "response": "Counsel and solitude come first, then public punishment, and after three failures banishment.",
+        "source": {
+          "ref": "mercier1772",
+          "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 16 (Execution of a Criminal)"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "One kingdom, France, whose provinces follow general laws and adapt local ones. Strangers are welcomed; a criminal can be banished for good.",
+      "decisions": [
+        {
+          "id": "mer-scale",
+          "question": "How large is one community?",
+          "answer": "The society described is the whole French kingdom. Each province keeps its own local laws and looks after its own safety and welfare under the general laws.",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 9 (The Form of Government)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-strangers",
+          "question": "How are strangers received?",
+          "answer": "Visitors from any country are treated as countrymen once they arrive. They may see the public collections and eat at the open tables kept by princes.",
+          "visible_as": "Foreign visitors, such as a mandarin from Peking, sitting at the same table as everyone else.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 26 (The Lamps); Vol. 1, ch. 24 (The Prince a Publican)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-banish",
+          "question": "Can a member be put out?",
+          "answer": "Yes. Someone whom three punishments have not reformed is marked on the forehead and banished for life. A person who keeps eating at the free tables and is fit for no work is banished from the city.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 24 (The Prince a Publican)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Paris is rebuilt: straight streets, squares, fountains and roof gardens. Outside it all the land is farmed and village life is cheerful.",
+      "decisions": [
+        {
+          "id": "mer-city",
+          "question": "What does the city look like?",
+          "answer": "Streets are wide and straight, every corner has a fountain, and the flat roofs are all one height, so that together they form one great garden.",
+          "visible_as": "A skyline of level roofs covered in flowers and fruit, with a fountain on every corner.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 8 (The New Paris)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-traffic",
+          "question": "Who may ride?",
+          "answer": "Nearly everyone walks, the king often among them. Only old magistrates and people honoured for service may keep a coach, which must go slowly and give way. People keep to the right.",
+          "visible_as": "Streets full of walkers, carts of provisions and very few coaches.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 5 (The Carriages)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-country",
+          "question": "What is the countryside like?",
+          "answer": "The land is all cultivated, the population has doubled, and country people find their pleasures in their own villages.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 8 (The New Paris); Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "People own their own fields, goods and money. Land is not held in common. Great fortunes are much reduced, and luxury is discouraged by law.",
+      "decisions": [
+        {
+          "id": "mer-land",
+          "question": "Who owns the land?",
+          "answer": "Individuals do. People till their own ground, the king works some acres of his own, and some labourers have no property but their arms.",
+          "parameter": {
+            "value": "individuals",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody",
+                "the town or local community"
+              ]
+            }
+          },
+          "visible_as": "Many small fields, each worked by its owner.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 13 (On Commerce); Vol. 2, ch. 12 (The Taxes)"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "mer-treasury",
+          "question": "May those who handle public money own property?",
+          "answer": "No. The people who hold the public treasure cannot buy, sell or build. Their food, clothes and lodging are charged to the state.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 12 (The Taxes)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-equality",
+          "question": "How unequal may fortunes be?",
+          "answer": "Rich people and princes still exist, but the extreme gap in rank and fortune is gone. Coaches and other showy luxury were put down by laws on spending.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 5 (The Carriages); Vol. 2, ch. 11 (The Women); Vol. 1, ch. 24 (The Prince a Publican)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Goods are bought for ready money in open markets. The state keeps grain stores so bread costs the same, and rich households feed those in need.",
+      "decisions": [
+        {
+          "id": "mer-markets",
+          "question": "How do most goods reach people?",
+          "answer": "They are bought, with money paid on the spot; nobody buys on credit.",
+          "parameter": {
+            "value": "bought in a market",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "visible_as": "Full market stalls and shops where nothing goes on account.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 3 (Ready-made clothes); Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-bread",
+          "question": "What keeps food affordable?",
+          "answer": "Public granaries are kept full, so bread stays at one price. An official watches the balance and closes the ports to export when needed.",
+          "visible_as": "Great public granaries beside the river.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-tables",
+          "question": "Where can the needy eat?",
+          "answer": "Every prince keeps open tables, one for strangers and one for those in need: the old, the sick, pregnant women and orphans. At the king's audiences his pantler hands a loaf to anyone who asks.",
+          "visible_as": "Long tables set in a great hall, open to the street.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 24 (The Prince a Publican); Vol. 2, ch. 8 (The Hall of Audience)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-imports",
+          "question": "What may not be bought?",
+          "answer": "Coffee, tea, snuff and distilled coloured liquors are banned, and costly foreign luxuries are not imported. Only surpluses are traded.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 13 (On Commerce); Vol. 2, ch. 14 (The Evening); Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "A payment of one fiftieth of income, which each person puts in a public chest unasked, topped up by free gifts for public works.",
+      "decisions": [
+        {
+          "id": "mer-tax",
+          "question": "What mainly pays for shared things?",
+          "answer": "A fiftieth part of yearly income. Those with no property, or only enough to live on, pay nothing.",
+          "parameter": {
+            "value": "taxes on income or trade",
+            "domain": {
+              "options": [
+                "taxes on income or trade",
+                "a charge on land",
+                "everyone's work, with no taxes",
+                "voluntary dues or fees"
+              ]
+            }
+          },
+          "visible_as": "A tall iron chest on wheels at a crossroads, where people drop sealed packets.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 12 (The Taxes)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-gifts",
+          "question": "How are new projects paid for?",
+          "answer": "From a second chest of voluntary gifts, for projects the public has approved. The gifts often come to more than the tax.",
+          "visible_as": "A smaller chest beside the first, marked for free gifts.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 12 (The Taxes)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-nonpay",
+          "question": "What happens to someone who can pay and does not?",
+          "answer": "The name of each head of family is on a public table, so it shows who has not paid. That person is disgraced for life and regarded as a thief.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 12 (The Taxes)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Almost everyone farms, each follows the trade they are suited to, and a few hours a day are enough. Idleness is frowned on.",
+      "decisions": [
+        {
+          "id": "mer-mustwork",
+          "question": "Must people work?",
+          "answer": "It is expected. Total idleness is called a harm to the country, each follows the calling their talent suits, and someone who lives off the free tables is given a job by the censors.",
+          "parameter": {
+            "value": "expected, but not forced",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 19 (The Temple); Vol. 1, ch. 24 (The Prince a Publican)"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "mer-hours",
+          "question": "How much work is needed?",
+          "answer": "A few hours a day cover the public's needs, because there are no monks, crowds of servants or makers of childish luxuries. No exact number is given.",
+          "visible_as": "Field work that stops early, followed by games and dancing.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-trades",
+          "question": "May people choose their trade?",
+          "answer": "Yes. All arts and professions are open without fees or guilds, and each person follows the one their talent leads to.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 5 (The Academy of Painting)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-hardjobs",
+          "question": "Who does the dangerous and dirty work?",
+          "answer": "Volunteers honoured as saints clean the streets, mend roads, fight fires and go down the mines.",
+          "visible_as": "Respected volunteers sweeping streets.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 18 (The Ministers of Peace)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-butchers",
+          "question": "Who kills the animals that are eaten?",
+          "answer": "Foreigners driven out of their own countries. The law protects them, but they are not counted as citizens, and no citizen does this work.",
+          "visible_as": "Slaughterhouses well outside the city, worked by people who are not citizens.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "A king who is checked by law: an assembly of the estates makes the laws, a senate administers them, and the king proposes and enforces.",
+      "decisions": [
+        {
+          "id": "mer-rules",
+          "question": "Who makes the rules?",
+          "answer": "The assembled estates make the laws, by majority vote, and meet every two years. A senate runs affairs; the king proposes measures and watches over the laws. The book does not say how the members are chosen or who may vote.",
+          "visible_as": "An assembly house for the estates, and a king with an olive branch for a crown.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 9 (The Form of Government)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-audience",
+          "question": "Can an ordinary person be heard?",
+          "answer": "Yes. Once a week the king holds a three-hour public audience. Even the poorest citizen may object to anything read out, and is brought forward to explain.",
+          "visible_as": "A vast open hall with a plain ivory chair and a crowd of both sexes.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 8 (The Hall of Audience)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-heir",
+          "question": "How is a ruler raised?",
+          "answer": "The heir is brought up like a peasant's child, not knowing who he is, and travels the provinces at work beside ordinary people. He learns it at about twenty, cannot reign before twenty-two and gives up the throne at seventy.",
+          "visible_as": "A young man in farm clothes who has a hidden royal mark on his shoulder.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 10 (The Heir to the Throne)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-hat",
+          "question": "How is merit rewarded?",
+          "answer": "A hat embroidered with the wearer's name, given for saving lives or other great service. It gives free access to the throne and precedence over the rich. It is not inherited unless a tribunal confirms the son.",
+          "visible_as": "A few citizens in hats with names stitched on them.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 6 (The Embroidered Hat)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-law",
+          "question": "How are disputes settled?",
+          "answer": "A short, clear code that everyone reads and copies out at fourteen. People may plead their own cases, lawyers refuse to defend those they know are guilty, and no case lasts more than a year.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 16 (Execution of a Criminal)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-punish",
+          "question": "What happens to someone who breaks the law?",
+          "answer": "Prisoners are shown in public with the reason written over them, or put to public works. The stubborn are sent into solitude with people who try to bring them to repentance. There is no torture and no secret arrest warrant.",
+          "visible_as": "An open cell on a public street with a notice above it.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 16 (Execution of a Criminal)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-death",
+          "question": "Is anyone put to death?",
+          "answer": "Rarely. A killer is condemned in public, then may choose to live in disgrace or to die. If he chooses death the king signs, he is forgiven by all and shot. Poisoning food or drink is also a capital crime.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 16 (Execution of a Criminal); Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Marriage is free across ranks with no dowry. Wives depend on and obey husbands, mothers raise the children, and divorce is allowed.",
+      "decisions": [
+        {
+          "id": "mer-children",
+          "question": "Who raises children?",
+          "answer": "Their parents, chiefly the mother, who nurses them and is their only teacher in the early years.",
+          "parameter": {
+            "value": "their parents",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "Mothers teaching children in the fields in spring.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 11 (The Women)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-women",
+          "question": "What place do women have?",
+          "answer": "Their work is at home. They do not farm or carry loads, bring no dowry, and are expected to be submissive and obedient to their husbands, who must provide for them.",
+          "visible_as": "Women indoors at quiet tasks and nursing their own babies.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 4 (The Porters of Paris); Vol. 1, ch. 23 (The Bread, the Wine); Vol. 2, ch. 11 (The Women)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-marriage",
+          "question": "Whom may people marry?",
+          "answer": "Any citizen in good repute may marry the daughter of any other, whatever the rank, if she agrees and the ages are not far apart. The king too marries a woman of his own country.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 11 (The Women); Vol. 2, ch. 10 (The Heir to the Throne)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-divorce",
+          "question": "Can a marriage be ended?",
+          "answer": "Yes, for good reasons, such as both asking for it or their tempers not agreeing. It carries some shame, so it is little used.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 11 (The Women)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-physic",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "Anyone may call a physician, whatever floor they live on. If a patient cannot pay, the state pays. The old city hospital is now twenty smaller houses with a bed for each patient.",
+          "visible_as": "Small hospitals at the edges of the city, one bed to each patient.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 13 (Where is the Sorbonne?); Vol. 1, ch. 8 (The New Paris)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Children learn living languages, algebra and science, little history. The press is free of censors, but most old books were burned and bad authors are shamed.",
+      "decisions": [
+        {
+          "id": "mer-school",
+          "question": "What do children study?",
+          "answer": "The national language, four living languages, algebra, physics and a practical morality. Little history, no metaphysics or theology, and no Greek or Latin. What a child studies depends on the station they are to hold.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 12 (The College); Vol. 2, ch. 11 (The Women)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-press",
+          "question": "What may be taught or said?",
+          "answer": "There is no censor and every author signs. But a writer judged to have published dangerous principles wears a mask and is visited daily by two citizens who argue with him until he takes it back.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "visible_as": "A man hurrying past with a mask over his face.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 10 (The Man with a Mask)"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "mer-burning",
+          "question": "What happened to the old books?",
+          "answer": "Books judged useless, frivolous or dangerous were heaped up and burned. The royal library now fits in one small room of selected and corrected works.",
+          "visible_as": "A royal library of a single cabinet.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 1 (The King's Library)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-testament",
+          "question": "What do people leave behind?",
+          "answer": "Each person writes down their best reflections over a lifetime. The book is read aloud at the funeral and kept by the descendants.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 11 (The New Testaments); Vol. 1, ch. 27 (The Funeral)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-secrets",
+          "question": "Is all knowledge shared?",
+          "answer": "Not all. A few sages keep certain powerful discoveries to themselves until people can be trusted with them.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 4 (The King's Cabinet)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land, plants and animals are studied and put to use. Fields are all farmed, public walks bear fruit, and slaughter is kept out of sight.",
+      "decisions": [
+        {
+          "id": "mer-fields",
+          "question": "How is the land used?",
+          "answer": "All of it that can be is farmed. Public walks are planted with fruit trees, canals join the rivers, and hermits gather herbs in the forests.",
+          "visible_as": "Avenues of fruit trees and new canals.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 8 (The New Paris); Vol. 1, ch. 23 (The Bread, the Wine); Vol. 2, ch. 4 (The King's Cabinet)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-science",
+          "question": "What is nature for?",
+          "answer": "For discovery and use: menageries where species are crossed, observatories on mountains, artificial waterfalls for power and baths that renew the old.",
+          "visible_as": "Towers on hilltops and a great museum of every creature.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 4 (The King's Cabinet)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-animals",
+          "question": "How are animals treated?",
+          "answer": "People still eat meat, but slaughter is moved outside the town.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 23 (The Bread, the Wine)"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "No standing army and no colonies. Nations keep to natural borders and trade ideas more than goods.",
+      "decisions": [
+        {
+          "id": "mer-peace",
+          "question": "Is there an army?",
+          "answer": "Not in peacetime. City guards keep order. Rulers have agreed borders set by seas, forests and mountains.",
+          "visible_as": "No soldiers, only night watchmen under bright lamps.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 26 (The Lamps)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-colonies",
+          "question": "Does the country rule others?",
+          "answer": "No. France has given up its colonies, and the Americas are two free empires made of separate kingdoms.",
+          "visible_as": "No ships of war in the ports.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 13 (On Commerce); Vol. 2, ch. 15 (The Gazettes)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-voyages",
+          "question": "Why do ships sail?",
+          "answer": "To bring home knowledge of other people's laws, health and customs, and to link observatories, more than to bring goods.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 13 (On Commerce)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "One simple religion of a single creator, without dogma or monks. Art and theatre exist to teach virtue.",
+      "decisions": [
+        {
+          "id": "mer-faith",
+          "question": "What may people believe?",
+          "answer": "Belief in one God and an immortal soul is held by all. Forms of private devotion are free and nobody is to be persecuted, but an atheist is shamed, and banished if he harms the public good.",
+          "parameter": {
+            "value": "one shared faith or creed",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "visible_as": "A round temple with a glass dome and no images.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 19 (The Temple); Vol. 1, ch. 21 (Communion of the two Infinites)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-initiation",
+          "question": "How does a young person come of age in faith?",
+          "answer": "When thought ready, they are shown the planets through a telescope and tiny creatures through a microscope, as two proofs of the creator.",
+          "visible_as": "An observatory where families gather.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 21 (Communion of the two Infinites)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-monks",
+          "question": "Are there monks or nuns?",
+          "answer": "No. The religious houses emptied, and monks and nuns married.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 17 (Not so far off)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-arts",
+          "question": "What are the arts for?",
+          "answer": "To teach virtue. Four theatres are paid for by the government, painters show good deeds, and licentious pictures are forbidden.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 1, ch. 25 (The Theatre); Vol. 2, ch. 5 (The Academy of Painting); Vol. 2, ch. 7 (Sculpture and Engraving)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mer-evening",
+          "question": "How are evenings spent?",
+          "answer": "Calm talk, music, chess or draughts and an early supper shared with the servants. There are no card games.",
+          "visible_as": "Houses dark early, with music from a few windows.",
+          "source": {
+            "ref": "mercier1772",
+            "where": "Vol. 2, ch. 14 (The Evening)"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "mer-butcher",
+      "name": "Foreign butcher",
+      "situation": "Driven out of another country, now killing animals outside the town for citizens who will not do it.",
+      "gains": [
+        "The protection of the law",
+        "A living"
+      ],
+      "costs": [
+        "Not counted as a citizen",
+        "Does the one job the citizens think would harden their own hearts",
+        "The book gives them a single sentence: nothing on their families, wages or way to become citizens"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mer-banished",
+      "name": "Third-time offender",
+      "situation": "Three punishments have not changed them.",
+      "gains": [
+        "No torture and no secret imprisonment on the way",
+        "Earlier chances, with people trying to reform them"
+      ],
+      "costs": [
+        "A mark on the forehead",
+        "Banishment from the country for life"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mer-wife",
+      "name": "Married woman",
+      "situation": "Keeps house, nurses and teaches the children.",
+      "gains": [
+        "A husband bound by law to provide for her",
+        "A say in whom she marries, and divorce if incompatible",
+        "No heavy labour"
+      ],
+      "costs": [
+        "Expected to obey her husband",
+        "No calling outside the home is described",
+        "No property or dowry of her own to bring"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "mer-labourer",
+      "name": "Landless day labourer",
+      "situation": "Owns nothing but their arms and hands.",
+      "gains": [
+        "Pays no tax",
+        "Bread at a steady price",
+        "A doctor paid by the state"
+      ],
+      "costs": [
+        "Has no land in a country of farmers",
+        "The book does not say who employs them or what they earn"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mer-author",
+      "name": "Masked author",
+      "situation": "Has published what the public judges a dangerous idea.",
+      "gains": [
+        "No prior censor",
+        "Restored, with honour, once they retract"
+      ],
+      "costs": [
+        "Must wear a mask in public",
+        "Daily visits until they are persuaded to take it back"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "mer-atheist",
+      "name": "Unbeliever",
+      "situation": "Does not accept that there is a creator.",
+      "gains": [
+        "Silence or private doubt is met first with pity and a course in physics"
+      ],
+      "costs": [
+        "Shame",
+        "Banishment if judged hostile to the public good"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "It is a dream told by one sleeper with a friendly guide. Nobody who is unhappy in 2440 speaks.",
+    "How are the estates and senate chosen, and do women or labourers have any vote?",
+    "The text says citizens are equal and that nobility is gone, yet there are princes, a hereditary king and honoured hats.",
+    "How do the foreign butchers live, and can their children become citizens?",
+    "May an ordinary citizen leave the country? The book does not say.",
+    "Who decides which books are burned and which principles are dangerous, in a country said to have no censors?"
+  ]
+}

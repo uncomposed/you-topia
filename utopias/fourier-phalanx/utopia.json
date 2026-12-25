@@ -1,0 +1,766 @@
+{
+  "schema_version": "0.1.0",
+  "id": "fourier-phalanx",
+  "name": "Fourier's Phalanx",
+  "kind": "seed",
+  "summary": "About 1,600 people of unequal means share one great building and its land as shareholders. They change tasks every two hours, work because it draws them, and are paid for labour, capital and talent, with a basic living advanced to the poor.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "fourier1901",
+      "title": "Selections from the Works of Fourier",
+      "author": "Charles Fourier, translated by Julia Franklin, introduced by Charles Gide",
+      "year": 1901,
+      "url": "https://archive.org/details/selectionsfromw00fourgoog",
+      "access": "read_in_part",
+      "note": "Public domain (London, 1901). The 23 chapters of extracts were read in an uncorrected machine scan; Gide's introduction was not used. This is an editor's selection from several works written over about thirty years, not one finished plan."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1830",
+      "note": "Farms, workshops and small factories of the early nineteenth century. Fourier also expects machines to be used to the fullest and the climate to improve."
+    },
+    "assumptions": [
+      {
+        "id": "fou-a1",
+        "statement": "Human passions are good and can be used, so nobody's nature needs changing.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 3, Of the Role of the Passions"
+        }
+      },
+      {
+        "id": "fou-a2",
+        "statement": "Work that is short, varied, chosen and done among rivals and friends becomes attractive enough to need no compulsion.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 14, Attractive Labour"
+        }
+      },
+      {
+        "id": "fou-a3",
+        "statement": "Differences of wealth and character are needed: groups of equals do not work.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 13, Series and Groups"
+        }
+      },
+      {
+        "id": "fou-a4",
+        "statement": "Living and working together saves so much that even the poorest can live well.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 12, The Phalanstery"
+        }
+      },
+      {
+        "id": "fou-a5",
+        "statement": "A successful trial will be copied, so no revolution is needed.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 1, Theodicy"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "fou-s1",
+        "event": "A work series is paid unfairly",
+        "response": "Members drift away, which shows the error. The series is reorganised, given a grant from reserve or ranked higher the next year.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 18, Distribution"
+        }
+      },
+      {
+        "id": "fou-s2",
+        "event": "A factory's trade fails",
+        "response": "Its workers already belong to other series, and the phalanx starts a different factory.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 14, Attractive Labour"
+        }
+      },
+      {
+        "id": "fou-s3",
+        "event": "A risky venture is proposed",
+        "response": "Shareholders are warned and may stay out or cash their shares. Risk is spread across many phalanxes.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 18, Distribution"
+        }
+      },
+      {
+        "id": "fou-s4",
+        "event": "People would rather live on the minimum than work",
+        "response": "Fourier says the minimum must not be promised until attractive work is organised.",
+        "source": {
+          "ref": "fourier1901",
+          "where": "Chapter 19, Guarantee of the Minimum"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "About 1,500 to 1,600 people of deliberately unequal means and different characters, chosen for the first trial.",
+      "decisions": [
+        {
+          "id": "fou-size",
+          "question": "How many people live in one community?",
+          "answer": "A phalanx of 1,500 to 1,600 people, about three hundred families. A reduced trial may have 400, and the fullest form 16,000 to 17,000.",
+          "parameter": {
+            "value": "a few thousand people",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-mix",
+          "question": "Who is chosen for the first trial?",
+          "answer": "A deliberate mix of fortunes, ages and characters: at least seven in eight farm or make things, the rest bring capital, learning or art. Families with few children are preferred, a third should be unmarried, and poorer members should be well brought up.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "One large building, the phalanstery, on about a square league of hilly farmland with a stream and a forest, within reach of a city.",
+      "decisions": [
+        {
+          "id": "fou-phalanstery",
+          "question": "What do people live in?",
+          "answer": "One planned building with dining halls, libraries, a place of worship, workshops in one wing and a guest house in the other, set in its own land.",
+          "parameter": {
+            "value": "villages",
+            "domain": {
+              "options": [
+                "scattered homes",
+                "villages",
+                "towns with countryside around them",
+                "large cities",
+                "always on the move"
+              ]
+            }
+          },
+          "visible_as": "A long palace with two wings among orchards, fields, a stream and a wood.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "fou-streets",
+          "question": "How do people move between home and work?",
+          "answer": "Along heated and ventilated covered galleries on the second floor, with sheltered or underground ways to the stables.",
+          "visible_as": "A glazed gallery running the length of the building at first-floor height.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "The community works like a joint-stock company. Members hold transferable shares, fortunes stay unequal, and community of goods is rejected.",
+      "decisions": [
+        {
+          "id": "fou-shares",
+          "question": "Who owns the land?",
+          "answer": "The phalanx's land, buildings and stock are held as registered shares. Members may own few or many, and the phalanx buys them back on demand.",
+          "parameter": {
+            "value": "a company or trust",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody",
+                "the town or local community"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 18, Distribution"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-nocommon",
+          "question": "Are goods held in common or made equal?",
+          "answer": "No. Fourier calls community of goods not worth refuting and equality a poison in association. Ownership is to be encouraged.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 10, Of Association"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-homes",
+          "question": "How do people get a home?",
+          "answer": "They take an apartment at one of various rents, with dearer and cheaper ones mixed so that rank does not follow the floor plan.",
+          "parameter": {
+            "value": "they rent it",
+            "domain": {
+              "options": [
+                "they buy it or build it",
+                "they rent it",
+                "homes are shared out, with nothing to pay"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Members are paid yearly dividends and buy what they use. Anyone poor is advanced a year's basic living.",
+      "decisions": [
+        {
+          "id": "fou-minimum",
+          "question": "How do most goods reach people?",
+          "answer": "Each poor member is advanced food, clothes, tools and a room for a year, to be settled against what their work earns. Others pay from shares and dividends, at three classes of table.",
+          "parameter": {
+            "value": "basics shared out, the rest bought",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 19, Guarantee of the Minimum"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "fou-dividend",
+          "question": "How is the year's product divided?",
+          "answer": "By dividends in three parts: five twelfths to labour, four twelfths to capital and three twelfths to talent. Nobody draws a wage.",
+          "visible_as": "An account hall where the year's shares are posted.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 18, Distribution"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-ranks",
+          "question": "How is pay set between kinds of work?",
+          "answer": "Each work team, called a series, is ranked by necessity, usefulness or pleasure. Members belong to many series, so it is in their interest to vote fairly.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 18, Distribution"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-counting",
+          "question": "What replaces merchants?",
+          "answer": "A shared storehouse and bank that lends to growers, stores their harvest and buys in goods for them. Fourier expects private traders to lose their custom.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 11, The Communal Counting-House"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "The community pays its taxes to the state as one body. How shared costs are split before dividends is not set out in this selection.",
+      "decisions": [
+        {
+          "id": "fou-tax",
+          "question": "What mainly pays for shared things?",
+          "answer": "The phalanx pays taxes in one sum at a stated time, and its government equips every work group out of common funds. The selection does not say what charge mainly pays for shared things.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 6, Of the Vices of Civilisation"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Nobody is forced. Work is meant to be so attractive, varied and social that people want it.",
+      "decisions": [
+        {
+          "id": "fou-attract",
+          "question": "Must people work?",
+          "answer": "No. People join whatever work draws them, without necessity or compulsion. The plan depends on work being made attractive enough that they do.",
+          "parameter": {
+            "value": "no, it is a choice",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 13, Series and Groups"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-sessions",
+          "question": "How long does one spell of work last?",
+          "answer": "At most an hour and a half or two hours, then people change to another group, about eight times a day.",
+          "visible_as": "Bells, and crowds crossing the gallery from one workshop to the next every two hours.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 14, Attractive Labour"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-series",
+          "question": "How is work organised?",
+          "answer": "Into series of small groups, each devoted to one variety of a task, who compete hotly with the groups next to them.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 13, Series and Groups"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-dirty",
+          "question": "Who does the dirty work?",
+          "answer": "Children formed into Little Hordes clean stables, mend roads and do the unclean tasks as a point of honour, starting at three in the morning. They take the smallest pay share.",
+          "visible_as": "Children with lanterns out on the road before dawn.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 15, Little Hordes"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-servants",
+          "question": "Who serves whom?",
+          "answer": "No one is another person's servant. Teams of pages serve the whole community and are paid by it, and a page who takes a private tip is dismissed.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 16, Domestic Service"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-armies",
+          "question": "How are very large works done?",
+          "answer": "Volunteer industrial armies of up to hundreds of thousands, drawn by festivals, to plant deserts and dig canals.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 17, Industrial Armies"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Work teams run their own affairs and a council of experts advises and directs. Votes in that council can be earned by saving capital.",
+      "decisions": [
+        {
+          "id": "fou-areopagus",
+          "question": "Who makes the rules?",
+          "answer": "An Areopagus, a council the text calls experts, directs the phalanx with its elders. The poor can earn a vote in it by saving a twelfth of the capital that carries one, and votes are given for other reasons too. How its members are chosen is not said.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 10, Of Association"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "fou-rivalry",
+          "question": "How are quarrels handled?",
+          "answer": "They are not suppressed. Rival groups are meant to criticise each other freely, while each person's ties across many groups hold the whole together.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 13, Series and Groups"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Children are brought up largely by the community. The family is given little weight, and marriage is to be changed slowly.",
+      "decisions": [
+        {
+          "id": "fou-children",
+          "question": "Who raises children?",
+          "answer": "The community: young children visit miniature workshops, pick their own occupations, and learn manners from their companions more than from parents.",
+          "parameter": {
+            "value": "the community together",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "A row of miniature workshops with child-sized tools.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 4, Of Education"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "fou-marriage",
+          "question": "What happens to marriage?",
+          "answer": "It is to be modified by degrees, not abolished at once. Change waits for the next generation and a vote by government, clergy, fathers and husbands. Elsewhere Fourier looks to a new household order without marriage.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 10, Of Association"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-women",
+          "question": "How are women placed?",
+          "answer": "Fourier calls women's freedom the measure of social progress and says that free, they would outdo men in all but physical strength. Women, like men and children, are partners paid for labour, capital and talent.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 5, Of the Condition of Women"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-care",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "The community: a team of adults staffs the infirmaries, the infirm are provided for, and doctors earn more when the whole phalanx stays healthy.",
+          "parameter": {
+            "value": "the whole community together",
+            "domain": {
+              "options": [
+                "their family",
+                "a public service",
+                "the whole community together",
+                "whoever they can pay"
+              ]
+            }
+          },
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 18, Distribution"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-population",
+          "question": "How is population kept level?",
+          "answer": "Fourier expects four things to hold it down: women's vigour, rich food, open sexual morals and all-round exercise. A footnote adds that after three generations two thirds of women will not bear children.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 23, Of the Equilibrium of Population"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Children learn with their hands first, through cookery and opera, and take up study later.",
+      "decisions": [
+        {
+          "id": "fou-body",
+          "question": "What do young children learn?",
+          "answer": "Bodily and working skill before book learning, especially from about four and a half to nine.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 4, Of Education"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-opera",
+          "question": "What shapes a child's senses?",
+          "answer": "Opera for sight and hearing, and cookery for taste and smell, for nearly all children.",
+          "visible_as": "An opera house and a great kitchen full of children.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 4, Of Education"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "The whole globe is to be cultivated with care: forests replanted, waters managed, the climate deliberately improved, animals treated kindly.",
+      "decisions": [
+        {
+          "id": "fou-forests",
+          "question": "How is wild land treated?",
+          "answer": "Forests are restored and kept among the farms, pastures and waters, and poor soil is returned to forest. The aim is the managed cultivation of the whole planet and a better climate.",
+          "parameter": {
+            "value": "kept alongside farms and parks",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "visible_as": "Wooded hills replanted above irrigation ponds.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 8, Of Agricultural Production"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "fou-diet",
+          "question": "What do people eat?",
+          "answer": "Much fruit, sugar, vegetables, poultry and fish, and little bread.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 8, Of Agricultural Production"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Guests are lodged in their own wing and shares can be cashed at any time. The selection states no rule on joining or leaving.",
+      "decisions": [
+        {
+          "id": "fou-guests",
+          "question": "How are outsiders received?",
+          "answer": "In a guest house with ballrooms and meeting halls in one wing, kept apart so that visitors do not crowd the members' home.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 12, The Phalanstery"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-exit",
+          "question": "Can a member take their wealth out?",
+          "answer": "Yes. The phalanx must buy a member's shares back on demand at the last valuation, with interest to date. Whether a person may leave is not directly discussed.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 18, Distribution"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-jews",
+          "question": "How are Jews treated?",
+          "answer": "A footnote by Fourier, about the society of his day, attacks Jews as parasites, calls their admission to citizenship a mistake and says governments should limit them to one trading family in a hundred. The selection does not say how Harmony would treat them.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 6, Of the Vices of Civilisation"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Religion and public worship are expected, pleasure and rivalry are treated as God-given, and any harmless enthusiasm can have its own club.",
+      "decisions": [
+        {
+          "id": "fou-passions",
+          "question": "What is done with people's passions?",
+          "answer": "They are used, not restrained. Fourier holds that God made them and that rightly arranged groups turn them to good.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 3, Of the Role of the Passions"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-worship",
+          "question": "What part does religion play?",
+          "answer": "Public worship is called a necessity, with enough priests in each phalanx to take turns.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 10, Of Association"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "fou-mania",
+          "question": "What happens to odd enthusiasms?",
+          "answer": "Any harmless fancy shared by at least nine people is recognised, with a banner and a place in ceremonies.",
+          "visible_as": "Many small banners in a procession.",
+          "source": {
+            "ref": "fourier1901",
+            "where": "Chapter 13, Series and Groups"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "fou-poor",
+      "name": "A member with no money",
+      "situation": "The lowest-ranked adult, living on the advanced minimum.",
+      "gains": [
+        "Five meals a day, clothes, tools and a room",
+        "A right to be admitted to any work there",
+        "Can rise by earning and saving, and earn a vote"
+      ],
+      "costs": [
+        "Third-class table, seats and feasts",
+        "Lives among openly unequal neighbours",
+        "The minimum is an advance that their work is expected to repay"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "fou-child",
+      "name": "A child in a Little Horde",
+      "situation": "Does the unclean work the adults would despise.",
+      "gains": [
+        "Honoured for it",
+        "Chooses other occupations freely and may earn large shares there"
+      ],
+      "costs": [
+        "Up at three to clean stables and work in slaughterhouses",
+        "The smallest pay share for this work"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "fou-woman",
+      "name": "A woman",
+      "situation": "Lives where her freedom is praised but the pace of change is set by others.",
+      "gains": [
+        "Paid as a partner in her own right",
+        "Chooses her work",
+        "Free of household drudgery done family by family"
+      ],
+      "costs": [
+        "Changes to marriage are voted by government, clergy, fathers and husbands",
+        "Fourier expects two thirds of women in time to have no children"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "fou-vestal",
+      "name": "A girl of sixteen to eighteen in the Vestals",
+      "situation": "One of about thirty chosen for chastity and useful service.",
+      "gains": [
+        "Held in the highest public esteem"
+      ],
+      "costs": [
+        "Honour rests on proven virginity",
+        "Half the small share the Little Hordes receive"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "fou-rich",
+      "name": "A wealthy member",
+      "situation": "Holds many shares and takes part in whatever series they like.",
+      "gains": [
+        "Four twelfths of the product goes to capital",
+        "Can cash shares at once",
+        "May fund pavilions and lead a group"
+      ],
+      "costs": [
+        "Mixes daily with poorer members",
+        "Has no private servants"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "fou-merchant",
+      "name": "A trader",
+      "situation": "Lives by buying and selling, which the plan sets out to end.",
+      "gains": [
+        "The book names none"
+      ],
+      "costs": [
+        "Loses custom to the shared storehouse",
+        "Counted as a parasite"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "fou-jew",
+      "name": "A Jewish person",
+      "situation": "Is attacked by name in Fourier's account of the old society.",
+      "gains": [
+        "The book names none"
+      ],
+      "costs": [
+        "Fourier proposes a cap on their numbers and calls their citizenship a mistake",
+        "Nothing says what place they would have in a phalanx"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "fou-visitor",
+      "name": "An outsider",
+      "situation": "Visits a phalanx without being a member.",
+      "gains": [
+        "Lodged and entertained in the guest wing"
+      ],
+      "costs": [
+        "Kept out of the central building",
+        "No stated way to become a member"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "How are the members of the Areopagus chosen, and what may it decide?",
+    "What happens to a member who does harm or will not get along?",
+    "Who may join after the first members, and how does someone leave?",
+    "May people of other faiths or none live in a phalanx?",
+    "If work does not become attractive, who does it?"
+  ]
+}
