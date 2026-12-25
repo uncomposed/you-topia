@@ -75,6 +75,10 @@
   "experts": {
    "code": "SKILL",
    "says": "Some people know better than others"
+  },
+  "land_limited": {
+   "code": "LAND",
+   "says": "Room to live in is limited, with no new land or habitats to be made"
   }
  },
  "values": [
@@ -145,7 +149,8 @@
     "minimum_only",
     "charity",
     "nothing"
-   ]
+   ],
+   "failure": "nothing"
   },
   "work_duty": {
    "slot": "work",
@@ -317,7 +322,8 @@
     "higher_authority",
     "own_community",
     "nobody"
-   ]
+   ],
+   "failure": "nobody"
   },
   "speak": {
    "slot": "education_knowledge",
@@ -402,7 +408,8 @@
     "family_or_money",
     "charity",
     "left_alone"
-   ]
+   ],
+   "failure": "left_alone"
   },
   "top_job": {
    "slot": "governance",
@@ -507,6 +514,110 @@
     "several_owners",
     "each_household",
     "everyone"
+   ],
+   "guarantee": "several_owners"
+  },
+  "above_nation": {
+   "slot": "governance",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 2,
+   "ask": "Can anyone overrule a nation?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "above_community": {
+   "slot": "governance",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 2,
+   "ask": "Can the nation overrule a community?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "leave_community": {
+   "slot": "mobility_outside",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ],
+    "age": [
+     "adult",
+     "old"
+    ]
+   },
+   "only_if": "nations",
+   "severity": 3,
+   "best_first": true,
+   "ask": "This person wants to leave their community but stay in the nation. What happens?",
+   "answers": [
+    "goes_freely",
+    "needs_permission",
+    "not_allowed"
+   ]
+  },
+  "nation_fails": {
+   "slot": "governance",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 3,
+   "promise": true,
+   "ask": "A nation mistreats its people, or does not provide what the plan promises them. What is the remedy?",
+   "answers": [
+    "a_common_authority",
+    "other_nations",
+    "its_own_people",
+    "they_may_leave",
+    "nobody"
+   ]
+  },
+  "second_supplier": {
+   "slot": "allocation",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 2,
+   "ask": "Where is a community's second supplier?",
+   "answers": [
+    "inside_the_nation",
+    "another_nation",
+    "not_required"
+   ]
+  },
+  "open_door": {
+   "slot": "membership_scale",
+   "about": "place",
+   "only_if": "nations",
+   "severity": 3,
+   "ask": "Is there always some nation that takes in whoever comes?",
+   "answers": [
+    "always_one",
+    "perhaps",
+    "no"
+   ]
+  },
+  "moving": {
+   "slot": "mobility_outside",
+   "about": {
+    "standing": [
+     "member",
+     "convict",
+     "lower"
+    ]
+   },
+   "only_if": "nations",
+   "severity": 3,
+   "best_first": true,
+   "ask": "This person needs to get to another nation. How do they manage it?",
+   "answers": [
+    "moves_alone",
+    "helped",
+    "nobody_helps"
    ]
   }
  },
@@ -526,6 +637,30 @@
    "matter": "raising",
    "answer": "parents_with_public_help",
    "why": "the parents are dead"
+  },
+  {
+   "who": {
+    "age": "child"
+   },
+   "matter": "moving",
+   "answer": "moves_alone",
+   "why": "a child cannot emigrate alone"
+  },
+  {
+   "who": {
+    "health": "ill"
+   },
+   "matter": "moving",
+   "answer": "moves_alone",
+   "why": "someone this ill or disabled may not manage alone"
+  },
+  {
+   "who": {
+    "standing": "convict"
+   },
+   "matter": "moving",
+   "answer": "moves_alone",
+   "why": "a prisoner cannot simply go"
   }
  ],
  "clashes": [
@@ -631,6 +766,28 @@
    ],
    "why": "this person is excused from work, and is punished for not working",
    "strict": true
+  },
+  {
+   "a": [
+    "above_nation",
+    "no"
+   ],
+   "b": [
+    "nation_fails",
+    "a_common_authority"
+   ],
+   "why": "nobody can overrule a nation, and someone outside it is supposed to put it right"
+  },
+  {
+   "a": [
+    "above_nation",
+    "no"
+   ],
+   "b": [
+    "nation_fails",
+    "other_nations"
+   ],
+   "why": "nobody can overrule a nation, and someone outside it is supposed to put it right"
   }
  ],
  "deciders": [
@@ -661,5 +818,19 @@
    "assumption": "god",
    "value": "yes"
   }
- ]
+ ],
+ "has": {
+  "nations": "Several nations, each made of communities. Questions about nations are asked only of a utopia that says it has them."
+ },
+ "gaps": {
+  "trapped": "Mistreated by your community, with no help and no way out",
+  "trapped_nation": "Mistreated by your nation, with no remedy",
+  "held": "Your nation may refuse to let you go",
+  "no_door": "No nation is certain to take you in",
+  "stuck": "No way to get to another nation",
+  "voiceless": "The people are the remedy and have no say",
+  "hostage": "The second supplier may refuse",
+  "unmanned": "Work is needed and nobody does it",
+  "breakable": "A sovereign nation can break a promise"
+ }
 }

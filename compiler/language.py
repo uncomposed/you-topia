@@ -2,7 +2,7 @@
 import difflib
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -10,8 +10,8 @@ WORLD = json.loads((HERE / "world.json").read_text())
 MODES = ("must", "may", "never")
 MAX_QUOTE_WORDS = 25
 # which lines may stand in which block; anything else is an error, never ignored
-LINES = {"who": ("rule", "open", "silent"), "when": ("rule", "open", "silent"), "on": ("rule", "open", "silent"), "only": ("rule",),
-         "because": ("rule",), "overrides": ("rule",), "by": ("rule",), "to": ("open",), "nearby": ("silent",), "source": ("rule", "open", "assume")}
+LINES = {"who": ("rule", "open", "silent"), "when": ("rule", "open", "silent"), "on": ("rule", "open", "silent"), "only": ("rule",), "inferred": ("rule", "open"), "gap": ("accept",),
+         "because": ("rule",), "overrides": ("rule",), "by": ("rule",), "to": ("open",), "nearby": ("silent",), "source": ("rule", "open", "assume", "accept")}
 
 
 @dataclass
@@ -43,6 +43,8 @@ class Block:
     quote: str = None
     module: str = None
     only: str = None
+    gap: str = None
+    inferred: str = None  # why a reader concluded this, when the source does not say it outright
     more: list = field(default_factory=list)  # further passages: (source, at, quote)
 
 
@@ -54,10 +56,26 @@ class Utopia:
     kind: str = "utopia"
     sources: dict = field(default_factory=dict)
     lower_group: str = None
+    has: dict = field(default_factory=dict)
     blocks: list = field(default_factory=list)
 
     def of(self, kind):
         return [b for b in self.blocks if b.kind == kind]
+
+    def asked(self, matter):
+        return WORLD["matters"][matter].get("only_if") in (None, *self.has)
+
+    def without(self, ids):
+        """The same utopia with some statements taken out, and overrides of them dropped."""
+        ids = set(ids)
+        kept = [replace(b, overrides=[o for o in b.overrides if o not in ids]) for b in self.blocks if b.id not in ids]
+        return replace(self, blocks=kept)
+
+    def stated_only(self):
+        """Leave out what a reader inferred. The gap that opens was looked at, so it counts as silent, not unread."""
+        rest = self.without(b.id for b in self.blocks if b.inferred)
+        gaps = [replace(b, kind="silent", nearby="Inferred, not said: " + b.inferred) for b in self.blocks if b.inferred]
+        return replace(rest, blocks=rest.blocks + gaps)
 
     @property
     def rules(self):
@@ -129,6 +147,12 @@ def parse(text, name="", load_module=None):
                     u.lower_group = m[1]
                 else:
                     bad(n, 'Write: group lower "who they are"')
+            elif word == "has":
+                m = re.match(r'^(\w+)\s+"([^"]*)"$', rest)
+                if m and m[1] in WORLD["has"]:
+                    u.has[m[1]] = m[2]
+                else:
+                    bad(n, 'Write: has nations "how they are arranged"')
             elif word == "assume":
                 m = re.match(r"^(\w+)\s*=\s*(\w+)$", rest)
                 if not m:
@@ -142,7 +166,7 @@ def parse(text, name="", load_module=None):
                         bad(n, f"There is no assumption called '{m[1]}'." + _near(m[1], WORLD["assumptions"]))
                     if m[2] not in ("yes", "no"):
                         bad(n, f"An assumption is yes or no, not '{m[2]}'.")
-            elif word in ("rule", "open", "silent"):
+            elif word in ("rule", "open", "silent", "accept"):
                 if not re.match(r"^[a-z0-9][a-z0-9-]*$", rest):
                     bad(n, f"Give this {word} one short name in lowercase with hyphens, not '{rest}'.")
                 start(word, rest or f"unnamed-{n}", n)
@@ -159,7 +183,7 @@ def parse(text, name="", load_module=None):
                 except FileNotFoundError:
                     bad(n, f"There is no module called '{rest}'.")
             else:
-                bad(n, f"I don't know the statement '{word}'." + _near(word, ["utopia", "reading", "source", "group", "assume", "rule", "open", "silent", "use"]))
+                bad(n, f"I don't know the statement '{word}'." + _near(word, ["utopia", "reading", "source", "group", "has", "assume", "rule", "open", "silent", "accept", "use"]))
                 block = Block("ignored", "", n)
             continue
 
@@ -242,6 +266,16 @@ def parse(text, name="", load_module=None):
             if rest not in WORLD["deciders"]:
                 bad(n, f"'{rest}' cannot be handed a decision here." + _near(rest, WORLD["deciders"]))
             block.to = rest
+        elif word == "gap":
+            if rest not in WORLD["gaps"]:
+                bad(n, f"There is no gap called '{rest}'." + _near(rest, WORLD["gaps"]))
+            block.gap = rest
+        elif word == "inferred":
+            m = re.match(r'^"([^"]+)"$', rest)
+            if not m:
+                bad(n, 'Write: inferred "what it was concluded from"')
+            else:
+                block.inferred = m[1]
         elif word == "only":
             m = re.match(r'^"([^"]+)"$', rest)
             if not m:
@@ -262,7 +296,7 @@ def parse(text, name="", load_module=None):
             if m[3] and len(m[3].split()) > MAX_QUOTE_WORDS:
                 bad(n, f"The quote is {len(m[3].split())} words. Keep it to {MAX_QUOTE_WORDS}.")
         else:
-            bad(n, f"I don't know '{word}' inside a {block.kind}." + _near(word, ["who", "when", "only", "on", "because", "overrides", "by", "to", "nearby", "source"]))
+            bad(n, f"I don't know '{word}' inside a {block.kind}." + _near(word, ["who", "when", "only", "inferred", "on", "because", "overrides", "by", "to", "nearby", "source"]))
 
     if not u.id:
         bad(1, 'Start with: utopia some-id "Its title"')
@@ -280,6 +314,8 @@ def _types(u, bad):
                 bad(b.line, f"{b.kind} '{b.id}' does not say what it is about. Add an 'on' line.")
                 continue
             m = WORLD["matters"][b.matter]
+            if u.kind == "utopia" and not u.asked(b.matter):
+                bad(b.line, f"'{b.matter}' is only asked of a utopia with {m['only_if']}. Add at the top: has {m['only_if']} \"how they are arranged\"")
             if m["about"] == "place":
                 if set(b.who) - {"outage"}:
                     bad(b.line, f"'{b.matter}' is about the whole place, so '{b.id}' cannot say who. Remove the 'who' line.")
@@ -301,9 +337,11 @@ def _types(u, bad):
                     bad(b.line, f"'{b.id}' overrides '{o}', which is not a rule here." + _near(o, rules))
                 elif rules[o].matter != b.matter:
                     bad(b.line, f"'{b.id}' is about {b.matter} and cannot override '{o}', which is about {rules[o].matter}.")
+        if b.kind == "accept" and not b.gap:
+            bad(b.line, f"accept '{b.id}' must say which consequence is accepted. Add: gap held")
         if b.kind == "open" and not b.to:
             bad(b.line, f"open '{b.id}' must say who decides instead. Add: to nation")
-        if u.kind == "utopia" and b.kind in ("rule", "open", "assume") and not b.module:
+        if u.kind == "utopia" and b.kind in ("rule", "open", "assume", "accept") and not b.module:
             if not b.source:
                 bad(b.line, f"'{b.id}' has no source. Add: source book at \"chapter\" quote \"a few words\"")
             for cited in [b.source] * bool(b.source) + [x[0] for x in b.more]:

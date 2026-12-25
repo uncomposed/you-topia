@@ -42,6 +42,9 @@ silent orphans                         # you looked, and the source does not say
 - `must X`: X is what happens. `may X`: X is allowed. `never X`: X is ruled out.
 - Each `because` is a separate reason. Everything listed after `rests_on` in one `because` is needed for that reason. A rule loses its reasons only when every `because` has failed.
 - Write a `because` only for a reason the source itself gives. No reason given: leave it out.
+- `inferred "what it was concluded from"` marks a rule the source does not say outright. `find-tensions --stated-only` leaves these out.
+- `accept some-name`, with a `gap` line and a source, marks a consequence the author knows about and accepts. It is still reported, but apart from the unanswered ones. The gaps are listed in `world.json`.
+- `has nations "…"` at the top adds the questions about nations and communities.
 - `only` is for an exception that covers some people but not everyone the `who` line names. Without it the exception would apply to all of them.
 - `by` names who must keep a promise. Leave it out when the source does not say.
 - `open` and `silent` are different things and are never merged. A matter with neither, and no rule, is reported as "nobody has looked".

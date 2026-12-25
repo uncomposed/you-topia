@@ -166,7 +166,7 @@ class Valid(unittest.TestCase):
 
     def test_no_holes_when_everything_is_answered(self):
         body = "\n".join(f"r{i} || {m} must {d['answers'][-1]}" for i, (m, d) in enumerate(language.WORLD["matters"].items()))
-        self.assertEqual(solve.holes(make(body)), [])
+        self.assertEqual(solve.holes(make(body, HEAD + 'has nations "several"\n')), [])
 
 
 class Meaning(unittest.TestCase):
@@ -209,6 +209,64 @@ class Meaning(unittest.TestCase):
             f.write("\n".join(map(json.dumps, rows))); f.flush()
             r = reasons.test_rows(reasons.load_rows(f.name))
         self.assertEqual((r["lost"], r["weakened"], r["stands"], r["no_reason_given"]), (1, 0, 1, 1))
+
+
+class Nations(unittest.TestCase):
+    HEAD = HEAD + 'has nations "several"\n'
+
+    def found(self, body):
+        return {w["kind"] for w in solve.warnings(make(body, self.HEAD))}
+
+    def test_asked_only_where_there_are_nations(self):
+        self.assertNotIn("nation_fails", {h["matter"] for h in solve.holes(make("a || leave must not_allowed"))})
+        with self.assertRaises(language.CompileError):
+            make("a || nation_fails must nobody")
+
+    def test_may_step_in_is_not_must(self):
+        self.assertIn("trapped", self.found("a || abuse may higher_authority"))
+        self.assertNotIn("trapped", self.found("a || abuse must higher_authority"))
+        self.assertNotIn("trapped", self.found("a || leave_community may goes_freely"))
+
+    def test_leaving_a_community_does_not_help_against_the_nation(self):
+        self.assertIn("trapped_nation", self.found("a || leave_community may goes_freely"))
+        self.assertNotIn("trapped_nation", self.found("a || leave may goes_with_nothing"))
+
+    def test_remedies_that_do_not_work(self):
+        self.assertIn("voiceless", self.found("a || nation_fails must its_own_people"))
+        self.assertNotIn("voiceless", self.found("a || nation_fails must its_own_people\nb || say must yes"))
+        self.assertIn(("clash", ("a", "b")), kinds(make("a || above_nation must no\nb || nation_fails must other_nations", self.HEAD)))
+
+    def test_moving_away_needs_all_three_links(self):
+        go, door, travel = "b || leave must goes_with_nothing", "c || open_door must always_one", "d || moving may helped"
+        for left_out, kind in ((go, "held"), (door, "no_door"), (travel, "stuck")):
+            body = "\n".join(["a || nation_fails may they_may_leave"] + [x for x in (go, door, travel) if x != left_out])
+            self.assertEqual(self.found(body) - {"trapped"}, {kind})
+        self.assertEqual(self.found("\n".join(["a || nation_fails may they_may_leave", go, door, travel])), set())
+        self.assertIn("no_door", self.found("a || nation_fails may they_may_leave\nb || open_door may always_one"))
+
+    def test_accepted_is_kept_apart_and_never_hidden(self):
+        body = self.HEAD + "rule a\n  on nation_fails may they_may_leave\n" + S
+        accept = "accept b\n  gap held\n" + S
+        got = lambda text: {w["kind"]: w["accepted"] for w in solve.warnings(language.parse(text))}
+        self.assertIsNone(got(body)["held"])
+        self.assertEqual((got(body + accept)["held"], got(body + accept)["no_door"]), ("b", None))
+        with self.assertRaises(language.CompileError):
+            language.parse(body + "accept b\n  gap hedl\n" + S)
+
+    def test_a_sovereign_nation_can_break_promises(self):
+        promise = "a || essentials never nothing"
+        self.assertIn("breakable", self.found(promise + "\nb || above_nation must no"))
+        self.assertNotIn("breakable", self.found(promise))
+        self.assertNotIn("breakable", self.found(promise + " | by machines\nb || above_nation must no"))
+
+    def test_supplier_abroad(self):
+        self.assertIn("hostage", self.found("a || second_supplier must another_nation"))
+        self.assertNotIn("hostage", self.found("a || second_supplier must another_nation\nb || cut_off must never"))
+
+    def test_inferences_can_be_left_out(self):
+        u = make('a || leave must goes_with_nothing | inferred "a guess"')
+        self.assertNotIn("leave", {h["matter"] for h in solve.holes(u)})
+        self.assertEqual([h["looked"] for h in solve.holes(u.stated_only()) if h["matter"] == "leave"], [True])
 
 
 class AgainstASecondDefinition(unittest.TestCase):

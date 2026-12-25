@@ -28,6 +28,11 @@ def people(lower=True):
 PLACES = [{"outage": o} for o in WORLD["place"]["outage"]]
 
 
+def asked(*us):
+    """The questions that make sense for these utopias."""
+    return {m: d for m, d in MATTERS.items() if any(u.asked(m) for u in us)}
+
+
 def cases_of(matter, lower=True):
     m = MATTERS[matter]
     if m["about"] == "place":
@@ -52,7 +57,11 @@ def facts(u, world):
     for n, p in who.items():
         f.append(f"person({n}).")
         f += [f"attr({n},{q(k)},{q(v)})." for k, v in p.items()]
-    for m, d in MATTERS.items():
+    for m, d in asked(u).items():
+        if "guarantee" in d:
+            f.append(f"guarantee({q(m)},{q(d['guarantee'])}).")
+        if "failure" in d:
+            f.append(f"failure({q(m)},{q(d['failure'])}).")
         f += [f"answer({q(m)},{q(a)})." for a in d["answers"]]
         f += [f"relevant({q(m)},{name(p)})." for p in cases_of(m, lower)]
         if d.get("many"):
@@ -86,7 +95,7 @@ def facts(u, world):
             if b.only:
                 f.append(f"only({i},{q(b.only)}).")
             if b.by:
-                f.append(f"by({i}).")
+                f.append(f"by({i}). keeper({i},{q(b.by)}).")
             for n, r in enumerate(b.reasons):
                 f.append(f"reason({i},{n}).")
                 f += [f"rests({i},{n},{q(x)},{v})." for x, v in r["rests"]]
@@ -335,8 +344,49 @@ def warnings(u, facts_out=None):
         ps = [r["who"][x[0]] for x in r["trapped"]]
         out.append({"kind": "trapped", "who": [say(c, "everyone") for c in describe(ps, cases_of("leave", bool(u.lower_group)))],
                     "text": "If the people running their community mistreat them, no rule makes anyone outside it step in, and no rule says they may simply leave."})
+    if r.get("trapped_nation"):
+        ps = [r["who"][x[0]] for x in r["trapped_nation"]]
+        out.append({"kind": "trapped_nation", "who": [say(c, "everyone") for c in describe(ps, cases_of("leave", bool(u.lower_group)))],
+                    "text": "If the nation itself mistreats them, no rule names anyone who can put it right, and no rule says they may leave it."})
+    for kind, matter, text in (("held", "leave", "The remedy is to move to another nation, and no rule says their own nation must let them go."),
+                               ("stuck", "moving", "The remedy is to move to another nation, and nothing says how they would get there.")):
+        if r.get(kind):
+            ps = [r["who"][x[0]] for x in r[kind]]
+            out.append({"kind": kind, "who": [say(c, "everyone") for c in describe(ps, cases_of(matter, bool(u.lower_group)))], "text": text})
+    if "no_door" in r:
+        out.append({"kind": "no_door", "who": ["the whole place"], "text": "The remedy is to move to another nation, and no nation is certain to take people in."})
+    if r.get("voiceless"):
+        ps = [r["who"][x[0]] for x in r["voiceless"]]
+        out.append({"kind": "voiceless", "who": [say(c, "everyone") for c in describe(ps, cases_of("say", bool(u.lower_group)))],
+                    "text": "Its own people are the remedy when a nation fails, and no rule gives them a say in it."})
+    if "hostage" in r:
+        out.append({"kind": "hostage", "who": ["the whole place"], "text": "The second supplier is in another nation, and no rule stops whoever controls it from refusing."})
+    if r.get("breakable"):
+        out.append({"kind": "breakable", "who": ["the whole place"], "rules": sorted(x[0] for x in r["breakable"]),
+                    "text": "Nations are sovereign, so nobody can make a nation keep these promises."})
     if "unmanned" in r:
         out.append({"kind": "unmanned", "who": ["the whole place"], "text": "It assumes some human work is needed, and no rule says who does it."})
+    # a consequence the author has accepted is still reported, but not as an unanswered question
+    accepted = {x.gap: x.id for x in u.of("accept")}
+    for w in out:
+        w["accepted"] = accepted.get(w["kind"])
+    return out
+
+
+def try_options(path):
+    """Unsettled questions, each answered every way listed, and what the solver then finds."""
+    from . import language
+    import json as _json
+    text, base = Path(path).read_text(), language.load(path)
+    options = Path(str(path).replace(".utopia", ".options.json"))
+    out = []
+    for item in _json.loads(options.read_text()) if options.exists() else []:
+        rows = []
+        for o in item["options"]:
+            u = language.parse(text + "\n" + "\n".join(o.get("add", [])) + "\n").without(o.get("drop", []))
+            r = run(u)
+            rows.append({"label": o["label"], "tensions": tensions(u, r), "warnings": warnings(u, r), "holes": sorted(h["matter"] for h in holes(u, r))})
+        out.append({"question": item["question"], "note": item.get("note", ""), "options": rows})
     return out
 
 
@@ -405,7 +455,7 @@ def compare_readings(a, b):
     ca, cb = conclusions(run(a)), conclusions(run(b))
     rows = []
     same = total = 0
-    for m in MATTERS:
+    for m in asked(a, b):
         n = {"same": [], "different": [], "only_a": [], "only_b": []}
         for p in cases_of(m, lower):
             k = (m, name(p))
@@ -421,7 +471,7 @@ def compare_readings(a, b):
                 first = [(m, name(p)) for p in n[kind]]
                 rows.append({"matter": m, "kind": kind, "cases": len(n[kind]), "who": [say(c, "everyone") for c in describe(n[kind], cases_of(m, lower))],
                              "a": sorted({v for k in first for v in ca.get(k, [])}), "b": sorted({v for k in first for v in cb.get(k, [])})})
-    return {"cases": total, "same": same, "matters_compared": len(MATTERS), "matters_that_differ": len({r["matter"] for r in rows}),
+    return {"cases": total, "same": same, "matters_compared": len(asked(a, b)), "matters_that_differ": len({r["matter"] for r in rows}),
             "matters_in_conflict": len({r["matter"] for r in rows if r["kind"] == "different"}), "rows": rows}
 
 

@@ -3,6 +3,8 @@ reading settled
 source paper "Summer Camp Forever white paper, October 2026"
 source author "Said by the author on 25 December 2026, not in the paper"
 
+has nations "minimal, sovereign nations made of communities that run themselves"
+
 assume machines = yes
   source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
 assume machines = yes
@@ -32,20 +34,41 @@ rule factories-automated
   source author at "Statements 1 and 5" quote "Factories are fully automated"
 
 # Reader b wrote this, reader a left it silent. The statement is a floor, so b was right.
+# It is written as "never nothing", because money lets people have more than the minimum.
 rule guaranteed-minimum
   who standing=member
-  on essentials must minimum_only
+  on essentials never nothing
   source author at "Statement 4" quote "to ensure a minimum set of goods and services"
+  source author at "Statement 13" quote "high quality minimum standard QoL"
+rule minimum-is-there
+  who standing=member
+  on essentials may minimum_only
+  source author at "Statement 13" quote "high quality minimum standard QoL"
+rule money-buys-more
+  who standing=member
+  on essentials may earn_or_buy
+  source author at "Statement 13" quote "We still have money"
 silent minimum-for-convicts
   who standing=convict
   on essentials
   nearby "The minimum is meant to be ensured, with no word on whether someone being punished still gets it"
+
+# Asked who does a necessary job that nobody volunteers for.
+rule necessary-work-is-automated
+  on upkeep must machines
+  source author at "Statement 13" quote "automation."
+rule paid-more-if-needed
+  on upkeep may paid_workers
+  because "some job still needs a person" rests_on work_needed
+  source author at "Statement 13" quote "if it is human required then you just pay more"
 
 # Both readers found no place for these two statements. The matter 'owners' was added to the model for them.
 open owner-of-shared-equipment
   on owners
   to nation
   source author at "Statement 2" quote "up to the nation"
+  # Asked whether a nation can choose a single owner for everything.
+  source author at "Statement 11" quote "are they sovereign? Yes"
 rule two-suppliers
   on owners must several_owners
   because "a community should not depend on one supplier" value fairness
@@ -70,6 +93,12 @@ open leaving
   on leave
   to nation
   source author at "Statement 6" quote "depends on the nation but I would hope so"
+  # Told that a nation could then block people from leaving.
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
+
+accept nations-may-hold-people
+  gap held
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
 open women-and-men-and-ranks
   on top_job
   to nation
@@ -78,12 +107,6 @@ open women-and-men-and-ranks
 silent ground
   on ground
   nearby "Nations decide land use, but who owns the ground is not said"
-silent work-duty
-  on work_duty
-  nearby "Little recurring labor is the aim. Who does what is left is not said"
-silent refusing-work
-  on refuse
-  nearby "Nothing on a person who could work and never does"
 silent lawmaker
   on lawmaker
   nearby "Minimal nations decide pollution and land use, but not who decides inside a nation"
@@ -99,9 +122,6 @@ silent change
 silent harm
   on harm
   nearby "Safety here means food, equipment and weather, not one person hurting another"
-silent abuse
-  on abuse
-  nearby "Protections are a preference. Who would enforce them is unanswered"
 silent speak
   on speak
   nearby "Nothing on public dissent"
@@ -114,9 +134,71 @@ silent raising
 silent care
   on care
   nearby "Emergency medicine is described in detail, but not lifelong care"
-silent join
-  on join
-  nearby "Nothing on newcomers"
 silent cut-off
   on cut_off
   nearby "Two suppliers would make it harder. Whether refusing a community is allowed is unanswered"
+
+# Asked whether a nation can choose one owner for everything, and who steps in when a community mistreats someone.
+rule nations-are-sovereign
+  on above_nation must no
+  source author at "Statement 11" quote "are they sovereign? Yes"
+rule communities-are-not
+  on above_community must yes
+  source author at "Statement 12" quote "are they sovereign? No"
+
+# "May", not "must": the answer gives the nation the power to step in and does not say it has to.
+rule nation-may-step-in
+  on abuse may higher_authority
+  inferred "communities are not sovereign, so the nation can overrule them"
+  by nation
+  source author at "Statement 12" quote "are they sovereign? No"
+rule community-cannot-hold-you
+  who standing=member
+  on leave_community may goes_freely
+  inferred "communities are not sovereign, so they cannot hold a person; the author did not say this about leaving"
+  source author at "Statement 12" quote "are they sovereign? No"
+silent convict-changing-community
+  who standing=convict
+  on leave_community
+  nearby "Nothing on people being punished"
+rule nobody-is-made-to-work
+  who standing=member
+  on work_duty may own_choice
+  inferred "a job that needs a person is filled by paying more, not by ordering someone"
+  source author at "Statement 13" quote "you just pay more"
+silent convict-work
+  who standing=convict
+  on work_duty
+  nearby "Nothing on people being punished"
+rule refusers-keep-the-minimum
+  on refuse may basic_minimum
+  inferred "the minimum is a standard for everyone, and work is drawn by pay"
+  source author at "Statement 13" quote "high quality minimum standard QoL"
+
+silent where-second-supplier
+  on second_supplier
+  nearby "Two suppliers with different owners are promised, but not where the second one is"
+
+# Asked who steps in when a nation fails its own people.
+rule move-to-another-nation
+  on nation_fails may they_may_leave
+  inferred "asked who steps in when a nation fails its people, the author answered with immigration"
+  source author at "Statement 14" quote "some countries might just allow immigration"
+rule some-nation-may-be-open
+  on open_door must perhaps
+  # The part about room is ours. Told that land stays limited, the author raised building habitats in space, as a
+  # possibility (Statement 15), so limited land is a switch here and not a fact.
+  because "with automation it costs a nation little to support more people (if there is room for them, which we added)" rests_on machines, land_limited=no
+  source author at "Statement 14" quote "some countries might just allow immigration because it costs them very little to support more people"
+open immigration
+  on join
+  to nation
+  source author at "Statement 14" quote "some countries might just allow immigration"
+rule able-adults-can-move
+  who standing=member age=adult|old health=well
+  on moving may moves_alone
+  inferred "the paper builds for communities that move, not for one person emigrating"
+  source paper at "2. Optimization Criteria" quote "Treat migration as a normal state."
+silent who-cannot-move-alone
+  on moving
+  nearby "Children, people too ill or disabled to manage alone and prisoners are not mentioned"

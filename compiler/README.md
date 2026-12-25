@@ -8,7 +8,7 @@ python -m compiler check compiler/encodings/*.utopia
 python -m compiler find-tensions compiler/encodings/summer-camp-forever.utopia
 python -m compiler switch compiler/encodings/more-utopia.utopia work_needed=no
 python -m unittest compiler.tests.test_compiler      # about 40 seconds
-python -m compiler.export out.html                   # the findings page, about 90 seconds
+python -m compiler.export out.html                   # the findings page, under a minute
 ```
 
 ## What it finds
@@ -18,12 +18,13 @@ python -m compiler.export out.html                   # the findings page, about 
 - **Gaps between answers:** for example, mistreated by your own community with nobody outside who must step in and no right to leave.
 - **Lost reasons:** rules whose every stated reason fails when an assumption is switched. A lost reason does not refute a rule.
 - **Differences between two utopias:** from different assumptions, from different choices, or impossible to tell because one side gives no reason.
+- **Unsettled questions, tried every way:** `try-options` answers each one as listed in `<id>.options.json` and reports what follows.
 - **Quiz answers:** the twelve core questions, computed from the rules.
 
 ## What it cannot tell you
 
 - **Whether the translation is right.** The logic is exact about the encoding and nothing else. `check-quotes` proves the words are in the source, not that they were understood.
-- **Anything outside [world.json](world.json).** A hole is relative to 23 questions and one list of people. Severity and the table of clashes are our judgement.
+- **Anything outside [world.json](world.json).** A hole is relative to 23 questions (30 where there are several nations) and one list of people. Severity and the table of clashes are our judgement.
 - **Whether a special case overlaps another.** With `only "scholars"` and `only "monks"`, it says what happens if someone is both, not whether anyone is.
 - **Whether a consistent utopia is a good one.** That is what a lens is for.
 
@@ -58,6 +59,10 @@ Two readers encoded each source separately (`encodings/readings/`, never edited 
 Comparing readings does not catch shared mistakes. In four of the five sources, both readers agreed on something the passage does not say, such as treating More's travel passes as a rule about leaving for good. The third reader found those by opening the passages.
 
 Two things were changed after the readings: `only` was added, because exceptions for a few people were being applied to everyone, and the question `owners` was added, because two of Summer Camp Forever's statements fitted no question. Its one contradiction depends on that addition.
+
+### Later answers about Summer Camp Forever
+
+On 25 December 2026 the author answered five more questions: nations are sovereign, communities are not, necessary work is automated or paid more, some nations might admit people from others, and a sovereign nation may block people from leaving. That last cost is marked `accept`, so it is reported apart from unanswered questions. One reader encoded them; they were not read twice. Six rules are marked `inferred`, because the author did not say them outright. Seven questions about nations were added to the model for this. Whether the two-supplier promise binds a sovereign nation is unsettled. That, and a comparison in which leaving is protected, are in `summer-camp-forever.options.json`.
 
 ## Testing
 

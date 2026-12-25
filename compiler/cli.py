@@ -28,7 +28,7 @@ def check(args):
         u = language.load(path)
         print(f"{path}: compiles. {len(u.rules)} rules, {len(u.of('open'))} left open, {len(u.of('silent'))} silent, {len(u.of('assume'))} assumptions.")
         covered = {b.matter for b in u.blocks if b.kind != "assume"}
-        missing = [m for m in language.WORLD["matters"] if m not in covered]
+        missing = [m for m in solve.asked(u) if m not in covered]
         if missing:
             print("  No statement at all on: " + ", ".join(missing))
     return 0
@@ -45,6 +45,8 @@ def quotes(args):
 
 def find_tensions(args):
     u = language.load(args[0])
+    if "--stated-only" in args:
+        u = u.stated_only()
     r = solve.run(u)
     tensions, holes = solve.tensions(u, r), solve.holes(u, r)
     if "--json" in args:
@@ -60,8 +62,24 @@ def find_tensions(args):
     for h in holes:
         print(f"  {'!' * h['severity']:<3} {h['matter']}: {'; '.join(h['who'])}. {'The source was checked and does not say.' if h['looked'] else 'NOBODY HAS LOOKED.'}")
     for w in solve.warnings(u, r):
-        print(f"Read together: {'; '.join(w['who'])}. {w['text']}")
+        label = f"Accepted by the author ({w['accepted']})" if w["accepted"] else "Read together"
+        print(f"{label}: {'; '.join(w['who'])}. {w['text']}" + (f" ({', '.join(w['rules'])})" if w.get("rules") else ""))
     print("Promises that name nobody to keep them: " + (", ".join(solve.unkept(u)) or "none"))
+    print(solve.CAVEAT)
+    return 0
+
+
+def try_options(args):
+    for item in solve.try_options(args[0]):
+        print(item["question"])
+        for o in item["options"]:
+            print(f"  If: {o['label']}")
+            for t in o["tensions"]:
+                print(f"    contradiction: {' + '.join(t['rules'])}. {t['why']}")
+            for w in o["warnings"]:
+                print(f"    {'accepted' if w['accepted'] else 'gap'}: {'; '.join(w['who'])}. {w['text']}")
+            if not o["tensions"] and not o["warnings"]:
+                print("    nothing found")
     print(solve.CAVEAT)
     return 0
 
@@ -133,12 +151,15 @@ def import_reasons(args):
     return 0
 
 
-COMMANDS = {"check": check, "check-quotes": quotes, "find-tensions": find_tensions, "role-report": role_report, "switch": switch,
+COMMANDS = {"check": check, "check-quotes": quotes, "find-tensions": find_tensions, "try-options": try_options, "role-report": role_report, "switch": switch,
             "compare": compare, "compare-readings": compare_readings, "survey": survey, "run-lens": run_lens, "import-reasons": import_reasons}
 HELP = """python -m compiler <command>
   check <file>...                        parse and type-check
   check-quotes <file> book=<text>        look every quote up in the source text
-  find-tensions <file> [--json]          contradictions, holes, promises nobody must keep
+  find-tensions <file> [--json] [--stated-only]
+                                         contradictions, holes, promises nobody must keep;
+                                         --stated-only leaves out what a reader inferred
+  try-options <file>                     answer each unsettled question every way listed
   role-report <file>                     who is most left out
   switch <file> work_needed=no           which rules lose every stated reason
   compare <file> <file>                  differences: from assumptions, or from choices

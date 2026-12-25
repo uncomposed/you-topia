@@ -59,15 +59,43 @@ noted(M,P)    :- lookedat(B,P), silent(B,M).
 
 % a promise with nobody named to keep it
 unkept(R)     :- live(R,_,_), rule(R,M,must,_), promise(M), not by(R).
+unkept(R)     :- live(R,_,_), rule(R,M,never,A), failure(M,A), not by(R).
 
 % nobody outside must step in for this person, and no rule lets them walk away
-trapped(P)    :- relevant("abuse",P), not says("abuse",P,"higher_authority"), relevant("leave",P), not walks(P).
-walks(P)      :- says("leave",P,"goes_with_a_share").
-walks(P)      :- says("leave",P,"goes_with_nothing").
+trapped(P)    :- relevant("abuse",P), not helped(P), relevant("leave",P), not walks(P).
+% "may step in" is not "must step in", so only an order counts as help
+helped(P)     :- live(R,P,"none"), rule(R,"abuse",must,"higher_authority").
+walks(P)      :- says("leave_community",P,"goes_freely").
+walks(P)      :- quits(P).
+quits(P)      :- says("leave",P,"goes_with_a_share").
+quits(P)      :- says("leave",P,"goes_with_nothing").
+% the same question one level up, asked only where there are nations
+remedy(A)     :- person(place(O)), says("nation_fails",place(O),A).
+rescue        :- remedy("a_common_authority").
+rescue        :- remedy("other_nations").
+rescue        :- remedy("its_own_people").
+trapped_nation(P) :- relevant("nation_fails",_), not rescue, not exit, relevant("leave",P), not quits(P).
+% if the remedy is to move away, three things must hold: they let you go, somewhere takes you, you can get there
+exit          :- remedy("they_may_leave").
+held(P)       :- exit, relevant("leave",P), not quits(P).
+no_door       :- exit, not door.
+door          :- live(R,_,"none"), rule(R,"open_door",must,"always_one").
+stuck(P)      :- exit, relevant("moving",P), not says("moving",P,"moves_alone"), not says("moving",P,"helped").
+voiceless(P)  :- remedy("its_own_people"), relevant("say",P), not says("say",P,"yes").
+hostage       :- says("second_supplier",_,"another_nation"), not firm.
+firm          :- live(R,_,"none"), rule(R,"cut_off",must,A), A != "yes".
 % the utopia says work is needed, and nothing says who does it
 worker        :- live(R,_,_), rule(R,"upkeep",M,A), M != never, A != "machines".
 worker        :- live(R,_,_), rule(R,"work_duty",must,A), A != "own_choice", A != "excused".
 unmanned      :- assumed("work_needed",yes), not worker.
+
+% nobody can make a sovereign nation keep a promise that rests with it, or with nobody named
+sovereign     :- live(R,_,"none"), rule(R,"above_nation",must,"no").
+binding(R)    :- live(R,_,"none"), rule(R,M,must,_), promise(M).
+binding(R)    :- live(R,_,"none"), rule(R,M,never,A), failure(M,A).
+binding(R)    :- live(R,_,"none"), rule(R,M,must,A), guarantee(M,A).
+breakable(R)  :- sovereign, binding(R), not by(R).
+breakable(R)  :- sovereign, binding(R), keeper(R,"nation").
 
 % --- reasons
 fails(R,I)    :- rests(R,I,X,V), world(X,W), V != W.
