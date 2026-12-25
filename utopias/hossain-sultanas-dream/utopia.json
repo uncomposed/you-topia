@@ -23,7 +23,7 @@
     "tech": {
       "mode": "unlimited",
       "value": "inventions of the women's universities",
-      "note": "Stored sun heat, a balloon that draws water from the sky, electric ploughs and air-cars lifted by hydrogen balls. The story was published in 1905 and tells them as part of a dream."
+      "note": "The women's universities invented stored sun heat and a balloon that draws water from the sky. There are also electric ploughs and air-cars lifted by hydrogen balls, with no inventor named. The story was published in 1905 and tells them as part of a dream."
     },
     "assumptions": [
       {
@@ -39,7 +39,7 @@
         "statement": "Men are the source of mischief and crime. With men secluded, there is no more crime.",
         "source": {
           "ref": "hossain1905",
-          "where": "The talk at Sister Sara's house; and The talk after the war, about crime and farming"
+          "where": "Meeting in Calcutta and the walk through the city; and The talk after the war, about crime and farming"
         }
       },
       {
@@ -124,7 +124,7 @@
         {
           "id": "hos-town",
           "question": "What is the town like?",
-          "answer": "A busy town that looks like one garden, with paths covered in moss and flowers and a house with a corrugated iron roof set in its own garden. The visitor compares it to what Calcutta could be.",
+          "answer": "A busy town that looks like one garden, with paths covered in moss and flowers and a house with a corrugated iron roof set in its own garden. Sister Sara tells the visitor that Calcutta could become a nicer garden still if her countrymen wanted it.",
           "visible_as": "Flowered paths instead of roads, and small houses each in a garden.",
           "source": {
             "ref": "hossain1905",
@@ -139,7 +139,7 @@
           "visible_as": "Small flying platforms crossing over the gardens.",
           "source": {
             "ref": "hossain1905",
-            "where": "The talk after the war, about crime and farming"
+            "where": "The talk after the war, about crime and farming; and The visit to the Queen"
           },
           "confidence": "high"
         }
@@ -168,14 +168,14 @@
           "visible_as": "Men cooking and rocking cradles behind garden walls.",
           "source": {
             "ref": "hossain1905",
-            "where": "The talk about religion and visitors; and The talk at Sister Sara's house"
+            "where": "The talk after the war, about crime and farming; and The talk at Sister Sara's house"
           },
           "confidence": "high"
         },
         {
           "id": "hos-women-work",
           "question": "How long do women work?",
-          "answer": "Sister Sara says they finish their laboratory work in two hours, and argues that the men who used to work seven hour days spent most of it smoking. No rule for everyone is given.",
+          "answer": "Sister Sara says she finishes her own laboratory work in two hours. She argues that officials in the visitor's country, who work seven hours a day, spend most of it smoking. No rule for everyone is given.",
           "visible_as": "Laboratories that empty early, and women at needlework in the afternoon.",
           "source": {
             "ref": "hossain1905",
@@ -198,7 +198,7 @@
     },
     "governance": {
       "status": "stated",
-      "stance": "A Queen rules and gives orders, advised by wise women and the heads of the two women's universities. Men have no say, and they stay indoors by her order.",
+      "stance": "A Queen rules and gives orders. In the war she calls wise women to advise her, and the head of one university offers the plan that wins. Men have no say, and they stay indoors by her order.",
       "decisions": [
         {
           "id": "hos-rules",
@@ -278,7 +278,7 @@
           "answer": "The men, inside the closed quarters of the house. The story does not say who else has a part in raising children.",
           "source": {
             "ref": "hossain1905",
-            "where": "The talk about religion and visitors"
+            "where": "The talk after the war, about crime and farming"
           },
           "confidence": "high"
         },
@@ -335,7 +335,7 @@
     },
     "nature": {
       "status": "stated",
-      "stance": "The Queen wants the whole country to become one garden. Sun heat does the cooking, and a balloon draws rain out of the clouds on demand.",
+      "stance": "The Queen wants the whole country to become one garden. Sun heat does the cooking, and a balloon draws water from the air on demand.",
       "decisions": [
         {
           "id": "hos-wild",
@@ -446,7 +446,7 @@
         {
           "id": "hos-leisure",
           "question": "What do people do with their time?",
-          "answer": "Short working hours leave time for needlework, gardens and talk. Sister Sara says they are never idle and so find no time to quarrel.",
+          "answer": "Sister Sara finishes her own work in two hours, which leaves her time for needlework. She says they are all busy making nature yield as much as it can, are never idle and so find no time to quarrel.",
           "visible_as": "Women talking over embroidery in garden houses.",
           "source": {
             "ref": "hossain1905",
@@ -520,7 +520,7 @@
       "name": "A political refugee",
       "situation": "Fled a neighbouring kingdom and was taken in.",
       "gains": [
-        "The Queen went to war before handing refugees back"
+        "The Queen refused to hand refugees back, and their king declared war over it"
       ],
       "costs": [
         "Nothing is said of how refugees live afterwards, or whether men among them are secluded"
@@ -532,7 +532,7 @@
     "The story turns the seclusion of women on its head. Is Ladyland meant as a society to build, or as a mirror held up to the narrator's own?",
     "Men never speak. What would a man who still wanted to go out be able to do?",
     "What happens to a man who refuses to stay indoors? No penalty is named.",
-    "Who becomes Queen, and what stops a bad one? The story mentions the Queen's young daughter and no limit on the throne.",
+    "Who follows the Queen, and what stops a bad one? She inherited the throne at thirteen, when a Prime Minister really ruled, and she has a young daughter. The story names no limit on the throne.",
     "Who owns the land and the inventions, and how do goods reach people?",
     "Who looks after the sick and the old?",
     "The visitor's home has men-servants. The story never says whether Ladyland has servants, or classes among women."

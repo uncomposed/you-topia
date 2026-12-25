@@ -149,14 +149,14 @@
           "visible_as": "Crowds of different creatures walking upright.",
           "source": {
             "ref": "cav1668",
-            "where": "The arrival at the Emperor's seat"
+            "where": "The arrival at the Emperor's seat; after the Empress is crowned"
           },
           "confidence": "high"
         },
         {
           "id": "cav-join",
           "question": "Can a stranger join?",
-          "answer": "The one stranger in the story is received kindly, taught by use of the language, carried to the Emperor as a present, and married to him. The book records no rule for anyone else.",
+          "answer": "The Lady, the one stranger who arrives in body, is received kindly, taught by use of the language, carried to the Emperor as a present, and married to him. The Duchess's soul, called from another world, becomes the Empress's favourite and visits again. The book records no rule for anyone else.",
           "source": {
             "ref": "cav1668",
             "where": "The opening voyage"
@@ -195,7 +195,7 @@
     },
     "property": {
       "status": "stated",
-      "stance": "Gold and jewels are plentiful, but only the imperial family may wear them.",
+      "stance": "Gold and jewels are plentiful, but only the imperial race may wear gold, and only the Emperor, Empress and eldest son may wear jewels.",
       "decisions": [
         {
           "id": "cav-gold",
@@ -301,7 +301,7 @@
           "answer": "Priests and governors are princes of the imperial blood, made eunuchs so that they will not marry. Women hold no public employment.",
           "source": {
             "ref": "cav1668",
-            "where": "The arrival; the Empress questions the statesmen"
+            "where": "After the Empress is crowned; the Empress questions the priests and statesmen"
           },
           "confidence": "high"
         },
@@ -344,7 +344,7 @@
         {
           "id": "cav-elixir",
           "question": "Who gets to live long?",
-          "answer": "A gum from a hollow rock, taken over nine months, makes an old man look twenty. It is how the book explains imperial family members who have lived for centuries. It does not say whether anyone else may have it.",
+          "answer": "A gum from a hollow rock, given daily for a time as part of a nine-month cure, makes an old man look twenty. It is how the book explains imperial family members who have lived for centuries. The Empress would gladly let the Duchess and her husband have it, but the book does not say whether ordinary subjects may.",
           "visible_as": "A hollow rock in golden sand.",
           "source": {
             "ref": "cav1668",
@@ -393,7 +393,7 @@
     },
     "nature": {
       "status": "stated",
-      "stance": "A rich, mild country whose nobles hunt; its rare stones are put to use.",
+      "stance": "A rich country, mild where the Emperor lives and icy where the bear-men live. Its nobles hunt, and its rare stones are put to use.",
       "decisions": [
         {
           "id": "cav-hunting",
@@ -555,7 +555,7 @@
       "name": "Subject outside the imperial family",
       "situation": "One of the many-coloured or animal-people who are not nobles.",
       "gains": [
-        "No wars, rebels or civil quarrels at home, the book says",
+        "No wars, rebels or civil quarrels at home, the book says, though for a time the societies quarrel and the Empress fears rebellion",
         "Few laws"
       ],
       "costs": [

@@ -971,11 +971,11 @@
   },
   "more-shared-travel": {
    "more-passport": "Travellers need leave from their Syphogrant and Tranibors and a passport",
-   "more-citizen": "A passport needed to leave town"
+   "more-citizen": "A passport needed to go beyond your city's district"
   },
   "more-passport": {
-   "more-shared-travel": "caught outside their city without a passport",
-   "more-citizen": "A passport needed to leave town"
+   "more-shared-travel": "caught outside their city's district without a passport",
+   "more-citizen": "A passport needed to go beyond your city's district"
   },
   "more-war": {
    "more-s2": "They fight to defend themselves or friends",
@@ -1285,8 +1285,7 @@
    "plato-s2": "The rulers mistime the breeding festivals"
   },
   "plato-breeding-ages": {
-   "plato-guardian-woman": "Childbearing for the State from twenty to forty",
-   "plato-infant": "outside the set ages"
+   "plato-guardian-woman": "Childbearing for the State from twenty to forty"
   },
   "plato-nurseries": {
    "plato-common-families": "No parent may know their own child",
@@ -1688,10 +1687,10 @@
   },
   "mer-banish": {
    "mer-banished": "Banishment",
-   "mer-s4": "banishment"
+   "mer-s4": "banished for life"
   },
   "mer-punish": {
-   "mer-s4": "Counsel and solitude"
+   "mer-s4": "sent into solitude"
   },
   "mer-women": {
    "mer-wife": "Expected to obey her husband",
@@ -1758,7 +1757,7 @@
   "na-tirsan-rule": {
    "na-tirsan": "Authority over the family",
    "na-woman": "family orders, which the governor can enforce",
-   "na-relief": "family council"
+   "na-relief": "the council before it orders relief"
   },
   "na-women-feast": {
    "na-woman": "Stands against the wall"
@@ -2248,7 +2247,7 @@
    "fou-visitor": "guest wing"
   },
   "fou-jews": {
-   "fou-jew": "cap on their numbers"
+   "fou-jew": "cap their numbers"
   }
  },
  "hossain-sultanas-dream": {
@@ -2268,7 +2267,7 @@
   },
   "hos-women-work": {
    "hos-scientist": "two hours a day",
-   "hos-leisure": "Short working hours"
+   "hos-leisure": "her own work in two hours"
   },
   "hos-rules": {
    "hos-s3": "The Queen writes",

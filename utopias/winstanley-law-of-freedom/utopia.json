@@ -3,7 +3,7 @@
   "id": "winstanley-law-of-freedom",
   "name": "Winstanley's Law of Freedom",
   "kind": "seed",
-  "summary": "Gerrard Winstanley's plan of 1652 for England: land held in common, goods fetched free from storehouses, no buying, selling or hired work, officers chosen yearly, and loss of freedom or death for breaking the laws.",
+  "summary": "Gerrard Winstanley's plan of 1652 for England: land held in common, goods fetched free from storehouses, no buying, selling or hired work, officers chosen yearly, and punishments that run from reproof and whipping to loss of freedom or death.",
   "authors": [
     "uncomposed (drafted with Claude)"
   ],
@@ -301,7 +301,7 @@
           },
           "source": {
             "ref": "winstanley1652",
-            "where": "Dedication; Chapter V, how the earth must be planted"
+            "where": "Dedication; Chapter III, who is fit to choose and be chosen; Chapter V, how the earth must be planted"
           },
           "confidence": "medium"
         }
@@ -443,7 +443,7 @@
           },
           "source": {
             "ref": "winstanley1652",
-            "where": "Chapter III, officers chosen new every year; Chapter VI, law 34"
+            "where": "Chapter III, officers chosen new every year; Chapter IV, overseers for trades; Chapter VI, law 34"
           },
           "confidence": "high"
         },
@@ -518,10 +518,10 @@
         {
           "id": "win-free-again",
           "question": "Can lost freedom be won back?",
-          "answer": "Yes, after at least twelve months of service and signs of obedience, if the judge's sentence has run. Those who keep resisting serve another term. One law goes further: someone who goes on spreading tales or false reports after three punishments is a servant for ever.",
+          "answer": "Usually, after at least twelve months of service and signs of obedience, if the judge's sentence has run. Those who keep resisting serve another term. But a third breach of any law may cost freedom for ever, and someone who goes on spreading tales or false reports after three punishments is a servant for ever.",
           "source": {
             "ref": "winstanley1652",
-            "where": "Chapter VI, laws 12 and 50 to 52"
+            "where": "Chapter VI, laws 12, 47 and 50 to 52"
           },
           "confidence": "high"
         }
@@ -814,7 +814,7 @@
       "gains": [
         "No labour unless he wants it",
         "May hold office, and after sixty may oversee any officer",
-        "The respect the law gives age"
+        "Respect as an elder once he is past sixty"
       ],
       "costs": [
         "One-year terms, watched by others",
@@ -857,7 +857,7 @@
       "name": "Holdout",
       "situation": "Someone who prefers to go on buying and selling.",
       "gains": [
-        "Not forced to join at first"
+        "Not forced to join, and may stay out until willing"
       ],
       "costs": [
         "Gets no share of the freed common land while staying out",
@@ -871,7 +871,7 @@
       "situation": "Has lost freedom for breaking the law. The lowest rank, and the hardest off.",
       "gains": [
         "Enough food and clothing if they obey",
-        "Can be restored after at least a year",
+        "Can be restored after at least a year, unless freedom was lost for ever",
         "Wife and children stay free"
       ],
       "costs": [

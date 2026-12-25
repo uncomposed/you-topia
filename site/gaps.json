@@ -27,7 +27,7 @@
    "note": "Explorers and ambassadors go abroad and exile is a punishment, but nothing says whether ordinary citizens may go."
   },
   "shared-care": {
-   "note": "The text does not say who looks after the sick or old in general.",
+   "note": "The young wait on everyone over forty, and medical officers set the food for the old and the sick. The text does not say who nurses the sick in general.",
    "rules": [
     "cam-disabled"
    ]
@@ -310,7 +310,7 @@
    ]
   },
   "shared-care": {
-   "note": "The text says who is treated, not who does the caring.",
+   "note": "The text names doctors for the sick and nurses for guardians' babies. No rule covering everyone was found.",
    "rules": [
     "plato-incurable"
    ]
@@ -604,7 +604,7 @@
    ]
   },
   "shared-education-knowledge": {
-   "note": "Researchers choose what to publish, but no rule about what people may say or teach is stated.",
+   "note": "Researchers choose what to publish, and laws of secrecy limit what strangers may be told, but no general rule about what people may say or teach is stated.",
    "rules": [
     "na-secrets"
    ]
@@ -627,7 +627,7 @@
    "note": "The book does not say how people get homes."
   },
   "shared-care": {
-   "note": "Guests who fall sick are nursed and needy relatives are helped, but nothing says who looks after the sick or old in general.",
+   "note": "Guests who fall sick are nursed, and needy relatives are helped at the council before a Feast of the Family, but nothing says who looks after the sick or old in general.",
    "rules": [
     "na-relief"
    ]
@@ -729,7 +729,7 @@
    ]
   },
   "shared-education-knowledge": {
-   "note": "The texts say what should be taught, not what is forbidden.",
+   "note": "The texts say what should be taught. They also want some things kept out, such as the idea that people form their own characters and, in the New Lanark school, any particular creed.",
    "rules": [
     "owe-schools"
    ]

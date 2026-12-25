@@ -287,10 +287,10 @@
         {
           "id": "and-meals",
           "question": "Where do people eat?",
-          "answer": "At home, because large shared meals are thought unpleasant and confused. Women cook, and guests may be invited.",
+          "answer": "Families eat at home, because large shared meals are thought unpleasant and confused. Women cook, and guests may be invited. Children over six eat at the college, and a widower may eat with a neighbour or at the public house.",
           "source": {
             "ref": "and1619",
-            "where": "Chapter XV"
+            "where": "Chapter XV; Chapter LIII; Chapter XCI"
           },
           "confidence": "high"
         },
@@ -738,7 +738,7 @@
           },
           "source": {
             "ref": "and1619",
-            "where": "Chapter XXVIII; Chapter XXIX; Chapter XIX"
+            "where": "Hail, Christian Reader (the author's preface); Chapter XXVIII; Chapter XXIX; Chapter XIX"
           },
           "confidence": "high"
         },
@@ -869,7 +869,7 @@
         "Hospitals and medicine whatever their standing"
       ],
       "costs": [
-        "The book does not say how much choice they have about their care"
+        "Urged to obey medical instructions and not refuse unpleasant care"
       ],
       "addressed": "yes"
     }
@@ -878,7 +878,7 @@
     "How are the councillors chosen, who picks the three leaders, and can the people remove any of them?",
     "Who owns the land, and on what terms is the yearly tribute owed, and to whom?",
     "May a citizen leave the island?",
-    "What happens to someone born in the city who does not believe?",
+    "Someone who denies God is not to be tolerated, and stubborn backsliders are expelled. But what happens to someone born in the city who quietly never believes?",
     "Girls are schooled and women are praised, yet they have no public voice. What is their schooling for, beyond teaching and the home?",
     "The city has about four hundred people but hundreds of homes. Which figure did the author mean?"
   ]

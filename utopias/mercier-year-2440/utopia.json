@@ -98,7 +98,7 @@
       {
         "id": "mer-s4",
         "event": "Someone refuses to live by the rules",
-        "response": "Counsel and solitude come first, then public punishment, and after three failures banishment.",
+        "response": "Prisoners are shamed in public or put to public works. The stubborn are sent into solitude with people who urge them to repent. Someone three punishments have not reformed is banished for life.",
         "source": {
           "ref": "mercier1772",
           "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 16 (Execution of a Criminal)"
@@ -202,7 +202,7 @@
         {
           "id": "mer-land",
           "question": "Who owns the land?",
-          "answer": "Individuals do. People till their own ground, the king works some acres of his own, and some labourers have no property but their arms.",
+          "answer": "Individuals do. People till their own ground, the king has some acres farmed under his own eye, and some labourers have no property but their arms.",
           "parameter": {
             "value": "individuals",
             "domain": {
@@ -268,7 +268,7 @@
           "visible_as": "Full market stalls and shops where nothing goes on account.",
           "source": {
             "ref": "mercier1772",
-            "where": "Vol. 1, ch. 3 (Ready-made clothes); Vol. 1, ch. 23 (The Bread, the Wine)"
+            "where": "Vol. 1, ch. 4 (The Porters of Paris); Vol. 1, ch. 23 (The Bread, the Wine)"
           },
           "confidence": "high"
         },
@@ -308,7 +308,7 @@
     },
     "public_finance": {
       "status": "stated",
-      "stance": "A payment of one fiftieth of income, which each person puts in a public chest unasked, topped up by free gifts for public works.",
+      "stance": "A payment of one fiftieth of income, which each person with more than enough to live on puts in a public chest unasked, topped up by free gifts for public works.",
       "decisions": [
         {
           "id": "mer-tax",
@@ -357,7 +357,7 @@
     },
     "work": {
       "status": "stated",
-      "stance": "Almost everyone farms, each follows the trade they are suited to, and a few hours a day are enough. Idleness is frowned on.",
+      "stance": "Almost all men farm, each follows the trade he is suited to, and a few hours a day are enough. Women keep to work at home. Idleness is frowned on.",
       "decisions": [
         {
           "id": "mer-mustwork",
@@ -394,7 +394,7 @@
         {
           "id": "mer-trades",
           "question": "May people choose their trade?",
-          "answer": "Yes. All arts and professions are open without fees or guilds, and each person follows the one their talent leads to.",
+          "answer": "Men may. All arts and professions are open without fees or guilds, and each man follows the one his talent leads to. Women are meant for work at home.",
           "source": {
             "ref": "mercier1772",
             "where": "Vol. 2, ch. 5 (The Academy of Painting)"
@@ -870,7 +870,7 @@
       "name": "Unbeliever",
       "situation": "Does not accept that there is a creator.",
       "gains": [
-        "Silence or private doubt is met first with pity and a course in physics"
+        "Pity, and a course in physics before any banishment"
       ],
       "costs": [
         "Shame",

@@ -190,7 +190,7 @@
           "visible_as": "Courtyard buildings and covered walks, thinning into fields.",
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 7, Section 1"
+            "where": "Chapter 7, Sections 1, 6 and 7"
           },
           "confidence": "low"
         },
@@ -328,7 +328,7 @@
           },
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 3, Section 1"
+            "where": "Chapter 3, Sections 1 and 5; Chapter 5, Section 1; Chapter 7, Section 1"
           },
           "confidence": "high"
         },
@@ -566,7 +566,7 @@
         {
           "id": "wel-drink",
           "question": "May adults drink?",
-          "answer": "Yes, in licensed places. Sales to the young are a grave offence, public drunkenness is punished hard, and the state takes no revenue from the trade.",
+          "answer": "Yes. Public drinking is allowed only in licensed places, and private drinking is left alone. The samurai may not drink. Sales to the young are a grave offence, public drunkenness is punished hard, and the state takes no revenue from the trade.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 2, Section 6"
@@ -665,7 +665,7 @@
           "answer": "No. Where no child can come of it, adults' private lives are their own, and three or more who freely consent may form a group marriage.",
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 6, Section 5"
+            "where": "Chapter 6, Sections 5 and 6"
           },
           "confidence": "high"
         },
@@ -749,7 +749,7 @@
     },
     "nature": {
       "status": "stated",
-      "stance": "Nature is engineered with care and great wild tracts are kept empty. No meat is eaten, and pet and farm animals are largely cleared away against disease.",
+      "stance": "Nature is engineered with care and great wild tracts are kept empty. No meat is eaten. Cats, dogs and most horses are cleared away against disease, for a time at least.",
       "decisions": [
         {
           "id": "wel-nature",
@@ -867,7 +867,7 @@
         {
           "id": "wel-solitude",
           "question": "What keeps the rulers from forgetting why they serve?",
-          "answer": "Each year every samurai goes alone into wild country for at least seven days, without speaking to anyone or carrying a book.",
+          "answer": "Each year every samurai goes alone into wild country for at least seven days, without speaking to anyone or carrying a book. Women are excused when children are coming.",
           "parameter": {
             "value": 7,
             "unit": "days alone each year",
@@ -907,7 +907,7 @@
       ],
       "costs": [
         "No alcohol, tobacco, betting, acting or servants",
-        "A week alone in wild country every year",
+        "A week alone in wild country every year, except for women when children are coming",
         "One deliberate breach can shut them out for good",
         "A married woman must have children to keep both marriage and membership"
       ],
@@ -954,7 +954,7 @@
       "situation": "Someone removed for repeated crime or drunkenness, madness or a serious passed-on disease.",
       "gains": [
         "Not jailed or put to death",
-        "Islanders run much of their own life and may move between islands"
+        "Islanders may move between islands, and all but the insane run much of their own life"
       ],
       "costs": [
         "Cannot leave the island world",

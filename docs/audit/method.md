@@ -32,7 +32,7 @@ One fault repeated in several statements counts once.
 
 ## Each round
 
-1. **Copies.** Auditors get a numbered list of statements and the full source text, never the repo. Each copy has two planted errors, new ones every round. They exist only in the copies.
+1. **Copies.** Auditors get a numbered list of statements and the full source text, never the repo. Each copy has two planted errors, new ones every round. They exist only in the copies, in an order shuffled by a fixed seed.
 2. **Auditors.** Two independent auditors for each of the ten, one for each of the eleven. Each is a new session that is told to read the whole text and to look for passages that contradict each statement. None is told about earlier findings, fixes, planted errors or the other auditor. Afterwards the session logs are searched for any use of the repo, earlier reports or project notes.
 3. **Confirming.** A separate session gets the findings for an island in mixed order, without knowing who found them, and rules on each one against the passage. One made-up finding is mixed in for each island, to see whether the confirmer approves anything put in front of it.
 4. **Fixing.** Clear errors and citation errors are corrected in the repo. The next round's auditors read the corrected text cold.

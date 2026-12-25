@@ -92,7 +92,7 @@
  "slots": {
   "membership_scale": {
    "status": "stated",
-   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens vote; servants do not; the Senate is filled from the better off.",
+   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens of thirty and over vote for civil office; servants do not vote; the Senate is filled from the better off.",
    "decisions": [
     {
      "id": "oce-shared-scale",
@@ -124,7 +124,7 @@
      "visible_as": "Fifty pavilions, each open on one side onto a mustering field.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, fourth order; the surveyors' account"
+      "where": "Part III, fourth order; the surveyors' account; the Archon's answer to Lord Epimonus after the twenty-fifth order"
      },
      "confidence": "high"
     },
@@ -142,7 +142,7 @@
     {
      "id": "oce-classes",
      "question": "How are citizens ranked?",
-     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
+     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Only the older group votes in the yearly elections for civil office; the younger men elect their own deputies for military service. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
      "visible_as": "Riders on the right of the field, walkers on the left.",
      "source": {
       "ref": "har1656",
@@ -163,7 +163,7 @@
      "visible_as": "Parish churches whose bells call people to vote.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, fourth order; Part IV"
+      "where": "Part III, fourth order; the Archon's speech after the twenty-seventh order; the government of the city"
      },
      "confidence": "high"
     },
@@ -209,7 +209,7 @@
     {
      "id": "oce-agrarian",
      "question": "Is there a limit on land?",
-     "answer": "An owner of more than £2,000 a year in land with more than one son must divide it among them, and nobody may buy past that figure. Land held above the legal proportion goes to the state.",
+     "answer": "An owner of more than £2,000 a year in land with more than one son must divide it among them. Nobody may buy past that figure, but a lawful inheritance may go over it, and an only son may keep the whole. Land held beyond what the law allows goes to the state. In Marpesia (Scotland) the figure is £500.",
      "parameter": {
       "value": 2000,
       "domain": {
@@ -296,7 +296,7 @@
      },
      "source": {
       "ref": "har1656",
-      "where": "Part III, twenty-fifth order; eleventh order"
+      "where": "Part III, twenty-fifth order; eleventh order; Part IV"
      },
      "confidence": "high"
     },
@@ -527,7 +527,7 @@
     {
      "id": "oce-morals",
      "question": "Are women's lives policed?",
-     "answer": "In a later year, a woman of ill fame who could not show she lived on her own means or work, or a wasteful woman of property, could be warned, then barred from public gatherings and held until she paid £5.",
+     "answer": "In a later year, a woman of ill fame who could not show she lived on her own means or work, or a wasteful woman of property, could be warned, then rebuked, then barred from public gatherings. If she came to one after that, she was held until she paid £5.",
      "source": {
       "ref": "har1656",
       "where": "Part IV"
@@ -624,7 +624,7 @@
     {
      "id": "oce-provinces",
      "question": "What happens to the neighbouring lands?",
-     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, may send members to the Senate and assembly, and may appeal to the English people.",
+     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, but the land law and any other laws Oceana's Parliament makes for them are enforced there too. They may send members to the Senate and assembly, and may appeal to the English people.",
      "source": {
       "ref": "har1656",
       "where": "Part III, twenty-fourth order, twenty-eighth and twenty-ninth orders"
@@ -658,7 +658,7 @@
      "answer": "At its founding the Archon is given a standing army of 12,000. For three years anyone who refuses the oath or declares for a rival party may leave with all property. If such parties remain after that, they pay for the army.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, the proposals voted after the model"
+      "where": "Part IV, the proposals voted after the model"
      },
      "confidence": "high"
     }
@@ -716,7 +716,7 @@
   {
    "id": "oce-irish",
    "name": "A person of Panopea (Ireland)",
-   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens short of land to move there. Of the roles here, this one has it hardest.",
+   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens who feel cramped by the land limit at home to take land there. Of the roles here, this one has it hardest.",
    "gains": [
     "The same land limit as in England",
     "The province may send members to the Senate and assembly"
@@ -781,7 +781,7 @@
     "Three years to leave with all property"
    ],
    "costs": [
-    "A standing army watches rival parties",
+    "A standing army watches rival parties at first, until it is disbanded near the end of the second year",
     "If they hold out, they pay for that army"
    ],
    "addressed": "yes"
@@ -807,7 +807,7 @@
    "gains": [
     "A secret vote and a turn at many local offices and as a deputy",
     "Free schooling for sons if he cannot pay",
-    "No estate can grow past the limit and swallow the rest"
+    "No estate can be bought up past the limit and swallow the rest"
    ],
    "costs": [
     "Cannot be chosen as a senator",
