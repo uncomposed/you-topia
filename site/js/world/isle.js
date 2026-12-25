@@ -7,6 +7,7 @@
   const CORE = 0.25;
 
   // works: how it treats technology, as an index into K.works, where known.
+  // detail: 1 for the island being visited, 0.5 for one seen from the sea, 0 for the same on a phone.
   // hours: the length of a working day, if the utopia gives one. before: the island this one replaces, so only what changed rises again.
   function build(doc, { seed, hours, detail = 1, before = null, works = -1 }) {
     const a = window.Island.answers(doc), ix = s => (a[s] ? a[s].index : -1), st = K.styleOf(seed);
@@ -81,7 +82,7 @@
     const map = new T.CanvasTexture(cv); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.flipY = false;
 
     // ---- the ground as a surface
-    const A = detail ? 144 : 96, B = detail ? 40 : 26, pos = [], uv = [], col = [], idx = [], rock = new T.Color('#8f8574'), white = new T.Color('#ffffff'), c0 = new T.Color();
+    const A = detail === 1 ? 144 : 96, B = detail === 1 ? 40 : 26, pos = [], uv = [], col = [], idx = [], rock = new T.Color('#8f8574'), white = new T.Color('#ffffff'), c0 = new T.Color();
     for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const k = Math.pow(j / B, 0.8) * 1.13, t = (i / A) * 6.28319, r = coast(t) * k, x = r * Math.cos(t), y = r * Math.sin(t), h = Y(x, y), e = 0.015, sl = Math.hypot(Y(x + e, y) - h, Y(x, y + e) - h) / (e * S); pos.push(x * S, h, y * S); uv.push(x * 0.5 + 0.5, y * 0.5 + 0.5); c0.copy(white).lerp(rock, smooth(0.75, 1.5, sl)); if (h < 0.12) c0.multiplyScalar(0.72 + Math.max(-0.4, h) * 0.6); col.push(c0.r, c0.g, c0.b); }
     for (let j = 0; j < B; j++) for (let i = 0; i < A; i++) { const p = j * (A + 1) + i, q = p + A + 1; idx.push(p, p + 1, q, p + 1, q + 1, q); }
     const land = new T.BufferGeometry(); land.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); land.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2)); land.setAttribute('color', new T.BufferAttribute(new Float32Array(col), 3)); land.setIndex(idx); land.computeVertexNormals();
@@ -90,7 +91,7 @@
     const shoal = new T.BufferGeometry(); shoal.setAttribute('position', new T.BufferAttribute(new Float32Array(sp), 3)); shoal.setAttribute('k', new T.BufferAttribute(new Float32Array(sk), 2)); shoal.setIndex(si);
 
     // ---- everything that stands on it
-    const b = new K.Builder(), anchors = {}, sig = {}; const kept = before && before.sig;
+    const b = new K.Builder(detail < 1), anchors = {}, sig = {}; const kept = before && before.sig;
     const stand = (slot, x, y, fn, { ry = 0, s = 1, late = 0, h } = {}) => { const y0 = h ?? Y(x, y); b.base = y0; b.delay = kept && kept[slot] === sig[slot] ? -9 : late + Math.hypot(x, y) * 0.5; b.at(x * S, y0, y * S, ry, s); fn(b); b.end(); };
     const mark = (slot, x, y, up = 1, r = 6) => { anchors[slot] = { x: x * S, y: Y(x, y) + up, z: y * S, dist: r }; };
     const layout = [size, place, own].join(); Object.assign(sig, { settlement: layout, property: [layout, wild].join(), nature: [wild, size, place].join(), allocation: ix('allocation') + '|' + size, governance: ix('governance') + '|' + size, kinship_care: ix('kinship_care') + '|' + size, meaning_culture: ix('meaning_culture') + '|' + size, mobility_outside: travel + '|' + size, signs: window.Island.describe(doc).filter(x => x.sign).map(x => x.slot).join() + size });

@@ -1,4 +1,4 @@
-# YOU-topia
+# You-topia
 
 A collection of people's ideas of utopia, written as structured data so they can be explored, compared, forked and merged.
 
@@ -8,7 +8,7 @@ People think different things are important, so their utopias emphasise differen
 
 ## What a visitor can do
 
-- Sail a living 3D sea of thirteen utopias. Tap one to fly down to it, watch people go about a day as long as its rules make it, and tap a building to read the rule behind it.
+- Sail a living 3D sea of twenty-three utopias. Tap one to fly down to it, watch people go about a day as long as its rules make it, and tap a building to read the rule behind it.
 - Find where in the book each rule comes from.
 - Be given a random life in one of them, and say whether they would stay.
 - Compare two of them question by question.
@@ -16,6 +16,7 @@ People think different things are important, so their utopias emphasise differen
 - Start from an existing one and change it. The site shows what changed and lists lines that may still describe the old rule.
 - Do the same by talking to their own AI (ChatGPT, Claude or another), and paste back what it writes.
 - Send the result as a link that holds the whole utopia. Nothing is uploaded.
+- Copy any utopia as plain text, for notes or to talk over with an AI.
 
 ## What is here
 
@@ -61,6 +62,16 @@ Then open http://localhost:8000. `python scripts/build_site.py --single` also ma
 | `morris-nowhere` | William Morris, *News from Nowhere* (1890) | Whole text |
 | `kropotkin-commune` | Peter Kropotkin, *The Conquest of Bread* | English text |
 | `howard-garden-city` | Ebenezer Howard, *Garden Cities of To-morrow* | English text |
+| `bacon-new-atlantis` | Francis Bacon, *New Atlantis* (1627) | Whole text; the book is unfinished |
+| `andreae-christianopolis` | Johann Valentin Andreae, *Christianopolis* (1619) | Whole of Held's 1916 translation, from a scan |
+| `winstanley-law-of-freedom` | Gerrard Winstanley, *The Law of Freedom* (1652) | Whole text |
+| `harrington-oceana` | James Harrington, *Oceana* (1656) | Whole text |
+| `cavendish-blazing-world` | Margaret Cavendish, *The Blazing World* (1666) | Whole text, 1668 printing |
+| `mercier-year-2440` | Louis-Sébastien Mercier, *The Year 2440* (1771) | Whole of Hooper's 1772 translation, from a scan |
+| `owen-villages` | Robert Owen, *Report to the County of Lanark* (1820) and *A New View of Society* | Both texts, the report from a scan |
+| `fourier-phalanx` | Charles Fourier, *Selections from the Works* (1901) | One book of translated extracts, from a scan |
+| `wells-modern-utopia` | H. G. Wells, *A Modern Utopia* (1905) | Whole text |
+| `hossain-sultanas-dream` | Rokeya Sakhawat Hossain, *Sultana's Dream* (1905) | Whole story |
 | `gilman-herland` | Charlotte Perkins Gilman, *Herland* (1915) | Whole text |
 | `nozick-framework` | Robert Nozick, *Anarchy, State, and Utopia*, Part III (1974) | Through the Stanford Encyclopedia of Philosophy only; the book was not read |
 | `summer-camp-forever` | An unpublished 2026 infrastructure concept by this repo's owner | The full paper, and what its author said on 2026-12-25, marked as such |

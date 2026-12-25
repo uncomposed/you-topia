@@ -1,5 +1,5 @@
 // Building blocks for the 3D world: a mesh builder, and the houses, trees, halls and boats made with it.
-// A whole island becomes one mesh, so thirteen of them can be drawn at once on a phone.
+// A whole island becomes one mesh, so a whole sea of them can be drawn at once on a phone.
 (function () {
   const T = window.THREE; if (!T) return;
   const K = (window.WorldKit = {});
@@ -19,17 +19,19 @@
     const n = q => { const l = Math.hypot(...q) * 2; return q.map(x => x / l); }, mid = (a, b) => n(a.map((x, i) => x + b[i])); let t = f.map(q => q.map(i => n(v[i])));
     for (let k = 0; k < detail; k++) t = t.flatMap(([a, b, c]) => { const d = mid(a, b), e = mid(b, c), g = mid(c, a); return [[a, d, g], [d, b, e], [g, e, c], [d, e, g]]; }); return t.flat();
   };
-  SHAPES.ball = ball(1); SHAPES.dome = SHAPES.ball.map(([x, y, z]) => [x, Math.max(0, y) * 2, z]);
+  const dome = b => b.map(([x, y, z]) => [x, Math.max(0, y) * 2, z]); SHAPES.ball = ball(1); SHAPES.dome = dome(SHAPES.ball);
+  // The same shapes with fewer sides, for islands seen from far off.
+  const LIGHT = { ball: ball(0), cyl: round(6, 1), post: round(4, 1, false), cone: round(6, 0), taper: round(6, 0.7) }; LIGHT.dome = dome(LIGHT.ball);
 
   const lin = {}; const colour = c => (lin[c] ||= new T.Color(c));
   // Collects triangles. Each vertex also carries: window glow, sway in the wind, the ground height it stands on, and when it rises.
   class Builder {
-    constructor() { this.p = []; this.n = []; this.c = []; this.x = []; this.m = new T.Matrix4(); this.stack = []; this.base = 0; this.delay = 0; }
+    constructor(light = false) { this.light = light; this.p = []; this.n = []; this.c = []; this.x = []; this.m = new T.Matrix4(); this.stack = []; this.base = 0; this.delay = 0; }
     at(x, y, z, ry = 0, s = 1, sy = s) { this.stack.push(this.m.clone()); this.m.multiply(new T.Matrix4().makeTranslation(x, y, z)).multiply(new T.Matrix4().makeRotationY(ry)).multiply(new T.Matrix4().makeScale(s, sy, s)); return this; }
     end() { this.m = this.stack.pop(); return this; }
     add(shape, x, y, z, w, h, d, col, o = {}) {
       const M = this.m.clone().multiply(new T.Matrix4().makeTranslation(x, y, z)); if (o.ry) M.multiply(new T.Matrix4().makeRotationY(o.ry)); if (o.rx) M.multiply(new T.Matrix4().makeRotationX(o.rx)); if (o.rz) M.multiply(new T.Matrix4().makeRotationZ(o.rz)); M.multiply(new T.Matrix4().makeScale(w, h, d));
-      const e = M.elements, c = colour(col), P = SHAPES[shape], soft = o.soft, lo = shape === 'ball' ? -0.5 : 0, shade = o.shade ?? 0.22;
+      const e = M.elements, c = colour(col), P = (this.light && LIGHT[shape]) || SHAPES[shape], soft = o.soft, lo = shape === 'ball' ? -0.5 : 0, shade = o.shade ?? 0.22;
       const cx = e[12], cy = e[13], cz = e[14];
       for (let i = 0; i < P.length; i += 3) {
         const v = [0, 1, 2].map(k => { const [a, b, q] = P[i + k]; return [e[0] * a + e[4] * b + e[8] * q + e[12], e[1] * a + e[5] * b + e[9] * q + e[13], e[2] * a + e[6] * b + e[10] * q + e[14]]; });
@@ -62,6 +64,16 @@
     'gilman-herland': S(['#f3c9b2', '#f1d7bf', '#eab69e'], ['#a94f62', '#b8606e'], '#76b356', ['#c9c860', '#90bf55'], 'palm', ['#4f9a4a', '#6cb050']),
     'nozick-framework': S(['#f1e6d0', '#c4d3dc', '#dba98a', '#e8cf8e'], ['#40618a', '#b5542f', '#6b5a86', '#4d5560'], '#8cab56', ['#dcbf62', '#9cb258', '#c3a354'], 'pine', ['#4b7b49', '#64914c']),
     'summer-camp-forever': S(['#f4f0e6', '#e9e2d2', '#dfe6e6'], ['#e07b2c', '#f0a03c', '#3e7ca6'], '#86a559', ['#c9b765', '#a2ae5c'], 'pine', ['#3c6c4c', '#4c7f57']),
+    'bacon-new-atlantis': S(['#a9b7c6', '#9aabbd', '#c3ccd4'], ['#4a5c78', '#56698a'], '#7ea763', ['#d2c169', '#9db45c', '#bfb765'], 'oak', ['#47784a', '#5f9156']),
+    'cavendish-blazing-world': S(['#f0d9a0', '#e3b9c8', '#b9d3dd'], ['#7a4b8f', '#2f7f98', '#c58a2c'], '#8fb765', ['#e0c668', '#b3c46a'], 'palm', ['#3f8f6a', '#62ab73'], { columns: true }),
+    'winstanley-law-of-freedom': S(['#dccda8', '#cdb98d', '#e6dabb'], ['#a98a55', '#98794a'], '#80a24c', ['#d8bd5a', '#a9b153'], 'oak', ['#55803a', '#6f9645'], { timber: true }),
+    'harrington-oceana': S(['#e3d7bf', '#c78f73', '#ece2cf'], ['#6b4a3e', '#7c5747'], '#7faa58', ['#cdbb61', '#97b458', '#ddc76d'], 'poplar', ['#4c7a3e', '#668f48']),
+    'andreae-christianopolis': S(['#c9775a', '#be6c50', '#d48a6c'], ['#5a6470', '#66717e'], '#8aa858', ['#cfb95f', '#a2ae55'], 'poplar', ['#4f7d42', '#69954f']),
+    'mercier-year-2440': S(['#f2ead9', '#e7dcc6', '#dfe3df'], ['#7d9c58', '#8eab66'], '#7cab57', ['#ddc566', '#a4b95c'], 'poplar', ['#4a8646', '#64a053']),
+    'fourier-phalanx': S(['#f3e3bd', '#ecd6a6', '#f7ecd2'], ['#4b6d9a', '#587ba8'], '#82b052', ['#e2c45c', '#aabd57', '#d08f6a'], 'oak', ['#4d8b41', '#6da64b'], { columns: true }),
+    'owen-villages': S(['#cfc7b4', '#c1b8a3', '#dad3c2'], ['#5b6470', '#4e5762'], '#789f55', ['#b99a5a', '#93a955'], 'pine', ['#3f7046', '#54865a']),
+    'wells-modern-utopia': S(['#eef0ea', '#d5dde0', '#e9e0d0'], ['#5f7f8c', '#8c5a46'], '#86ad60', ['#cdbd68', '#a1b560'], 'pine', ['#3b7050', '#52875f']),
+    'hossain-sultanas-dream': S(['#f7ead0', '#f0d6c4', '#e2ead8'], ['#b4623f', '#3f8a80'], '#6fb457', ['#e3bf5c', '#9cc05a', '#d77f9a'], 'palm', ['#3f9648', '#5fb053']),
   };
   const spare = ['more-utopia', 'morris-nowhere', 'howard-garden-city', 'george-single-tax', 'rousseau-republic', 'gilman-herland', 'campanella-city-of-the-sun', 'kropotkin-commune'];
   K.styleOf = seed => { if (K.STYLES[seed]) return K.STYLES[seed]; let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; return K.STYLES[spare[h % spare.length]]; };
@@ -132,6 +144,7 @@
     b => factory(b),
     (b, st) => { shed(b, 0.9, st.roof[0]); b.add('cyl', 0.68, 0.26, 0.1, 0.46, 0.08, 0.46, STONE, { rx: Math.PI / 2 }); b.add('box', -0.15, 0.24, 0.05, 0.2, 0.09, 0.09, '#4a4f55'); b.add('box', 0.12, 0.24, 0.05, 0.14, 0.05, 0.05, '#e0a13c'); },
     (b, st) => { shed(b, 1, st.roof[0]); for (const x of [-0.16, 0.16]) b.add('post', x, 0.24, 0.05, 0.03, 0.26, 0.03, '#8c5c3a'); b.add('box', 0, 0.28, 0.05, 0.28, 0.18, 0.015, '#d9622b'); b.add('box', 1.1, 0, -0.1, 0.42, 0.36, 0.42, STONE); b.add('gable', 1.1, 0.36, -0.1, 0.5, 0.2, 0.5, '#4b4f58'); b.add('cyl', 1.1, 0.18, 0.13, 0.24, 0.05, 0.24, '#4a4f55', { rx: Math.PI / 2 }); },
+    b => { b.add('cyl', -0.35, 0, 0, 0.62, 1.15, 0.62, '#d9d0bd'); b.add('cyl', -0.35, 1.15, 0, 0.72, 0.07, 0.72, STONE); b.add('dome', -0.35, 1.22, 0, 0.6, 0.34, 0.6, '#4d7f8a'); b.add('cyl', -0.22, 1.36, 0.1, 0.1, 0.62, 0.1, '#b98a3a', { rx: 0.9 }); for (const y of [0.35, 0.75]) b.add('box', -0.35, y, 0.29, 0.14, 0.2, 0.06, WIN, { glow: 0.5 }); b.add('box', 0.5, 0, 0, 0.7, 0.42, 0.56, '#d9d0bd'); b.add('gable', 0.5, 0.42, 0, 0.78, 0.24, 0.64, '#7a4a3a'); b.add('box', 0.5, 0.14, 0.285, 0.4, 0.16, 0.01, WIN, { glow: 0.5 }); b.add('taper', 0.72, 0.4, -0.12, 0.14, 0.62, 0.14, STONE); }, // an observatory beside a furnace room, for a place whose point is finding things out
   ];
   K.drone = b => { b.add('box', 0, 0, 0, 0.16, 0.06, 0.16, '#f7efdc'); b.add('box', 0, -0.1, 0, 0.12, 0.1, 0.12, '#e07b2c'); for (const x of [-0.15, 0.15]) for (const z of [-0.15, 0.15]) b.add('cyl', x, 0.05, z, 0.17, 0.015, 0.17, '#33465a'); };
   K.signpost = b => { b.add('post', 0, 0, 0, 0.055, 0.72, 0.055, '#6b4a33'); b.add('box', 0.14, 0.5, 0, 0.46, 0.17, 0.04, '#e58a35'); };

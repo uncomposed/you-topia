@@ -81,10 +81,10 @@
   let labels = [], clusterTags = [];
   function shelves(groups, width) { // groups side by side, wrapped into rows; on a phone, one under another
     const at = new Map(), tags = [], tall = portrait(), gap = 26, rows = [[]]; let x = 0;
-    if (tall) { let z = 0; for (const g of groups) { g.ids.forEach((id, i) => at.set(id, new T.Vector3((i % 2 ? 1 : -1) * 8.6, 0, z - i * 18))); tags.push({ text: g.label, pos: new T.Vector3(0, 0, z + 14) }); z -= g.ids.length * 18 + 26; } return { at, tags }; }
+    if (tall) { let z = 0; for (const g of groups) { g.ids.forEach((id, i) => at.set(id, new T.Vector3((i % 2 ? 1 : -1) * 8.6, 0, z - i * 18))); tags.push({ text: g.label, ids: g.ids, pos: new T.Vector3(0, 0, z + 14) }); z -= g.ids.length * 18 + 26; } return { at, tags }; }
     for (const g of groups) { const n = g.ids.length, cols = n < 4 ? n : Math.ceil(n / 2), w = Math.max(34, cols * gap); if (x && x + w > width) { rows.push([]); x = 0; } rows[rows.length - 1].push({ g, cols, w, x }); x += w + 8; }
     let z = 0; for (const r of rows) { const end = r[r.length - 1], mid = (end.x + end.w) / 2, deep = Math.max(...r.map(c => Math.ceil(c.g.ids.length / c.cols)));
-      for (const c of r) { const cx = c.x + c.w / 2 - mid; c.g.ids.forEach((id, i) => { const row = Math.floor(i / c.cols), here = Math.min(c.cols, c.g.ids.length - row * c.cols); at.set(id, new T.Vector3(cx + ((i % c.cols) - (here - 1) / 2) * gap, 0, z - row * gap)); }); tags.push({ text: c.g.label, pos: new T.Vector3(cx, 0, z + 15) }); }
+      for (const c of r) { const cx = c.x + c.w / 2 - mid; c.g.ids.forEach((id, i) => { const row = Math.floor(i / c.cols), here = Math.min(c.cols, c.g.ids.length - row * c.cols); at.set(id, new T.Vector3(cx + ((i % c.cols) - (here - 1) / 2) * gap, 0, z - row * gap)); }); tags.push({ text: c.g.label, ids: c.g.ids, pos: new T.Vector3(cx, 0, z + 15) }); }
       z -= deep * gap + 20; }
     return { at, tags };
   }
@@ -110,6 +110,7 @@
     const group = new T.Group(); group.add(body, head); n.group.add(group); crowd = { n, group, body, head, list, R };
   }
   // The working day starts at seven and lasts as long as the rules say. After it, people drift to the square and the shore. At night they go home.
+  // When the source gives no hours, the figures still keep a day of eight, but the clock says nothing about work.
   const busy = (h, hours) => (h < 6.2 || h > 22 ? 'home' : h >= 7 && h < 7 + (hours ?? 8) ? 'work' : 'free');
   function placeFor(p, what, s, R) { const j = r => (R() - 0.5) * r; if (what === 'home') return p.home; if (what === 'work' && p.field) return [p.field[0] + j(0.1), p.field[1] + j(0.1)]; const c = s.villages.length && !s.town && R() < 0.7 ? s.villages[Math.floor(R() * s.villages.length)] : [0, 0]; if (R() < 0.12 && s.travel !== 2) return [s.harbour[0] * 0.9 + j(0.08), s.harbour[1] * 0.9 + j(0.08)]; const t = R() * TAU, r = 0.03 + Math.sqrt(R()) * 0.19; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; }
   function step(dt) {
@@ -173,18 +174,18 @@
     cam.position.y = Math.max(0.5, cam.position.y); cam.lookAt(pose.x, pose.y, pose.z); cam.setViewOffset(W, H, (padNow.r - padNow.l) / 2, (padNow.b - padNow.t) / 2, W, H); cam.near = clamp(pose.dist * 0.05, 0.12, 2); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
   const isleView = n => { const d = fit(n.isle.radius * 1.06, n.isle.radius * 0.74); return { x: n.goal.x, y: 0.6, z: n.goal.z, yaw: 0.32, pitch: 0.56, dist: d, track: { x: 0, z: 0 } }; };
-  // The nearest view from which every group can be seen at once.
   // The nearest view from which every group can be seen at once, clear of the words in the top left corner.
-  function takeIn(at) { const p = 0.78, s = Math.sin(p), c = Math.cos(p), all = [...at.values()], zs = all.map(q => q.z), z0 = Math.min(...zs), z1 = Math.max(...zs), pts = all.flatMap(q => [[-11, -8], [11, -8], [-11, 24], [11, 24]].map(o => [q.x + o[0], q.z + o[1]]));
-    for (let d = 70; d < 300; d += 5) for (let x = -24; x <= 0; x += 8) for (let z = z0; z < z1 + 20; z += 3) if (pts.every(([u, w]) => { const e = w - z, k = (d - c * e) * TAN, sx = (u - x) / k / (W / H), sy = (-s * e) / k; return Math.abs(sx) < 0.97 && sy < 0.76 && sy > -0.96 && !(sx < -0.36 && sy > 0.3); })) return { x, y: 0, z, yaw: 0, pitch: p, dist: d, track: null };
+  function takeIn(at) { const words = [...document.querySelectorAll('.lead .row, .lead .sorter, .lead #warn')].map(e => e.getBoundingClientRect()).filter(r => r.height), wx = words.length ? (Math.min(W * 0.6, Math.max(...words.map(r => Math.min(r.right, r.left + 352))) + 12) / W) * 2 - 1 : -1, wy = words.length ? 1 - (Math.max(...words.map(r => r.bottom)) / H) * 2 : 1;
+    const p = 0.78, s = Math.sin(p), c = Math.cos(p), all = [...at.values()], zs = all.map(q => q.z), z0 = Math.min(...zs), z1 = Math.max(...zs), pts = all.flatMap(q => [[-11, -8], [11, -8], [-11, 24], [11, 24]].map(o => [q.x + o[0], q.z + o[1]]));
+    for (let d = 70; d < 300; d += 5) for (let x = -40; x <= 0; x += 8) for (let z = z0; z < z1 + 20; z += 3) if (pts.every(([u, w]) => { const e = w - z, k = (d - c * e) * TAN, sx = (u - x) / k / (W / H), sy = (-s * e) / k; return Math.abs(sx) < 0.97 && sy < 0.76 && sy > -0.96 && !(sx < wx && sy - 40 / H > wy); })) return { x, y: 0, z, yaw: 0, pitch: p, dist: d, track: null };
     return { x: 0, y: 0, z: (z0 + z1) / 2, yaw: 0, pitch: p, dist: 300, track: null }; }
-  const seaView = () => { if (clusterTags.length && !portrait() && !view.at) return takeIn(new Map([...nodes].map(([id, n]) => [id, n.goal]))); const b = bounds(), x = view.at ? clamp(view.at.x, b.x0, b.x1) : (b.x0 + b.x1) / 2, z = view.at ? clamp(view.at.z, b.z0, b.z1) : portrait() ? b.z1 - (clusterTags.length ? 4 : 27) : clusterTags.length ? (b.z0 + b.z1) / 2 + 6 : b.z1 - 24; return { x, y: 0, z, yaw: 0, pitch: portrait() ? 0.66 : 0.43, dist: portrait() ? 104 : clamp(((b.x1 - b.x0) / 2 + 13) / ((TAN * free().w) / H), 70, clusterTags.length ? 185 : 92), track: null }; };
+  const seaView = () => { if (clusterTags.length && !portrait() && !view.at) return takeIn(new Map([...nodes].map(([id, n]) => [id, n.goal]))); const b = bounds(), x = view.at ? clamp(view.at.x, b.x0, b.x1) : (b.x0 + b.x1) / 2, z = view.at ? clamp(view.at.z, b.z0, b.z1) : portrait() ? b.z1 - (clusterTags.length ? -4 : 27) : clusterTags.length ? (b.z0 + b.z1) / 2 + 6 : b.z1 - 24; return { x, y: 0, z, yaw: 0, pitch: portrait() ? 0.66 : 0.43, dist: portrait() ? 104 : clamp(((b.x1 - b.x0) / 2 + 13) / ((TAN * free().w) / H), 70, clusterTags.length ? 185 : 92), track: null }; };
 
   // ---------------------------------------------------------------- labels, which are ordinary page elements placed over the scene
   const tmp = new T.Vector3(); const spot = (x, y, z) => { tmp.set(x, y, z).project(cam); return tmp.z < 1 ? { x: (tmp.x * 0.5 + 0.5) * W, y: (-tmp.y * 0.5 + 0.5) * H, z: tmp.z } : null; };
   function relabel() {
     pins.replaceChildren(); labels = []; const add = (cls, html, get, act, title) => { const e = document.createElement(act ? 'button' : 'div'); e.className = 'pin ' + cls; e.innerHTML = html; if (act) { e.type = 'button'; e.tabIndex = -1; e.onclick = act; } if (title) e.title = title; pins.append(e); labels.push({ e, get, cls }); return e; }, text = s => { const d = document.createElement('i'); d.textContent = s; return d.innerHTML; };
-    if (view.kind === 'sea') { blocks = [...document.querySelectorAll('.lead > *, .top nav, .top .brand, .foot p')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left, r.top, r.right, r.bottom]); for (const x of view.list) add('name', `<b>${text(x.name)}</b><span>${text(x.line || '')}</span>`, () => { const n = nodes.get(x.id); return n && spot(n.group.position.x, 0, n.group.position.z + (n.isle ? n.isle.radius * 0.92 : 9)); }, () => handlers.open?.(x.id)); for (const t of clusterTags) add('cluster', `${text(t.text)}`, () => spot(t.pos.x, 0, t.pos.z)); }
+    if (view.kind === 'sea') { blocks = [...document.querySelectorAll('.lead > *, .top nav, .top .brand, .foot p')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left, r.top, r.right, r.bottom]); for (const x of view.list) add('name', `<b>${text(x.name)}</b><span>${text(x.line || '')}</span>`, () => { const n = nodes.get(x.id); return n && spot(n.group.position.x, 0, n.group.position.z + (n.isle ? n.isle.radius * 0.92 : 9)); }, () => handlers.open?.(x.id)).dataset.isle = x.id; for (const t of clusterTags) { add('cluster', `${text(t.text)}`, () => spot(t.pos.x, 0, t.pos.z)); Object.assign(labels[labels.length - 1], { pos: t.pos, long: Math.max(...t.text.split(' ').map(w => w.length)) }); } }
     if ((view.kind === 'isle' || view.kind === 'build') && focus?.isle) for (const p of view.pins || []) { const a = focus.isle.anchors[p.slot]; if (a) add('dot', `<b><i>${text(p.label)}</i><u>${text(p.ask)}</u><em>${text(p.answer)}</em></b>`, () => { const g = focus.group.position; return spot(g.x + a.x, a.y + 0.35, g.z + a.z); }, () => { look(p.slot); handlers.slot?.(p.slot); }).dataset.slot = p.slot; }
     if (view.kind === 'pair') view.both.forEach(x => add('name', `<b>${text(x.name)}</b>`, () => { const n = nodes.get(x.id); return n && spot(n.group.position.x, 0, n.group.position.z + 10); }));
     if (view.kind === 'life') add('you', `<b>You</b>`, () => { const h = hero && (hero.at || hero.pos); if (!h) return null; const g = crowd.n.group.position; return spot(g.x + h.x, h.y + 0.62, g.z + h.z); });
@@ -193,10 +194,19 @@
   function place() { const taken = view.kind === 'sea' ? blocks.slice() : [[0, 0, W, padNow.t * 1.25], [0, 0, 310, portrait() ? 0 : 130]]; near(); const on = labels.map(l => ({ l, p: l.get() })).filter(x => { const ok = x.p && x.p.x > -90 && x.p.x < W + 90 && x.p.y > 0 && x.p.y < H - padNow.b * 0.96 + 40 && x.p.x < W - padNow.r + 40; x.l.e.style.visibility = ok ? 'visible' : 'hidden'; return ok; }).sort((a, b) => rank(a.l) - rank(b.l) || a.p.z - b.p.z);
     for (const { l, p } of on) {
       const lit = l.e.classList.contains('on'); if (l.lit !== lit || !l.w) { l.lit = lit; l.e.classList.remove('min'); l.e.style.setProperty('--up', '0px'); l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; }
-      if (l.cls === 'dot') { place1(l, p, lit, taken); continue; }
-      const edge = lit && l.cls === 'name' ? clamp(p.x, l.w / 2 + 4, Math.max(l.w / 2 + 4, W - l.w / 2 - 4)) : p.x; p.x = edge; const r = [p.x - l.w / 2, p.y, p.x + l.w / 2, p.y + l.h], hit = l.cls === 'name' && taken.some(q => overlap(r, q)); const small = hit && !lit; l.e.classList.toggle('min', small); if (!small) taken.push(r); l.e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; l.e.style.opacity = l.cls === 'name' ? clamp(2.4 - Math.max(0, (p.z - 0.985) * 90), 0.35, 1) : 1; } }
+      if (l.cls === 'dot') { place1(l, p, lit, taken); continue; } if (l.cls === 'cluster') { heading(l, p, taken); continue; }
+      const edge = lit && l.cls === 'name' ? clamp(p.x, l.w / 2 + 4, Math.max(l.w / 2 + 4, W - l.w / 2 - 4)) : p.x; p.x = edge; const r = [p.x - l.w / 2, p.y, p.x + l.w / 2, p.y + l.h], hit = l.cls === 'name' && taken.some(q => overlap(r, q)); const small = hit && !lit; l.e.classList.toggle('min', small); if (!small) taken.push(Object.assign(r, { name: l })); l.e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; l.e.style.opacity = l.cls === 'name' ? clamp(2.4 - Math.max(0, (p.z - 0.985) * 90), 0.35, 1) : 1; } }
+  // A group's heading is as wide as the room beside its neighbours allows, and drops below the names in its own row. Names from other rows give way to it.
+  function heading(l, p, taken) {
+    const beside = clusterTags.filter(t => t.pos !== l.pos && Math.abs(t.pos.z - l.pos.z) < 1).map(t => spot(t.pos.x, 0, t.pos.z)).filter(Boolean).map(q => Math.abs(q.x - p.x) - 14);
+    const room = Math.max(64, Math.floor(Math.min(...beside, 240) / 6) * 6); if (l.room !== room) { l.room = room; const st = l.e.style; st.width = room + 'px'; st.marginLeft = -room + 'px'; st.translate = room / 2 + 'px 0'; st.fontSize = room < l.long * 14 ? (room / (l.long * 0.6)).toFixed(1) + 'px' : ''; l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; }
+    const row = new Set(clusterTags.filter(t => Math.abs(t.pos.z - l.pos.z) < 1).flatMap(t => t.ids)), box = () => [p.x - l.w / 2, p.y, p.x + l.w / 2, p.y + l.h];
+    for (let i = 0; i < 6; i++) { const q = taken.find(q => q.name && row.has(q.name.e.dataset.isle) && overlap(box(), q)); if (!q) break; p.y = q[3] + 3; }
+    for (const q of taken.filter(q => q.name && overlap(box(), q))) { q.name.e.classList.add('min'); taken.splice(taken.indexOf(q), 1); }
+    taken.push(box()); l.e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; l.e.style.opacity = 1;
+  }
   const overlap = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1], QUIET = new Set(['settlement', 'property', 'nature']); // the last to get words when there is little room
-  const rank = l => (l.e.classList.contains('on') ? 0 : l.e.dataset.slot === 'tech' ? 1 : QUIET.has(l.e.dataset.slot) ? 3 : 2);
+  const rank = l => (l.cls === 'cluster' ? 4 : l.e.classList.contains('on') ? 0 : l.e.dataset.slot === 'tech' ? 1 : QUIET.has(l.e.dataset.slot) ? 3 : 2);
   const STEMS = [0, -16, 20, 40, 60, 80, 100, 120].flatMap(k => [[k, 0], [k, 0.25], [k, -0.25], [k, 0.47], [k, -0.47]]);
   // A marker on a building. It stands on a taller stem when that keeps its words clear of the others, and shrinks to a dot only if nothing fits.
   function place1(l, p, lit, taken) {
@@ -292,7 +302,7 @@
   }
   const queue = []; // islands still to be built, nearest first, one per frame so the page never freezes
   function update(dt) {
-    const n = queue.shift(); if (n && nodes.get(n.id) === n) { dress(n, n === focus || !coarse ? 1 : 0); if (n === focus) after(); }
+    const n = queue.shift(); if (n && nodes.get(n.id) === n) { dress(n, n === focus ? 1 : coarse ? 0 : 0.5); if (n === focus) after(); }
     daylight(dt); let moving = false;
     for (const q of nodes.values()) { const d = q.goal.distanceTo(q.pos); if (d > 0.02) { moving = true; q.pos.lerp(q.goal, 1 - Math.exp(-dt * (calm.matches ? 99 : 2.1))); } q.group.position.set(q.pos.x, 0, q.pos.z); if (q.growing) { q.grow.value += dt; if (q.grow.value > 2.6) { q.growing = false; q.grow.value = 9; } }
       if (q.boats && q.isle) for (const b of q.boats) { const s = q.isle, t = U.time.value * 0.045 + b.i * 2.1, a = 1.15 + (b.i ? 0.45 : 0.2) + (s.travel === 0 && b.i ? t : 0), k = s.coast(a) * S * (b.i ? 1.3 + b.i * 0.1 : 1.13); if (!(sail && q === focus && b.i === 0)) { b.m.position.set(Math.cos(a) * k, 0.02 + Math.sin(U.time.value * 1.4 + b.i) * 0.03, Math.sin(a) * k); b.m.rotation.set(Math.sin(U.time.value * 1.1 + b.i) * 0.05, -a - Math.PI / 2, Math.sin(U.time.value * 0.9 + b.i) * 0.04); } } }
@@ -305,7 +315,7 @@
     birds.visible = U.night.value < 0.6; for (let i = 0; i < 14; i++) { const t = U.time.value * (0.16 + (i % 4) * 0.02) + i * 1.7, r = 7 + (i % 5) * 2.2; V3.set(pose.x + Math.cos(t) * r, 5.5 + (i % 3) * 1.4 + Math.sin(t * 2.3) * 0.6, pose.z + Math.sin(t) * r); Q.setFromAxisAngle(UP, -t); ONE.setScalar(1.1); M4.compose(V3, Q, ONE); birds.setMatrixAt(i, M4); } birds.instanceMatrix.needsUpdate = true;
     const reach = view.kind === 'sea' ? clamp(pose.dist * 0.75, 30, 90) : view.kind === 'pair' ? 30 : view.kind === 'life' ? 8 : 14; const c = sunLight.shadow.camera; if (Math.abs(c.right - reach) > reach * 0.05) { c.left = c.bottom = -reach; c.right = c.top = reach; c.updateProjectionMatrix(); sunLight.shadow.normalBias = reach * 0.0016; }
     const snap = (reach * 2) / sunLight.shadow.mapSize.x * 4, cx = Math.round((focus && view.kind !== 'sea' && view.kind !== 'life' && view.kind !== 'pair' ? focus.group.position.x : pose.x) / snap) * snap, cz = Math.round((focus && view.kind !== 'sea' && view.kind !== 'life' && view.kind !== 'pair' ? focus.group.position.z : pose.z) / snap) * snap; sunLight.target.position.set(cx, 0, cz); sunLight.position.copy(U.sun.value).multiplyScalar(110).add(sunLight.target.position); sunLight.target.updateMatrixWorld();
-    skyMesh.position.copy(cam.position); seaMesh.position.set(Math.round(cam.position.x), 0, Math.round(cam.position.z)); place(); if (tick % 12 === 0) { hear(); handlers.clock?.(clock(), focus?.isle ? { home: 'People are at home', work: 'People are at work', free: 'People are free' }[busy(hour, focus.isle.hours)] : '', U.night.value > 0.5); }
+    skyMesh.position.copy(cam.position); seaMesh.position.set(Math.round(cam.position.x), 0, Math.round(cam.position.z)); place(); if (tick % 12 === 0) { hear(); handlers.clock?.(clock(), focus?.isle ? (focus.isle.hours == null ? 'No working hours given' : { home: 'People are at home', work: 'People are at work', free: 'People are free' }[busy(hour, focus.isle.hours)]) : '', U.night.value > 0.5); }
   }
   let skyMesh, seaMesh;
   // The side from which no house stands between the camera and the person.
@@ -336,7 +346,7 @@
       if (v.kind === 'pair') { focus = null; people(null); chimneys(null); const ns = v.both.map(x => ensure(x)); if (ns[0] && ns[1]) { for (const n of ns) if (n.sig !== sigOf(n.v)) queue.unshift(n); const f = free(), up = f.w / f.h < 1; const a = berth(); a.z += 60; ns[0].goal.set(a.x - (up ? 0 : 12), 0, a.z - (up ? 12 : 0)); ns[1].goal.set(a.x + (up ? 0 : 12), 0, a.z + (up ? 12 : 0)); fly({ x: a.x, y: 0, z: a.z, yaw: 0, pitch: 0.75, dist: up ? fit(11, 21) : fit(23, 9), track: null }); } relabel(); return; }
       const n = ensure(v.item), same = focus === n && old.kind === v.kind; view.fresh = !same || v.recentre; if (focus !== n) { people(null); chimneys(null); } focus = n; if (!n.sig && v.kind === 'build') n.rises = true;
       const changed = n.sig !== sigOf(n.v); if (same && !changed && n.isle && !v.recentre) { if (v.slot && v.slot !== old.slot) look(v.slot); return; }
-      if (changed || !n.isle || (coarse && !n.detail)) { queue.unshift(n); if (same && n.isle) note(5); } else after();
+      if (changed || !n.isle || n.detail < 1) { queue.unshift(n); if (same && n.isle) note(5); } else after();
       if (view.fresh && !n.isle) fly({ x: n.goal.x, y: 0.6, z: n.goal.z, yaw: 0.32, pitch: 0.56, dist: 40, track: { x: 0, z: 0 } });
     },
     run(s) { while (queue.length) update(0.02); for (let t = 0; t < s; t += 0.05) update(0.05); draw(); }, // jump ahead; the tests use it

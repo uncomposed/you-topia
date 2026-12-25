@@ -5,8 +5,8 @@ Updated 2026-12-25 for whoever picks this up next, human or agent. Read `docs/de
 ## State
 
 - **Phase:** first version built, not published. The owner lifted the "no prototyping" rule on 2026-12-25.
-- **Built:** thirteen seeds, fifteen shared questions, the site, an MCP server that only reads, tests, a workflow that checks every pull request, and one that can publish to GitHub Pages.
-- **Not built:** lenses, modules, merging, recorded pitches, submitting through the server.
+- **Built:** twenty-three seeds, fifteen shared questions, the site, an MCP server that only reads, tests, a workflow that checks every pull request, and one that can publish to GitHub Pages.
+- **Not built:** lenses, modules, merging, recorded pitches, submitting through the server. Three prototypes sit on their own branches, out of the site: sending trouble to an island (`claude/project-thread-dlr6eb`), judging by the worst-off person (`claude/project-thread-mva21e`), and two residents arguing.
 - **Not switched on:** GitHub Pages, and any host for the MCP server. Do not publish anywhere without the owner's go-ahead.
 - **License:** the owner chose to wait. Do not add one. The public collection stays closed until there is one; then set `COLLECTION_OPEN` in `site/js/app.js`.
 
@@ -16,17 +16,18 @@ To publish the site: the owner sets *Settings > Pages > Source* to *GitHub Actio
 
 | Thing | How | Result |
 |---|---|---|
-| All thirteen seeds against the validator | Script | Pass |
-| Python and browser validators agree | Script, 39 documents, 26 of them broken on purpose or edge cases | Pass |
+| All twenty-three seeds against the validator | Script | Pass |
+| Python and browser validators agree | Script, 49 documents, 26 of them broken on purpose or edge cases | Pass |
 | Passage links | Script, against the online books | Every phrase is in the book |
-| Rules in the ten newer seeds against the text | AI, with a quote for each of 300 rules | A quote was found for each. Reviewers later found two wrong or loose statements, in `more-utopia` and `rousseau-republic`, now corrected. Expect more |
+| First eleven books against their entries | AI, one fresh reader per book, in English translation; George's Books I to V only searched | **Every entry had errors.** The clear ones are corrected. Expect more |
+| The ten seeds added on 2026-12-25 | AI, reading each text and quoting it for each rule. Nobody has rechecked them the way the first eleven were | Written once, checked by the same AI |
 | Any rule, by a scholar or any other person | Nobody | Not done |
 | Main journeys on the site | Script in Chromium, 1366x768 and 390x844 | Pass |
 | Can a stranger use it? | AI reviewers playing first-time visitors, three per round | See *Reviews* |
 | Can a person use it? | Nobody | **Not done. This is the biggest gap** |
 | 3D world: journeys | `tests/world.js`, Chromium without a graphics card, laptop and phone size | Pass |
-| 3D world: smoothness | The owner tried it on an iPhone: "only a little stutter when scrolling". The scene now draws less while the page scrolls; that fix has not been tried on a phone. It draws about 430,000 triangles at phone size on the open sea and 77,000 on an island, lowers its own detail when slow, and gives way to the flat version if very slow | **Not measured** |
-| Big ideas and axes (`site/ideas.json`) | An AI placed them from the entries and, for the wording on technology and the problem, from the book texts. A script checks that each rests on a real rule. No scholar has looked. Utopias that visitors build are not placed on the axes | Partly checked |
+| 3D world: smoothness | The owner tried it on an iPhone: "only a little stutter when scrolling". The scene now draws less while the page scrolls; that fix has not been tried on a phone. At phone size the open sea draws 264,234 triangles with twenty-three islands (428,798 with thirteen before), at most 359,822 while sailing (500,500 before), and 77,158 on an island, lowers its own detail when slow, and gives way to the flat version if very slow | **Not measured** |
+| Big ideas and the eleven scales (`site/ideas.json`) | An AI placed them from passages found by targeted search, not a full reread. A script checks that each rests on a real rule or a named chapter. The same AI made and checked them, and no person who knows the books has looked. Arguable places are listed in `docs/scales.md`. Utopias that visitors build are not placed | Partly checked |
 | 3D world: use by a stranger, or by AI reviewers | Nobody | Not done. All four review rounds saw the flat version |
 | Real phones, Safari, Firefox, a real screen reader | Nobody | Not done |
 | The "use your AI" route with a real ChatGPT or Gemini | Nobody; reviewers played the assistant | Not done |
@@ -64,20 +65,31 @@ Known and not fixed:
 - Respect scope: an approved step does not authorise the next one.
 - Finish a request in one pass where possible.
 
-## Next steps, in order
+## Waiting on the owner
 
-1. **The owner tries the built site cold**, then two or three people who have never seen it, with their own ideas.
-2. **License** (open question 8). Accept nothing from strangers before it is settled. After that the owner approves each entry.
-3. **The owner's own utopia**, through the site or an interview.
-4. **Publish**, then try the AI route with real assistants.
-5. **Settle lens depth** (open question 1), then write one lens as a spec. "How does the worst-off person fare" is the simplest candidate, since every seed already lists people with gains and costs.
-6. **Modules and frameworks** (open questions 2 and 3).
+- **Try the site cold**, then watch two or three people who have never seen it, with their own ideas.
+- **License** (open question 8). Accept nothing from strangers before it is settled. After that the owner approves each entry.
+- **The owner's own utopia**, through the site or an interview.
+- **Publish**, then try the AI route with real assistants.
+- **Three gaps in Summer Camp Forever** that only its author can fill: who repairs the "fully automated" factories, since the paper still counts maintenance labour; whether the guaranteed minimum includes rights, such as leaving, equal protection and never being cut off; and who enforces it.
+- **Which prototype to build into the site**, if any.
+- **Someone who knows the books** to read some entries. The "Not checked yet" notice stays until then.
+
+## Can be done now
+
+- **Recheck the ten new entries**, each by a fresh reader looking for passages that contradict it. That is how the errors in the first eleven were found.
+- **Work through the arguable points** left alone in the first eleven, one book per pull request.
+- **Read what was only searched:** George's Books I to V, and Nozick's book if a copy can be had.
+- **Check translations against originals**, as was done for part of Campanella. Mercier, Andreae and Fourier were read in old translations.
+- **Refresh the prototypes** against the corrected rules: `scripts/check_lens.py` on the lens branch lists what changed.
+- **Test on real phones**, Safari, Firefox and a screen reader, if a device is at hand.
+- **Modules and frameworks** (open questions 2 and 3): write a proposal, but do not change the schema in the same pull request.
 
 ## Seed candidates
 
 Each needs a primary-text read before it is written. For in-copyright fiction, represent the ideas and never the text.
 
-- Whole utopias: al-Farabi's *Virtuous City*; Bacon's *New Atlantis*; Kang Youwei's *Datong Shu*; Fourier; Owen; Gandhi's village republics; Bookchin; Skinner's *Walden Two*; Callenbach's *Ecotopia*; Bostrom's *Deep Utopia*.
+- Whole utopias: al-Farabi's *Virtuous City*; Kang Youwei's *Datong Shu*; Howells's *A Traveler from Altruria*; Gandhi's village republics; Bookchin; Skinner's *Walden Two*; Callenbach's *Ecotopia*; Bostrom's *Deep Utopia*.
 - Better as lenses: Rawls; utilitarianism; Nozick's voluntariness test; Sen and Nussbaum's capabilities; Popper and James Scott as sceptics of planned societies.
 - Better as modules: basic income; participatory budgeting; worker co-ops; Ostrom-style commons; participatory economics. Erik Olin Wright's "real utopias" work is the map for these.
 - Evidence for lens rules: kibbutzim, Shakers, Oneida, Twin Oaks, Auroville.

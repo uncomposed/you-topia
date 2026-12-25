@@ -22,7 +22,7 @@
     "more-money": "they have no use for money among themselves",
     "more-shared-scale": "none of their cities may contain above six",
     "more-city-size": "none of their cities may contain above six",
-    "more-family-size": "No family may have less than ten",
+    "more-family-size": "there can be no determined number for the children under age",
     "more-colonies": "if there is any increase over the whole island",
     "more-shared-goods": "thither every father goes, and takes whatsoever",
     "more-dining": "In these halls they all meet",
@@ -43,6 +43,12 @@
     "more-unbelief": "They never raise any that hold",
     "more-priests": "there are only thirteen in every town",
     "more-war": "yet they do not rashly engage",
-    "more-divorce": "adultery or insufferable perverseness, for in these"
+    "more-divorce": "adultery or insufferable perverseness, for in these",
+    "more-slave-end": "If their slaves rebel, and will not bear their yoke",
+    "more-women-work": "Women, for the most part, deal in wool and flax",
+    "more-shared-costs": "vast numbers are sent out to mend the highways",
+    "more-assembly": "It is death for any to meet and consult concerning the State",
+    "more-before-marriage": "if any of them run into forbidden embraces before marriage",
+    "more-wives": "wives serve their husbands, and children their parents"
   }
 }

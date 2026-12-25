@@ -94,13 +94,24 @@ ideas = json.loads((ROOT / "site/ideas.json").read_text()); options = {q["id"]: 
 for d in docs.values() if isinstance(docs, dict) else docs:
     known = {"tech"} | {a["id"] for a in d["constraints"]["assumptions"]} | {x["id"] for s in d["slots"].values() for x in s.get("decisions", [])}; mine = ideas["utopias"].get(d["id"], {})
     if set(mine) != {"key", "axes", "problem", *options}: bad.append(f"{d['id']}: big ideas missing or extra")
-    if set(mine["axes"]) != {a["id"] for a in ideas["axes"]}: bad.append(f"{d['id']}: axes missing or extra")
+    if set(mine["axes"]) != {a["id"] for a in ideas["axes"]}: bad.append(f"{d['id']}: scales missing or extra")
     for k, v in mine["axes"].items():
-        if v["at"] not in (None, 0, 1, 2, 3, 4) or not v["why"] or (v["at"] is not None and not v["rests"]) or any(isinstance(r, str) and r not in known for r in v["rests"]): bad.append(f"{d['id']}: axis {k} is not backed up")
+        if v["at"] not in (None, 0, 1, 2, 3, 4) or not v["why"] or (v["at"] is not None and not v["rests"]) or any(isinstance(r, str) and r not in known for r in v["rests"]): bad.append(f"{d['id']}: scale {k} is not backed up")
+        if "chosen" in v and (v["at"] is not None or not v["rests"]): bad.append(f"{d['id']}: scale {k} is marked as left to others, so it needs a rule and no place")
+        if (k == "remade") != ("parts" in v): bad.append(f"{d['id']}: parts belong on the scale 'remade' and nowhere else")
+    new = mine["axes"]["remade"]["parts"]
+    if len(set(new)) != len(new) or not set(new) <= set(ideas["parts"]) or mine["axes"]["remade"]["at"] != len(new) - 1: bad.append(f"{d['id']}: the place on 'remade' must be the number of parts minus one")
     for k, v in mine.items():
         if k in ("key", "axes"): continue
         if k in options and v["option"] not in options[k]: bad.append(f"{d['id']}: {k} is not a listed option")
         if not v["rests"] or any(isinstance(r, str) and r not in known for r in v["rests"]): bad.append(f"{d['id']}: {k} rests on nothing real")
+
+for a in ideas["axes"]:
+    if len(a["steps"]) != 5 or not all(a.get(k) for k in ("group", "name", "ask", "low", "high")): bad.append(f"scale {a['id']}: needs five steps and its words")
+for q in ideas["questions"]:
+    if not set(q.get("quiet", [])) <= set(q["options"]): bad.append(f"{q['id']}: a quiet option is not listed")
+# One answer is allowed per question, so a label such as "the only one" says more about our list than about the book.
+if any(w in (ROOT / "site/ideas.json").read_text().lower() for w in ("only one of the", "the only one", "most like", "most unlike", "most similar")): bad.append("site/ideas.json: ranks a utopia against the others")
 
 print("\n".join(bad) or f"ok: {len(cases)} documents judged the same by both validators; {len(docs)} seeds draw, link and fork")
 sys.exit(1 if bad else 0)

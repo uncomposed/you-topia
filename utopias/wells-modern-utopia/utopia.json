@@ -1,0 +1,1023 @@
+{
+  "schema_version": "0.1.0",
+  "id": "wells-modern-utopia",
+  "name": "Wells's Modern Utopia",
+  "kind": "seed",
+  "summary": "One World State owns the land, guarantees a minimum wage and leaves room for private business. An order of volunteers under a strict Rule governs. The state licenses parenthood, exiles repeat offenders to islands and kills some newborns.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "wells1905",
+      "title": "A Modern Utopia (Project Gutenberg eBook 6424)",
+      "author": "H. G. Wells",
+      "year": 1905,
+      "url": "https://www.gutenberg.org/ebooks/6424",
+      "access": "read_in_full",
+      "note": "Read as the Project Gutenberg plain text: the note to the reader, the framing piece, all eleven chapters and the appendix."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1905",
+      "note": "Scientific knowledge of the author's day, applied far more boldly: electricity everywhere, fast enclosed trains, labour-saving machines. Flight is still experimental."
+    },
+    "assumptions": [
+      {
+        "id": "wel-a1",
+        "statement": "People are the same as on earth, with the same passions and weaknesses. Only traditions, ideas and arrangements differ.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 1, Sections 1 and 6"
+        }
+      },
+      {
+        "id": "wel-a2",
+        "statement": "People always compete, and progress depends on some having more children than others. A state can only make failure bearable and steer who has children.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Section 1; Chapter 6, Section 2"
+        }
+      },
+      {
+        "id": "wel-a3",
+        "statement": "The government is as good, merciful and careful as a government can be, so that power can safely be large.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Sections 2 and 6"
+        }
+      },
+      {
+        "id": "wel-a4",
+        "statement": "Enough able people will freely give up pleasures to run the world well, and on the whole human beings are good.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 9, Sections 4 and 7"
+        }
+      },
+      {
+        "id": "wel-a5",
+        "statement": "Nothing is finished. A good society keeps changing, and individual difference is what moves it on.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 1, Section 1; Chapter 3, Section 4"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "wel-s1",
+        "event": "Work runs short everywhere at once",
+        "response": "The state shortens the working day or starts long public works at the minimum wage.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Section 3"
+        }
+      },
+      {
+        "id": "wel-s2",
+        "event": "Someone keeps breaking the law",
+        "response": "After a third crime they are sent to a guarded island, where they run their own affairs and may move to another island but may not have children.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Section 2"
+        }
+      },
+      {
+        "id": "wel-s3",
+        "event": "A house falls below the standard of health or is badly overcrowded",
+        "response": "The state pulls down an unfit house and charges the owner, or takes over and clears a crowded one.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Section 1"
+        }
+      },
+      {
+        "id": "wel-s4",
+        "event": "Someone arrives with no money, no papers and no home",
+        "response": "They are identified by thumbprint, given fare and lodging money, and sent where work is wanted.",
+        "source": {
+          "ref": "wells1905",
+          "where": "Chapter 5, Sections 3 and 5"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "One World State covering the whole planet. Every person and every race belongs to it, and each is on a central register.",
+      "decisions": [
+        {
+          "id": "wel-scale",
+          "question": "How large is one community?",
+          "answer": "One World State for the whole planet. Large provincial municipalities, some as big as half of England, handle most local business.",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 1, Section 3; Chapter 3, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-races",
+          "question": "Does race decide who belongs or whom one may marry?",
+          "answer": "No. All races live in the one state with a common language, and may marry one another. The same minimum standards and marriage laws apply to all.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 10, Sections 3 and 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-inferior",
+          "question": "What if some whole people were judged inferior?",
+          "answer": "The narrator says a Modern Utopia would have to make such a people die out, through the same marriage and wage laws that stop any unfit person having children. They doubt that any such people exists.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 10, Section 3"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-index",
+          "question": "How does the state know who people are?",
+          "answer": "Each person has a number tied to their thumbmark. A central index near Paris records their movements, marriages, children, illnesses of legal weight and convictions.",
+          "visible_as": "Guest books that take a thumbprint beside each name.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 6"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Towns of shared courtyard buildings shade into open country. People move about far more than we do.",
+      "decisions": [
+        {
+          "id": "wel-settlement",
+          "question": "What kind of place do most people live in?",
+          "answer": "Homes and open country mingle over most habitable land. Town centres hold public offices, theatres and shops, and great cities such as London remain.",
+          "parameter": {
+            "value": "towns with countryside around them",
+            "domain": {
+              "options": [
+                "scattered homes",
+                "villages",
+                "towns with countryside around them",
+                "large cities",
+                "always on the move"
+              ]
+            }
+          },
+          "visible_as": "Courtyard buildings and covered walks, thinning into fields.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 1"
+          },
+          "confidence": "low"
+        },
+        {
+          "id": "wel-homes-shared",
+          "question": "What does an ordinary home look like?",
+          "answer": "Many live in inns or residential clubs with private rooms, and share kitchens, halls, gardens and infant schools. A private kitchen is unusual.",
+          "visible_as": "Four-sided buildings like a college, with a lawn in the middle.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 1"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-migrate",
+          "question": "How settled are people?",
+          "answer": "Very little. Households move with the seasons and with work, on swift trains, and travel is part of ordinary life even for the poorest.",
+          "visible_as": "A fast enclosed train that reads like a club inside.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 2, Section 3"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "The World State owns all land and natural resources. People own their personal things, and can own businesses, but most of a fortune goes to the state at death.",
+      "decisions": [
+        {
+          "id": "wel-property",
+          "question": "Who owns the land?",
+          "answer": "The World State is the only owner of land. Municipalities hold it under the state as landlords, and lease it out.",
+          "parameter": {
+            "value": "the state",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody",
+                "the town or local community"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-lease",
+          "question": "How long can land be held?",
+          "answer": "It is leased to people or companies for no longer than about fifty years, and walkers keep the right to pass.",
+          "parameter": {
+            "value": 50,
+            "unit": "years at most",
+            "domain": {
+              "min": 1,
+              "max": 999
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-personal",
+          "question": "What may a person own?",
+          "answer": "Clothes, tools, books, art and the like are fully theirs. A house they live in is treated almost as well.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-inherit",
+          "question": "What happens to wealth at death?",
+          "answer": "Personal things pass on for a small charge. Business shares are sold, and the state takes most of what was not set aside for children's education and care.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-get-home",
+          "question": "How do people get a home?",
+          "answer": "People may own a house as private property, rent a room at an inn, or live in a club with rooms of its own. No one way is the rule.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 1; Chapter 3, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-walls",
+          "question": "May owners wall off the land?",
+          "answer": "Only within limits. Private gardens may be taxed by size, walls taxed by length and height, and waterfalls and viewpoints kept open to all.",
+          "visible_as": "Open country with few fences.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 2, Section 2"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Money, markets and private business carry on. Nobody need be hungry or homeless, because the state employs anyone who needs work at a minimum wage.",
+      "decisions": [
+        {
+          "id": "wel-allocation",
+          "question": "How do most goods reach people?",
+          "answer": "People earn money and buy what they want. Shops and firms are private, with the state providing where they fail to.",
+          "parameter": {
+            "value": "bought in a market",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 1"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-standard",
+          "question": "What is guaranteed to everyone?",
+          "answer": "Proper housing, food, health and clothing, held to a standard that rises over time. Anyone found destitute comes under the state's care, is lent money and is found work.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 1"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-enterprise",
+          "question": "Who starts new ventures?",
+          "answer": "Private people and limited companies, which may win or lose large sums. The state takes on what is established.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-energy-money",
+          "question": "What gives money its worth?",
+          "answer": "Gold coin for now. A plan under public discussion would let local authorities issue notes backed by units of energy. It has not been adopted.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 2"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "The state lives on rents, royalties, fees, the profits of carrying and coinage, and a large share of estates at death.",
+      "decisions": [
+        {
+          "id": "wel-finance",
+          "question": "What mainly pays for shared things?",
+          "answer": "Several things together: rent for land, royalties, licence fees, travel charges, the profit on coinage, and taxes on death and transfers. No one of them is named as the main one.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-private-tax",
+          "question": "What is taxed lightly or not at all?",
+          "answer": "Personal possessions are free of tax, and an owner-occupied house is taxed lightly. Walls and private grounds can be taxed heavily.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 5; Chapter 2, Section 2"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "No law orders an adult to work, but anyone without money must. Machines do away with servants and most drudgery, and the state is the employer of last resort.",
+      "decisions": [
+        {
+          "id": "wel-work",
+          "question": "Must people work?",
+          "answer": "No law makes an adult work, and someone with money may be idle. Without money a person gets food and shelter only by giving up their freedom, so most must earn.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Sections 3 and 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-reserve",
+          "question": "What happens to someone who cannot find a job?",
+          "answer": "A public office shows where workers are wanted and pays the fare there. If work is short everywhere, the state shortens the working day or starts public works at the minimum wage.",
+          "visible_as": "A map of vacancies on the post office wall.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 3"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-minwage",
+          "question": "Is there a minimum wage?",
+          "answer": "Yes. It covers a decent life for one person with no dependants, including insurance against illness and old age.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Sections 1 and 3"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-drudgery",
+          "question": "Who does the work nobody wants?",
+          "answer": "Mostly machines. There is meant to be no labouring or servant class. Mining and smelting regions are worked for a spell by people who then go home.",
+          "visible_as": "Self-cleaning rooms with no one to wait on you.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 2, Section 3; Chapter 3, Sections 6 and 7"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-bargain",
+          "question": "How are pay and conditions set?",
+          "answer": "A council of wage workers agrees basic rules with employers, and skilled or sought-after people bargain for more.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-farming",
+          "question": "Who farms the land?",
+          "answer": "Mostly co-operative tenant associations with elected managers, who pay the state a share of the produce and can drop idle members.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 1"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "The samurai, an order anyone qualified may join, hold nearly all offices and votes. Offenders are warned, then schooled, then exiled to islands.",
+      "decisions": [
+        {
+          "id": "wel-governance",
+          "question": "Who makes the rules?",
+          "answer": "The samurai, volunteers who keep a strict Rule. They are the only voters and fill almost all official posts.",
+          "parameter": {
+            "value": "trained experts or guardians",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves",
+                "people picked by lottery"
+              ]
+            }
+          },
+          "visible_as": "Officials in white tunics with a purple band.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Sections 4 and 8"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-join",
+          "question": "Who may join the ruling order?",
+          "answer": "Any healthy adult of 25 or over, woman or man, who has passed the college examination, knows the order's book, and keeps the Rule.",
+          "parameter": {
+            "value": 25,
+            "unit": "years old at least",
+            "domain": {
+              "min": 18,
+              "max": 60
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-rulelife",
+          "question": "What do the rulers give up?",
+          "answer": "Alcohol, tobacco, drugs, betting, public games, acting, lending at interest, trading for profit and having or being servants.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-recall",
+          "question": "How is a ruler removed?",
+          "answer": "Every three years a jury drawn by lot from the samurai decides whether each official stays or faces a new election.",
+          "parameter": {
+            "value": 3,
+            "unit": "years between trials",
+            "domain": {
+              "min": 1,
+              "max": 20
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 8"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-outsiders",
+          "question": "Does anyone outside the order have a say in law?",
+          "answer": "The highest assembly must draw at least a tenth, and may draw up to half, of its members from outside the order. Proposed laws are also published for anyone to criticise first.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 8; Chapter 3, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-exile",
+          "question": "What happens to repeat offenders?",
+          "answer": "After a third crime, or about a seventh bout of drunkenness, a person is sent to live on a guarded island without children. Those under 25 and first offenders get schooling and caution instead.",
+          "visible_as": "Patrol boats round an island off the shipping lanes.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-nodeath",
+          "question": "Is there a death penalty?",
+          "answer": "No, not even for murder. This does not cover newborns judged badly deformed or diseased, who are killed.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-drink",
+          "question": "May adults drink?",
+          "answer": "Yes, in licensed places. Sales to the young are a grave offence, public drunkenness is punished hard, and the state takes no revenue from the trade.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 2, Section 6"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Marriage with children needs a licence. The state pays mothers a wage, takes on children born without permission, and kills newborns judged badly deformed or diseased.",
+      "decisions": [
+        {
+          "id": "wel-children",
+          "question": "Who raises children?",
+          "answer": "Parents, in their own home or club. The state pays the mother for each lawful child while the child meets minimum standards of health and development.",
+          "parameter": {
+            "value": "parents with public help",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "Infant schools and playing gardens in every courtyard.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Sections 3 and 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-licence",
+          "question": "Who may marry and have children?",
+          "answer": "Those who are healthy, free of passed-on disease, schooled and old enough, about 21 for women and 26 for men. The man must earn above the minimum wage and have paid what he owes.",
+          "parameter": {
+            "value": 21,
+            "unit": "years, youngest age for a woman",
+            "domain": {
+              "min": 16,
+              "max": 40
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-unlicensed",
+          "question": "What if a child is born without permission?",
+          "answer": "The state takes in the child and makes the parents pay, by restraint if need be. After a second time, or if disease is passed on, the state makes sure that neither does it again. How is not said.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-newborn",
+          "question": "What happens to a badly deformed or diseased newborn?",
+          "answer": "It is killed.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Section 2"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-motherpay",
+          "question": "Are mothers paid?",
+          "answer": "Yes. Bearing and raising healthy children is treated as service to the state, paid enough to keep mother and child independent. Married women and mothers may not work in industry unless a good substitute cares for the children.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 3"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-divorce",
+          "question": "When does a marriage end?",
+          "answer": "A wife's infidelity ends it at once, as a public offence. A husband's ends it only if the wife chooses. Desertion, violence, crime or addiction give grounds, and a childless marriage lapses after three to five years.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-private",
+          "question": "Does the state police sex and love?",
+          "answer": "No. Where no child can come of it, adults' private lives are their own, and three or more who freely consent may form a group marriage.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-care",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "The state insures everyone against illness and old age, out of a premium from their pay. It pensions the old and keeps guest homes for the very old.",
+          "parameter": {
+            "value": "a public service",
+            "domain": {
+              "options": [
+                "their family",
+                "a public service",
+                "the whole community together",
+                "whoever they can pay"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 5, Sections 1 and 3"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Schooling is free and shared by all until a course is chosen. Research and writing are lavishly funded, and what reaches the young is policed.",
+      "decisions": [
+        {
+          "id": "wel-school",
+          "question": "Who is schooled, and for how long?",
+          "answer": "Everyone who can be taught, free. School ends about 14 and college at 18. About three in a hundred are set aside as unteachable.",
+          "parameter": {
+            "value": 18,
+            "unit": "age college ends",
+            "domain": {
+              "min": 10,
+              "max": 30
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-speech",
+          "question": "What may be taught or said?",
+          "answer": "Ideas and criticism are wanted and paid for. The law does suppress lies and bad examples aimed at the young.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 5 (footnote); Chapter 9, Section 3"
+          },
+          "confidence": "low"
+        },
+        {
+          "id": "wel-research",
+          "question": "How is new knowledge paid for?",
+          "answer": "Laboratories at power stations and mines, university posts, grants and royalties, so that able people do not lack means.",
+          "visible_as": "A laboratory beside each power station.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 3"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Nature is engineered with care and great wild tracts are kept empty. No meat is eaten, and pet and farm animals are largely cleared away against disease.",
+      "decisions": [
+        {
+          "id": "wel-nature",
+          "question": "How is wild land treated?",
+          "answer": "Farms, towns and gardens fill the habitable land, while huge deserts, ice, mountains and forests are set apart for solitary journeys.",
+          "parameter": {
+            "value": "kept alongside farms and parks",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 7"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-meat",
+          "question": "Is meat eaten?",
+          "answer": "No. There are no slaughterhouses, though fish is eaten.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-animals",
+          "question": "May people keep cats and dogs?",
+          "answer": "Not while diseases are being wiped out. Cats, dogs and most horses are gone, for a time at least.",
+          "visible_as": "Clean streets with no dogs, cats or horses.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-energy",
+          "question": "Where does power come from?",
+          "answer": "Local authorities make electricity from water, burning fuel, wind, tide or whatever else is to hand.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 2"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Anyone may go nearly anywhere. There are no borders, armies or outsiders, only the island exiles.",
+      "decisions": [
+        {
+          "id": "wel-mobility",
+          "question": "May people travel or leave?",
+          "answer": "Yes, freely and cheaply, all over the world, with inns everywhere. Every journey can be traced, and those confined on islands cannot leave them.",
+          "parameter": {
+            "value": "freely",
+            "domain": {
+              "options": [
+                "freely",
+                "with permission",
+                "not normally"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 2, Sections 2 and 3"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-war",
+          "question": "Is there war or a frontier?",
+          "answer": "No. One state covers the world, war is over, and there are no barracks or fortifications.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 3, Section 8"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Life is for individual difference and new effort. Belief is private, and the rulers hold to a mystical faith and yearly solitude.",
+      "decisions": [
+        {
+          "id": "wel-belief",
+          "question": "What may people believe?",
+          "answer": "Anything. The state has no concern with religion, and there may be temples and priests. The samurai limit their own practice to a private relation with God.",
+          "parameter": {
+            "value": "anything",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 6, Section 4; Chapter 9, Section 7"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-solitude",
+          "question": "What keeps the rulers from forgetting why they serve?",
+          "answer": "Each year every samurai goes alone into wild country for at least seven days, without speaking to anyone or carrying a book.",
+          "parameter": {
+            "value": 7,
+            "unit": "days alone each year",
+            "domain": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 9, Section 7"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "wel-ugly",
+          "question": "Do ordinary people have a hand in how towns look?",
+          "answer": "Each year a local vote of everyone over 15 picks the ugliest building, and it is pulled down with a little compensation.",
+          "source": {
+            "ref": "wells1905",
+            "where": "Chapter 7, Section 1"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "wel-samurai",
+      "name": "One of the samurai",
+      "situation": "A woman or man who has taken the Rule and helps to run the world.",
+      "gains": [
+        "A vote and a share in office",
+        "Honour and serious work, open to anyone who qualifies",
+        "May still grow rich by invention or earlier trade"
+      ],
+      "costs": [
+        "No alcohol, tobacco, betting, acting or servants",
+        "A week alone in wild country every year",
+        "One deliberate breach can shut them out for good",
+        "A married woman must have children to keep both marriage and membership"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "wel-worker",
+      "name": "Low-paid worker",
+      "situation": "Someone with little skill, earning about the minimum wage and living at an inn.",
+      "gains": [
+        "Work is always there at a wage that covers a decent life",
+        "A clean private room, short days at the work described, and cheap travel",
+        "Insured against illness and old age"
+      ],
+      "costs": [
+        "No vote unless they join the samurai, which takes an examination",
+        "May not have a child while on the minimum wage or in debt",
+        "Losing all money means food and shelter only at the price of freedom",
+        "The book says that people it calls dull count neither for work nor for direction of the state"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "wel-mother",
+      "name": "Married mother",
+      "situation": "A woman raising lawful children on the state's payments.",
+      "gains": [
+        "An income of her own that survives her husband's death or misconduct",
+        "More children who do well bring more money",
+        "May end the marriage for his misconduct"
+      ],
+      "costs": [
+        "Payment depends on each child meeting a standard",
+        "Barred from industrial work unless someone qualified minds the children",
+        "Her infidelity ends the marriage as a public offence, while his ends it only if she asks",
+        "The book holds that women, on average, produce less than men for the same work",
+        "A newborn judged badly deformed or diseased is killed"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "wel-islander",
+      "name": "Exile on an island",
+      "situation": "Someone removed for repeated crime or drunkenness, madness or a serious passed-on disease.",
+      "gains": [
+        "Not jailed or put to death",
+        "Islanders run much of their own life and may move between islands"
+      ],
+      "costs": [
+        "Cannot leave the island world",
+        "Prevented from having children",
+        "Guards and patrol boats",
+        "No vote or say in the World State is described"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "wel-unfit",
+      "name": "Person judged unfit",
+      "situation": "Someone with a serious mental disability or a passed-on disease who has broken no law.",
+      "gains": [
+        "The state holds itself responsible for their life"
+      ],
+      "costs": [
+        "Secluded from the rest of the population",
+        "Not allowed children",
+        "A newborn like them may be killed at birth",
+        "Their own wishes are hardly considered in the book"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "wel-scorned",
+      "name": "Member of a people called inferior",
+      "situation": "Someone from a people whom many on earth look down on, such as the Black Australians the book names.",
+      "gains": [
+        "The same schooling, standard of life and law as anyone",
+        "May marry someone of any race and join the samurai"
+      ],
+      "costs": [
+        "The book accepts that a truly inferior people should be made to die out",
+        "It imagines most of them childless and on the minimum wage if the common view of them were right",
+        "It describes them in belittling terms"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "wel-idler",
+      "name": "Person of independent means",
+      "situation": "Someone who inherited or made enough money to stop working.",
+      "gains": [
+        "Free to travel, study, experiment or do nothing",
+        "Privacy and space that money can buy"
+      ],
+      "costs": [
+        "Little of the fortune can be left to heirs",
+        "Wealth buys almost no power over others"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "The book is told by a narrator who argues, doubts and says things may be so. Many rules here are what they suppose a Modern Utopia would do, and the samurai are described by their imagined Utopian double.",
+    "The least age for the samurai is given as 25, but the double also says it has varied, at one time 21 for women, and may be raised.",
+    "Schooling ages differ within Chapter 9: one passage ends school about 14 and college at 18, a later one has study and training last until 20, then a year of travel.",
+    "How someone is kept from having children after a second unlawful birth is not said.",
+    "The book gives no way for an exile to return, apart from young and first offenders, who never go to the islands. It does not say how madness or disease is judged, or how to appeal.",
+    "Children of the samurai usually join the order, which the book admits makes it something of an inherited class, though anyone qualified may enter.",
+    "Left out, 'How long is an ordinary working day?': the narrator works five hours as a toy carver, but no usual figure is given for everyone.",
+    "Belittling remarks about women and about races sit beside arguments for their equal treatment. Both are recorded.",
+    "Not checked: the 1905 printed edition, later scholarship, or Wells's other books."
+  ]
+}

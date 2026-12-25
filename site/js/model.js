@@ -223,9 +223,9 @@
     const q = bySlot.property, hr = D.shared.numbers[0];
     eg.slots = { work: { status: 'stated', stance: 'One line, under 200 characters.', decisions: [{ id: 'my-hours', question: hr.question, answer: 'Five hours, then the day is yours.', parameter: { value: 5, unit: hr.unit, domain: { min: hr.min, max: hr.max } }, source: ME, confidence: 'high' }] }, property: { status: 'stated', stance: 'One line, under 200 characters.', decisions: [{ id: 'my-property', question: q.question, answer: 'One or two specific sentences in the person\u2019s words.', parameter: { value: q.options[2], domain: { options: q.options } }, source: ME, confidence: 'high' }, { id: 'my-rule-1', question: 'Any other question that came up', answer: 'Their answer.', source: ME, confidence: 'high' }] }, governance: { status: 'silent', note: 'The author gave no view.' } };
     eg.roles = [{ id: 'role-1', name: 'Baker', situation: 'Who this is and how they live.', gains: ['What is good about it'], costs: ['What it costs them'], addressed: 'yes' }];
-    const intro = mode === 'talked' ? 'We have already talked about my idea of a very good society in this chat. Write down what I decided in the format below, so I can open it on the YOU-topia website. First ask me, one at a time, only about the areas we did not cover.'
-      : mode === 'new' ? 'Help me design my own utopia: my idea of a very good society. Interview me, then write it down in the format below so I can open it on the YOU-topia website.'
-      : 'Here is a utopia I want to change. First ask me only what I would do differently, and change nothing else. Then write my version in the format below so I can open it on the YOU-topia website.';
+    const intro = mode === 'talked' ? 'We have already talked about my idea of a very good society in this chat. Write down what I decided in the format below, so I can open it on the You-topia website. First ask me, one at a time, only about the areas we did not cover.'
+      : mode === 'new' ? 'Help me design my own utopia: my idea of a very good society. Interview me, then write it down in the format below so I can open it on the You-topia website.'
+      : 'Here is a utopia I want to change. First ask me only what I would do differently, and change nothing else. Then write my version in the format below so I can open it on the You-topia website.';
     return `${intro}
 
 HOW TO INTERVIEW ME
