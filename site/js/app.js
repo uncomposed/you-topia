@@ -84,7 +84,8 @@
   const item = u => ({ works: IDEAS.find(i => i.id === 'tech').options.indexOf(ideaOf(u, 'tech')?.option), id: u.kind === 'seed' ? u.id : 'p' + M.tailOf(u), doc: u, seed: M.seedOf(u), hours: M.answer(u, D.shared.numbers[0])?.value });
   const pinsOf = u => Island.describe(u).filter(x => x.seen || x.sign).map(x => { const q = M.question(x.slot), a = M.answer(u, q); return { slot: x.slot, label: SHORT[x.slot], ask: a ? q.question : PLAIN[x.slot], answer: a ? (a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer)) + (a.guess ? ' (our guess)' : '') : brief(u.slots[x.slot].stance || '') }; }).concat(ideaOf(u, 'tech') ? { slot: 'tech', label: 'Technology', ask: 'What part does technology play?', answer: M.cap(ideaOf(u, 'tech').option) } : []);
   const SHORT = { membership_scale: 'Size', settlement: 'Homes', property: 'Land', allocation: 'Goods', public_finance: 'Shared costs', work: 'Work', governance: 'Rules', kinship_care: 'Children', education_knowledge: 'Learning', nature: 'Nature', mobility_outside: 'Leaving', meaning_culture: 'Beliefs' };
-  function stage(v, slotFn) { onSlot = slotFn || null; staged = v; if (!live()) return; root.dataset.stage = v.kind; fitPad(); World.show(v); }
+  let stagings = 0;
+  function stage(v, slotFn) { stagings++; onSlot = slotFn || null; staged = v; if (!live()) return; root.dataset.stage = v.kind; fitPad(); World.show(v); }
   function fitPad() { const phone = innerWidth <= 960, k = root.dataset.stage, m = main.getBoundingClientRect(), folded = root.classList.contains('folded'); World.pad(folded ? { t: 60 } : k === 'sea' ? { t: phone ? 60 : 40, l: phone || $('.grouped') ? 0 : 420 } : phone ? { b: innerHeight - Math.min(m.top, innerHeight), t: 80 } : { r: innerWidth - m.left, t: 50 }); }
   function wake() {
     const cv = $('#world'), force = /[?&]3d\b/.test(location.search); if (!World || (get('flat', false) && !force)) return; World.stubborn = force; cv.hidden = false; root.classList.add('w3');
@@ -654,7 +655,8 @@
   let first = true;
   function page(title, html) {
     main.classList.remove('touring');
-    main.innerHTML = html; root.classList.remove('folded'); if (live() && !/^#\/(u|s|role|build|fork|edit|yours|compare)?(\/|$)/.test(location.hash || '#/')) stage({ kind: 'idle' }); if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'You-topia' : title + ' | You-topia';
+    main.innerHTML = html; root.classList.remove('folded'); const n = stagings; queueMicrotask(() => { if (n === stagings) stage({ kind: 'idle' }); }); // a page that sets no scene of its own gets a solid panel and a sea without labels
+    if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'You-topia' : title + ' | You-topia';
     if (!first) { window.scrollTo(0, 0); main.scrollTop = 0; const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } first = false;
   }
   function route() {
