@@ -1,0 +1,2158 @@
+{
+ "about": "What each island’s own recorded rules say about three kinds of trouble. Every line names the recorded rules it rests on (r) or a passage in the book that the entry does not record yet (c). k: plan = the source addresses this kind of trouble; near = a rule made for ordinary times or for something else, which seems to reach this case; left = the source leaves it to each community or nation; gap = we found nothing. All readings are by an AI and unreviewed. Checked by check.py.",
+ "troubles": {
+  "harvest": {
+   "name": "A bad harvest",
+   "send": "Bad harvest",
+   "what": "Half the crop has failed."
+  },
+  "flood": {
+   "name": "A flood",
+   "send": "Flood",
+   "what": "The water rose overnight. Homes, stores and roads are under it."
+  },
+  "refusal": {
+   "name": "A group that refuses",
+   "send": "Refusal",
+   "what": "A few hundred people have stopped cooperating. No more work, and no more orders."
+  }
+ },
+ "people": {
+  "all": "Everyone, about equally",
+  "nosay": "It doesn’t say",
+  "refusers": "The people who refuse",
+  "abroad": "Poor people abroad",
+  "colonists": "Colonists across the water",
+  "ordinary": "Everyone who isn’t an official",
+  "volunteers": "Whoever volunteers",
+  "owners": "Whoever owned the buildings",
+  "occupant": "Whoever lives in a house others need",
+  "factoryowners": "Whoever owns the factories"
+ },
+ "cases": {
+  "more-utopia": {
+   "harvest": {
+    "line": "They planned for this. Two years of supplies are already in store.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "The stores are opened. Utopia keeps two years of supplies, and the book gives a bad season as the reason.",
+      "c": {
+       "where": "Of the Travelling of the Utopians",
+       "q": "laid up stores for two years"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "The great council compares the towns. Those with plenty supply those with little, and nothing is asked in return.",
+      "c": {
+       "where": "Of the Travelling of the Utopians",
+       "q": "they examine what towns abound in provisions"
+      }
+     },
+     {
+      "k": "near",
+      "t": "At home, the head of each family still takes what it needs from the storehouse, without paying.",
+      "r": [
+       "more-shared-goods"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "In normal years a seventh of what they export goes free to poor people abroad. The book doesn’t say what those people get in a bad one.",
+      "c": {
+       "where": "Of the Travelling of the Utopians",
+       "q": "They order a seventh part of all these goods"
+      }
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "plan",
+      "t": "Towns share what they have, so the loss is spread across the island."
+     }
+    ],
+    "bets": [
+     "more-citizen",
+     "more-slave",
+     "abroad",
+     "all",
+     "nosay"
+    ],
+    "ask": "Two years of supplies in store means extra work in the good years. So who really pays for the bad one?"
+   },
+   "flood": {
+    "line": "No flood in the book, but plenty of rules about repair and moving people.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The builders get to work. Utopians are said to be very quick at repairs, with timber and stone cut ready beforehand.",
+      "c": {
+       "where": "Of Their Trades, and Manner of Life",
+       "q": "quick in repairing their houses"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Some of the roughest jobs have volunteers. One group of very religious people chooses to clean ditches and mend roads and bridges.",
+      "c": {
+       "where": "Of the Religions of the Utopians",
+       "q": "others mend highways"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Nobody owns a house here. Homes are shared out by lot every ten years.",
+      "r": [
+       "more-houses",
+       "more-homes"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If a town loses too many people, others are moved in. If the island can’t spare them, colonists are called back, even if that ends the colony.",
+      "c": {
+       "where": "Of Their Traffic",
+       "q": "they will abandon these rather than suffer"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "Who is rescued first? Where does everyone sleep tonight? We found nothing on either."
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "near",
+      "t": "Towns supply each other for free, so other towns carry part of the loss."
+     },
+     {
+      "who": "colonists",
+      "k": "near",
+      "t": "They can be called back to refill a town. We found no rule that asks them first."
+     }
+    ],
+    "bets": [
+     "more-citizen",
+     "colonists",
+     "more-slave",
+     "all",
+     "nosay"
+    ],
+    "ask": "If no house is yours, do you lose less in a flood, or just have nothing to claim?"
+   },
+   "refusal": {
+    "line": "It depends who is refusing. For one group, the answer is death.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "The local magistrates step in. Their main job is to see that nobody lives idle.",
+      "r": [
+       "more-shared-work"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Organising is hard. There are no taverns and no corners to form a party in. Everyone lives in full view, and the book approves.",
+      "c": {
+       "where": "Of the Travelling of the Utopians",
+       "q": "forming themselves into parties"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "What happens to a citizen who simply won’t work? We found no set penalty."
+     },
+     {
+      "k": "near",
+      "t": "For most of the worst crimes, the punishment is slavery. The book doesn’t say whether refusing counts.",
+      "c": {
+       "where": "Of Their Slaves, and of Their Marriages",
+       "q": "slavery is the punishment even of the greatest crimes"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "If slaves refuse to work and chains don’t stop them, they are put to death. Those who bear it patiently may one day be freed.",
+      "r": [
+       "more-slaves"
+      ],
+      "c": {
+       "where": "Of Their Slaves, and of Their Marriages",
+       "q": "If their slaves rebel"
+      }
+     }
+    ],
+    "pays": [
+     {
+      "who": "more-slave",
+      "k": "plan",
+      "t": "The one group the book names a penalty for, and it is death."
+     }
+    ],
+    "bets": [
+     "more-citizen",
+     "more-slave",
+     "more-unbeliever",
+     "all",
+     "nosay"
+    ],
+    "ask": "Where nobody can hide being idle, nobody can hide a protest either. Is that a flaw, or the point?"
+   }
+  },
+  "plato-republic": {
+   "harvest": {
+    "line": "No stored grain that we could find, and the farmers still owe the rulers their food.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Merchants go looking for food. Socrates says hardly any city can do without imports. But a trader who arrives with nothing to offer comes back with nothing.",
+      "c": {
+       "where": "Book II, the first city",
+       "q": "nothing need be imported"
+      }
+     },
+     {
+      "k": "near",
+      "t": "What’s left is bought and sold for money in the market.",
+      "r": [
+       "plato-market"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Farmers and craftsmen still feed the rulers and soldiers. The amount is fixed for the year: enough, and no more.",
+      "r": [
+       "plato-upkeep"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "The guardians are meant to keep both riches and poverty out of the city. The book gives no method.",
+      "r": [
+       "plato-wealth-limits"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Does the guardians’ share shrink in a bad year? We found nothing that says so."
+     }
+    ],
+    "pays": [
+     {
+      "who": "plato-producer",
+      "k": "near",
+      "t": "They grow the food and owe a fixed part of it. No bad-year discount is recorded."
+     }
+    ],
+    "bets": [
+     "plato-producer",
+     "plato-soldier",
+     "plato-philosopher",
+     "all",
+     "nosay"
+    ],
+    "ask": "The rulers own nothing and are fed a fixed amount. Does that make them fair judges of a shortage, or the last to feel it?"
+   },
+   "flood": {
+    "line": "No flood plan that we could find. What’s left is who commands, who heals and who may lie.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The philosophers decide what to do. Everyone else is expected to agree that they should.",
+      "r": [
+       "plato-philosopher-rulers"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Everyone sticks to their own job. The book calls doing another class’s work the ruin of the city, and doesn’t say if an emergency changes that.",
+      "r": [
+       "plato-one-job"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Doctors treat the injured. But they don’t prolong the life of anyone with a lasting illness, rich or poor.",
+      "r": [
+       "plato-incurable"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "You may not be told the truth about it. Rulers are allowed to lie to citizens for the city’s good.",
+      "r": [
+       "plato-lying"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who loses their home, and who replaces it? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "plato-sick",
+      "k": "near",
+      "t": "Anyone left with an illness that can’t be cured quickly is left to die."
+     }
+    ],
+    "bets": [
+     "plato-producer",
+     "plato-sick",
+     "plato-guardian-woman",
+     "all",
+     "nosay"
+    ],
+    "ask": "If your rulers lied to keep you calm, and it worked, would you want to find out?"
+   },
+   "refusal": {
+    "line": "The city was laid out with this in mind.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "The soldiers are already in position. Their camp was put on the spot best placed to stop a revolt inside the city.",
+      "r": [
+       "plato-camp"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "Every class, rulers included, is to be “compelled or induced” to do its own work.",
+      "r": [
+       "plato-one-job"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Most people were never meant to think of refusing. They’ve been told that a god mixed gold, silver or iron into them at birth. The founders know it’s a lie.",
+      "r": [
+       "plato-founding-myth"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Soldiers who break ranks are made farmers or craftsmen.",
+      "r": [
+       "plato-cowards"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Even philosophers can’t refuse. At fifty they must take their turn at ruling, though they’d rather study.",
+      "r": [
+       "plato-ruling-age"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Can a farmer or craftsman object to a decision? We found no way for them to do it."
+     }
+    ],
+    "pays": [
+     {
+      "who": "plato-producer",
+      "k": "plan",
+      "t": "They have no part in ruling, and the camp is placed to watch them."
+     },
+     {
+      "who": "plato-soldier",
+      "k": "near",
+      "t": "A soldier who deserts his post loses his class."
+     }
+    ],
+    "bets": [
+     "plato-producer",
+     "plato-soldier",
+     "plato-philosopher",
+     "all",
+     "nosay"
+    ],
+    "ask": "If a false story makes people content with their place, have they agreed to it?"
+   }
+  },
+  "campanella-city-of-the-sun": {
+   "harvest": {
+    "line": "Everyone is fed from the common stock. The portions aren’t equal.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "It comes up at the council. Twice a month every adult is asked what the city lacks.",
+      "r": [
+       "cam-council"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Magistrates share out the food. Nobody gets more than they’re judged to deserve, and nobody is refused what they need.",
+      "r": [
+       "cam-handout"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Everyone eats together, in silence. Officials get the larger, fatter portions.",
+      "r": [
+       "cam-tables"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Each ring of the city has barns. The book doesn’t say how much is in them, or how long it would last.",
+      "c": {
+       "where": "Reply on public duties: dormitories, trades and common tables",
+       "q": "suitable kitchens, barns"
+      }
+     }
+    ],
+    "pays": [
+     {
+      "who": "ordinary",
+      "k": "near",
+      "t": "Officials’ plates are fuller in normal times. We found no rule that changes this in a bad year."
+     }
+    ],
+    "bets": [
+     "cam-hoh-person",
+     "ordinary",
+     "cam-captive",
+     "all",
+     "nosay"
+    ],
+    "ask": "If nobody goes hungry but some plates are fuller, is it still sharing?"
+   },
+   "flood": {
+    "line": "Most of the city is on a hill. Its fields, and some of its rings, are not.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The top of the city is well above the water. But several of the outer rings spread onto the plain, and so do the fields.",
+      "r": [
+       "cam-place"
+      ],
+      "c": {
+       "where": "Opening description of the city’s plan",
+       "q": "built upon a high hill"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Nobody loses a home of their own, because nobody has one. Officials assign the rooms, and move everyone every six months anyway.",
+      "r": [
+       "cam-bedrooms"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Digging ditches and other hard work outside the walls is what captives taken in war are kept for.",
+      "r": [
+       "cam-captives"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who is rescued, and in what order? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "cam-captive",
+      "k": "near",
+      "t": "The digging outside the walls is already their job. The book doesn’t mention a flood."
+     }
+    ],
+    "bets": [
+     "cam-worker",
+     "cam-captive",
+     "cam-disabled-person",
+     "all",
+     "nosay"
+    ],
+    "ask": "The book doesn’t say who gets the rooms at the top of the hill. Who do you think would?"
+   },
+   "refusal": {
+    "line": "Not working is an offence, and your boss is the judge.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "Each refuser goes before the head of their own trade. Laziness is one of the offences on the list.",
+      "r": [
+       "cam-must-work",
+       "cam-courts"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "Punishments include exile, flogging, and being shut out of the common table. The Captain says the sentences are more mercy than punishment.",
+      "r": [
+       "cam-courts"
+      ],
+      "c": {
+       "where": "Reply on their judges",
+       "q": "savoring more of clemency"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Crimes against the republic mean death, and there is no executioner. The people do it themselves, with the accuser and witnesses striking first.",
+      "r": [
+       "cam-death-penalty"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "When does refusing become a crime against the republic? The book doesn’t say."
+     },
+     {
+      "k": "near",
+      "t": "There is one legal outlet. At the council anyone over twenty can complain about officials. The top four can’t be voted out.",
+      "r": [
+       "cam-council"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "refusers",
+      "k": "plan",
+      "t": "Exile, flogging or no seat at dinner, decided by the head of their trade."
+     },
+     {
+      "who": "all",
+      "k": "near",
+      "t": "If it ever came to a death sentence, the people themselves would have to carry it out."
+     }
+    ],
+    "bets": [
+     "refusers",
+     "cam-woman",
+     "cam-hoh-person",
+     "all",
+     "nosay"
+    ],
+    "ask": "When a whole city carries out the sentence, is the guilt shared or hidden?"
+   }
+  },
+  "bellamy-looking-backward": {
+   "harvest": {
+    "line": "They planned for this. The spare stock covers it, and the new projects wait.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "The warehouses make up the gap. A large surplus of basic goods is always kept, enough for most bad harvests.",
+      "r": [
+       "bel-s1"
+      ],
+      "c": {
+       "where": "Chapter XVII",
+       "q": "even in most cases of bad crops"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "People’s needs come first, then next year’s production. Improvements get what’s left, so this year they get less.",
+      "r": [
+       "bel-s1"
+      ],
+      "c": {
+       "where": "Chapter XXII",
+       "q": "If the crops are bad, the surplus for that year"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "If something still runs short, its price goes up for a while. Everyone has the same income, so it goes to whoever wants it most.",
+      "r": [
+       "bel-credit"
+      ],
+      "c": {
+       "where": "Chapter XVII",
+       "q": "equalize the inconvenience"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "What if the harvest is worse than the surplus can cover? We found no plan."
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "plan",
+      "t": "Everyone gets a little less in new building and public works."
+     }
+    ],
+    "bets": [
+     "bel-private",
+     "bel-recruit",
+     "bel-invalid-member",
+     "all",
+     "nosay"
+    ],
+    "ask": "When everyone earns the same, is raising the price of scarce food fair?"
+   },
+   "flood": {
+    "line": "No flood in the book, but there is a standing army of workers and a rule for emergencies.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The unskilled workers go first. They’re mostly recruits in their first three years, and they take any task they’re given.",
+      "r": [
+       "bel-s2",
+       "bel-laborers"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If that’s not enough, the government can call for volunteers, or draft workers from anywhere.",
+      "r": [
+       "bel-s2"
+      ],
+      "c": {
+       "where": "Chapter VII",
+       "q": "power to call for special volunteers"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Retired people can be called back until they’re fifty-five. The book says this almost never happens.",
+      "r": [
+       "bel-term"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Homes are rented from the nation, and everyone’s income carries on, able to work or not.",
+      "r": [
+       "bel-homes",
+       "bel-care"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who is rehoused first, and who pays for what was lost inside? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "bel-recruit",
+      "k": "near",
+      "t": "First in line for emergency work, with no say over the task."
+     },
+     {
+      "who": "bel-retired",
+      "k": "near",
+      "t": "Can be called back to work until fifty-five."
+     }
+    ],
+    "bets": [
+     "bel-recruit",
+     "bel-retired",
+     "bel-woman",
+     "all",
+     "nosay"
+    ],
+    "ask": "In a flood, a renter can lose less than an owner. Is that an argument for nobody owning a home?"
+   },
+   "refusal": {
+    "line": "Bread and water, alone, until you agree to work.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "Anyone who can work and keeps refusing is put in solitary confinement on bread and water, until they agree.",
+      "r": [
+       "bel-refusal"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "There’s nowhere else to earn a living. The nation is the only employer.",
+      "r": [
+       "bel-mustwork",
+       "bel-scale"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "They can’t vote for a new President over it. Workers get that vote only after they leave the industrial army.",
+      "r": [
+       "bel-president"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "There are two legal ways out: retire in your thirty-third year on half income for life, or leave the country.",
+      "r": [
+       "bel-half",
+       "bel-leave"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "The rule is written for one person. We found none for a whole group refusing together."
+     }
+    ],
+    "pays": [
+     {
+      "who": "bel-refuser",
+      "k": "plan",
+      "t": "Locked up alone until they give in."
+     }
+    ],
+    "bets": [
+     "bel-refuser",
+     "bel-private",
+     "bel-invalid-member",
+     "all",
+     "nosay"
+    ],
+    "ask": "If there is only one employer, what’s the difference between a job and a sentence?"
+   }
+  },
+  "kropotkin-commune": {
+   "harvest": {
+    "line": "They planned for this. The strong eat last.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "What’s plentiful stays free for anyone to take. Only what runs short is shared out.",
+      "r": [
+       "kro-taking"
+      ],
+      "c": {
+       "where": "Chapter V, Food, section IV",
+       "q": "equal sharing and dividing of those commodities which are scarce"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "The sick come first, then children and old people. At worst, a strong adult gets dry bread.",
+      "r": [
+       "kro-scarcity"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "More hands go to the land. When the city is cut off, workers leave the luxury trades and farm the country around it.",
+      "r": [
+       "kro-s2"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "No official runs any of this. Volunteers and neighbours are trusted to do it fairly.",
+      "r": [
+       "kro-rules",
+       "kro-s1"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "kro-worker",
+      "k": "plan",
+      "t": "A strong adult is served last."
+     }
+    ],
+    "bets": [
+     "kro-worker",
+     "kro-sick",
+     "kro-peasant",
+     "all",
+     "nosay"
+    ],
+    "ask": "Who gets to decide that you’re strong enough to eat last?"
+   },
+   "flood": {
+    "line": "Nobody is ordered to help. The book bets that people will.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Volunteers head for the water. The book’s model is England’s lifeboat crews, who go out to strangers without being told to.",
+      "c": {
+       "where": "Chapter XI, Free Agreement",
+       "q": "At the first signal of distress"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Children and old people come first. The book says that in a disaster even a selfish city would feed them before anyone, and wouldn’t ask if they’d earned it.",
+      "r": [
+       "kro-scarcity"
+      ],
+      "c": {
+       "where": "Chapter III, Anarchist Communism",
+       "q": "visited to-morrow by some"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Neighbours list empty and oversized homes, and people choose from the list. The book wrote this for a revolution, not a flood.",
+      "r": [
+       "kro-houses"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "What if too few people volunteer? We found no backup plan."
+     }
+    ],
+    "pays": [
+     {
+      "who": "volunteers",
+      "k": "near",
+      "t": "The book says it plainly: lifeboat crews sometimes die saving people they’ve never met."
+     }
+    ],
+    "bets": [
+     "volunteers",
+     "kro-mother",
+     "kro-landlord",
+     "all",
+     "nosay"
+    ],
+    "ask": "Would you trust a rescue that nobody is ordered to make?"
+   },
+   "refusal": {
+    "line": "No police and no prison. You might just find that nobody wants you around.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "First, find out why. Is it illness, bad schooling or a miserable job? Fix that.",
+      "r": [
+       "kro-s3"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "If that fails, the group asks them to leave. There are no fines and no court.",
+      "r": [
+       "kro-exclusion"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "They can look for another group, or start their own. Every group is free to say no.",
+      "r": [
+       "kro-entry",
+       "kro-leaving"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "If nobody takes them, they live apart. They get the basics if the commune can afford it, and probably the cold shoulder.",
+      "r": [
+       "kro-refusers"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "The same terms cover people who can’t do useful work, not only those who won’t.",
+      "c": {
+       "where": "Chapter XII, Objections, section III",
+       "q": "if you are absolutely incapable of producing anything useful"
+      }
+     }
+    ],
+    "pays": [
+     {
+      "who": "kro-unwanted",
+      "k": "plan",
+      "t": "Fed if there’s enough to spare, and likely to be shunned."
+     }
+    ],
+    "bets": [
+     "kro-unwanted",
+     "kro-worker",
+     "kro-landlord",
+     "all",
+     "nosay"
+    ],
+    "ask": "No prison and no fine, just everyone turning cold. Is being shunned kinder than being punished?"
+   }
+  },
+  "george-single-tax": {
+   "harvest": {
+    "line": "The market handles it, and the tax bill ignores it.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Food comes in from abroad with nothing added at the border. There are no customs duties.",
+      "r": [
+       "geo-free-trade"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "The farmer pays no tax on crops, barns or animals. The bill is for the land alone.",
+      "r": [
+       "geo-improvements"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "That cuts both ways. The tax follows the value of the land, not the size of the harvest. Losing the crop doesn’t by itself lower it.",
+      "r": [
+       "geo-tax",
+       "geo-improvements"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "People who can’t work get an equal share of public benefits. The ones named are things like libraries and baths.",
+      "r": [
+       "geo-dependents",
+       "geo-surplus"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Is anyone given food or money in a bad year? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "geo-farmer",
+      "k": "near",
+      "t": "Loses the crop and still owes tax on the land."
+     },
+     {
+      "who": "geo-disabled",
+      "k": "near",
+      "t": "Has a share in public benefits, but none of those named is food or cash."
+     }
+    ],
+    "bets": [
+     "geo-farmer",
+     "geo-ground-rent",
+     "geo-disabled",
+     "all",
+     "nosay"
+    ],
+    "ask": "A tax on land doesn’t care if your crop failed. It never takes more after a good one either. Would you take that deal?"
+   },
+   "flood": {
+    "line": "The land is everyone’s. The house was yours.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Whatever was built or bought belongs to its owner, so the loss does too.",
+      "r": [
+       "geo-improvements",
+       "geo-homes"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "The book is hopeful about recovery. After the great fires, London and Chicago came back richer, because the people were still there to work.",
+      "c": {
+       "where": "Book II, Chapter IV",
+       "q": "great fire of 1666"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Rebuilding costs nothing extra in tax. A new house adds nothing to the bill.",
+      "r": [
+       "geo-improvements"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If people move away for good, the land is worth less, so its tax falls. The fund that pays for public things falls with it.",
+      "r": [
+       "geo-tax"
+      ],
+      "c": {
+       "where": "Book VIII, Chapter III",
+       "q": "with every decrease it falls"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "Can the public fund help people who lost everything? It isn’t ruled out, but we found no such plan."
+     }
+    ],
+    "pays": [
+     {
+      "who": "owners",
+      "k": "near",
+      "t": "Buildings and belongings are private, and so is losing them."
+     }
+    ],
+    "bets": [
+     "owners",
+     "geo-labourer",
+     "geo-ground-rent",
+     "all",
+     "nosay"
+    ],
+    "ask": "If the land belongs to everyone, should the flood bill belong to everyone too?"
+   },
+   "refusal": {
+    "line": "You don’t have to work. Landowners do have to pay.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Refuse to work and nobody makes you. But anything beyond the public benefits has to be earned.",
+      "r": [
+       "geo-must-work"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "The refusal the book expects comes from landowners. It predicts a bitter fight.",
+      "r": [
+       "geo-s2"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "The plan is to let them keep their titles and win enough votes to tax the land anyway.",
+      "r": [
+       "geo-s2",
+       "geo-titles"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "This tax is hard to dodge. Land can’t be hidden or carried off.",
+      "c": {
+       "where": "Book VIII, Chapter III",
+       "q": "land cannot be hidden or carried off"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "What if a landowner just won’t pay? We found no penalty spelled out."
+     }
+    ],
+    "pays": [
+     {
+      "who": "geo-ground-rent",
+      "k": "plan",
+      "t": "Loses nearly all income from the land, with no compensation."
+     }
+    ],
+    "bets": [
+     "geo-ground-rent",
+     "geo-labourer",
+     "geo-native",
+     "all",
+     "nosay"
+    ],
+    "ask": "Someone paid honestly for that land, under the old rules. Does changing the rules owe them anything?"
+   }
+  },
+  "howard-garden-city": {
+   "harvest": {
+    "line": "The town can buy its bread elsewhere. The farmer still has rent to pay.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The town keeps eating. Residents are free to buy food from anywhere in the world.",
+      "r": [
+       "how-allocation"
+      ],
+      "c": {
+       "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate",
+       "q": "free to get their food stuffs from any part of the"
+      }
+     },
+     {
+      "k": "near",
+      "t": "The farmer owes rent, which is set by what rivals would offer. Someone who bids enough more can take the farm.",
+      "r": [
+       "how-farm-tenure"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Rent is the town’s whole income. It runs the services and pays off the loan that bought the land.",
+      "r": [
+       "how-finance",
+       "how-budget"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Does the rent drop in a bad year? We found nothing that says so."
+     }
+    ],
+    "pays": [
+     {
+      "who": "how-farmer",
+      "k": "near",
+      "t": "Less to sell and the same rent, as far as the book says."
+     }
+    ],
+    "bets": [
+     "how-farmer",
+     "how-shopkeeper",
+     "how-worker",
+     "all",
+     "nosay"
+    ],
+    "ask": "In a bad year the town can shop elsewhere and the farmer can’t. Is that a market working, or neighbours failing?"
+   },
+   "flood": {
+    "line": "The town looks after the drains. You look after your house.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "It’s someone’s job. The town’s elected managers have a department for drainage and another for sewers.",
+      "r": [
+       "how-governance"
+      ],
+      "c": {
+       "where": "Chapter VI, Administration, The Departments",
+       "q": "Drainage. Canals. Irrigation."
+      }
+     },
+     {
+      "k": "near",
+      "t": "Public repairs come out of the rents everyone pays.",
+      "r": [
+       "how-finance"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Homes are different. Residents build their own, usually with borrowed money, on land they lease from the town.",
+      "r": [
+       "how-houses"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Insurance is only for accidents and sickness, and only one day. It’s an idea for spending spare money once the land is paid off.",
+      "c": {
+       "where": "Chapter I, The Town-Country Magnet",
+       "q": "insurance against accident and sickness"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "Does the town help pay for a ruined house? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "how-worker",
+      "k": "near",
+      "t": "The house is theirs, and there’s probably still a loan on it."
+     }
+    ],
+    "bets": [
+     "how-worker",
+     "how-farmer",
+     "how-shopkeeper",
+     "all",
+     "nosay"
+    ],
+    "ask": "The town owns the ground and you own the house. When the ground floods, whose problem is it?"
+   },
+   "refusal": {
+    "line": "There’s more than one boss. There’s only one landlord.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Refuse one employer and you can try another. Howard rejects a single public employer for this very reason.",
+      "r": [
+       "how-employers"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "He doesn’t think much of strikes. He’d rather workers used their savings to build and run things for themselves.",
+      "c": {
+       "where": "Chapter VIII, Pro-Municipal Work",
+       "q": "strike of no work"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Refuse to pay the town and it relies on its “very large powers” as landlord. He doesn’t spell out what those would mean for you.",
+      "c": {
+       "where": "Chapter V, Further Details of Expenditure",
+       "q": "very large powers it possesses"
+      }
+     },
+     {
+      "k": "near",
+      "t": "A shop owner can still dismiss staff freely. The check on a bad one is customers walking away.",
+      "r": [
+       "how-shop-staff"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Police and courts stay with outside authorities. The book doesn’t say what they’d do here."
+     }
+    ],
+    "pays": [
+     {
+      "who": "how-worker",
+      "k": "near",
+      "t": "Can walk out, and can also be dismissed."
+     }
+    ],
+    "bets": [
+     "how-worker",
+     "how-shopkeeper",
+     "how-farmer",
+     "all",
+     "nosay"
+    ],
+    "ask": "If your landlord is your own town, can you hold back the rent as a protest?"
+   }
+  },
+  "gilman-herland": {
+   "harvest": {
+    "line": "They’ve been hungry before. The whole country went on rations.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Food doesn’t all come at once. They live mostly from trees, with crops spread over almost the whole year.",
+      "r": [
+       "gil-wild"
+      ],
+      "c": {
+       "where": "Chapter 7, Our Growing Modesty",
+       "q": "kept on almost the year through"
+      }
+     },
+     {
+      "k": "near",
+      "t": "The country acts as one community, and nobody in it is poor.",
+      "r": [
+       "gil-scale",
+       "gil-poverty"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "When there were once too many people for the land, everyone lived on rations while they worked out an answer.",
+      "r": [
+       "gil-s2"
+      ],
+      "c": {
+       "where": "Chapter 6, Comparisons Are Odious",
+       "q": "living on rations"
+      }
+     },
+     {
+      "k": "near",
+      "t": "The answer back then was fewer children: about one each, and none for some women.",
+      "r": [
+       "gil-cap",
+       "gil-children",
+       "gil-unfit"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Do they keep emergency stores? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "near",
+      "t": "Last time food ran short, everyone was on rations."
+     },
+     {
+      "who": "gil-citizen",
+      "k": "near",
+      "t": "Last time, the lasting fix was a limit on children, in a country that values motherhood above everything."
+     }
+    ],
+    "bets": [
+     "gil-citizen",
+     "gil-unfit-person",
+     "gil-outsider",
+     "all",
+     "nosay"
+    ],
+    "ask": "They gave up having more children so that nobody would go hungry. Was it a good trade?"
+   },
+   "flood": {
+    "line": "One country, one plan, and nobody outside to call.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Every town holds a council. When strangers flew over, the councils quickly settled on one plan for the whole country.",
+      "r": [
+       "gil-councils"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "They’ve rebuilt before. Their history starts with a volcanic disaster and a massacre, and a few hundred young women who began again.",
+      "r": [
+       "gil-s1"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Every village temple has people whose work is to sit with anyone in grief.",
+      "r": [
+       "gil-temples"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "No help comes from outside. The country is closed, and wants to stay that way for now.",
+      "r": [
+       "gil-contact"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who loses a home, and how is it replaced? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "near",
+      "t": "The country acts as one, and it is on its own."
+     }
+    ],
+    "bets": [
+     "gil-citizen",
+     "gil-child",
+     "gil-below",
+     "all",
+     "nosay"
+    ],
+    "ask": "No neighbours to help you, and none to blame. Would you feel safer, or more alone?"
+   },
+   "refusal": {
+    "line": "Nobody gets punished. They get treated.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "There are no punishments, they say, only prevention and cure. Sometimes that means being kept apart, like a patient.",
+      "r": [
+       "gil-punishment"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "The rules can move. No law is more than a hundred years old, and most are under twenty.",
+      "r": [
+       "gil-laws"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "A girl who shows “bad qualities” is asked to give up having children. If she has one anyway, she may not raise it.",
+      "r": [
+       "gil-unfit",
+       "gil-rearing"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "An outsider who refuses the rules has it worse. A man who wouldn’t promise to keep the country secret was told he would be a prisoner for life.",
+      "r": [
+       "gil-contact"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "What if a healthy, sensible woman simply disagrees? Nobody like that appears in the book."
+     }
+    ],
+    "pays": [
+     {
+      "who": "gil-outsider",
+      "k": "plan",
+      "t": "Prison for life, unless he promises."
+     },
+     {
+      "who": "gil-unfit-person",
+      "k": "near",
+      "t": "Loses what the country holds most sacred. The book names no judge."
+     }
+    ],
+    "bets": [
+     "gil-unfit-person",
+     "gil-outsider",
+     "gil-overmother",
+     "all",
+     "nosay"
+    ],
+    "ask": "If refusing is treated as an illness, how could anyone ever be right to refuse?"
+   }
+  },
+  "marx-engels-manifesto": {
+   "harvest": {
+    "line": "It has a plan for the farms, and none for the shortage.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "More land is farmed and the soil improved, under one common plan.",
+      "r": [
+       "mar-waste-land"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Work is organised in “industrial armies”, for farming above all.",
+      "r": [
+       "mar-industrial-armies"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Buying and selling is abolished. The text doesn’t say how food is shared out instead.",
+      "r": [
+       "mar-buying-selling"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "The crises it does discuss come from too much being made, not too little.",
+      "r": [
+       "mar-s3"
+      ]
+     }
+    ],
+    "pays": [],
+    "bets": [
+     "mar-worker",
+     "mar-peasant",
+     "mar-owner",
+     "all",
+     "nosay"
+    ],
+    "ask": "The authors thought drawing up blueprints was a mistake. Is leaving this blank honest, or a hole?"
+   },
+   "flood": {
+    "line": "The state would hold the transport and the tools. That’s all we can tell you.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "During the transition, transport and communication are in the state’s hands. Bit by bit, so are the factories.",
+      "r": [
+       "mar-transport",
+       "mar-state-production"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "All rent from land goes to public purposes. The text doesn’t list what they are.",
+      "r": [
+       "mar-land-rent"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Rescue, rebuilding, who comes first: we found nothing on any of it."
+     }
+    ],
+    "pays": [],
+    "bets": [
+     "mar-worker",
+     "mar-peasant",
+     "mar-periphery",
+     "all",
+     "nosay"
+    ],
+    "ask": "If one body holds every train and factory, is that already half a rescue plan?"
+   },
+   "refusal": {
+    "line": "Rebels lose everything they own.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "Everyone is equally liable to work. No exemptions are written down, so the text doesn’t separate “won’t” from “can’t”.",
+      "r": [
+       "mar-duty-to-work"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "Rebels have their property taken. So do people who leave the country.",
+      "r": [
+       "mar-emigrants-rebels"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "Old owners who hold out lose their capital anyway, step by step. The text itself calls the first moves “despotic”.",
+      "r": [
+       "mar-s1",
+       "mar-despotic-inroads"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Is there a trial or an appeal? None is mentioned."
+     },
+     {
+      "k": "near",
+      "t": "All this belongs to the transition. Once classes are gone, political power is supposed to end too.",
+      "r": [
+       "mar-politics-ends"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "mar-rebel",
+      "k": "plan",
+      "t": "Everything they own is confiscated."
+     },
+     {
+      "who": "mar-owner",
+      "k": "plan",
+      "t": "Loses their capital by degrees, by force if needed."
+     }
+    ],
+    "bets": [
+     "mar-rebel",
+     "mar-owner",
+     "mar-worker",
+     "all",
+     "nosay"
+    ],
+    "ask": "If the rulers are meant to give up power in the end, who decides that it’s time?"
+   }
+  },
+  "morris-nowhere": {
+   "harvest": {
+    "line": "The shops are free. The book never shows us an empty one.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "People still walk into the shops and take what they want, without paying.",
+      "r": [
+       "mor-goods"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "There’s no shortage of help in the fields. Friends travel up the river for the hay harvest and treat it as a holiday.",
+      "c": {
+       "where": "Chapter XXVIII",
+       "q": "except for pleasure-parties, especially in harvest"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "The book more or less assumes this won’t happen. Old Hammond says they’re sure of “continuous plenty”.",
+      "c": {
+       "where": "Chapter IX",
+       "q": "assured of peace and continuous plenty"
+      }
+     },
+     {
+      "k": "gap",
+      "t": "So who goes without? We found no store, no rationing and no rule about who comes first."
+     }
+    ],
+    "pays": [],
+    "bets": [
+     "mor-craftsman",
+     "mor-housekeeper",
+     "mor-ellen",
+     "all",
+     "nosay"
+    ],
+    "ask": "Taking what you want is easy when the shelves are full. What would you do at a half-empty one?"
+   },
+   "flood": {
+    "line": "It does flood here. One character’s first thought is to go sailing.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "An old man grumbles that Runnymede, where he lives, floods. Dick, the boatman, says he’d love to sail there on a frosty morning.",
+      "c": {
+       "where": "Chapter XXII",
+       "q": "when the waters are out"
+      }
+     },
+     {
+      "k": "near",
+      "t": "Say a bridge is gone. The neighbours meet, vote on a new one and build it themselves. No tax is mentioned.",
+      "r": [
+       "mor-mote",
+       "mor-common-works"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If someone needs a house you’re living in, you move. In the one case shown, the neighbours take it for granted.",
+      "r": [
+       "mor-house-use"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Is there anyone whose job is rescue? We found nobody."
+     }
+    ],
+    "pays": [
+     {
+      "who": "occupant",
+      "k": "near",
+      "t": "Expected to move out for someone in greater need."
+     }
+    ],
+    "bets": [
+     "occupant",
+     "mor-grumbler",
+     "mor-craftsman",
+     "all",
+     "nosay"
+    ],
+    "ask": "Your neighbours assume you’ll give up your house. Is it generous if they never asked?"
+   },
+   "refusal": {
+    "line": "They have a name for people who skip the harvest: the Obstinate Refusers.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "It’s in the book. A group skips haymaking because they’re enjoying building a house. They get teased, visited and left to it.",
+      "c": {
+       "where": "Chapter XXVI",
+       "q": "to see the Obstinate Refusers"
+      }
+     },
+     {
+      "k": "plan",
+      "t": "Nobody can be made to work. A neighbour who won’t help build the new bridge isn’t punished.",
+      "r": [
+       "mor-duty",
+       "mor-common-works"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If it’s a vote they’ve lost, it’s debated up to three times. Then they give way. If the vote is close, nothing changes.",
+      "r": [
+       "mor-mote"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Being unbearable is another matter. One man was told to leave, or nobody would speak to him.",
+      "r": [
+       "mor-coventry"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "It wasn’t always this relaxed. In the early days idle people served in the shops, and some were reportedly forced.",
+      "r": [
+       "mor-duty"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "mor-idler",
+      "k": "plan",
+      "t": "In the first years, idleness was treated as a disease, and some were reportedly made to work."
+     },
+     {
+      "who": "refusers",
+      "k": "near",
+      "t": "Usually nothing. At worst, silence until they leave."
+     }
+    ],
+    "bets": [
+     "refusers",
+     "mor-idler",
+     "mor-housekeeper",
+     "all",
+     "nosay"
+    ],
+    "ask": "These refusers were happily building something else. What if they’d just been lying in the sun?"
+   }
+  },
+  "rousseau-republic": {
+   "harvest": {
+    "line": "Rousseau has seen worse. He’s more worried about who you’d ask for help.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "He mentions it in a footnote. Hail can flatten the crops in several districts, but it “rarely makes a famine”. Bad government does lasting harm.",
+      "c": {
+       "where": "Book III, Chapter IX, footnote",
+       "q": "A hail-storm lays several cantons waste"
+      }
+     },
+     {
+      "k": "near",
+      "t": "A state should have enough land to feed its own people.",
+      "r": [
+       "rou-land-people"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If a stronger neighbour controls what you need, go without. He praises a people who gave up salt to keep their freedom.",
+      "r": [
+       "rou-s2"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "If the state is brand new, it’s over. Famine while a state is being founded will bring it down.",
+      "r": [
+       "rou-s3"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "How is the food that’s left shared out? The book doesn’t say."
+     }
+    ],
+    "pays": [
+     {
+      "who": "all",
+      "k": "near",
+      "t": "His example is a whole people going without together."
+     }
+    ],
+    "bets": [
+     "rou-citizen",
+     "rou-woman",
+     "rou-magistrate",
+     "all",
+     "nosay"
+    ],
+    "ask": "They did without salt sooner than owe a stronger neighbour. How far would you take that?"
+   },
+   "flood": {
+    "line": "Bring a shovel, not your wallet.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Every citizen owes the community any service they can give, as soon as it asks.",
+      "r": [
+       "rou-service"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "You turn up in person. Rousseau thinks forced labour is less of a threat to freedom than taxes.",
+      "r": [
+       "rou-service-not-money"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "The work has to be fair. The community may not load one person more than another.",
+      "r": [
+       "rou-service"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "If the country itself might not survive, one person can be given emergency power. It must be very short, and can never be extended.",
+      "r": [
+       "rou-dictator"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who replaces a lost house or field? We found nothing."
+     }
+    ],
+    "pays": [
+     {
+      "who": "rou-citizen",
+      "k": "near",
+      "t": "Pays in days of work, whenever the community calls."
+     }
+    ],
+    "bets": [
+     "rou-citizen",
+     "rou-magistrate",
+     "rou-objector",
+     "all",
+     "nosay"
+    ],
+    "ask": "He thought a day of digging was freer than a tax bill. Which would feel freer to you?"
+   },
+   "refusal": {
+    "line": "You will be “forced to be free”.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "Anyone who refuses to obey the general will is made to, by everyone else. Rousseau calls this forcing them to be free.",
+      "r": [
+       "rou-forced-free"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "Voting against the law doesn’t get you out of it. After the founding, the majority binds everyone.",
+      "r": [
+       "rou-majority"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Organising a group is frowned on too. There should be no parties inside the state.",
+      "r": [
+       "rou-parties"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "You can leave the country, but not to dodge a duty just when you’re needed. That’s desertion.",
+      "r": [
+       "rou-leave"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "One case flips it. If the government grabs the power to make laws, the deal is broken, and nobody is bound to obey.",
+      "r": [
+       "rou-s1"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "refusers",
+      "k": "plan",
+      "t": "Made to obey, and told it’s their own freedom."
+     },
+     {
+      "who": "rou-organiser",
+      "k": "near",
+      "t": "Has no recognised place in the state."
+     }
+    ],
+    "bets": [
+     "refusers",
+     "rou-organiser",
+     "rou-magistrate",
+     "all",
+     "nosay"
+    ],
+    "ask": "You voted against the law and lost. When you obey it, whose will are you following?"
+   }
+  },
+  "nozick-framework": {
+   "harvest": {
+    "line": "Nobody has to feed you. Nobody has to stay hungry with you either.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Food moves by buying, selling and giving. Nothing makes the result come out even.",
+      "r": [
+       "noz-shared-goods",
+       "noz-patterns"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Nobody’s earnings may be taxed to feed someone else.",
+      "r": [
+       "noz-tax"
+      ]
+     },
+     {
+      "k": "left",
+      "t": "Your own community might share everything. That’s allowed, if its members chose it.",
+      "r": [
+       "noz-socialism-inside"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "You can leave for a better-fed one. It doesn’t have to let you in.",
+      "r": [
+       "noz-shared-leave"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "What about children, who never chose where they live? The source we used doesn’t say."
+     }
+    ],
+    "pays": [
+     {
+      "who": "noz-unwanted",
+      "k": "near",
+      "t": "No community is promised to anyone, so nobody has to take them in."
+     }
+    ],
+    "bets": [
+     "noz-unwanted",
+     "noz-founder",
+     "noz-imperialist",
+     "all",
+     "nosay"
+    ],
+    "ask": "Would you want to live where helping is only ever a gift?"
+   },
+   "flood": {
+    "line": "The framework protects you from other people. A flood isn’t a person.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The framework guards people, property and contracts, and keeps communities from attacking each other. No duty to rescue is recorded.",
+      "r": [
+       "noz-minimal"
+      ]
+     },
+     {
+      "k": "left",
+      "t": "A community can run its own rescue service, if members agree to one.",
+      "r": [
+       "noz-inside-rules",
+       "noz-voluntary"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "No tax can make the dry communities help the wet one. They can give.",
+      "r": [
+       "noz-tax",
+       "noz-shared-goods"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "You’re free to leave a drowned town. Another one has to be willing to take you.",
+      "r": [
+       "noz-exit",
+       "noz-shared-leave"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "noz-leaver",
+      "k": "near",
+      "t": "Free to go, with no promise of anywhere to arrive."
+     }
+    ],
+    "bets": [
+     "noz-leaver",
+     "noz-founder",
+     "noz-child",
+     "all",
+     "nosay"
+    ],
+    "ask": "You may always leave, but nobody has to let you in. Are you free to go?"
+   },
+   "refusal": {
+    "line": "Fine. Go and start your own.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "They can leave. No community may keep someone who wants to go.",
+      "r": [
+       "noz-exit"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "They can start a community of refusers, with its own rules, and invite others.",
+      "r": [
+       "noz-voluntary"
+      ]
+     },
+     {
+      "k": "left",
+      "t": "Until they go, their community may hold them to the rules they agreed to. How strictly is up to each community, and the source is not certain about it.",
+      "r": [
+       "noz-inside-rules"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "One refusal isn’t allowed: refusing to let others live differently. Anyone who forces their pattern on everyone is stopped.",
+      "r": [
+       "noz-s1"
+      ]
+     }
+    ],
+    "pays": [
+     {
+      "who": "noz-imperialist",
+      "k": "plan",
+      "t": "May persuade, but may not impose."
+     }
+    ],
+    "bets": [
+     "noz-leaver",
+     "noz-imperialist",
+     "noz-founder",
+     "all",
+     "nosay"
+    ],
+    "ask": "Here you can refuse almost anything. What’s left that you can’t?"
+   }
+  },
+  "summer-camp-forever": {
+   "harvest": {
+    "line": "The stores are counted in days. A harvest is lost for a year.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "The nearest plan is for lost deliveries. Use the essential stock first, and cut the variety of food.",
+      "r": [
+       "scf-s1"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "A household can carry on as normal for about 72 hours. A supply station can keep essentials going for about seven days. Both are targets still to be tested.",
+      "r": [
+       "scf-lilypad-buffer",
+       "scf-satellite-buffer"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Everyone is meant to be sure of a minimum set of goods. What’s in it isn’t listed.",
+      "r": [
+       "scf-minimum"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "What happens on day eight, and who pays for food from elsewhere? The paper doesn’t say."
+     }
+    ],
+    "pays": [
+     {
+      "who": "scf-resident",
+      "k": "near",
+      "t": "Choice and convenience are cut first. The plan is to do that before touching safety."
+     }
+    ],
+    "bets": [
+     "scf-resident",
+     "scf-sea",
+     "scf-city",
+     "all",
+     "nosay"
+    ],
+    "ask": "Seven days of stock, against a harvest that’s a year away. What would you add to the plan?"
+   },
+   "flood": {
+    "line": "They planned for storms. The weak spot is being cut off.",
+    "steps": [
+     {
+      "k": "plan",
+      "t": "Everything unsafe stops moving, and people live on what they have with them.",
+      "r": [
+       "scf-s5"
+      ]
+     },
+     {
+      "k": "plan",
+      "t": "That’s about 72 hours. The station has seven days of stock, but that’s no use to a household that can’t reach it. The author lists this as a known weak point.",
+      "r": [
+       "scf-lilypad-buffer",
+       "scf-satellite-buffer"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Medical help comes in layers, starting with a call. Later layers have to travel.",
+      "r": [
+       "scf-medical"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "These communities can move. The new place is set up and tested before anyone goes, which takes notice.",
+      "r": [
+       "scf-migration"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Who pays for what’s lost? The paper doesn’t say."
+     }
+    ],
+    "pays": [
+     {
+      "who": "scf-cutoff",
+      "k": "plan",
+      "t": "Three days of supplies, and the rest is on the far side of the water."
+     },
+     {
+      "who": "scf-patient",
+      "k": "near",
+      "t": "Gets advice at once. Anything more has to get through."
+     }
+    ],
+    "bets": [
+     "scf-cutoff",
+     "scf-patient",
+     "scf-city",
+     "all",
+     "nosay"
+    ],
+    "ask": "The spare food is at the station, and the storm is between you and it. How much would you keep at home?"
+   },
+   "refusal": {
+    "line": "No factory worker can go on strike. There aren’t any.",
+    "steps": [
+     {
+      "k": "near",
+      "t": "Refusing to work stops very little. The factories run themselves.",
+      "r": [
+       "scf-factory-work",
+       "scf-automation"
+      ]
+     },
+     {
+      "k": "near",
+      "t": "Each community makes its own rules. The nation above it decides only a few things, such as pollution and land use.",
+      "r": [
+       "scf-shared-rules",
+       "scf-nation"
+      ]
+     },
+     {
+      "k": "left",
+      "t": "Can they leave? Each nation decides. The author hopes so, but doesn’t make it a rule.",
+      "r": [
+       "scf-shared-leave"
+      ]
+     },
+     {
+      "k": "left",
+      "t": "Who owns the factories they depend on? Each nation decides that too: a co-op, the government, maybe a company.",
+      "r": [
+       "scf-infrastructure-owner"
+      ]
+     },
+     {
+      "k": "gap",
+      "t": "Can the owner or the nation cut a community off? The plan doesn’t say, and no community makes everything it needs.",
+      "r": [
+       "scf-sovereignty"
+      ]
+     }
+    ],
+    "pays": [],
+    "bets": [
+     "scf-resident",
+     "scf-city",
+     "factoryowners",
+     "all",
+     "nosay"
+    ],
+    "ask": "With no workers, nobody can strike. Nobody can refuse a bad order either. Does that make you safer?"
+   }
+  }
+ }
+}

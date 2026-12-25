@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send trouble</title>
+<meta name="claude:search" content="A game of thought experiments about utopias. Pick one of thirteen famous imagined societies, send it a bad harvest, a flood or a group that refuses to cooperate, guess who pays, and see what its own recorded rules say happens next. An illustrated island sits above a story that unfolds a line at a time, with the gaps in each book shown as gaps.">
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <section class="scene" id="scene" aria-label="The island">
+    <div class="sky" aria-hidden="true"><svg id="weather" viewBox="0 0 800 300" preserveAspectRatio="xMidYMin slice"></svg></div>
+    <div class="isle" id="isle"></div>
+    <div class="front" aria-hidden="true"><svg id="front" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice"></svg></div>
+    <header>
+      <h1>Send trouble</h1>
+      <button id="toLog" class="ghost">Compare islands</button>
+    </header>
+    <div class="namer">
+      <button id="prev" class="arrow" aria-label="Previous island"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <label><span class="vh">Island</span><select id="pick"></select><b id="nm"></b><i id="by"></i></label>
+      <button id="next" class="arrow" aria-label="Next island"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+  </section>
+  <main id="panel" tabindex="-1"></main>
+</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*ISLAND*/</script>
+<script>/*JS*/</script>
+</body>
+</html>
