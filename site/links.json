@@ -2080,28 +2080,28 @@
    "owe-capital": "Landowners or large capitalists",
    "owe-governance": "It depends on who paid",
    "owe-repay": "the people who paid for the village",
-   "pauper": "founded by the parish or county"
+   "owe-pauper": "founded by the parish or county"
   },
   "owe-homes": {
    "owe-square": "Homes line the sides",
-   "woman": "No separate household kitchen"
+   "owe-woman": "No separate household kitchen"
   },
   "owe-repay": {
-   "pauper": "Expected to earn the interest"
+   "owe-pauper": "Expected to earn the interest"
   },
   "owe-accumulate": {
    "owe-a2": "the wish to pile up wealth"
   },
   "owe-allocation": {
    "owe-accumulate": "everyone's needs are easily met",
-   "pauper": "food, lodging",
-   "woman": "Food and lodging for all members"
+   "owe-pauper": "food, lodging",
+   "owe-woman": "Food and lodging for all members"
   },
   "owe-meals": {
    "owe-square": "Kitchen, eating rooms",
    "owe-homes": "with no kitchen",
-   "woman": "No separate household kitchen",
-   "pauper": "Meals, dress and the raising of children"
+   "owe-woman": "No separate household kitchen",
+   "owe-pauper": "Meals, dress and the raising of children"
   },
   "owe-finance": {
    "owe-war": "villages would probably pay money"
@@ -2109,7 +2109,7 @@
   "owe-capital": {
    "owe-land": "It depends on who founds the village",
    "owe-governance": "A village founded by landowners",
-   "pauper": "founded by the parish or county"
+   "owe-pauper": "founded by the parish or county"
   },
   "owe-spade": {
    "owe-rotation": "farming and gardening",
@@ -2117,103 +2117,103 @@
    "owe-a3": "Digging by spade yields enough more"
   },
   "owe-rotation": {
-   "child": "training for many kinds of work"
+   "owe-child": "training for many kinds of work"
   },
   "owe-machines": {
    "owe-a4": "everyone can be kept in comfort by short and easy work"
   },
   "owe-governance": {
    "owe-age-committee": "a self-governing village",
-   "pauper": "No say in the rules"
+   "owe-pauper": "No say in the rules"
   },
   "owe-age-committee": {
    "owe-governance": "all members of a certain age",
    "owe-rank": "the only distinction is age",
-   "woman": "Not said whether she sits on the governing committee",
-   "old-member": "Power passes to each age group"
+   "owe-woman": "Not said whether she sits on the governing committee",
+   "owe-old-member": "Power passes to each age group"
   },
   "owe-punishment": {
-   "pauper": "without courts or punishment",
+   "owe-pauper": "without courts or punishment",
    "owe-a1": "any community can be given any general character"
   },
   "owe-rank": {
-   "old-member": "Natural respect for age",
-   "outsider": "The old ranks and privileges stay"
+   "owe-old-member": "Natural respect for age",
+   "owe-outsider": "The old ranks and privileges stay"
   },
   "owe-children": {
-   "woman": "Her children sleep in shared quarters",
-   "child": "Sleeps apart from the parents",
-   "pauper": "the raising of children follow the common plan"
+   "owe-woman": "Her children sleep in shared quarters",
+   "owe-child": "Sleeps apart from the parents",
+   "owe-pauper": "the raising of children follow the common plan"
   },
   "owe-care": {
-   "old-member": "care from the community",
-   "pauper": "an infirmary"
+   "owe-old-member": "care from the community",
+   "owe-pauper": "an infirmary"
   },
   "owe-dress": {
-   "pauper": "Meals, dress"
+   "owe-pauper": "Meals, dress"
   },
   "owe-schools": {
-   "child": "Schooling to age twelve",
-   "woman": "school for her children",
-   "pauper": "Children schooled from the age of two",
+   "owe-child": "Schooling to age twelve",
+   "owe-woman": "school for her children",
+   "owe-pauper": "Children schooled from the age of two",
    "owe-children": "while under tuition",
    "owe-square": "schools and places of worship"
   },
   "owe-no-prizes": {
-   "child": "no punishments, prizes or rivalry",
+   "owe-child": "no punishments, prizes or rivalry",
    "owe-a1": "formed for them"
   },
   "owe-girls": {
-   "woman": "Girls, unlike boys",
-   "child": "Boys are drilled for defence",
+   "owe-woman": "Girls, unlike boys",
+   "owe-child": "Boys are drilled for defence",
    "owe-war": "Children's drill"
   },
   "owe-war": {
-   "child": "Boys are drilled for defence"
+   "owe-child": "Boys are drilled for defence"
   },
   "owe-joining": {
    "owe-repay": "because they had no work",
-   "pauper": "The plan starts with people like this",
-   "outsider": "May join once persuaded",
+   "owe-pauper": "The plan starts with people like this",
+   "owe-outsider": "May join once persuaded",
    "owe-spread": "join only when what they see persuades them"
   },
   "owe-belief": {
    "owe-square": "places of worship"
   },
   "owe-public-works": {
-   "outsider": "public work if jobs run out",
+   "owe-outsider": "public work if jobs run out",
    "owe-s3": "useful public work"
   }
  },
  "fourier-phalanx": {
   "fou-size": {
-   "poor": "openly unequal neighbours"
+   "fou-poor": "openly unequal neighbours"
   },
   "fou-shares": {
-   "rich": "Can cash shares",
+   "fou-rich": "Can cash shares",
    "fou-s3": "cash their shares"
   },
   "fou-exit": {
-   "rich": "Can cash shares at once",
+   "fou-rich": "Can cash shares at once",
    "fou-s3": "cash their shares"
   },
   "fou-nocommon": {
    "fou-a3": "groups of equals do not work",
-   "poor": "openly unequal neighbours"
+   "fou-poor": "openly unequal neighbours"
   },
   "fou-minimum": {
-   "poor": "advanced minimum",
+   "fou-poor": "advanced minimum",
    "fou-s4": "live on the minimum"
   },
   "fou-dividend": {
-   "rich": "Four twelfths of the product goes to capital",
-   "woman": "Paid as a partner"
+   "fou-rich": "Four twelfths of the product goes to capital",
+   "fou-woman": "Paid as a partner"
   },
   "fou-ranks": {
    "fou-s1": "ranked higher"
   },
   "fou-counting": {
-   "merchant": "Loses custom to the shared storehouse"
+   "fou-merchant": "Loses custom to the shared storehouse"
   },
   "fou-attract": {
    "fou-a2": "need no compulsion",
@@ -2227,28 +2227,28 @@
    "fou-a2": "among rivals and friends"
   },
   "fou-dirty": {
-   "child": "Does the unclean work"
+   "fou-child": "Does the unclean work"
   },
   "fou-servants": {
-   "rich": "Has no private servants"
+   "fou-rich": "Has no private servants"
   },
   "fou-areopagus": {
-   "poor": "earn a vote"
+   "fou-poor": "earn a vote"
   },
   "fou-marriage": {
-   "woman": "Changes to marriage are voted by government"
+   "fou-woman": "Changes to marriage are voted by government"
   },
   "fou-women": {
-   "woman": "her freedom is praised"
+   "fou-woman": "her freedom is praised"
   },
   "fou-population": {
-   "woman": "two thirds of women"
+   "fou-woman": "two thirds of women"
   },
   "fou-guests": {
-   "visitor": "guest wing"
+   "fou-visitor": "guest wing"
   },
   "fou-jews": {
-   "jew": "cap on their numbers"
+   "fou-jew": "cap on their numbers"
   }
  },
  "hossain-sultanas-dream": {

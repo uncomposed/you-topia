@@ -31,7 +31,7 @@
   const TAG = { property: ['private land', 'state-owned land', 'shared land', 'land held in trust', 'land no one owns', 'land the town owns'], allocation: ['markets', 'equal shares', 'goods for the taking', 'goods given out by officials', 'basics shared and the rest bought'], governance: ['everyone votes on laws', 'elected rulers', 'rule by experts', 'one ruler', 'no rulers', 'rulers picked by lottery'] };
   const tag = u => { if (u.kind === 'seed' && D.captions[u.id]) return D.captions[u.id]; const v = ['property', 'allocation', 'governance'].map(k => { const q = M.question(k), a = M.answer(u, q); return a?.value === undefined || a.guess ? null : TAG[k][q.options.indexOf(a.value)]; }), h = M.answer(u, D.shared.numbers[0])?.value; const t = [...v, h !== undefined ? `a ${h}-hour day` : null].filter(Boolean).join(', '); return t ? M.cap(t) : ''; };
   // People who live elsewhere, or in a district that has not joined: described because the society affects them, but not a life in it.
-  const OUTSIDE = new Set(['cam-neighbour', 'how-londoner', 'kro-peasant', 'rou-objector']);
+  const OUTSIDE = new Set(['cam-neighbour', 'how-londoner', 'kro-peasant', 'rou-objector', 'more-native', 'more-zapolet', 'cav-resisting-nation', 'fou-visitor', 'owe-outsider']);
   // In a changed version, someone whose life still rests on a rule that is gone is not dealt to anyone.
   const stuck = u => { const p = u.forked_from && D.utopias.find(x => x.id === u.forked_from), c = p && M.clashes(u, p); return new Set((c || []).filter(x => x.l.kind === 'role').map(x => x.l.id)); };
   const lives = u => { const s = stuck(u); return u.roles.filter(r => livable(r) && !OUTSIDE.has(r.id) && !s.has(r.id)); };

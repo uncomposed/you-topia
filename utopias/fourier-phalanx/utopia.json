@@ -644,7 +644,7 @@
   },
   "roles": [
     {
-      "id": "poor",
+      "id": "fou-poor",
       "name": "A member with no money",
       "situation": "The lowest-ranked adult, living on the advanced minimum.",
       "gains": [
@@ -660,7 +660,7 @@
       "addressed": "yes"
     },
     {
-      "id": "child",
+      "id": "fou-child",
       "name": "A child in a Little Horde",
       "situation": "Does the unclean work the adults would despise.",
       "gains": [
@@ -674,7 +674,7 @@
       "addressed": "yes"
     },
     {
-      "id": "woman",
+      "id": "fou-woman",
       "name": "A woman",
       "situation": "Lives where her freedom is praised but the pace of change is set by others.",
       "gains": [
@@ -689,7 +689,7 @@
       "addressed": "partly"
     },
     {
-      "id": "vestal",
+      "id": "fou-vestal",
       "name": "A girl of sixteen to eighteen in the Vestals",
       "situation": "One of about thirty chosen for chastity and useful service.",
       "gains": [
@@ -702,7 +702,7 @@
       "addressed": "yes"
     },
     {
-      "id": "rich",
+      "id": "fou-rich",
       "name": "A wealthy member",
       "situation": "Holds many shares and takes part in whatever series they like.",
       "gains": [
@@ -717,7 +717,7 @@
       "addressed": "yes"
     },
     {
-      "id": "merchant",
+      "id": "fou-merchant",
       "name": "A trader",
       "situation": "Lives by buying and selling, which the plan sets out to end.",
       "gains": [
@@ -730,7 +730,7 @@
       "addressed": "yes"
     },
     {
-      "id": "jew",
+      "id": "fou-jew",
       "name": "A Jewish person",
       "situation": "Is attacked by name in Fourier's account of the old society.",
       "gains": [
@@ -743,7 +743,7 @@
       "addressed": "partly"
     },
     {
-      "id": "visitor",
+      "id": "fou-visitor",
       "name": "An outsider",
       "situation": "Visits a phalanx without being a member.",
       "gains": [

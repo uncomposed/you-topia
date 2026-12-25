@@ -756,7 +756,7 @@
   },
   "roles": [
     {
-      "id": "pauper",
+      "id": "owe-pauper",
       "name": "A person out of work, moved into a village founded by the parish or county",
       "situation": "The plan starts with people like this. The founders appoint who runs the village and make its rules.",
       "gains": [
@@ -773,7 +773,7 @@
       "addressed": "partly"
     },
     {
-      "id": "woman",
+      "id": "owe-woman",
       "name": "A woman in a village",
       "situation": "The report counts men, women and children together and rarely speaks of women alone.",
       "gains": [
@@ -788,7 +788,7 @@
       "addressed": "partly"
     },
     {
-      "id": "child",
+      "id": "owe-child",
       "name": "A child born in a village",
       "situation": "The whole plan depends on how this child is brought up.",
       "gains": [
@@ -803,7 +803,7 @@
       "addressed": "yes"
     },
     {
-      "id": "old-member",
+      "id": "owe-old-member",
       "name": "A member past the age of governing",
       "situation": "Power passes to each age group in turn.",
       "gains": [
@@ -816,7 +816,7 @@
       "addressed": "partly"
     },
     {
-      "id": "outsider",
+      "id": "owe-outsider",
       "name": "Someone still in the old society, such as a labourer who has a job",
       "situation": "Not part of any village yet.",
       "gains": [
