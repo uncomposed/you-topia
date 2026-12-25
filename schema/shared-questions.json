@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "about": "One closed question per slot, asked the same way of every utopia. A utopia answers one by including a decision whose question matches the text exactly and whose parameter domain lists the same options in the same order. Leaving one out is allowed and shows as 'does not say'. These answers drive comparison, matching, the survey and the drawn map.",
+  "version": "0.2.0",
+  "about": "Closed questions asked the same way of every utopia: one main question per slot ('questions'), a few extra ones ('more'), and one with a number ('numbers'). A utopia answers one by including a decision whose question matches the text exactly and whose parameter domain lists the same options in the same order (or, for a number, the same min and max). If no option fits, keep the question text, leave the parameter out and answer in words. Leaving a question out is allowed and shows as 'does not say'. These answers drive comparison, matching, the survey and the drawn map.",
   "questions": [
     {
       "id": "shared-membership-scale",
@@ -11,6 +11,7 @@
         "a few hundred people",
         "a few thousand people",
         "tens of thousands of people",
+        "hundreds of thousands or more",
         "a whole nation or more"
       ]
     },
@@ -55,8 +56,8 @@
       "question": "What mainly pays for shared things?",
       "options": [
         "taxes on income or trade",
-        "rent or tax on land",
-        "common output, with no taxes",
+        "a charge on land",
+        "everyone's work, with no taxes",
         "voluntary dues or fees"
       ]
     },
@@ -143,6 +144,29 @@
       "unit": "hours per day",
       "min": 0,
       "max": 14
+    }
+  ],
+  "more": [
+    {
+      "id": "shared-homes",
+      "slot": "property",
+      "question": "How do people get a home?",
+      "options": [
+        "they buy it or build it",
+        "they rent it",
+        "homes are shared out, with nothing to pay"
+      ]
+    },
+    {
+      "id": "shared-care",
+      "slot": "kinship_care",
+      "question": "Who looks after people who are sick or old?",
+      "options": [
+        "their family",
+        "a public service",
+        "the whole community together",
+        "whoever they can pay"
+      ]
     }
   ]
 }

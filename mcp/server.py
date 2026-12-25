@@ -20,7 +20,8 @@ MAX_BYTES = 200_000
 
 def _load(p): return json.loads((ROOT / p).read_text())
 SLOTS = _load("schema/slots.json")["slots"]
-SHARED = _load("schema/shared-questions.json")["questions"]
+_SHARED = _load("schema/shared-questions.json")
+SHARED = _SHARED["questions"] + _SHARED["more"] + _SHARED["numbers"]
 UTOPIAS = {p.parent.name: json.loads(p.read_text()) for p in sorted((ROOT / "utopias").glob("*/utopia.json"))}
 
 mcp = MCPServer(
@@ -40,8 +41,8 @@ def _answers(doc):
     for q in SHARED:
         for d in doc.get("slots", {}).get(q["slot"], {}).get("decisions", []):
             v = d.get("parameter", {}).get("value")
-            if d.get("question") == q["question"] and v in q["options"]:
-                out[q["slot"]] = {"value": v, "answer": d["answer"]}
+            if d.get("question") == q["question"]:
+                out[q["id"]] = {"value": v, "answer": d["answer"]}
     return out
 
 @mcp.tool()
@@ -61,16 +62,17 @@ def get_interview() -> dict:
     return {
         "how": [
             "Ask one short question at a time and wait. If they have no view on an area, move on.",
-            "Go through the twelve areas. Ask each area's shared question, offer its options, and follow up when an answer is vague.",
+            "Go through the twelve areas. Ask each area's shared questions, offer their options, and follow up when an answer is vague.",
             "Then ask what technology is allowed, what they assume about people, and what happens when something goes wrong.",
             "Then ask who lives there: at least three people, including whoever has it hardest.",
             "Point out answers that pull against each other. Let the person decide. Never fill a gap yourself.",
         ],
-        "areas": [{**s, "shared_question": next(q for q in SHARED if q["slot"] == s["id"])} for s in SLOTS],
+        "areas": [{**s, "shared_questions": [q for q in SHARED if q["slot"] == s["id"]]} for s in SLOTS],
         "schema": _load("schema/utopia.schema.json"),
         "notes": [
             "Use kind 'personal'. Give sources one entry: id 'me', access 'own_words'. Cite it as {'ref': 'me', 'where': 'Stated by the author'} with confidence 'high'.",
-            "For an answered shared question, copy the question text exactly and set parameter to {'value': option, 'domain': {'options': all options in order}}.",
+            "For an answered shared question, copy the question text exactly and set parameter to {'value': option, 'domain': {'options': all options in order}}. "
+            "For the one with a number, the domain is its min and max. If no option fits, keep the question text, leave parameter out and write the answer in words.",
             "An area with no view is {'status': 'silent', 'note': 'The author gave no view.'}.",
             "End the id with four random letters or digits so it does not clash with another.",
         ],
@@ -97,10 +99,13 @@ def validate_utopia(utopia: dict) -> dict:
 
 @mcp.tool()
 def compare_utopias(a: str, b: str) -> dict:
-    """Compare two utopias in the collection on the twelve questions asked of all of them."""
+    """Compare two utopias in the collection on the questions asked of all of them. Working hours within an hour of each other count as the same."""
     x, y = _answers(_get(a)), _answers(_get(b))
-    rows = [{"question": q["question"], a: x.get(q["slot"]), b: y.get(q["slot"]),
-             "result": "cannot tell" if q["slot"] not in x or q["slot"] not in y else "same" if x[q["slot"]]["value"] == y[q["slot"]]["value"] else "different"} for q in SHARED]
+    def result(p, q):
+        if not p or not q or p["value"] is None or q["value"] is None: return "cannot tell"
+        if isinstance(p["value"], (int, float)): return "same" if abs(p["value"] - q["value"]) <= 1 else "different"
+        return "same" if p["value"] == q["value"] else "different"
+    rows = [{"question": q["question"], a: x.get(q["id"]), b: y.get(q["id"]), "result": result(x.get(q["id"]), y.get(q["id"]))} for q in SHARED]
     return {"same": sum(r["result"] == "same" for r in rows), "both_answer": sum(r["result"] != "cannot tell" for r in rows), "rows": rows}
 
 @mcp.tool()

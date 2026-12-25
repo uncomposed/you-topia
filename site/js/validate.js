@@ -34,7 +34,10 @@
   }
   function validate(doc, schema, slotIds, shared = []) {
     const errs = []; run(schema, doc, [], schema, errs);
-    if (errs.length) return errs;
+    try { rules(doc, slotIds, shared, errs); } catch (e) { if (!errs.length) throw e; /* too malformed to look further */ }
+    return errs;
+  }
+  function rules(doc, slotIds, shared, errs) {
     const add = (path, message) => errs.push({ path, message });
     for (const s of slotIds) if (!Object.hasOwn(doc.slots, s)) add(['slots'], `is missing the area "${s}"`);
     for (const s of Object.keys(doc.slots)) if (!slotIds.includes(s)) add(['slots'], `has an unknown area "${s}"`);
@@ -51,11 +54,14 @@
         if ('min' in m && !(typeof x === 'number' && m.min <= x && x <= m.max)) add(path, `has the value ${x}, which is outside ${m.min} to ${m.max}`);
       }
     }
-    for (const q of shared) for (const d of doc.slots[q.slot]?.decisions || []) if (d.question === q.question && !same(d.parameter?.domain?.options, q.options)) add(['slots', q.slot, d.id], `asks a main question, so "parameter" must have "domain.options" exactly: ${JSON.stringify(q.options)}`);
+    for (const q of shared) for (const d of doc.slots[q.slot]?.decisions || []) {
+      if (d.question !== q.question || !d.parameter) continue; // no parameter: answered in words
+      const m = d.parameter.domain, good = q.options ? same(m.options, q.options) : m.min === q.min && m.max === q.max;
+      if (!good) add(['slots', q.slot, d.id], `asks a shared question, so "domain" must be exactly ${JSON.stringify(q.options ? { options: q.options } : { min: q.min, max: q.max })}`);
+    }
     for (const a of doc.constraints.assumptions) cite(a.source, ['assumptions', a.id]);
     for (const a of doc.constraints.stress_events) cite(a.source, ['stress_events', a.id]);
     if (new Set(doc.roles.map(r => r.id)).size !== doc.roles.length) add(['roles'], 'has two roles with the same id');
-    return errs;
   }
   root.validateUtopia = validate;
 })(typeof window !== 'undefined' ? window : globalThis);

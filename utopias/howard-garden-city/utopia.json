@@ -10,7 +10,11 @@
     {"id": "howard1902", "title": "Garden Cities of To-morrow (second edition of To-morrow: A Peaceful Path to Real Reform; Project Gutenberg eBook 46134)", "author": "Ebenezer Howard", "year": 1902, "url": "https://www.gutenberg.org/ebooks/46134", "access": "read_in_full", "note": "Whole text read, including footnotes, index and postscript. The diagrams are images and were not seen, so nothing here rests on labels or figures that appear only in them."}
   ],
   "constraints": {
-    "tech": {"mode": "era", "value": "1902", "note": "British technology around 1900: railways, electric trams, electric motors and lighting. Most costs come from the first edition of 1898."},
+    "tech": {
+      "mode": "era",
+      "value": "1902",
+      "note": "British technology around 1900: railways, electric trams, electric motors and lighting. Most costs come from the first edition of 1898."
+    },
     "assumptions": [
       {"id": "how-a1", "statement": "People crowd into cities because cities attract them, and will leave of their own accord for a place that attracts them more.", "source": {"ref": "howard1902", "where": "Introduction"}},
       {"id": "how-a2", "statement": "People want both to co-operate and to act for themselves, so a plan that relies on only one of these fails.", "source": {"ref": "howard1902", "where": "Chapter IX, Some Difficulties Considered"}},
@@ -27,7 +31,7 @@
       "status": "stated",
       "stance": "A full town is 32,000 people. After that, newcomers go to a new town nearby.",
       "decisions": [
-        {"id": "how-scale", "question": "How large is one community?", "answer": "One garden city is complete at 32,000 people. Several such towns may later form a linked group.", "parameter": {"value": "tens of thousands of people", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "a whole nation or more"]}}, "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}, "confidence": "high"},
+        {"id": "how-scale", "question": "How large is one community?", "answer": "One garden city is complete at 32,000 people. Several such towns may later form a linked group.", "parameter": {"value": "tens of thousands of people", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "hundreds of thousands or more", "a whole nation or more"]}}, "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}, "confidence": "high"},
         {"id": "how-population", "question": "How many people live in the town and on its farms?", "answer": "About 30,000 in the town and about 2,000 on the farm estate around it.", "parameter": {"value": 30000, "unit": "people in the town", "domain": {"min": 1000, "max": 250000}}, "visible_as": "A compact town with thinly peopled farmland on every side.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
         {"id": "how-joining", "question": "How does someone join?", "answer": "A would-be tenant applies to the Assessment department, which sets the combined rent and rates at what an average tenant is found willing to pay.", "source": {"ref": "howard1902", "where": "Chapter VI, Administration, The Departments: Assessment"}, "confidence": "high"}
       ]
@@ -48,7 +52,7 @@
       "decisions": [
         {"id": "how-property", "question": "Who owns the land?", "answer": "Four trustees hold the estate, first as security for the lenders who paid for it and then for the people of the town. Residents rent their sites.", "parameter": {"value": "a company or trust", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
         {"id": "how-farm-tenure", "question": "Can a farmer be outbid for the land?", "answer": "Yes, but the sitting tenant has an edge. The farmer stays by paying what a rival offers less about 10 per cent, and a rival who takes over must pay for improvements not yet used up.", "parameter": {"value": 10, "unit": "per cent discount for the sitting tenant", "domain": {"min": 0, "max": 100}}, "source": {"ref": "howard1902", "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate"}, "confidence": "high"},
-        {"id": "how-houses", "question": "Who builds and pays for the houses?", "answer": "Not the town, at least at first. It leases the plots, and workers can borrow to build from building societies, co-operatives, friendly societies or trade unions.", "parameter": {"value": "residents, with loans from mutual societies", "domain": {"options": ["residents, with loans from mutual societies", "the town", "private landlords", "employers"]}}, "visible_as": "Very varied house styles, because individual taste is encouraged.", "source": {"ref": "howard1902", "where": "Chapter VIII, Pro-Municipal Work"}, "confidence": "high"}
+        {"id": "how-houses", "question": "How do people get a home?", "answer": "They build on plots leased from the town, with money borrowed from building societies, co-operatives, friendly societies or trade unions. The town does not build houses itself, at least at first.", "parameter": {"value": "they buy it or build it", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Very varied house styles, because individual taste is encouraged.", "source": {"ref": "howard1902", "where": "Chapter VIII, Pro-Municipal Work"}, "confidence": "high"}
       ]
     },
     "allocation": {
@@ -64,7 +68,7 @@
       "status": "stated",
       "stance": "Ground rent is the only charge. It clears the land debt, then pays for everything shared.",
       "decisions": [
-        {"id": "how-finance", "question": "What mainly pays for shared things?", "answer": "The town's whole income comes from site and farm rents, which replace local taxes. Tenants pay one sum, called rate-rent.", "parameter": {"value": "rent or tax on land", "domain": {"options": ["taxes on income or trade", "rent or tax on land", "common output, with no taxes", "voluntary dues or fees"]}}, "source": {"ref": "howard1902", "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate"}, "confidence": "high"},
+        {"id": "how-finance", "question": "What mainly pays for shared things?", "answer": "The town's whole income comes from site and farm rents, which replace local taxes. Tenants pay one sum, called rate-rent.", "parameter": {"value": "a charge on land", "domain": {"options": ["taxes on income or trade", "a charge on land", "everyone's work, with no taxes", "voluntary dues or fees"]}}, "source": {"ref": "howard1902", "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate"}, "confidence": "high"},
         {"id": "how-budget", "question": "How much does each resident pay?", "answer": "About £2 a year on average for ground rent and local services together, or £64,000 in all. Of that, £9,600 is interest on the land, £4,400 repays the loan and £50,000 runs the town.", "parameter": {"value": 2, "unit": "pounds per person per year, 1898 prices", "domain": {"min": 0, "max": 20}}, "source": {"ref": "howard1902", "where": "Chapter III, The Revenue of Garden City: Town Estate"}, "confidence": "high"},
         {"id": "how-land-debt", "question": "How is the land paid for?", "answer": "The estate is bought at £40 an acre, £240,000 in all, with money borrowed at an average of no more than 4 per cent. A fund set aside from rents repays it in 30 years.", "parameter": {"value": 4, "unit": "per cent interest a year", "domain": {"min": 0, "max": 15}}, "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet; repayment period in Chapter III"}, "confidence": "high"}
       ]

@@ -4,20 +4,10 @@
   "name": "Plato's Kallipolis",
   "kind": "seed",
   "summary": "The city Socrates builds in Plato's Republic. Philosophers rule. Rulers and soldiers, men and women, own nothing, have no private families and do not know their own children. Farmers and craftsmen keep money and trade but have no say. Stories, music and art are censored, and rulers may lie for the city's good.",
-  "authors": [
-    "uncomposed (drafted with Claude)"
-  ],
+  "authors": ["uncomposed (drafted with Claude)"],
   "forked_from": null,
   "sources": [
-    {
-      "id": "plato-republic-jowett",
-      "title": "The Republic (tr. Benjamin Jowett; Project Gutenberg eBook 1497)",
-      "author": "Plato",
-      "year": -375,
-      "url": "https://www.gutenberg.org/ebooks/1497",
-      "access": "read_in_part",
-      "note": "The year means about 375 BC. It is approximate: the date of writing is not known exactly. Only the dialogue was used, not Jowett's introduction. Read closely: Book II from the founding of the city, Book III, the first half of Book IV, Books V and VII, and the opening of Book VIII. Read in part: Books VI, IX and X. The rest was searched by keyword only."
-    }
+    {"id": "plato-republic-jowett", "title": "The Republic (tr. Benjamin Jowett; Project Gutenberg eBook 1497)", "author": "Plato", "year": -375, "url": "https://www.gutenberg.org/ebooks/1497", "access": "read_in_part", "note": "The year means about 375 BC. It is approximate: the date of writing is not known exactly. Only the dialogue was used, not Jowett's introduction. Read closely: Book II from the founding of the city, Book III, the first half of Book IV, Books V and VII, and the opening of Book VIII. Read in part: Books VI, IX and X. The rest was searched by keyword only."}
   ],
   "constraints": {
     "tech": {
@@ -26,50 +16,13 @@
       "note": "Greek city technology of the early fourth century BC: hand crafts, ox ploughs, sailing ships, horses and heavy-armed infantry."
     },
     "assumptions": [
-      {
-        "id": "plato-a1",
-        "statement": "People are born suited to different work, and each does best at one thing only.",
-        "source": {
-          "ref": "plato-republic-jowett",
-          "where": "Book II, the first city"
-        }
-      },
-      {
-        "id": "plato-a2",
-        "statement": "Rulers who share property, partners and children will feel each other's pleasures and pains as their own and will not split the city.",
-        "source": {
-          "ref": "plato-republic-jowett",
-          "where": "Book V, on the unity of the State"
-        }
-      },
-      {
-        "id": "plato-a3",
-        "statement": "What people imitate and hear when young becomes a second nature, so songs and stories shape the whole city.",
-        "source": {
-          "ref": "plato-republic-jowett",
-          "where": "Book III, on imitation; Book IV, on musical innovation"
-        }
-      }
+      {"id": "plato-a1", "statement": "People are born suited to different work, and each does best at one thing only.", "source": {"ref": "plato-republic-jowett", "where": "Book II, the first city"}},
+      {"id": "plato-a2", "statement": "Rulers who share property, partners and children will feel each other's pleasures and pains as their own and will not split the city.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on the unity of the State"}},
+      {"id": "plato-a3", "statement": "What people imitate and hear when young becomes a second nature, so songs and stories shape the whole city.", "source": {"ref": "plato-republic-jowett", "where": "Book III, on imitation; Book IV, on musical innovation"}}
     ],
     "stress_events": [
-      {
-        "id": "plato-s1",
-        "event": "War with a rich and powerful enemy",
-        "response": "The city has no treasure, so it relies on trained soldiers who can beat two or three times their number. It offers a second city all the spoils in return for help.",
-        "source": {
-          "ref": "plato-republic-jowett",
-          "where": "Book IV, on wealth, war and the size of the State"
-        }
-      },
-      {
-        "id": "plato-s2",
-        "event": "The rulers mistime the breeding festivals",
-        "response": "The city has no cure. Worse children become guardians, neglect music and then training, and stop telling the metals apart. The classes fight, then divide the land and houses among themselves and enslave the people they once protected. The best city turns into one ruled by soldiers and honour.",
-        "source": {
-          "ref": "plato-republic-jowett",
-          "where": "Book VIII, on the origin of timocracy"
-        }
-      }
+      {"id": "plato-s1", "event": "War with a rich and powerful enemy", "response": "The city has no treasure, so it relies on trained soldiers who can beat two or three times their number. It offers a second city all the spoils in return for help.", "source": {"ref": "plato-republic-jowett", "where": "Book IV, on wealth, war and the size of the State"}},
+      {"id": "plato-s2", "event": "The rulers mistime the breeding festivals", "response": "The city has no cure. Worse children become guardians, neglect music and then training, and stop telling the metals apart. The classes fight, then divide the land and houses among themselves and enslave the people they once protected. The best city turns into one ruled by soldiers and honour.", "source": {"ref": "plato-republic-jowett", "where": "Book VIII, on the origin of timocracy"}}
     ]
   },
   "slots": {
@@ -77,683 +30,114 @@
       "status": "stated",
       "stance": "One city, kept small enough to stay united, with everyone sorted into one of three classes by the rulers.",
       "decisions": [
-        {
-          "id": "plato-size",
-          "question": "How large may the city grow?",
-          "answer": "Only as far as it can grow and still be one city. No population figure is given. It could be the greatest of states with no more than a thousand defenders, and the rulers are the smallest class of all.",
-          "parameter": {
-            "value": 1000,
-            "unit": "defenders",
-            "domain": {
-              "min": 100,
-              "max": 50000
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book IV, on the size of the State and on wisdom"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-founding",
-          "question": "How does the city begin?",
-          "answer": "Philosophers who come to power send everyone over ten years old out into the country, then take the children and raise them under the new laws.",
-          "parameter": {
-            "value": 10,
-            "unit": "years old, the oldest allowed to stay",
-            "domain": {
-              "min": 0,
-              "max": 100
-            }
-          },
-          "visible_as": "A city of children and a few teachers, with the parents outside in the country.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book VII, closing pages"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-three-classes",
-          "question": "Can people change class?",
-          "answer": "Yes, but only when rulers judge them. Rulers are said to be made with gold, soldiers with silver, farmers and craftsmen with brass and iron. A guardian's child found to be of baser metal is sent down to the farmers or craftsmen, and a craftsman's gifted child is raised up.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, the tale of the metals"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-size", "question": "How large may the city grow?", "answer": "Only as far as it can grow and still be one city. No population figure is given. It could be the greatest of states with no more than a thousand defenders, and the rulers are the smallest class of all.", "parameter": {"value": 1000, "unit": "defenders", "domain": {"min": 100, "max": 50000}}, "source": {"ref": "plato-republic-jowett", "where": "Book IV, on the size of the State and on wisdom"}, "confidence": "high"},
+        {"id": "plato-founding", "question": "How does the city begin?", "answer": "Philosophers who come to power send everyone over ten years old out into the country, then take the children and raise them under the new laws.", "parameter": {"value": 10, "unit": "years old, the oldest allowed to stay", "domain": {"min": 0, "max": 100}}, "visible_as": "A city of children and a few teachers, with the parents outside in the country.", "source": {"ref": "plato-republic-jowett", "where": "Book VII, closing pages"}, "confidence": "high"},
+        {"id": "plato-three-classes", "question": "Can people change class?", "answer": "Yes, but only when rulers judge them. Rulers are said to be made with gold, soldiers with silver, farmers and craftsmen with brass and iron. A guardian's child found to be of baser metal is sent down to the farmers or craftsmen, and a craftsman's gifted child is raised up.", "source": {"ref": "plato-republic-jowett", "where": "Book III, the tale of the metals"}, "confidence": "high"}
       ]
     },
     "settlement": {
       "status": "stated",
       "stance": "A single city with farmland and pasture around it, and a soldiers' camp set where it can watch both the citizens and the outside.",
       "decisions": [
-        {
-          "id": "plato-place",
-          "question": "What kind of place do most people live in?",
-          "answer": "People gather in one city, with farmland, pasture and shepherds in the country around it. This is pieced together from several remarks. The text does not say where the farmers sleep.",
-          "parameter": {
-            "value": "towns with countryside around them",
-            "domain": {
-              "options": [
-                "scattered homes",
-                "villages",
-                "towns with countryside around them",
-                "large cities",
-                "always on the move"
-              ]
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, the first city; Book III, on instruments, for the shepherds"
-          },
-          "confidence": "low"
-        },
-        {
-          "id": "plato-camp",
-          "question": "Where do the guardians live?",
-          "answer": "In a camp of their own, on the spot best placed to put down revolt inside the city and to meet enemies from outside. The houses are plain soldiers' houses, fit for winter and summer.",
-          "visible_as": "A plain barracks quarter overlooking the city, facing inward as well as outward.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, after the tale of the metals"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-place", "question": "What kind of place do most people live in?", "answer": "People gather in one city, with farmland, pasture and shepherds in the country around it. This is pieced together from several remarks. The text does not say where the farmers sleep.", "parameter": {"value": "towns with countryside around them", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book II, the first city; Book III, on instruments, for the shepherds"}, "confidence": "low"},
+        {"id": "plato-camp", "question": "Where do the guardians live?", "answer": "In a camp of their own, on the spot best placed to put down revolt inside the city and to meet enemies from outside. The houses are plain soldiers' houses, fit for winter and summer.", "visible_as": "A plain barracks quarter overlooking the city, facing inward as well as outward.", "source": {"ref": "plato-republic-jowett", "where": "Book III, after the tale of the metals"}, "confidence": "high"}
       ]
     },
     "property": {
       "status": "stated",
       "stance": "Guardians, both rulers and soldiers, own nothing. Farmers and craftsmen keep property, within limits the guardians watch.",
       "decisions": [
-        {
-          "id": "plato-land",
-          "question": "Who owns the land?",
-          "answer": "Guardians may own no land. The farmers seem to own theirs: the text says guardians who got land and houses of their own would turn into farmers. It never sets out a land law, so this is an inference.",
-          "parameter": {
-            "value": "individuals",
-            "domain": {
-              "options": [
-                "individuals",
-                "the state",
-                "everyone in common",
-                "a company or trust",
-                "nobody"
-              ]
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, closing passage on the guardians' way of life"
-          },
-          "confidence": "low"
-        },
-        {
-          "id": "plato-guardian-property",
-          "question": "What may a guardian own?",
-          "answer": "Nothing beyond bare necessities. No guardian has a private house or a store closed to others. Guardians alone among the citizens may not touch gold or silver, wear it, drink from it or be under the same roof with it. The ban does not bind farmers and craftsmen.",
-          "parameter": {
-            "value": "only necessities",
-            "domain": {
-              "options": [
-                "no limit",
-                "capped wealth",
-                "only necessities",
-                "nothing at all"
-              ]
-            }
-          },
-          "visible_as": "Guardians' houses with open doors, open stores and no metal finer than bronze or iron.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, closing passage on the guardians' way of life"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-wealth-limits",
-          "question": "May craftsmen grow rich or poor?",
-          "answer": "The guardians must watch to keep both wealth and poverty out of the city. A rich potter stops taking pains, and a poor one cannot buy tools or train his sons well. No figure or method is given.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book IV, on wealth and poverty"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-land", "question": "Who owns the land?", "answer": "Guardians may own no land. The farmers seem to own theirs: the text says guardians who got land and houses of their own would turn into farmers. It never sets out a land law, so this is an inference.", "parameter": {"value": "individuals", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book III, closing passage on the guardians' way of life"}, "confidence": "low"},
+        {"id": "plato-guardian-property", "question": "What may a guardian own?", "answer": "Nothing beyond bare necessities. No guardian has a private house or a store closed to others. Guardians alone among the citizens may not touch gold or silver, wear it, drink from it or be under the same roof with it. The ban does not bind farmers and craftsmen.", "parameter": {"value": "only necessities", "domain": {"options": ["no limit", "capped wealth", "only necessities", "nothing at all"]}}, "visible_as": "Guardians' houses with open doors, open stores and no metal finer than bronze or iron.", "source": {"ref": "plato-republic-jowett", "where": "Book III, closing passage on the guardians' way of life"}, "confidence": "high"},
+        {"id": "plato-wealth-limits", "question": "May craftsmen grow rich or poor?", "answer": "The guardians must watch to keep both wealth and poverty out of the city. A rich potter stops taking pains, and a poor one cannot buy tools or train his sons well. No figure or method is given.", "source": {"ref": "plato-republic-jowett", "where": "Book IV, on wealth and poverty"}, "confidence": "high"}
       ]
     },
     "allocation": {
       "status": "stated",
       "stance": "Farmers and craftsmen trade for money in a market. The guardians are fed by the other citizens and eat together.",
       "decisions": [
-        {
-          "id": "plato-market",
-          "question": "How do most goods reach people?",
-          "answer": "Citizens buy and sell in a market-place using money. The shopkeepers are commonly the people weakest in body, who are of little use for other work. Guardians stay outside this and are fed at a common mess.",
-          "parameter": {
-            "value": "bought in a market",
-            "domain": {
-              "options": [
-                "bought in a market",
-                "equal shares or equal credit",
-                "taken freely as needed",
-                "handed out by officials"
-              ]
-            }
-          },
-          "visible_as": "A market-place run by the frail, with no guardians buying.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, the first city"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-market", "question": "How do most goods reach people?", "answer": "Citizens buy and sell in a market-place using money. The shopkeepers are commonly the people weakest in body, who are of little use for other work. Guardians stay outside this and are fed at a common mess.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials"]}}, "visible_as": "A market-place run by the frail, with no guardians buying.", "source": {"ref": "plato-republic-jowett", "where": "Book II, the first city"}, "confidence": "high"}
       ]
     },
     "public_finance": {
       "status": "stated",
       "stance": "The main shared cost is the guardians' upkeep, which the other citizens provide each year.",
       "decisions": [
-        {
-          "id": "plato-upkeep",
-          "question": "Who pays for rulers and soldiers?",
-          "answer": "The other citizens. They give the guardians a fixed yearly upkeep, enough for the year's expenses and no more. It comes as food, not as wages on top of food.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, closing passage; Book IV, opening; Book V, on the guardians' property"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-upkeep", "question": "Who pays for rulers and soldiers?", "answer": "The other citizens. They give the guardians a fixed yearly upkeep, enough for the year's expenses and no more. It comes as food, not as wages on top of food.", "source": {"ref": "plato-republic-jowett", "where": "Book III, closing passage; Book IV, opening; Book V, on the guardians' property"}, "confidence": "high"}
       ]
     },
     "work": {
       "status": "stated",
       "stance": "Each person has one occupation suited to their nature, for life. Women with the right nature do guardians' work.",
       "decisions": [
-        {
-          "id": "plato-one-job",
-          "question": "Must people work?",
-          "answer": "Yes. Every worker is given the one job that suits their nature and keeps to it for life. All classes, rulers included, are to be compelled or induced to do their own work. Doing another class's work is called the ruin of the city.",
-          "parameter": {
-            "value": "yes, by law",
-            "domain": {
-              "options": [
-                "yes, by law",
-                "expected, but not forced",
-                "no, it is a choice",
-                "only some classes work"
-              ]
-            }
-          },
-          "visible_as": "Each trade kept to its own people: nobody is both cobbler and farmer.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, on the need for soldiers; Book IV, opening, and on justice"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-women",
-          "question": "May women rule and fight?",
-          "answer": "Yes, if they have a guardian's nature. They get the same training as the men, exercise naked beside them, go to war and hold office. They are given the lighter tasks, because the text holds women to be weaker in every pursuit. This is argued for guardians. It lays down nothing for the wives of farmers and craftsmen.",
-          "parameter": {
-            "value": "same duties, lighter share",
-            "domain": {
-              "options": [
-                "barred",
-                "same duties, lighter share",
-                "identical duties"
-              ]
-            }
-          },
-          "visible_as": "Women in armour and on horseback, and old and young of both sexes at the exercise ground.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on the education and duties of women"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-one-job", "question": "Must people work?", "answer": "Yes. Every worker is given the one job that suits their nature and keeps to it for life. All classes, rulers included, are to be compelled or induced to do their own work. Doing another class's work is called the ruin of the city.", "parameter": {"value": "yes, by law", "domain": {"options": ["yes, by law", "expected, but not forced", "no, it is a choice", "only some classes work"]}}, "visible_as": "Each trade kept to its own people: nobody is both cobbler and farmer.", "source": {"ref": "plato-republic-jowett", "where": "Book II, on the need for soldiers; Book IV, opening, and on justice"}, "confidence": "high"},
+        {"id": "plato-women", "question": "May women rule and fight?", "answer": "Yes, if they have a guardian's nature. They get the same training as the men, exercise naked beside them, go to war and hold office. They are given the lighter tasks, because the text holds women to be weaker in every pursuit. This is argued for guardians. It lays down nothing for the wives of farmers and craftsmen.", "parameter": {"value": "same duties, lighter share", "domain": {"options": ["barred", "same duties, lighter share", "identical duties"]}}, "visible_as": "Women in armour and on horseback, and old and young of both sexes at the exercise ground.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on the education and duties of women"}, "confidence": "high"}
       ]
     },
     "governance": {
       "status": "stated",
       "stance": "Philosophers rule because they know the good and would rather not rule. They may deceive the citizens for the city's benefit.",
       "decisions": [
-        {
-          "id": "plato-philosopher-rulers",
-          "question": "Who makes the rules?",
-          "answer": "Philosophers, chosen by testing and long training. There may be one or several, women as well as men. The other classes are expected to agree that they should rule.",
-          "parameter": {
-            "value": "trained experts or guardians",
-            "domain": {
-              "options": [
-                "everyone directly",
-                "elected representatives",
-                "trained experts or guardians",
-                "one ruler",
-                "nobody: people agree among themselves"
-              ]
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, the third wave; Book IV, on temperance and closing page; Book VII, on the governesses"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-ruling-age",
-          "question": "When does someone begin to rule?",
-          "answer": "At fifty, after passing every test. Rulers then spend most of their time on philosophy and take turns at government as a duty, not a prize.",
-          "parameter": {
-            "value": 50,
-            "unit": "years old",
-            "domain": {
-              "min": 18,
-              "max": 80
-            }
-          },
-          "visible_as": "Grey-haired rulers who leave their studies when their turn comes.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book VII, on the ages of study and office"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-lying",
-          "question": "Who may lie?",
-          "answer": "Only the rulers, to enemies or to citizens, for the public good. A private person who lies to the rulers commits a worse fault than a patient who lies to the doctor, and is punished.",
-          "parameter": {
-            "value": "rulers only",
-            "domain": {
-              "options": [
-                "nobody",
-                "rulers only",
-                "anyone"
-              ]
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, on truthfulness"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-few-laws",
-          "question": "How much detailed law is there?",
-          "answer": "Little. Contracts, insults, juries, markets, police and harbour dues are left without set laws, because well-educated people will work out the rules they need.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book IV, on education and legislation"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-philosopher-rulers", "question": "Who makes the rules?", "answer": "Philosophers, chosen by testing and long training. There may be one or several, women as well as men. The other classes are expected to agree that they should rule.", "parameter": {"value": "trained experts or guardians", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book V, the third wave; Book IV, on temperance and closing page; Book VII, on the governesses"}, "confidence": "high"},
+        {"id": "plato-ruling-age", "question": "When does someone begin to rule?", "answer": "At fifty, after passing every test. Rulers then spend most of their time on philosophy and take turns at government as a duty, not a prize.", "parameter": {"value": 50, "unit": "years old", "domain": {"min": 18, "max": 80}}, "visible_as": "Grey-haired rulers who leave their studies when their turn comes.", "source": {"ref": "plato-republic-jowett", "where": "Book VII, on the ages of study and office"}, "confidence": "high"},
+        {"id": "plato-lying", "question": "Who may lie?", "answer": "Only the rulers, to enemies or to citizens, for the public good. A private person who lies to the rulers commits a worse fault than a patient who lies to the doctor, and is punished.", "parameter": {"value": "rulers only", "domain": {"options": ["nobody", "rulers only", "anyone"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book III, on truthfulness"}, "confidence": "high"},
+        {"id": "plato-few-laws", "question": "How much detailed law is there?", "answer": "Little. Contracts, insults, juries, markets, police and harbour dues are left without set laws, because well-educated people will work out the rules they need.", "source": {"ref": "plato-republic-jowett", "where": "Book IV, on education and legislation"}, "confidence": "high"}
       ]
     },
     "kinship_care": {
       "status": "stated",
       "stance": "Guardians have no private families: rulers arrange their unions and public nurses rear the children. The text sets no such rule for other classes.",
       "decisions": [
-        {
-          "id": "plato-common-families",
-          "question": "Do guardians have families of their own?",
-          "answer": "No. Partners and children are held in common among the guardians, rulers and soldiers alike. No parent may know their own child, and no child their parent. The rule is made for guardians only.",
-          "parameter": {
-            "value": "held in common",
-            "domain": {
-              "options": [
-                "private",
-                "held in common"
-              ]
-            }
-          },
-          "visible_as": "No family houses in the guardians' quarter.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, the second wave"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-rigged-lots",
-          "question": "Who chooses a guardian's partner?",
-          "answer": "The rulers. Couples are joined at festivals with sacrifices and songs. The lots are secretly rigged so that the best pair with the best as often as possible, and the losers blame bad luck. Men who are brave in war get more chances.",
-          "parameter": {
-            "value": "rulers, by rigged lots",
-            "domain": {
-              "options": [
-                "the couple",
-                "their parents",
-                "rulers, by rigged lots"
-              ]
-            }
-          },
-          "visible_as": "A wedding festival with a public drawing of lots.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on the marriage festivals"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-breeding-ages",
-          "question": "At what ages may guardians have children?",
-          "answer": "Women from twenty to forty, men from twenty-five to fifty-five. After that they may choose partners freely, apart from parents, children and others in the direct line. But no child of such a union may be born if it can be prevented, and none will be maintained.",
-          "parameter": {
-            "value": 40,
-            "unit": "years old, the last age a woman may bear",
-            "domain": {
-              "min": 20,
-              "max": 60
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on the prime of life"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-nurseries",
-          "question": "What happens to a guardian's newborn?",
-          "answer": "Officers take the children of good parents to a common nursery, with nurses living in a separate quarter. Mothers come to feed, and care is taken that none knows her own baby. The babies of inferior parents, and any born deformed, are put away in a secret, unknown place.",
-          "visible_as": "A nursery quarter set apart, where mothers arrive but are not told which child is theirs.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on the nurseries"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-incurable",
-          "question": "What happens to the incurably sick?",
-          "answer": "They are left to die. Doctors treat wounds, epidemics and clear ailments with quick cures, but do not prolong the life of a chronic patient, rich or poor. People judged incurably corrupt in soul are put to death. This applies to the whole city.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, on physicians and judges"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-common-families", "question": "Do guardians have families of their own?", "answer": "No. Partners and children are held in common among the guardians, rulers and soldiers alike. No parent may know their own child, and no child their parent. The rule is made for guardians only.", "parameter": {"value": "held in common", "domain": {"options": ["private", "held in common"]}}, "visible_as": "No family houses in the guardians' quarter.", "source": {"ref": "plato-republic-jowett", "where": "Book V, the second wave"}, "confidence": "high"},
+        {"id": "plato-rigged-lots", "question": "Who chooses a guardian's partner?", "answer": "The rulers. Couples are joined at festivals with sacrifices and songs. The lots are secretly rigged so that the best pair with the best as often as possible, and the losers blame bad luck. Men who are brave in war get more chances.", "parameter": {"value": "rulers, by rigged lots", "domain": {"options": ["the couple", "their parents", "rulers, by rigged lots"]}}, "visible_as": "A wedding festival with a public drawing of lots.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on the marriage festivals"}, "confidence": "high"},
+        {"id": "plato-breeding-ages", "question": "At what ages may guardians have children?", "answer": "Women from twenty to forty, men from twenty-five to fifty-five. After that they may choose partners freely, apart from parents, children and others in the direct line. But no child of such a union may be born if it can be prevented, and none will be maintained.", "parameter": {"value": 40, "unit": "years old, the last age a woman may bear", "domain": {"min": 20, "max": 60}}, "source": {"ref": "plato-republic-jowett", "where": "Book V, on the prime of life"}, "confidence": "high"},
+        {"id": "plato-nurseries", "question": "What happens to a guardian's newborn?", "answer": "Officers take the children of good parents to a common nursery, with nurses living in a separate quarter. Mothers come to feed, and care is taken that none knows her own baby. The babies of inferior parents, and any born deformed, are put away in a secret, unknown place.", "visible_as": "A nursery quarter set apart, where mothers arrive but are not told which child is theirs.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on the nurseries"}, "confidence": "high"},
+        {"id": "plato-incurable", "question": "What happens to the incurably sick?", "answer": "They are left to die. Doctors treat wounds, epidemics and clear ailments with quick cures, but do not prolong the life of a chronic patient, rich or poor. People judged incurably corrupt in soul are put to death. This applies to the whole city.", "source": {"ref": "plato-republic-jowett", "where": "Book III, on physicians and judges"}, "confidence": "high"}
       ]
     },
     "education_knowledge": {
       "status": "stated",
       "stance": "Education is the one great matter: stories, tunes and arts are controlled, and future rulers study for decades.",
       "decisions": [
-        {
-          "id": "plato-censorship",
-          "question": "What may be taught or said?",
-          "answer": "Only approved tales may be told, even by mothers and nurses at home. Censors accept good stories and reject bad ones, and most of Homer and Hesiod is struck out. Sculptors, builders and other artists come under the same control.",
-          "parameter": {
-            "value": "only what is approved",
-            "domain": {
-              "options": [
-                "anything",
-                "anything, with some limits",
-                "only what is approved"
-              ]
-            }
-          },
-          "visible_as": "Libraries of thin, cut-down Homers.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, on tales for the young; Book III, on the arts"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-ruler-training",
-          "question": "How are future rulers trained?",
-          "answer": "Children learn arithmetic, geometry and astronomy without compulsion, as a kind of play. The best at twenty study how the sciences connect. The best of those at thirty spend five years on dialectic, the study of first principles by argument. Then come fifteen years of military and other offices.",
-          "parameter": {
-            "value": 5,
-            "unit": "years of dialectic",
-            "domain": {
-              "min": 0,
-              "max": 20
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book VII, on the ages of study and office"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-children-at-war",
-          "question": "Do guardians' children see war?",
-          "answer": "Yes. They ride out on swift, gentle horses to watch battles and to help their fathers and mothers, under veteran leaders, so they can flee if it goes badly. Parents pick the safer expeditions.",
-          "visible_as": "A troop of mounted children watching a battle from a distance.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on war"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-censorship", "question": "What may be taught or said?", "answer": "Only approved tales may be told, even by mothers and nurses at home. Censors accept good stories and reject bad ones, and most of Homer and Hesiod is struck out. Sculptors, builders and other artists come under the same control.", "parameter": {"value": "only what is approved", "domain": {"options": ["anything", "anything, with some limits", "only what is approved"]}}, "visible_as": "Libraries of thin, cut-down Homers.", "source": {"ref": "plato-republic-jowett", "where": "Book II, on tales for the young; Book III, on the arts"}, "confidence": "high"},
+        {"id": "plato-ruler-training", "question": "How are future rulers trained?", "answer": "Children learn arithmetic, geometry and astronomy without compulsion, as a kind of play. The best at twenty study how the sciences connect. The best of those at thirty spend five years on dialectic, the study of first principles by argument. Then come fifteen years of military and other offices.", "parameter": {"value": 5, "unit": "years of dialectic", "domain": {"min": 0, "max": 20}}, "source": {"ref": "plato-republic-jowett", "where": "Book VII, on the ages of study and office"}, "confidence": "high"},
+        {"id": "plato-children-at-war", "question": "Do guardians' children see war?", "answer": "Yes. They ride out on swift, gentle horses to watch battles and to help their fathers and mothers, under veteran leaders, so they can flee if it goes badly. Parents pick the safer expeditions.", "visible_as": "A troop of mounted children watching a battle from a distance.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on war"}, "confidence": "high"}
       ]
     },
     "nature": {
       "status": "stated",
       "stance": "Land is for food and pasture. A simple city needs little; a comfortable one needs its neighbours' land.",
       "decisions": [
-        {
-          "id": "plato-land-need",
-          "question": "How much land does the city need?",
-          "answer": "A city living on bread, wine, olives, cheese, vegetables and fruit is supported by its own country. Once it wants sofas, sauces and many more animals to eat, its own country is too small and it takes a slice of its neighbours' land. The text names this as the origin of war. Socrates calls the simple city the healthy one, then builds on the other and purges it.",
-          "visible_as": "Pasture and plough-land pushing at a contested border.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, the healthy city and the luxurious city"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-land-need", "question": "How much land does the city need?", "answer": "A city living on bread, wine, olives, cheese, vegetables and fruit is supported by its own country. Once it wants sofas, sauces and many more animals to eat, its own country is too small and it takes a slice of its neighbours' land. The text names this as the origin of war. Socrates calls the simple city the healthy one, then builds on the other and purges it.", "visible_as": "Pasture and plough-land pushing at a contested border.", "source": {"ref": "plato-republic-jowett", "where": "Book II, the healthy city and the luxurious city"}, "confidence": "high"}
       ]
     },
     "mobility_outside": {
       "status": "stated",
       "stance": "Harsh to its own cowards, mild to other Greeks. The rules for Greek enemies do not cover the rest of the world.",
       "decisions": [
-        {
-          "id": "plato-greek-enemies",
-          "question": "How are defeated enemies treated?",
-          "answer": "Greeks are not enslaved, their land is not laid waste and their houses are not burnt. Only the year's harvest is taken. Non-Greeks are called enemies by nature and may be treated as Greeks then treated one another.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on war among Hellenes"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-cowards",
-          "question": "What happens to soldiers who fail?",
-          "answer": "One who leaves the ranks or throws away his arms is sent down to be a farmer or craftsman. One who lets himself be taken prisoner is left to the enemy as lawful prey.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book V, on war"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-greek-enemies", "question": "How are defeated enemies treated?", "answer": "Greeks are not enslaved, their land is not laid waste and their houses are not burnt. Only the year's harvest is taken. Non-Greeks are called enemies by nature and may be treated as Greeks then treated one another.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on war among Hellenes"}, "confidence": "high"},
+        {"id": "plato-cowards", "question": "What happens to soldiers who fail?", "answer": "One who leaves the ranks or throws away his arms is sent down to be a farmer or craftsman. One who lets himself be taken prisoner is left to the enemy as lawful prey.", "source": {"ref": "plato-republic-jowett", "where": "Book V, on war"}, "confidence": "high"}
       ]
     },
     "meaning_culture": {
       "status": "stated",
       "stance": "One approved account of the gods, one founding myth, and only sober poetry and music.",
       "decisions": [
-        {
-          "id": "plato-gods",
-          "question": "What may people believe?",
-          "answer": "One approved account of the gods. Nobody, old or young, may say, sing or hear that a god causes evil, and the gods must be shown as never changing shape or lying. Temples, sacrifices and burials are left to Apollo's oracle at Delphi. The text controls what is said and taught; it sets no test of private belief.",
-          "parameter": {
-            "value": "one shared faith or creed",
-            "domain": {
-              "options": [
-                "anything",
-                "anything, with public limits",
-                "one shared faith or creed"
-              ]
-            }
-          },
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book II, on the gods; Book IV, on Delphi"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-founding-myth",
-          "question": "What are citizens told about their origins?",
-          "answer": "That they were formed under the earth, which is their mother, that all are brothers, and that God mixed a metal into each. The founders know it is a lie. They hope even the rulers will come to believe it, and expect it to take hold only in later generations.",
-          "visible_as": "Shrines to the earth as mother of the citizens.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, the royal lie"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "plato-poets",
-          "question": "Which poets and music are allowed?",
-          "answer": "Hymns to the gods and praise of famous men. A clever performer who can imitate anyone is honoured with myrrh and a garland, then sent to another city. Two musical modes remain. Flutes and many-stringed instruments go, leaving lyre and harp in the city and a pipe for shepherds.",
-          "parameter": {
-            "value": 2,
-            "unit": "musical modes allowed",
-            "domain": {
-              "min": 0,
-              "max": 12
-            }
-          },
-          "visible_as": "A garlanded poet being walked to the city gate.",
-          "source": {
-            "ref": "plato-republic-jowett",
-            "where": "Book III, on style and melody; Book X, opening discussion of poetry"
-          },
-          "confidence": "high"
-        }
+        {"id": "plato-gods", "question": "What may people believe?", "answer": "One approved account of the gods. Nobody, old or young, may say, sing or hear that a god causes evil, and the gods must be shown as never changing shape or lying. Temples, sacrifices and burials are left to Apollo's oracle at Delphi. The text controls what is said and taught; it sets no test of private belief.", "parameter": {"value": "one shared faith or creed", "domain": {"options": ["anything", "anything, with public limits", "one shared faith or creed"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book II, on the gods; Book IV, on Delphi"}, "confidence": "high"},
+        {"id": "plato-founding-myth", "question": "What are citizens told about their origins?", "answer": "That they were formed under the earth, which is their mother, that all are brothers, and that God mixed a metal into each. The founders know it is a lie. They hope even the rulers will come to believe it, and expect it to take hold only in later generations.", "visible_as": "Shrines to the earth as mother of the citizens.", "source": {"ref": "plato-republic-jowett", "where": "Book III, the royal lie"}, "confidence": "high"},
+        {"id": "plato-poets", "question": "Which poets and music are allowed?", "answer": "Hymns to the gods and praise of famous men. A clever performer who can imitate anyone is honoured with myrrh and a garland, then sent to another city. Two musical modes remain. Flutes and many-stringed instruments go, leaving lyre and harp in the city and a pipe for shepherds.", "parameter": {"value": 2, "unit": "musical modes allowed", "domain": {"min": 0, "max": 12}}, "visible_as": "A garlanded poet being walked to the city gate.", "source": {"ref": "plato-republic-jowett", "where": "Book III, on style and melody; Book X, opening discussion of poetry"}, "confidence": "high"}
       ]
     }
   },
   "roles": [
-    {
-      "id": "plato-producer",
-      "name": "Farmer or craftsman",
-      "situation": "A potter, cobbler or farmer, in by far the largest class.",
-      "gains": [
-        "May have money and property, which guardians may not",
-        "No rule breaks up your family",
-        "Trained soldiers defend you",
-        "A gifted child can be raised to guardian"
-      ],
-      "costs": [
-        "No part in ruling",
-        "One trade for life",
-        "You feed the guardians every year",
-        "Rulers may lie to you for the city's good",
-        "If a long illness keeps you from work, no treatment beyond a quick cure"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "plato-guardian-woman",
-      "name": "Woman guardian",
-      "situation": "A woman picked for a guardian's nature and trained beside the men.",
-      "gains": [
-        "The same education as the men",
-        "May hold office, fight and rule",
-        "Nurses take over night waking and other care"
-      ],
-      "costs": [
-        "You are not told which child is yours",
-        "Rulers secretly decide your partners",
-        "Childbearing for the State from twenty to forty",
-        "Held to be weaker than men in every pursuit"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "plato-soldier",
-      "name": "Auxiliary",
-      "situation": "A young soldier who carries out the rulers' decisions.",
-      "gains": [
-        "Food and housing at public cost",
-        "Honours, and more partners, for bravery",
-        "Honoured burial"
-      ],
-      "costs": [
-        "No property, money, private home or journeys for pleasure",
-        "Sent down a class for cowardice",
-        "Abandoned if taken prisoner",
-        "Tested with fears and pleasures from childhood"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "plato-philosopher",
-      "name": "Philosopher-ruler",
-      "situation": "A person over fifty who has passed every test.",
-      "gains": [
-        "Most of your time for philosophy",
-        "Public memorials after death"
-      ],
-      "costs": [
-        "Compelled to leave study and govern when your turn comes",
-        "No property and no family of your own"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "plato-infant",
-      "name": "Newborn judged unfit",
-      "situation": "A guardian's baby born deformed, or to parents ranked as inferior.",
-      "gains": [],
-      "costs": [
-        "Put away in a secret, unknown place",
-        "Not reared with the others"
-      ],
-      "addressed": "partly"
-    },
-    {
-      "id": "plato-sick",
-      "name": "Chronically ill person",
-      "situation": "Someone whose illness cannot be cured quickly.",
-      "gains": [
-        "Treated for wounds, epidemics and clear ailments"
-      ],
-      "costs": [
-        "Left to die if the body is judged incurable",
-        "Told a life spent nursing an illness is no use to you or the State"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "plato-slave",
-      "name": "Slave",
-      "situation": "One of the slaves the text mentions in passing among the city's people.",
-      "gains": [],
-      "costs": [
-        "No rule protects you or frees you",
-        "The ban on enslaving covers Greeks only"
-      ],
-      "addressed": "partly"
-    },
-    {
-      "id": "plato-poet",
-      "name": "Dramatic poet",
-      "situation": "A gifted performer who can imitate any character.",
-      "gains": [
-        "Honoured before you leave",
-        "May return if poetry can be defended as useful"
-      ],
-      "costs": [
-        "Sent away to another city",
-        "Refused a chorus for wrong words about the gods"
-      ],
-      "addressed": "yes"
-    }
+    {"id": "plato-producer", "name": "Farmer or craftsman", "situation": "A potter, cobbler or farmer, in by far the largest class.", "gains": ["May have money and property, which guardians may not", "No rule breaks up your family", "Trained soldiers defend you", "A gifted child can be raised to guardian"], "costs": ["No part in ruling", "One trade for life", "You feed the guardians every year", "Rulers may lie to you for the city's good", "If a long illness keeps you from work, no treatment beyond a quick cure"], "addressed": "yes"},
+    {"id": "plato-guardian-woman", "name": "Woman guardian", "situation": "A woman picked for a guardian's nature and trained beside the men.", "gains": ["The same education as the men", "May hold office, fight and rule", "Nurses take over night waking and other care"], "costs": ["You are not told which child is yours", "Rulers secretly decide your partners", "Childbearing for the State from twenty to forty", "Held to be weaker than men in every pursuit"], "addressed": "yes"},
+    {"id": "plato-soldier", "name": "Auxiliary", "situation": "A young soldier who carries out the rulers' decisions.", "gains": ["Food and housing at public cost", "Honours, and more partners, for bravery", "Honoured burial"], "costs": ["No property, money, private home or journeys for pleasure", "Sent down a class for cowardice", "Abandoned if taken prisoner", "Tested with fears and pleasures from childhood"], "addressed": "yes"},
+    {"id": "plato-philosopher", "name": "Philosopher-ruler", "situation": "A person over fifty who has passed every test.", "gains": ["Most of your time for philosophy", "Public memorials after death"], "costs": ["Compelled to leave study and govern when your turn comes", "No property and no family of your own"], "addressed": "yes"},
+    {"id": "plato-infant", "name": "Newborn judged unfit", "situation": "A guardian's baby born deformed, or to parents ranked as inferior.", "gains": [], "costs": ["Put away in a secret, unknown place", "Not reared with the others"], "addressed": "partly"},
+    {"id": "plato-sick", "name": "Chronically ill person", "situation": "Someone whose illness cannot be cured quickly.", "gains": ["Treated for wounds, epidemics and clear ailments"], "costs": ["Left to die if the body is judged incurable", "Told a life spent nursing an illness is no use to you or the State"], "addressed": "yes"},
+    {"id": "plato-slave", "name": "Slave", "situation": "One of the slaves the text mentions in passing among the city's people.", "gains": [], "costs": ["No rule protects you or frees you", "The ban on enslaving covers Greeks only"], "addressed": "partly"},
+    {"id": "plato-poet", "name": "Dramatic poet", "situation": "A gifted performer who can imitate any character.", "gains": ["Honoured before you leave", "May return if poetry can be defended as useful"], "costs": ["Sent away to another city", "Refused a chorus for wrong words about the gods"], "addressed": "yes"}
   ],
   "open_questions": [
     "The city is built in conversation to find out what justice is in a single person. Socrates calls it an ideal, says he need not prove it could exist, and later says it may be a pattern laid up in heaven. He also says it is difficult but not impossible. Scholars disagree about how far Plato meant it as a programme.",

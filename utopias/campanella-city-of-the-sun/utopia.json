@@ -4,20 +4,10 @@
   "name": "Campanella's City of the Sun",
   "kind": "seed",
   "summary": "A walled city of seven rings ruled by a priest-philosopher called Hoh. Nobody owns anything, everybody works about four hours a day, and every science is painted on the walls for children to learn. Officials choose who has children with whom, and the State raises them. Captives taken in war are sold or put to hard labour.",
-  "authors": [
-    "uncomposed (drafted with Claude)"
-  ],
+  "authors": ["uncomposed (drafted with Claude)"],
   "forked_from": null,
   "sources": [
-    {
-      "id": "cam1623",
-      "title": "The City of the Sun (Project Gutenberg eBook 2816)",
-      "author": "Tommaso Campanella",
-      "year": 1623,
-      "url": "https://www.gutenberg.org/ebooks/2816",
-      "access": "read_in_full",
-      "note": "The whole English text of eBook 2816 was read. It is one dialogue with no chapters, so each citation names the reply it comes from. The year is that of the first Latin printing; the work is usually said to have been written in 1602. Both dates are background knowledge: the eBook gives neither, and they were not checked."
-    }
+    {"id": "cam1623", "title": "The City of the Sun (Project Gutenberg eBook 2816)", "author": "Tommaso Campanella", "year": 1623, "url": "https://www.gutenberg.org/ebooks/2816", "access": "read_in_full", "note": "The whole English text of eBook 2816 was read. It is one dialogue with no chapters, so each citation names the reply it comes from. The year is that of the first Latin printing; the work is usually said to have been written in 1602. Both dates are background knowledge: the eBook gives neither, and they were not checked."}
   ],
   "constraints": {
     "tech": {
@@ -26,59 +16,14 @@
       "note": "Early seventeenth-century technology, with cannon, pistols and printing. The text adds a few marvels: wagons that sail against the wind, and ships that move without rowers or wind."
     },
     "assumptions": [
-      {
-        "id": "cam-a1",
-        "statement": "Self-love comes from having a private home, wife and children. Take those away and only love for the State remains.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on magistrates and mode of living: origin of the people and common property"
-        }
-      },
-      {
-        "id": "cam-a2",
-        "statement": "A ruler who has mastered every science will also rule well, and will never be cruel or a tyrant.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on how magistrates are chosen"
-        }
-      },
-      {
-        "id": "cam-a3",
-        "statement": "People given work from childhood by natural bent and birth star will do it well and gladly.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on military affairs"
-        }
-      }
+      {"id": "cam-a1", "statement": "Self-love comes from having a private home, wife and children. Take those away and only love for the State remains.", "source": {"ref": "cam1623", "where": "Reply on magistrates and mode of living: origin of the people and common property"}},
+      {"id": "cam-a2", "statement": "A ruler who has mastered every science will also rule well, and will never be cruel or a tyrant.", "source": {"ref": "cam1623", "where": "Reply on how magistrates are chosen"}},
+      {"id": "cam-a3", "statement": "People given work from childhood by natural bent and birth star will do it well and gladly.", "source": {"ref": "cam1623", "where": "Reply on military affairs"}}
     ],
     "stress_events": [
-      {
-        "id": "cam-s1",
-        "event": "The city is insulted or plundered, its allies are harassed, or a people is oppressed by a tyrant",
-        "response": "The Council prays and debates. A priest called the Forensic then demands redress, giving a king one hour to answer and a republic three. If refused, war is declared and Power directs it like a Roman dictator.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on whom they fight and why"
-        }
-      },
-      {
-        "id": "cam-s2",
-        "event": "A soldier disobeys orders, or is first to run away",
-        "response": "The one who disobeys is put in an enclosure with lions and bears, armed with a staff, and is forgiven only by beating them. The first to flee deserve death unless the whole army pleads for them and shares the punishment.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on military affairs"
-        }
-      },
-      {
-        "id": "cam-s3",
-        "event": "The sins of the State are thought to have angered God",
-        "response": "Confession passes up through the magistrates to Hoh, who confesses for the whole people without naming anyone. A volunteer then fasts and prays in the temple dome for twenty or thirty days.",
-        "source": {
-          "ref": "cam1623",
-          "where": "Reply on priests, sacrifices, religion and belief"
-        }
-      }
+      {"id": "cam-s1", "event": "The city is insulted or plundered, its allies are harassed, or a people is oppressed by a tyrant", "response": "The Council prays and debates. A priest called the Forensic then demands redress, giving a king one hour to answer and a republic three. If refused, war is declared and Power directs it like a Roman dictator.", "source": {"ref": "cam1623", "where": "Reply on whom they fight and why"}},
+      {"id": "cam-s2", "event": "A soldier disobeys orders, or is first to run away", "response": "The one who disobeys is put in an enclosure with lions and bears, armed with a staff, and is forgiven only by beating them. The first to flee deserve death unless the whole army pleads for them and shares the punishment.", "source": {"ref": "cam1623", "where": "Reply on military affairs"}},
+      {"id": "cam-s3", "event": "The sins of the State are thought to have angered God", "response": "Confession passes up through the magistrates to Hoh, who confesses for the whole people without naming anyone. A volunteer then fasts and prays in the temple dome for twenty or thirty days.", "source": {"ref": "cam1623", "where": "Reply on priests, sacrifices, religion and belief"}}
     ]
   },
   "slots": {
@@ -86,656 +31,113 @@
       "status": "stated",
       "stance": "One city of refugees from India. Outsiders may join after a two-month trial, and conquered states are absorbed.",
       "decisions": [
-        {
-          "id": "cam-joining",
-          "question": "How does a stranger become a citizen?",
-          "answer": "By trial: one month on a farm and one month in the city. The citizens then decide, and admit those accepted with ceremonies and oaths.",
-          "parameter": {
-            "value": 2,
-            "unit": "months of trial",
-            "domain": {
-              "min": 0,
-              "max": 60
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-absorbed",
-          "question": "What happens to states that are conquered or give themselves up?",
-          "answer": "They must hold all things in common at once. They receive a garrison and magistrates from the city, and are brought to its ways by degrees.",
-          "visible_as": "A garrison post and an official from the city in each subject town.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on military affairs"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-joining", "question": "How does a stranger become a citizen?", "answer": "By trial: one month on a farm and one month in the city. The citizens then decide, and admit those accepted with ceremonies and oaths.", "parameter": {"value": 2, "unit": "months of trial", "domain": {"min": 0, "max": 60}}, "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"},
+        {"id": "cam-absorbed", "question": "What happens to states that are conquered or give themselves up?", "answer": "They must hold all things in common at once. They receive a garrison and magistrates from the city, and are brought to its ways by degrees.", "visible_as": "A garrison post and an official from the city in each subject town.", "source": {"ref": "cam1623", "where": "Reply on military affairs"}, "confidence": "high"}
       ]
     },
     "settlement": {
       "status": "stated",
       "stance": "Seven walled rings on a hill with a round temple on top; the people live inside and march out to the fields.",
       "decisions": [
-        {
-          "id": "cam-rings",
-          "question": "How is the city laid out?",
-          "answer": "In seven huge rings named after the seven planets, crossed by four streets with four gates facing the points of the compass. Each ring is a wall to be stormed in turn.",
-          "parameter": {
-            "value": 7,
-            "unit": "rings",
-            "domain": {
-              "min": 1,
-              "max": 20
-            }
-          },
-          "visible_as": "Seven concentric walls climbing a hill, cut by four straight streets, with a domed round temple at the top.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Opening description of the city's plan"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-place",
-          "question": "What kind of place do most people live in?",
-          "answer": "One compact city, a little over two miles across, built on a hill in a wide plain. Except for a few left inside, everyone goes out together to work the fields.",
-          "parameter": {
-            "value": "towns with countryside around them",
-            "domain": {
-              "options": [
-                "scattered homes",
-                "villages",
-                "towns with countryside around them",
-                "large cities",
-                "always on the move"
-              ]
-            }
-          },
-          "visible_as": "Columns of people marching out of the gates with flags and drums, carrying farm tools and weapons.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-bedrooms",
-          "question": "Who has a home of their own?",
-          "answer": "Nobody. People sleep in shared dwellings and dormitories, and every six months the masters separate them and assign new rings and rooms.",
-          "parameter": {
-            "value": 6,
-            "unit": "months between moves",
-            "domain": {
-              "min": 1,
-              "max": 120
-            }
-          },
-          "visible_as": "Letters of the alphabet over the bedroom doors.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on public duties: dormitories, trades and common tables"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-rings", "question": "How is the city laid out?", "answer": "In seven huge rings named after the seven planets, crossed by four streets with four gates facing the points of the compass. Each ring is a wall to be stormed in turn.", "parameter": {"value": 7, "unit": "rings", "domain": {"min": 1, "max": 20}}, "visible_as": "Seven concentric walls climbing a hill, cut by four straight streets, with a domed round temple at the top.", "source": {"ref": "cam1623", "where": "Opening description of the city's plan"}, "confidence": "high"},
+        {"id": "cam-place", "question": "What kind of place do most people live in?", "answer": "One compact city, a little over two miles across, built on a hill in a wide plain. Except for a few left inside, everyone goes out together to work the fields.", "parameter": {"value": "towns with countryside around them", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "visible_as": "Columns of people marching out of the gates with flags and drums, carrying farm tools and weapons.", "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"},
+        {"id": "cam-bedrooms", "question": "How do people get a home?", "answer": "Nobody has one of their own. People sleep in shared dwellings and dormitories, and every six months the masters separate them and assign new rings and rooms.", "parameter": {"value": "homes are shared out, with nothing to pay", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Letters of the alphabet over the bedroom doors.", "source": {"ref": "cam1623", "where": "Reply on public duties: dormitories, trades and common tables"}, "confidence": "high"}
       ]
     },
     "property": {
       "status": "stated",
       "stance": "Nothing is private, because a private house, wife and children are held to be the root of self-love.",
       "decisions": [
-        {
-          "id": "cam-common",
-          "question": "Who owns the land?",
-          "answer": "All things are common and shared out by magistrates, so nobody can keep anything as their own. The text does not single out land, but it says the people possess nothing.",
-          "parameter": {
-            "value": "everyone in common",
-            "domain": {
-              "options": [
-                "individuals",
-                "the state",
-                "everyone in common",
-                "a company or trust",
-                "nobody"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on magistrates and mode of living: origin of the people and common property"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-common", "question": "Who owns the land?", "answer": "All things are common and shared out by magistrates, so nobody can keep anything as their own. The text does not single out land, but it says the people possess nothing.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "cam1623", "where": "Reply on magistrates and mode of living: origin of the people and common property"}, "confidence": "high"}
       ]
     },
     "allocation": {
       "status": "stated",
       "stance": "Magistrates hand out food, clothing and rooms: enough for everyone, never more than is deserved.",
       "decisions": [
-        {
-          "id": "cam-handout",
-          "question": "How do most goods reach people?",
-          "answer": "Everyone receives what is needed from the community, and gifts between people are not possible. A magistrate checks that nobody gets more than is deserved, though nothing necessary is refused.",
-          "parameter": {
-            "value": "handed out by officials",
-            "domain": {
-              "options": [
-                "bought in a market",
-                "equal shares or equal credit",
-                "taken freely as needed",
-                "handed out by officials"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on magistrates and mode of living: origin of the people and common property"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-tables",
-          "question": "How do people eat?",
-          "answer": "At common tables, women on one side and men on the other, in silence while a young man reads aloud. Medical officers set the menu, and magistrates get the larger and fatter portions.",
-          "visible_as": "Refectories in every ring, with a reader on a platform and nobody talking.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on public duties: dormitories, trades and common tables"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-handout", "question": "How do most goods reach people?", "answer": "Everyone receives what is needed from the community, and gifts between people are not possible. A magistrate checks that nobody gets more than is deserved, though nothing necessary is refused.", "parameter": {"value": "handed out by officials", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials"]}}, "source": {"ref": "cam1623", "where": "Reply on magistrates and mode of living: origin of the people and common property"}, "confidence": "high"},
+        {"id": "cam-tables", "question": "How do people eat?", "answer": "At common tables, women on one side and men on the other, in silence while a young man reads aloud. Medical officers set the menu, and magistrates get the larger and fatter portions.", "visible_as": "Refectories in every ring, with a reader on a platform and nobody talking.", "source": {"ref": "cam1623", "where": "Reply on public duties: dormitories, trades and common tables"}, "confidence": "high"}
       ]
     },
     "public_finance": {
       "status": "stated",
       "stance": "Shared things are supplied out of common work; money is kept for dealings abroad.",
       "decisions": [
-        {
-          "id": "cam-finance",
-          "question": "What mainly pays for shared things?",
-          "answer": "The community supplies everyone from common work, and people own nothing that could be taxed. This is inferred: the text never mentions taxes or how costs are met.",
-          "parameter": {
-            "value": "common output, with no taxes",
-            "domain": {
-              "options": [
-                "taxes on income or trade",
-                "rent or tax on land",
-                "common output, with no taxes",
-                "voluntary dues or fees"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on jealousy and disappointment: breeding, honours and daily work"
-          },
-          "confidence": "low"
-        },
-        {
-          "id": "cam-money",
-          "question": "What is money used for?",
-          "answer": "Mostly for ambassadors and explorers to live on abroad. Merchants may buy the city's surplus, but the citizens refuse money for it and take goods they need in exchange. Sometimes they buy with money.",
-          "parameter": {
-            "value": "foreign dealings only",
-            "domain": {
-              "options": [
-                "none",
-                "foreign dealings only",
-                "internal and foreign"
-              ]
-            }
-          },
-          "visible_as": "Foreign merchants trading at the city gates, not inside.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-finance", "question": "What mainly pays for shared things?", "answer": "The community supplies everyone from common work, and people own nothing that could be taxed. This is inferred: the text never mentions taxes or how costs are met.", "parameter": {"value": "everyone's work, with no taxes", "domain": {"options": ["taxes on income or trade", "a charge on land", "everyone's work, with no taxes", "voluntary dues or fees"]}}, "source": {"ref": "cam1623", "where": "Reply on jealousy and disappointment: breeding, honours and daily work"}, "confidence": "low"},
+        {"id": "cam-money", "question": "What is money used for?", "answer": "Mostly for ambassadors and explorers to live on abroad. Merchants may buy the city's surplus, but the citizens refuse money for it and take goods they need in exchange. Sometimes they buy with money.", "parameter": {"value": "foreign dealings only", "domain": {"options": ["none", "foreign dealings only", "internal and foreign"]}}, "visible_as": "Foreign merchants trading at the city gates, not inside.", "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"}
       ]
     },
     "work": {
       "status": "stated",
       "stance": "About four hours a day each, with the hardest trades honoured most; war captives dig ditches outside the walls.",
       "decisions": [
-        {
-          "id": "cam-hours",
-          "question": "How long is an ordinary working day?",
-          "answer": "About four hours, because work is shared among everybody. The rest of the day goes to learning, debate, reading, walking and active play.",
-          "parameter": {
-            "value": 4,
-            "unit": "hours per day",
-            "domain": {
-              "min": 0,
-              "max": 14
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on jealousy and disappointment: breeding, honours and daily work"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-must-work",
-          "question": "Must people work?",
-          "answer": "Work is assigned to all, and sloth is one of the offences judges punish. The Captain adds that nobody refuses even the heaviest trades, since each person's natural bent is known from the start.",
-          "parameter": {
-            "value": "yes, by law",
-            "domain": {
-              "options": [
-                "yes, by law",
-                "expected, but not forced",
-                "no, it is a choice",
-                "only some classes work"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their judges"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-hard-trades",
-          "question": "How is heavy work regarded?",
-          "answer": "The trades that take the most labour, such as metalwork and building, earn the most praise. Waiting at table and working in the kitchen or fields are not thought lowly.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-women-work",
-          "question": "Is work divided by sex?",
-          "answer": "Yes. Both sexes are taught all the arts, but men plough, sow and harvest, while women weave, sew, cut hair, dispense medicine and make cheese. Women may not work wood or make weapons, and music is left to women and boys.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on public duties: dormitories, trades and common tables"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-captives",
-          "question": "Are there slaves?",
-          "answer": "The Captain says keeping slaves is not the custom. Later he says people taken in war are sold at the gates, or kept for digging ditches and other hard work outside the city.",
-          "visible_as": "Guarded captives digging ditches beyond the outer wall.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-hours", "question": "How long is an ordinary working day?", "answer": "About four hours, because work is shared among everybody. The rest of the day goes to learning, debate, reading, walking and active play.", "parameter": {"value": 4, "unit": "hours per day", "domain": {"min": 0, "max": 14}}, "source": {"ref": "cam1623", "where": "Reply on jealousy and disappointment: breeding, honours and daily work"}, "confidence": "high"},
+        {"id": "cam-must-work", "question": "Must people work?", "answer": "Work is assigned to all, and sloth is one of the offences judges punish. The Captain adds that nobody refuses even the heaviest trades, since each person's natural bent is known from the start.", "parameter": {"value": "yes, by law", "domain": {"options": ["yes, by law", "expected, but not forced", "no, it is a choice", "only some classes work"]}}, "source": {"ref": "cam1623", "where": "Reply on their judges"}, "confidence": "high"},
+        {"id": "cam-hard-trades", "question": "How is heavy work regarded?", "answer": "The trades that take the most labour, such as metalwork and building, earn the most praise. Waiting at table and working in the kitchen or fields are not thought lowly.", "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"},
+        {"id": "cam-women-work", "question": "Is work divided by sex?", "answer": "Yes. Both sexes are taught all the arts, but men plough, sow and harvest, while women weave, sew, cut hair, dispense medicine and make cheese. Women may not work wood or make weapons, and music is left to women and boys.", "source": {"ref": "cam1623", "where": "Reply on public duties: dormitories, trades and common tables"}, "confidence": "high"},
+        {"id": "cam-captives", "question": "Are there slaves?", "answer": "The Captain says keeping slaves is not the custom. Later he says people taken in war are sold at the gates, or kept for digging ditches and other hard work outside the city.", "visible_as": "Guarded captives digging ditches beyond the outer wall.", "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"}
       ]
     },
     "governance": {
       "status": "stated",
       "stance": "A priest-philosopher called Hoh rules for life with Power, Wisdom and Love, chosen for knowledge, not birth.",
       "decisions": [
-        {
-          "id": "cam-rulers",
-          "question": "Who makes the rules?",
-          "answer": "Hoh, also called Metaphysic, is supreme in worldly and spiritual matters. He acts with three princes, Power, Wisdom and Love, who are sure to agree with whatever he leans towards.",
-          "parameter": {
-            "value": "trained experts or guardians",
-            "domain": {
-              "options": [
-                "everyone directly",
-                "elected representatives",
-                "trained experts or guardians",
-                "one ruler",
-                "nobody: people agree among themselves"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on the system of government (Hoh, Power, Wisdom and Love)"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-hoh",
-          "question": "Who can become Hoh, and for how long?",
-          "answer": "Only someone at least thirty-five who knows history, law, every mechanical art, the sciences, astrology, metaphysics and theology. The office is for life, unless he gives it up to someone wiser.",
-          "parameter": {
-            "value": 35,
-            "unit": "years of age",
-            "domain": {
-              "min": 18,
-              "max": 80
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on how magistrates are chosen"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-council",
-          "question": "What say do ordinary people have?",
-          "answer": "At every new and full moon a council is held, open to all aged twenty and over. Each is asked separately what the State lacks and which magistrates have done well or badly. Lower magistrates can be changed as the people wish, but not the top four.",
-          "parameter": {
-            "value": 20,
-            "unit": "years of age to attend",
-            "domain": {
-              "min": 12,
-              "max": 40
-            }
-          },
-          "visible_as": "The whole adult population gathered twice a month, by the moon.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on sciences and magistrates: the monthly council"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-death-penalty",
-          "question": "How is a death sentence carried out?",
-          "answer": "There are no executioners. The people do it themselves, with the accuser and the witnesses striking first. Officers first argue with the condemned until they accept the sentence, except for crimes against the republic, God or the highest magistrates.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their judges"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-courts",
-          "question": "How are ordinary offences judged?",
-          "answer": "Each person is judged by the head of their own trade. Penalties include exile, flogging, blame, and loss of the common table, the temple or the company of women. There are no prisons except one tower for rebellious enemies.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their judges"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-rulers", "question": "Who makes the rules?", "answer": "Hoh, also called Metaphysic, is supreme in worldly and spiritual matters. He acts with three princes, Power, Wisdom and Love, who are sure to agree with whatever he leans towards.", "parameter": {"value": "trained experts or guardians", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "cam1623", "where": "Reply on the system of government (Hoh, Power, Wisdom and Love)"}, "confidence": "high"},
+        {"id": "cam-hoh", "question": "Who can become Hoh, and for how long?", "answer": "Only someone at least thirty-five who knows history, law, every mechanical art, the sciences, astrology, metaphysics and theology. The office is for life, unless he gives it up to someone wiser.", "parameter": {"value": 35, "unit": "years of age", "domain": {"min": 18, "max": 80}}, "source": {"ref": "cam1623", "where": "Reply on how magistrates are chosen"}, "confidence": "high"},
+        {"id": "cam-council", "question": "What say do ordinary people have?", "answer": "At every new and full moon a council is held, open to all aged twenty and over. Each is asked separately what the State lacks and which magistrates have done well or badly. Lower magistrates can be changed as the people wish, but not the top four.", "parameter": {"value": 20, "unit": "years of age to attend", "domain": {"min": 12, "max": 40}}, "visible_as": "The whole adult population gathered twice a month, by the moon.", "source": {"ref": "cam1623", "where": "Reply on sciences and magistrates: the monthly council"}, "confidence": "high"},
+        {"id": "cam-death-penalty", "question": "How is a death sentence carried out?", "answer": "There are no executioners. The people do it themselves, with the accuser and the witnesses striking first. Officers first argue with the condemned until they accept the sentence, except for crimes against the republic, God or the highest magistrates.", "source": {"ref": "cam1623", "where": "Reply on their judges"}, "confidence": "high"},
+        {"id": "cam-courts", "question": "How are ordinary offences judged?", "answer": "Each person is judged by the head of their own trade. Penalties include exile, flogging, blame, and loss of the common table, the temple or the company of women. There are no prisons except one tower for rebellious enemies.", "source": {"ref": "cam1623", "where": "Reply on their judges"}, "confidence": "high"}
       ]
     },
     "kinship_care": {
       "status": "stated",
       "stance": "Officials choose who has children with whom, and the State raises the children.",
       "decisions": [
-        {
-          "id": "cam-children",
-          "question": "Who raises children?",
-          "answer": "Mothers nurse babies in common temples for two years or more, as the physician orders. Weaned girls then go to mistresses and boys to masters, and magistrates control their upbringing.",
-          "parameter": {
-            "value": "the state",
-            "domain": {
-              "options": [
-                "their parents",
-                "parents with public help",
-                "the community together",
-                "the state"
-              ]
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their children"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-breeding",
-          "question": "Who decides who has children together?",
-          "answer": "Magistrates under Love pair men and women to improve the race, as breeders pair animals, and priests set the hour. A couple in love may talk and swap garlands and verses, but may not unite if that is thought to endanger the race.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on jealousy and disappointment: breeding, honours and daily work"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-cosmetics",
-          "question": "What happens to a woman who changes her looks?",
-          "answer": "A woman who paints her face, wears high heels to look taller, or hides wooden shoes under a long gown is condemned to death. The Captain adds that women there have no means of doing so.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on jealousy and disappointment: breeding, honours and daily work"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-disabled",
-          "question": "What happens to people with disabilities?",
-          "answer": "They are treated well, but every remaining ability is put to use. Lame people keep watch, blind people card wool, and some become spies who report what they hear to officials.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on the community of women: the disabled"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-children", "question": "Who raises children?", "answer": "Mothers nurse babies in common temples for two years or more, as the physician orders. Weaned girls then go to mistresses and boys to masters, and magistrates control their upbringing.", "parameter": {"value": "the state", "domain": {"options": ["their parents", "parents with public help", "the community together", "the state"]}}, "source": {"ref": "cam1623", "where": "Reply on their children"}, "confidence": "high"},
+        {"id": "cam-breeding", "question": "Who decides who has children together?", "answer": "Magistrates under Love pair men and women to improve the race, as breeders pair animals, and priests set the hour. A couple in love may talk and swap garlands and verses, but may not unite if that is thought to endanger the race.", "source": {"ref": "cam1623", "where": "Reply on jealousy and disappointment: breeding, honours and daily work"}, "confidence": "high"},
+        {"id": "cam-cosmetics", "question": "What happens to a woman who changes her looks?", "answer": "A woman who paints her face, wears high heels to look taller, or hides wooden shoes under a long gown is condemned to death. The Captain adds that women there have no means of doing so.", "source": {"ref": "cam1623", "where": "Reply on jealousy and disappointment: breeding, honours and daily work"}, "confidence": "high"},
+        {"id": "cam-disabled", "question": "What happens to people with disabilities?", "answer": "They are treated well, but every remaining ability is put to use. Lame people keep watch, blind people card wool, and some become spies who report what they hear to officials.", "source": {"ref": "cam1623", "where": "Reply on the community of women: the disabled"}, "confidence": "high"}
       ]
     },
     "education_knowledge": {
       "status": "stated",
       "stance": "The city walls are the textbook, and children learn from them while walking and playing.",
       "decisions": [
-        {
-          "id": "cam-walls",
-          "question": "How is knowledge taught?",
-          "answer": "Every science is painted on the city walls, with short verses and real samples: mathematics, maps, minerals, plants, fish, birds, animals, crafts and inventors. Officials explain the pictures, and boys learn as if at play.",
-          "visible_as": "Every wall painted as an encyclopaedia, with labelled stones, jars of liquid and potted plants set into it.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on the system of government (Hoh, Power, Wisdom and Love)"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-poets",
-          "question": "May poets make things up?",
-          "answer": "No. Anyone who invents what is untrue may not work as a poet, and running down even a foreign hero is punished.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on priests, sacrifices, religion and belief"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-walls", "question": "How is knowledge taught?", "answer": "Every science is painted on the city walls, with short verses and real samples: mathematics, maps, minerals, plants, fish, birds, animals, crafts and inventors. Officials explain the pictures, and boys learn as if at play.", "visible_as": "Every wall painted as an encyclopaedia, with labelled stones, jars of liquid and potted plants set into it.", "source": {"ref": "cam1623", "where": "Reply on the system of government (Hoh, Power, Wisdom and Love)"}, "confidence": "high"},
+        {"id": "cam-poets", "question": "May poets make things up?", "answer": "No. Anyone who invents what is untrue may not work as a poet, and running down even a foreign hero is punished.", "source": {"ref": "cam1623", "where": "Reply on priests, sacrifices, religion and belief"}, "confidence": "high"}
       ]
     },
     "nature": {
       "status": "stated",
       "stance": "Only the land that is needed is ploughed; the rest is pasture, and some woods are kept for wild animals.",
       "decisions": [
-        {
-          "id": "cam-wild-land",
-          "question": "How is wild land treated?",
-          "answer": "Groves and woods are kept for wild animals, and people often hunt there. Only as much land as is needed is ploughed; the rest is pasture.",
-          "parameter": {
-            "value": "kept alongside farms and parks",
-            "domain": {
-              "options": [
-                "left alone",
-                "kept alongside farms and parks",
-                "turned to human use"
-              ]
-            }
-          },
-          "visible_as": "Hunting woods beyond the ploughland and pasture.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-wild-land", "question": "How is wild land treated?", "answer": "Groves and woods are kept for wild animals, and people often hunt there. Only as much land as is needed is ploughed; the rest is pasture.", "parameter": {"value": "kept alongside farms and parks", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "visible_as": "Hunting woods beyond the ploughland and pasture.", "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"}
       ]
     },
     "mobility_outside": {
       "status": "stated",
       "stance": "Guests are welcomed, shown the city and guarded; the State often fights the neighbouring kingdoms.",
       "decisions": [
-        {
-          "id": "cam-guests",
-          "question": "How are visitors treated?",
-          "answer": "Kindly. They are kept for three days at public expense, have their feet washed, are shown the city, and get a seat at the Council and the common table. Assigned people both look after and guard them.",
-          "parameter": {
-            "value": 3,
-            "unit": "days at public expense",
-            "domain": {
-              "min": 0,
-              "max": 90
-            }
-          },
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on their works: trades, commerce, strangers and farming"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-guests", "question": "How are visitors treated?", "answer": "Kindly. They are kept for three days at public expense, have their feet washed, are shown the city, and get a seat at the Council and the common table. Assigned people both look after and guard them.", "parameter": {"value": 3, "unit": "days at public expense", "domain": {"min": 0, "max": 90}}, "source": {"ref": "cam1623", "where": "Reply on their works: trades, commerce, strangers and farming"}, "confidence": "high"}
       ]
     },
     "meaning_culture": {
       "status": "stated",
       "stance": "One religion of a single God honoured through the sun, led by the same priest who heads the State.",
       "decisions": [
-        {
-          "id": "cam-faith",
-          "question": "What may people believe?",
-          "answer": "All share one State religion. They worship God alone and honour the sun as his image. Everyone confesses in secret to magistrates, and crimes against God are among those punished by death without pity.",
-          "parameter": {
-            "value": "one shared faith or creed",
-            "domain": {
-              "options": [
-                "anything",
-                "anything, with public limits",
-                "one shared faith or creed"
-              ]
-            }
-          },
-          "visible_as": "A round, domed temple on the hilltop with seven golden lamps always burning.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on priests, sacrifices, religion and belief"
-          },
-          "confidence": "high"
-        },
-        {
-          "id": "cam-sacrifice",
-          "question": "Is there human sacrifice?",
-          "answer": "A willing person is hoisted on a table into the temple's small dome, to pray and fast on very little food for twenty or thirty days. Nobody is killed; the volunteer usually becomes a priest and is honoured ever after.",
-          "source": {
-            "ref": "cam1623",
-            "where": "Reply on priests, sacrifices, religion and belief"
-          },
-          "confidence": "high"
-        }
+        {"id": "cam-faith", "question": "What may people believe?", "answer": "All share one State religion. They worship God alone and honour the sun as his image. Everyone confesses in secret to magistrates, and crimes against God are among those punished by death without pity.", "parameter": {"value": "one shared faith or creed", "domain": {"options": ["anything", "anything, with public limits", "one shared faith or creed"]}}, "visible_as": "A round, domed temple on the hilltop with seven golden lamps always burning.", "source": {"ref": "cam1623", "where": "Reply on priests, sacrifices, religion and belief"}, "confidence": "high"},
+        {"id": "cam-sacrifice", "question": "Is there human sacrifice?", "answer": "A willing person is hoisted on a table into the temple's small dome, to pray and fast on very little food for twenty or thirty days. Nobody is killed; the volunteer usually becomes a priest and is honoured ever after.", "source": {"ref": "cam1623", "where": "Reply on priests, sacrifices, religion and belief"}, "confidence": "high"}
       ]
     }
   },
   "roles": [
-    {
-      "id": "cam-worker",
-      "name": "Working citizen",
-      "situation": "An adult man who farms, practises a trade and trains for war.",
-      "gains": [
-        "About four hours of work a day",
-        "Food, clothes and shelter always supplied",
-        "A chance twice a month to say which magistrates do badly"
-      ],
-      "costs": [
-        "No home, property, wife or children of his own",
-        "A change of sleeping place every six months, decided by masters",
-        "No say in removing the four top rulers"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "cam-woman",
-      "name": "Woman of the city",
-      "situation": "An adult woman, taught the same arts as men and trained to defend the walls.",
-      "gains": [
-        "Schooling and military training",
-        "Lighter work, and female magistrates over some matters",
-        "Honours for heroines as well as heroes"
-      ],
-      "costs": [
-        "Officials choose with whom she has children",
-        "Her child is handed to State teachers after weaning",
-        "Death for painting her face or wearing high heels",
-        "Barred from woodwork and weapon-making"
-      ],
-      "addressed": "partly"
-    },
-    {
-      "id": "cam-captive",
-      "name": "War captive",
-      "situation": "A person taken in battle and not returned home.",
-      "gains": [
-        "The Captain says the conquered are treated with favour after a victory"
-      ],
-      "costs": [
-        "Sold at the gates, or kept to dig ditches and do other hard work",
-        "Kept outside the city, whose old men fear corruption by slaves and foreigners",
-        "No trial period or way to citizenship is described"
-      ],
-      "addressed": "partly"
-    },
-    {
-      "id": "cam-disabled",
-      "name": "Person with a disability",
-      "situation": "Someone lame, blind, without the use of hands, or judged weak in intellect.",
-      "gains": [
-        "Said to be well treated",
-        "Counted as useful to the State"
-      ],
-      "costs": [
-        "Set to work with whatever sense or ability is left",
-        "People judged weak in intellect are sent to farms, and only some are later received into the State",
-        "Some are used as spies"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "cam-lovers",
-      "name": "Couple in love",
-      "situation": "A man and woman drawn to each other whom officials have not matched.",
-      "gains": [
-        "May talk, joke, and exchange garlands and verses"
-      ],
-      "costs": [
-        "No union if officials think it endangers the race",
-        "The Captain says love born of desire is not known there, only love born of friendship"
-      ],
-      "addressed": "yes"
-    },
-    {
-      "id": "cam-neighbour",
-      "name": "Subject of a neighbouring kingdom",
-      "situation": "Someone living in a nearby state that the city defeats.",
-      "gains": [
-        "Freed from a king the text calls a usurper",
-        "Sons may be taught in the city without charge"
-      ],
-      "costs": [
-        "A foreign garrison and foreign magistrates",
-        "Private property ends at once"
-      ],
-      "addressed": "partly"
-    },
-    {
-      "id": "cam-hoh",
-      "name": "Hoh",
-      "situation": "The priest who heads both State and religion for life.",
-      "gains": [
-        "Final authority in every matter",
-        "The power to pardon"
-      ],
-      "costs": [
-        "Must master every art and science, and is ashamed of not knowing something",
-        "Expected to step down for a wiser person"
-      ],
-      "addressed": "yes"
-    }
+    {"id": "cam-worker", "name": "Working citizen", "situation": "An adult man who farms, practises a trade and trains for war.", "gains": ["About four hours of work a day", "Food, clothes and shelter always supplied", "A chance twice a month to say which magistrates do badly"], "costs": ["No home, property, wife or children of his own", "A change of sleeping place every six months, decided by masters", "No say in removing the four top rulers"], "addressed": "yes"},
+    {"id": "cam-woman", "name": "Woman of the city", "situation": "An adult woman, taught the same arts as men and trained to defend the walls.", "gains": ["Schooling and military training", "Lighter work, and female magistrates over some matters", "Honours for heroines as well as heroes"], "costs": ["Officials choose with whom she has children", "Her child is handed to State teachers after weaning", "Death for painting her face or wearing high heels", "Barred from woodwork and weapon-making"], "addressed": "partly"},
+    {"id": "cam-captive", "name": "War captive", "situation": "A person taken in battle and not returned home.", "gains": ["The Captain says the conquered are treated with favour after a victory"], "costs": ["Sold at the gates, or kept to dig ditches and do other hard work", "Kept outside the city, whose old men fear corruption by slaves and foreigners", "No trial period or way to citizenship is described"], "addressed": "partly"},
+    {"id": "cam-disabled", "name": "Person with a disability", "situation": "Someone lame, blind, without the use of hands, or judged weak in intellect.", "gains": ["Said to be well treated", "Counted as useful to the State"], "costs": ["Set to work with whatever sense or ability is left", "People judged weak in intellect are sent to farms, and only some are later received into the State", "Some are used as spies"], "addressed": "yes"},
+    {"id": "cam-lovers", "name": "Couple in love", "situation": "A man and woman drawn to each other whom officials have not matched.", "gains": ["May talk, joke, and exchange garlands and verses"], "costs": ["No union if officials think it endangers the race", "The Captain says love born of desire is not known there, only love born of friendship"], "addressed": "yes"},
+    {"id": "cam-neighbour", "name": "Subject of a neighbouring kingdom", "situation": "Someone living in a nearby state that the city defeats.", "gains": ["Freed from a king the text calls a usurper", "Sons may be taught in the city without charge"], "costs": ["A foreign garrison and foreign magistrates", "Private property ends at once"], "addressed": "partly"},
+    {"id": "cam-hoh", "name": "Hoh", "situation": "The priest who heads both State and religion for life.", "gains": ["Final authority in every matter", "The power to pardon"], "costs": ["Must master every art and science, and is ashamed of not knowing something", "Expected to step down for a wiser person"], "addressed": "yes"}
   ],
   "open_questions": [
     "The text is a traveller's tale: a Genoese sea-captain reports to a Grandmaster of the Knights Hospitallers, who objects several times. This seed records what the Captain says, not what Campanella believed.",

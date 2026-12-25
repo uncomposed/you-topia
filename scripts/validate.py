@@ -8,7 +8,8 @@ schema = json.loads((ROOT / "schema/utopia.schema.json").read_text())
 slot_ids = [s["id"] for s in json.loads((ROOT / "schema/slots.json").read_text())["slots"]]
 validator = Draft202012Validator(schema)
 
-shared = json.loads((ROOT / "schema/shared-questions.json").read_text())["questions"]
+_shared = json.loads((ROOT / "schema/shared-questions.json").read_text())
+shared = _shared["questions"] + _shared["more"] + _shared["numbers"]
 
 def check(path):
     """Check a file. Returns (errors, document)."""
@@ -52,10 +53,11 @@ def check_doc(doc):
                     errs.append(f"{w}: value {v!r} not in options")
                 if "min" in dom and not (isinstance(v, (int, float)) and dom["min"] <= v <= dom["max"]):
                     errs.append(f"{w}: value {v!r} outside {dom['min']}..{dom['max']}")
-    for q in shared:  # a shared question must keep its options, or comparison and the map ignore the answer
-        for d in doc["slots"][q["slot"]].get("decisions", []) if q["slot"] in doc["slots"] else []:
-            if d["question"] == q["question"] and d.get("parameter", {}).get("domain", {}).get("options") != q["options"]:
-                errs.append(f"slots/{q['slot']}/{d['id']}: a shared question must list exactly the options in schema/shared-questions.json")
+    for q in shared:  # an answered shared question must keep its domain, or comparison and the map ignore the answer
+        want = {"options": q["options"]} if "options" in q else {"min": q["min"], "max": q["max"]}
+        for d in doc["slots"].get(q["slot"], {}).get("decisions", []):
+            if d["question"] == q["question"] and "parameter" in d and d["parameter"]["domain"] != want:
+                errs.append(f"slots/{q['slot']}/{d['id']}: this shared question needs exactly this domain: {json.dumps(want)}")
     for a in doc["constraints"]["assumptions"]: cite(a.get("source"), f"assumptions/{a['id']}")
     for a in doc["constraints"]["stress_events"]: cite(a.get("source"), f"stress_events/{a['id']}")
     rids = [r["id"] for r in doc["roles"]]

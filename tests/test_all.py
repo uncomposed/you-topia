@@ -41,21 +41,21 @@ py = [not V.check_doc(d) for _, d in cases]
 js = r"""
 const fs=require('fs'),R=process.argv[1];for(const f of ['island','validate','model'])require(R+'/site/js/'+f+'.js');
 const J=p=>JSON.parse(fs.readFileSync(R+'/'+p));const slots=J('schema/slots.json').slots,shared=J('schema/shared-questions.json'),schema=J('schema/utopia.schema.json');
-const cases=JSON.parse(fs.readFileSync(0));Island.setQuestions(shared.questions);const utopias=cases.filter(c=>c[0].startsWith('seed ')).map(c=>c[1]);Model.init({slots,shared,schema,utopias});
-(async()=>{const ids=slots.map(s=>s.id);const ok=cases.map(c=>!validateUtopia(c[1],schema,ids,shared.questions).length);const problems=[];
+const cases=JSON.parse(fs.readFileSync(0));const utopias=cases.filter(c=>c[0].startsWith('seed ')).map(c=>c[1]);Model.init({slots,shared,schema,utopias});Island.setQuestions(shared.questions);
+(async()=>{const ids=slots.map(s=>s.id);const ok=cases.map(c=>!validateUtopia(c[1],schema,ids,Model.shared).length);const problems=[];
 for(const u of utopias){if(!Island.draw(u).includes('</svg>')||/NaN|undefined/.test(Island.draw(u)))problems.push('draw '+u.id);
  if(JSON.stringify(await Model.unpack(await Model.pack(u)))!==JSON.stringify(u))problems.push('link '+u.id);
- const f=Model.fork(u);f.name='My version';f.summary='Mine.';f.authors=['A'];const r=Model.finish(f);if(r.gaps.length||validateUtopia(r.doc,schema,ids,shared.questions).length)problems.push('fork '+u.id+JSON.stringify(r.gaps));
+ const f=Model.fork(u);f.name='My version';f.summary='Mine.';f.authors=['A'];const r=Model.finish(f);if(r.gaps.length||validateUtopia(r.doc,schema,ids,Model.shared).length)problems.push('fork '+u.id+JSON.stringify(r.gaps));
  if(!u.slots||Model.closest(r.doc).some(c=>c.same>c.both))problems.push('closest '+u.id);}
 // every combination of answers must draw
-for(const q of shared.questions)for(let i=0;i<q.options.length;i++)for(const seed of ['a','b','c']){const d=Model.blank();for(const p of shared.questions)Model.setShared(d,p.slot,(i+seed.charCodeAt(0))%p.options.length);Model.setShared(d,q.slot,i);if(/NaN|undefined/.test(Island.draw(d,{seed})))problems.push('combo '+q.slot+i);}
+for(const q of shared.questions)for(let i=0;i<q.options.length;i++)for(const seed of ['a','b','c']){const d=Model.blank();for(const p of shared.questions)Model.setAnswer(d,p,(i+seed.charCodeAt(0))%p.options.length);Model.setAnswer(d,q,i);if(/NaN|undefined/.test(Island.draw(d,{seed})))problems.push('combo '+q.slot+i);}
 if(Model.finish(Model.blank()).gaps.length<5)problems.push('blank should have gaps');
 let p='';try{Model.readJSON('Here you go!\n```json\n{"a":1}\n```\nEnjoy {it}')}catch(e){problems.push('readJSON '+e.message)}
 const links=[];for(const u of utopias)links.push(await Model.pack(u));
 console.log(JSON.stringify({ok,problems,links}))})()"""
 out = json.loads(subprocess.run(["node", "-e", js, str(ROOT)], input=json.dumps(cases), capture_output=True, text=True, check=True).stdout)
 bad = [f"validators disagree on '{n}': python {a}, browser {b}" for (n, _), a, b in zip(cases, py, out["ok"]) if a != b]
-want = [n.startswith("seed ") and n != "seed without source" or n in ("summary at limit, emoji", "personal without source") for n, _ in cases]
+want = [n.startswith("seed ") and n != "seed without source" or n in ("summary at limit, emoji", "personal without source", "shared without parameter") for n, _ in cases]
 bad += [f"'{n}' should be {'accepted' if w else 'rejected'}" for (n, _), a, w in zip(cases, py, want) if a != w]
 bad += out["problems"]
 

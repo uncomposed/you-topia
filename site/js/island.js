@@ -25,7 +25,7 @@
 
   // What each answer looks like, in words. Used for the key beside the map and by screen readers.
   const SEEN = {
-    membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'an island filled to its shores'],
+    membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'houses by the hundred', 'an island filled to its shores'],
     settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail'],
     property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'rough ground with no fields'],
     allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue'],
@@ -39,7 +39,7 @@
 
   function describe(doc) {
     const a = answers(doc);
-    return SLOTS.map(slot => ({ slot, answer: a[slot] || null, seen: a[slot] ? SEEN[slot][a[slot].index] : null }));
+    return SLOTS.map(slot => ({ slot, answer: a[slot] || null, sign: !a[slot] && doc.slots[slot]?.status === 'stated', seen: a[slot] ? SEEN[slot][a[slot].index] : null }));
   }
 
   function island(doc, opts = {}) {
@@ -48,7 +48,7 @@
     const own = ix('property'), place = ix('settlement'), size = ix('membership_scale'), wild = ix('nature');
     const W = 400, H = 300, P = (x, y) => [200 + x * 196, 150 + y * 128];
     const pt = (x, y) => P(x, y).map(f).join(' ');
-    const base = [0.72, 0.8, 0.88, 0.94, 1][size] || 0.86;
+    const base = [0.7, 0.78, 0.85, 0.91, 0.96, 1][size] || 0.86;
     const ph = [R() * 6.3, R() * 6.3, R() * 6.3];
     const coast = t => base * (0.9 + 0.055 * Math.sin(2 * t + ph[0]) + 0.04 * Math.sin(3 * t + ph[1]) + 0.025 * Math.sin(7 * t + ph[2]));
     const inside = (x, y, k = 0.93) => Math.hypot(x, y) < coast(Math.atan2(y, x)) * k;
@@ -60,7 +60,7 @@
     const put = (slot, x, y, svg) => { const p = P(x, y); things.push({ y: p[1], slot, svg: `<g transform="translate(${f(p[0])} ${f(p[1])})">${svg}</g>` }); };
 
     // ---- where people live
-    let houses = []; const n = [6, 14, 28, 44, 62][size] || 26;
+    let houses = []; const n = [6, 14, 26, 40, 52, 62][size] || 26;
     const far = (x, y, d) => houses.every(h => Math.hypot(h[0] - x, h[1] - y) > d);
     const tryPut = (fn, count, d, k = 0.9) => { for (let i = 0; i < count * 40 && houses.length < count; i++) { const [x, y] = fn(); if (inside(x, y, k) && Math.hypot(x, y) > core && !inWood(x, y) && far(x, y, d)) houses.push([x, y]); } };
     const disc = (cx, cy, r) => () => { const t = R() * 6.283, q = Math.sqrt(R()) * r; return [cx + q * Math.cos(t), cy + q * Math.sin(t)]; };
@@ -156,6 +156,9 @@
     if (B === 2) put('meaning_culture', 0.16, 0.09, '<path class="paper" d="M-19 0h38v-3h-38z"/><path class="wall" d="M-15 -3v-14h30v14z"/><path class="roof roof-0" d="M-18 -17L0 -31L18 -17z"/><path class="ink" d="M-10 -3v-14M-3.500 -3v-14M3.500 -3v-14M10 -3v-14"/><circle class="accent" cx="0" cy="-22" r="2.800"/>');
     const K = ix('kinship_care');
     if (K > 0) { const w = [0, 6, 12, 18][K]; put('kinship_care', 0, 0.2, `<path class="wall" d="M${-w} 0v-9h${2 * w}v9z"/><path class="roof roof-1" d="M${-w - 2} -9h${2 * w + 4}l-3 -5h${-2 * w + 2}z"/><path class="ink-fill" d="${Array.from({ length: K + 1 }, (_, i) => `M${f(-w + (2 * w * (i + 0.5)) / (K + 1) - 1.5)} 0v-5h3v5z`).join('')}"/>${K > 1 ? `<path class="ink" d="M${w + 4} 0l4 -8 4 8M${w + 8} -8v5"/>` : ''}`); }
+
+    // ---- a signpost for each rule that no fixed drawing fits
+    describe(doc).filter(x => x.sign).forEach((x, i) => { const t = 0.5 + i * 0.8, q = core + 0.045; put(x.slot, q * Math.cos(t), q * Math.sin(t), '<path class="ink" d="M0 0v-19"/><path class="accent" d="M-9 -19h15l4 4-4 4h-15z"/>'); });
 
     // ---- wild land
     const tree = (x, y, s, k) => put('nature', x, y, k ? `<path class="tree" d="M0 ${f(-17 * s)}L${f(6 * s)} ${f(-3 * s)}H${f(-6 * s)}z"/><path class="ink" d="M0 0V${f(-3 * s)}"/>` : `<path class="ink" d="M0 0V${f(-5 * s)}"/><circle class="tree" cx="0" cy="${f(-9 * s)}" r="${f(5.5 * s)}"/>`);

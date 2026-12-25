@@ -6,7 +6,7 @@
 }
 [data-theme="night"] {
   --sea: #10243b; --shoal: #17304c; --shoal2: #1e3b5a; --cliff: #0a1828; --land: #35506b; --field: #3f5d79;
-  --plot0: #436280; --plot1: #4c6d8c; --plot2: #3a5671; --plot3: #55779a; --tree: #14304a; --roof0: #f0a13c; --roof1: #7db7e8; --roof2: #c98b4a;
+  --plot0: #436280; --plot1: #4c6d8c; --plot2: #3a5671; --plot3: #55779a; --tree: #8fc1d6; --roof0: #f0a13c; --roof1: #7db7e8; --roof2: #c98b4a;
   --wall: #fff1cf; --draw: #07131f; --accent: #ffc05c; --road: #5d7c99;
 }
 [data-theme="woodcut"] {
