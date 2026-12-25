@@ -15,8 +15,8 @@
    "author": "James Harrington",
    "year": 1656,
    "url": "https://www.gutenberg.org/cache/epub/2801/pg2801.txt",
-   "access": "read_in_part",
-   "note": "Checked: the orders of Part III (the ballot-procedure fourteenth order only skimmed), the epitome, and selected debates and Part IV. The introduction and most of the preliminaries were searched, not read. The edition does not name its editor or base text on the page checked."
+   "access": "read_in_full",
+   "note": "Read once through by an AI in this plain-text edition, which lacks the diagrams the book refers to. The introduction is signed H. M.; the base text is not named."
   }
  ],
  "constraints": {
@@ -28,7 +28,7 @@
   "assumptions": [
    {
     "id": "oce-a1",
-    "statement": "Whoever owns most of the land will sooner or later hold the power, so government is stable only if it matches who owns what.",
+    "statement": "In a country that lives off its land, whoever owns most of it will sooner or later hold the power, so government is stable only if it matches who owns what.",
     "source": {
      "ref": "har1656",
      "where": "Part I, the Preliminaries"
@@ -40,6 +40,14 @@
     "source": {
      "ref": "har1656",
      "where": "Part III, the debate under the thirteenth order"
+    }
+   },
+   {
+    "id": "oce-a4",
+    "statement": "Some people are wiser than the rest, and with education and leisure should propose; the many judge well what is put before them but should not be left to frame it.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part I, the Preliminaries, and Part III, the debate after the twentieth order"
     }
    },
    {
@@ -84,7 +92,7 @@
  "slots": {
   "membership_scale": {
    "status": "stated",
-   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens vote; servants do not.",
+   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens vote; servants do not; the Senate is filled from the better off.",
    "decisions": [
     {
      "id": "oce-shared-scale",
@@ -134,7 +142,7 @@
     {
      "id": "oce-classes",
      "question": "How are citizens ranked?",
-     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. A man who has wasted his inheritance loses vote and office.",
+     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
      "visible_as": "Riders on the right of the field, walkers on the left.",
      "source": {
       "ref": "har1656",
@@ -156,6 +164,16 @@
      "source": {
       "ref": "har1656",
       "where": "Part III, fourth order; Part IV"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-city",
+     "question": "Do the cities have their own rules?",
+     "answer": "The capital has its own Senate of aldermen, who must be worth £10,000, and a common council that accepts or rejects what the aldermen propose.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the government of the city"
      },
      "confidence": "high"
     }
@@ -236,7 +254,7 @@
     {
      "id": "oce-shared-goods",
      "question": "How do most goods reach people?",
-     "answer": "No new way of sharing goods is set up. Money, farming, manufacture and trade carry on, and a Council of Trade advises on them.",
+     "answer": "Money, farming, manufacture, trade and paid labour carry on. The Archon argues that sharing the land out equally would leave nobody to hire a labourer, and that industry earns far more than rent.",
      "parameter": {
       "value": "bought in a market",
       "domain": {
@@ -251,9 +269,9 @@
      },
      "source": {
       "ref": "har1656",
-      "where": "Part III, nineteenth order; the debate under the thirteenth order; Part IV"
+      "where": "Part III, the Archon's answer to Lord Epimonus after the twenty-fifth order"
      },
-     "confidence": "medium"
+     "confidence": "high"
     }
    ]
   },
@@ -264,7 +282,7 @@
     {
      "id": "oce-shared-money",
      "question": "What mainly pays for shared things?",
-     "answer": "An excise, a tax on goods, pays the officials and builds a public fund. Other levies are passed down from tribes to hundreds to parishes.",
+     "answer": "An excise, a tax on goods, pays the officials and builds a public fund for eleven years, after which it is meant to end. In a later year it is voted back for ten years. Other levies are passed down from tribes to hundreds to parishes.",
      "parameter": {
       "value": "taxes on income or trade",
       "domain": {
@@ -343,7 +361,7 @@
   },
   "governance": {
    "status": "stated",
-   "stance": "A Senate debates and proposes, the people's deputies vote without debating, and offices rotate by secret ballot.",
+   "stance": "A Senate of better-off men debates and proposes, the people's deputies vote without debating, and offices rotate by secret ballot.",
    "decisions": [
     {
      "id": "oce-shared-rules",
@@ -371,11 +389,32 @@
     {
      "id": "oce-two-houses",
      "question": "Who may debate a law?",
-     "answer": "Only the Senate and its councils. A law is printed six weeks ahead, then the people's assembly votes on it without debate.",
+     "answer": "Only the Senate and its councils. A law is printed six weeks ahead, with no canvassing allowed meanwhile. The people's assembly then votes without debate, yes, no, or not clear, which sends it back to the Senate.",
      "visible_as": "One hall full of speeches, and a field where people vote in silence.",
      "source": {
       "ref": "har1656",
       "where": "Part III, twentieth order and twenty-third order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-senators",
+     "question": "Who can sit in the Senate?",
+     "answer": "The two senators each tribe sends every year are chosen from the horse, so they need at least £100 a year. Four of the seven deputies sent with them come from the foot.",
+     "visible_as": "Senators arriving on horseback.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twelfth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-professions",
+     "question": "Who else is kept out of office?",
+     "answer": "Lawyers, clergy and doctors skip the youth's service, and so cannot hold the elected offices. Judges advise the Senate without a vote.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order and the discussion after it"
      },
      "confidence": "high"
     },
@@ -429,6 +468,16 @@
      "confidence": "high"
     },
     {
+     "id": "oce-founding",
+     "question": "Who writes the rules?",
+     "answer": "One man. The army deposes the Parliament and makes the Lord Archon sole lawgiver, with fifty councillors to help him, and the whole model is set up at once.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part I, the end of the Preliminaries"
+     },
+     "confidence": "high"
+    },
+    {
      "id": "oce-appeals",
      "question": "Where can a person appeal?",
      "answer": "To the people's assembly, which is the highest court. An appellant from another court first puts down £100, lost if the appeal fails. Martial law and the Council of War allow no appeal.",
@@ -447,7 +496,7 @@
     {
      "id": "oce-shared-children",
      "question": "Who raises children?",
-     "answer": "Parents raise their children. Free schools are provided, and censors punish a parent of several sons who sends them to none.",
+     "answer": "Parents raise their children. A parent of several sons must send them to school, free if they cannot pay, or be punished by the censors.",
      "parameter": {
       "value": "parents with public help",
       "domain": {
@@ -514,7 +563,7 @@
     {
      "id": "oce-schools",
      "question": "Who goes to school?",
-     "answer": "A parent of more than one son must send each to a school between about nine and fifteen, free if they cannot pay. An only son's education is left to the parent. The order says nothing about daughters.",
+     "answer": "A parent of more than one son must send each to a school between about nine and fifteen, free if they cannot pay. An only son's education is left to the parent. The speech on the order leaves the building of further free schools to charity. Neither says anything about daughters.",
      "source": {
       "ref": "har1656",
       "where": "Part III, twenty-sixth order"
@@ -546,11 +595,11 @@
   },
   "nature": {
    "status": "silent",
-   "note": "The thirty orders, which the book says hold the whole model, give no rule about wild land, animals or energy. The preliminaries were only searched."
+   "note": "The thirty orders, which the book says hold the whole model, give no rule about wild land, animals or energy. One speech regrets that woods near the capital were cut and sold, and would keep walled parks for officials to hunt in."
   },
   "mobility_outside": {
    "status": "stated",
-   "stance": "Travel needs a pass. An armed people, two ruled provinces, and war to 'liberate' others.",
+   "stance": "Travel needs a pass. An armed people, two ruled provinces, and a plan to lead the world by freeing other nations.",
    "decisions": [
     {
      "id": "oce-shared-travel",
@@ -575,10 +624,21 @@
     {
      "id": "oce-provinces",
      "question": "What happens to the neighbouring lands?",
-     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies. They may send members to the Senate and assembly and keep their own laws and magistrates.",
+     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, may send members to the Senate and assembly, and may appeal to the English people.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, twenty-fourth order and twenty-eighth order"
+      "where": "Part III, twenty-fourth order, twenty-eighth and twenty-ninth orders"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-increase",
+     "question": "Is the country meant to stay as it is?",
+     "answer": "No. It is designed to grow: to free other peoples, stay at the head of them and draw men and money from them. A nation that cannot take an equal land law is not to be left free in this way.",
+     "visible_as": "Ships in the harbour and soldiers boarding.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the Archon's speech on the provinces and empire"
      },
      "confidence": "high"
     },
@@ -631,10 +691,10 @@
     {
      "id": "oce-pastors",
      "question": "Who picks the parish minister?",
-     "answer": "The parish's elders, after a year's trial, by a two-thirds vote. Members of separate congregations need take no part.",
+     "answer": "The parish's elders, after a year's trial, by a two-thirds vote. Members of separate congregations need take no part. The clergy are paid decently, may hold no other public post and may not meet in synods.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, sixth order"
+      "where": "Part III, sixth order and the discussion after the twenty-sixth"
      },
      "confidence": "high"
     },
@@ -656,13 +716,14 @@
   {
    "id": "oce-irish",
    "name": "A person of Panopea (Ireland)",
-   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly. Of the roles here, this one has it hardest.",
+   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens short of land to move there. Of the roles here, this one has it hardest.",
    "gains": [
     "The same land limit as in England",
     "The province may send members to the Senate and assembly"
    ],
    "costs": [
-    "An army is stationed over the province",
+    "An army is stationed over the province, at the province's cost",
+    "It is governed by a council sent from England, and the commonwealth takes revenue from lands there",
     "The near loss of the earlier people is told without regret",
     "The narrator says the land would have been better leased to another people for money"
    ],
@@ -677,7 +738,8 @@
    ],
    "costs": [
     "No vote and no office while a servant",
-    "Outside the citizen army"
+    "Outside the citizen army",
+    "The Archon likens letting servants govern to letting one's household servants run the family"
    ],
    "addressed": "partly"
   },
@@ -743,12 +805,13 @@
    "name": "Small farmer in the foot",
    "situation": "A citizen with less than £100 a year who turns out to vote and drill.",
    "gains": [
-    "A secret vote and a turn at office",
+    "A secret vote and a turn at many local offices and as a deputy",
     "Free schooling for sons if he cannot pay",
-    "No estate can grow large enough to make him a dependant"
+    "No estate can grow past the limit and swallow the rest"
    ],
    "costs": [
-    "May vote on laws but not debate them",
+    "Cannot be chosen as a senator",
+    "Laws are voted on only by elected deputies, who may not debate them",
     "Muster days and, for his sons, service in arms"
    ],
    "addressed": "yes"
@@ -762,6 +825,7 @@
   "Question left out, whether people must work: no rule for adults.",
   "Question left out, length of the working day, how homes are got, and care for the sick or old: not found in the orders.",
   "The market answer rests on money and trade carrying on. No order states how goods are to be shared.",
+  "The reasons come from speeches, mostly the Archon's. They are read here as the author's case, which the fiction does not strictly require.",
   "Readings by historians and political theorists were not consulted."
  ]
 }
