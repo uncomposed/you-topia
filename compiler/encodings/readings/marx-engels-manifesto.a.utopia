@@ -1,0 +1,123 @@
+utopia marx-engels-manifesto "The Communist Manifesto"
+reading a
+source book "Marx and Engels, The Communist Manifesto, English edition of 1888, Project Gutenberg 61"
+
+assume machines = yes
+  source book at "III.3 Critical-Utopian Socialism" quote "the economic situation, as they find it, does not as yet offer to them the material conditions for the emancipation"
+
+assume work_needed = yes
+  source book at "II. Proletarians and Communists" quote "only by the united action of all members of society, can it be set in motion."
+
+assume scarce = no
+  source book at "I. Bourgeois and Proletarians" quote "there is too much civilisation, too much means of subsistence, too much industry, too much commerce."
+
+assume people_shaped = yes
+  source book at "II. Proletarians and Communists" quote "consciousness, changes with every change in the conditions of his material existence, in his social relations"
+
+assume enemies = no
+  source book at "II. Proletarians and Communists" quote "the hostility of one nation to another will come to an end."
+
+assume experts = yes
+  source book at "II. Proletarians and Communists" quote "over the great mass of the proletariat the advantage of clearly understanding the line of march"
+
+rule enough-by-industry
+  on enough must machines
+  source book at "I. Bourgeois and Proletarians" quote "has created more massive and more colossal productive forces than have all preceding generations together."
+
+rule enough-unfettered
+  on enough must organised_differently
+  source book at "I. Bourgeois and Proletarians" quote "The conditions of bourgeois society are too narrow to comprise the wealth created by them."
+
+rule no-buying-and-selling
+  on essentials never earn_or_buy
+  source book at "II. Proletarians and Communists" quote "the Communistic abolition of buying and selling, of the bourgeois conditions of production"
+
+rule more-than-bare-existence
+  on essentials never minimum_only
+  source book at "II. Proletarians and Communists" quote "All that we want to do away with, is the miserable character of this appropriation"
+
+rule no-one-shut-out
+  on essentials never nothing
+  source book at "II. Proletarians and Communists" quote "Communism deprives no man of the power to appropriate the products of society"
+
+rule social-education
+  who age=child
+  on raising must community
+  because "to rescue education from the influence of the ruling class" rests_on people_shaped, value other
+  source book at "II. Proletarians and Communists" quote "we destroy the most hallowed of relations, when we replace home education by social."
+
+rule transition-land
+  on ground never a_person
+  source book at "II. Proletarians and Communists, measure 1" quote "Abolition of property in land and application of all rents of land to public purposes."
+
+rule transition-all-labour
+  on work_duty must shared_duty
+  source book at "II. Proletarians and Communists, measure 8" quote "Equal liability of all to labour. Establishment of industrial armies, especially for agriculture."
+
+rule transition-emigrants
+  on leave must goes_with_nothing
+  source book at "II. Proletarians and Communists, measure 4" quote "Confiscation of the property of all emigrants and rebels."
+
+silent no-refuse
+  on refuse
+  nearby "It denies that laziness will overtake everyone without private property, but never says what happens to someone who will not work"
+
+silent no-upkeep
+  on upkeep
+  nearby "Industrial armies and equal liability to labour are steps on the road; nobody is named for unpleasant work in the finished association"
+
+silent no-lawmaker
+  on lawmaker
+  nearby "The public power loses its political character, and production is in the hands of an association of the whole nation; no way of deciding is given"
+
+silent no-say
+  on say
+  nearby "Winning the battle of democracy is the first step of the revolution; no vote or voice in the finished association is described"
+
+silent no-outvoted
+  on outvoted
+  nearby "An association in which the free development of each conditions that of all; disagreement is not discussed"
+
+silent no-change
+  on change
+  nearby "It calls for forcible overthrow of existing conditions, and says nothing about changing the communist association"
+
+silent no-different
+  on different
+  nearby "National differences will vanish and measures differ by country on the road; groups living by other rules are not discussed"
+
+silent no-harm
+  on harm
+  nearby "Classes and political power vanish; crime, punishment and violence between persons are never mentioned"
+
+silent no-abuse
+  on abuse
+  nearby "Political power as class oppression ends; mistreatment by those who run a community is not discussed"
+
+silent no-speak
+  on speak
+  nearby "It dismisses religious and ideological charges as not deserving examination, but says nothing about dissenters in the finished society"
+
+silent no-religion
+  on religion
+  nearby "An objector says Communism abolishes all religion; the reply speaks of a radical rupture with traditional ideas, with no rule for a believer"
+
+silent no-care
+  on care
+  nearby "Accumulated labour is to promote the existence of the labourer; people who can never work are not mentioned"
+
+silent no-top-job
+  on top_job
+  nearby "Class distinctions disappear; no offices or leading posts in the finished association are described"
+
+silent no-join
+  on join
+  nearby "Working men have no country; a newcomer asking to stay is not discussed"
+
+silent no-shortage
+  on shortage
+  nearby "Universal inter-dependence of nations is noted; a stop in outside supplies is not discussed"
+
+silent no-cut-off
+  on cut_off
+  nearby "Production is concentrated in an association of the whole nation; refusing a community is not discussed"

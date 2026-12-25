@@ -100,3 +100,7 @@ python scripts/validate.py
 ## License
 
 No license has been chosen yet. Until one is, the contents are not licensed for reuse, and the collection takes no contributions from outside.
+
+## Compiler
+
+`compiler/` holds a small language for writing a utopia's rules, and a solver that looks for contradictions, gaps and rules that lose their reasons. Start with `compiler/README.md`.
