@@ -1,0 +1,749 @@
+{
+  "schema_version": "0.1.0",
+  "id": "marx-engels-manifesto",
+  "name": "Marx and Engels's communist society",
+  "kind": "seed",
+  "summary": "A programme in two stages, from the Communist Manifesto (1848). First the working class takes power by force and uses ten measures to end private land ownership and put credit, transport and factories in state hands. Then classes disappear, political power fades, and one national association is left. The second stage is only sketched.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "manifesto1848",
+      "title": "The Communist Manifesto (English edition of 1888, ed. Friedrich Engels; Project Gutenberg eBook 61)",
+      "author": "Karl Marx and Friedrich Engels",
+      "year": 1848,
+      "url": "https://www.gutenberg.org/ebooks/61",
+      "access": "read_in_full",
+      "note": "All four sections of this English text were read. The German original, the later prefaces and the authors' other works were not used."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1848",
+      "note": "Steam power, railways, electric telegraphs and industrial chemistry, all named in Section I."
+    },
+    "assumptions": [
+      {
+        "id": "mar-a1",
+        "statement": "People's ideas change when their material conditions change, so habits formed under private property need not last.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section II, on religious and philosophical charges"
+        }
+      },
+      {
+        "id": "mar-a2",
+        "statement": "Political power is only one class oppressing another, so it ends when classes end.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section II, after the ten measures"
+        }
+      },
+      {
+        "id": "mar-a3",
+        "statement": "People will not stop working when private property is abolished. The text dismisses the fear of universal laziness.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section II, on the objection about laziness"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "mar-s1",
+        "event": "The old owners do not give up their property",
+        "response": "The working class, as ruling class, takes capital by degrees and sweeps away the old conditions of production by force.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section II, before and after the ten measures"
+        }
+      },
+      {
+        "id": "mar-s2",
+        "event": "Opponents flee abroad or rebel",
+        "response": "Their property is confiscated.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section II, ten measures, no. 4"
+        }
+      },
+      {
+        "id": "mar-s3",
+        "event": "A crisis of overproduction, when too many goods bring industry to a halt",
+        "response": "The text blames such crises on bourgeois property, which it would abolish. It gives no emergency plan for shortages or crises in the new society.",
+        "source": {
+          "ref": "manifesto1848",
+          "where": "Section I, on commercial crises"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "The whole nation becomes one association without classes.",
+      "note": "No population figure, limit, or rule for joining is given.",
+      "decisions": [
+        {
+          "id": "mar-community-size",
+          "question": "How large is one community?",
+          "answer": "In the later stage all production is held by one vast association covering the whole nation. No smaller unit is described.",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, after the ten measures"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Town and country are slowly blended by spreading people more evenly.",
+      "note": "The text does not say how large or how dense the resulting places are.",
+      "decisions": [
+        {
+          "id": "mar-town-country",
+          "question": "What happens to the difference between town and country?",
+          "answer": "Transitional measure: farming is combined with manufacturing, and people are spread more evenly over the country, so that the difference gradually disappears.",
+          "parameter": {
+            "value": "gradually abolished",
+            "domain": {
+              "options": [
+                "kept",
+                "gradually abolished",
+                "abolished at once"
+              ]
+            }
+          },
+          "visible_as": "Factories among fields, and no sharp edge where a city stops.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 9"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Private ownership of productive property ends; people still keep what they need to live.",
+      "decisions": [
+        {
+          "id": "mar-land-owner",
+          "question": "Who owns the land?",
+          "answer": "Common ownership is the closest reading. The first measure abolishes property in land without naming a new owner. Capital in general is to become the property of all members of society.",
+          "parameter": {
+            "value": "everyone in common",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on capital as a social power; ten measures, no. 1"
+          },
+          "confidence": "low"
+        },
+        {
+          "id": "mar-private-property",
+          "question": "Which property is abolished?",
+          "answer": "Bourgeois property, meaning capital that commands the labour of others. The text says this is not the abolition of property in general.",
+          "parameter": {
+            "value": "capital only",
+            "domain": {
+              "options": [
+                "none",
+                "capital only",
+                "all property"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on the abolition of private property"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-personal-goods",
+          "question": "What may a person still have for themselves?",
+          "answer": "The products of labour needed to maintain life. What a person may not do is use such products to control the labour of others.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on wage-labour and appropriation"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-state-production",
+          "question": "Who holds factories and tools during the transition?",
+          "answer": "The state, defined as the working class organised as the ruling class. It takes all capital from its owners by degrees, not in one day.",
+          "parameter": {
+            "value": "the state",
+            "domain": {
+              "options": [
+                "private owners",
+                "worker-owned firms",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "Factories marked as state property, in growing numbers.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, before the ten measures"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-inheritance",
+          "question": "Can property be inherited?",
+          "answer": "No. The third transitional measure abolishes every right of inheritance.",
+          "parameter": {
+            "value": "none",
+            "domain": {
+              "options": [
+                "none",
+                "taxed",
+                "unrestricted"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 3"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Buying and selling disappear; what replaces them is not described.",
+      "decisions": [
+        {
+          "id": "mar-buying-selling",
+          "question": "Is there buying and selling?",
+          "answer": "No. The text speaks of the communist abolition of buying and selling, along with the bourgeois conditions of production. It does not say how goods are shared out instead.",
+          "parameter": {
+            "value": "abolished",
+            "domain": {
+              "options": [
+                "free market",
+                "restricted market",
+                "abolished"
+              ]
+            }
+          },
+          "visible_as": "Streets with no shops or price tags. The text does not say what stands there instead.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on freedom and free trade"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-credit",
+          "question": "Who controls credit during the transition?",
+          "answer": "The state alone, through one national bank with state capital and an exclusive monopoly.",
+          "parameter": {
+            "value": 1,
+            "unit": "banks with the right to lend",
+            "domain": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          "visible_as": "One national bank and no others.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 5"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-transport",
+          "question": "Who runs transport and communication during the transition?",
+          "answer": "The state. The means of both are centralised in its hands.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 6"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "During the transition, land rent and a heavy graduated income tax go to the public.",
+      "note": "Both measures belong to the transition. The text does not say how shared things are paid for in the later association.",
+      "decisions": [
+        {
+          "id": "mar-land-rent",
+          "question": "What happens to rent from land?",
+          "answer": "All of it goes to public purposes once property in land is abolished.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 1"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-income-tax",
+          "question": "How is income taxed?",
+          "answer": "By a heavy tax that rises with income. No rates are given.",
+          "parameter": {
+            "value": "heavy and graduated",
+            "domain": {
+              "options": [
+                "none",
+                "flat",
+                "mildly graduated",
+                "heavy and graduated"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 2"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Everyone is equally liable to work, and industrial armies are formed.",
+      "note": "No working hours are set. Who does the unpleasant work is not discussed.",
+      "decisions": [
+        {
+          "id": "mar-duty-to-work",
+          "question": "Must people work?",
+          "answer": "Yes, during the transition: one of the ten measures makes everyone equally liable to labour. No exemptions or penalties are listed, and the later association is not discussed on this point.",
+          "parameter": {
+            "value": "yes, by law",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 8"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-industrial-armies",
+          "question": "How is labour organised during the transition?",
+          "answer": "In industrial armies, set up above all for farm work. Their size, command and terms are not given.",
+          "visible_as": "Large organised crews working the fields.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 8"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-child-labour",
+          "question": "May children work in factories?",
+          "answer": "Not in the way they did in 1848. Factory labour by children is abolished in its present form, but schooling is to be combined with industrial production.",
+          "parameter": {
+            "value": "abolished in its present form",
+            "domain": {
+              "options": [
+                "allowed",
+                "abolished in its present form",
+                "banned entirely"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 10"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "First the working class rules and uses force on property rights; then political power itself fades.",
+      "note": "The text names no offices, courts or lawmaking process for either stage. Its one stated penalty for opponents, confiscation, is under Mobility and outside relations.",
+      "decisions": [
+        {
+          "id": "mar-revolution",
+          "question": "How does the new society begin?",
+          "answer": "By the forcible overthrow of all existing social conditions. The authors say openly that their ends cannot be reached any other way.",
+          "parameter": {
+            "value": "by force",
+            "domain": {
+              "options": [
+                "by force",
+                "by reform",
+                "by example"
+              ]
+            }
+          },
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section IV, closing paragraphs"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-ruling-class",
+          "question": "Who rules during the transition?",
+          "answer": "The working class, raised to the position of ruling class. The text calls this winning the battle of democracy, but names no assembly, office or voting rule.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, before the ten measures"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-despotic-inroads",
+          "question": "What limits the new rulers over property?",
+          "answer": "At first, not the old property rights. The text says the start requires despotic inroads on them, and expects each step to force further ones.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, before the ten measures"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-politics-ends",
+          "question": "What happens to political power once classes are gone?",
+          "answer": "Public power remains but loses its political character. The working class also ends its own supremacy, because political power is defined as one class oppressing another.",
+          "visible_as": "Offices that manage production, with no ruling class behind them.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, after the ten measures"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "The family built on property is expected to vanish; care of the sick and old is not discussed.",
+      "note": "Section II also accepts the charge of wanting to stop parents exploiting their children. Nothing is said about marriage rules, health care, disability, old age or death.",
+      "decisions": [
+        {
+          "id": "mar-family",
+          "question": "What happens to the family?",
+          "answer": "The bourgeois family, which the text says rests on capital and private gain, vanishes along with capital. The form of family that follows is not described.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on the family"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-women",
+          "question": "What changes for women?",
+          "answer": "The stated aim is to end their status as mere instruments of production. Prostitution, public and private, is expected to end with the present system of production.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on the charge of community of women"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Free public schooling for all children, tied to production and freed from the old ruling class.",
+      "note": "No rule is given on what may be published or said.",
+      "decisions": [
+        {
+          "id": "mar-schools",
+          "question": "Who gets schooling, and do families pay?",
+          "answer": "All children, free, in public schools.",
+          "parameter": {
+            "value": "free for all",
+            "domain": {
+              "options": [
+                "paid by families",
+                "free for some",
+                "free for all"
+              ]
+            }
+          },
+          "visible_as": "A public school in every district, open to every child.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 10"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-school-control",
+          "question": "Who shapes education?",
+          "answer": "Society does. The text says society already did so, and that the change is to remove the influence of the ruling class.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on social education"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land is there to be improved: waste land is farmed under a common plan.",
+      "note": "Animals, waste and limits on resource use are not discussed.",
+      "decisions": [
+        {
+          "id": "mar-waste-land",
+          "question": "How is wild land treated?",
+          "answer": "Waste land is brought into cultivation, and soil is improved in general, under a common plan. This is a transitional measure.",
+          "parameter": {
+            "value": "turned to human use",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "visible_as": "Ploughed fields where there was heath or marsh.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 7"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Hostility between nations is expected to end with classes; those who flee or rebel lose their property.",
+      "note": "No general rule on travel, borders or defence is given.",
+      "decisions": [
+        {
+          "id": "mar-emigrants-rebels",
+          "question": "What happens to people who emigrate or rebel?",
+          "answer": "Their property is confiscated. This is a transitional measure, and no trial or appeal is mentioned.",
+          "parameter": {
+            "value": "property confiscated",
+            "domain": {
+              "options": [
+                "no penalty",
+                "property taxed",
+                "property confiscated"
+              ]
+            }
+          },
+          "visible_as": "Shuttered mansions taken over by the state.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, ten measures, no. 4"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-nations",
+          "question": "How do nations deal with one another?",
+          "answer": "As classes disappear inside each nation, hostility between nations is expected to end too, and so is the exploitation of one nation by another.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on countries and nationality"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-united-action",
+          "question": "Can one country do this alone?",
+          "answer": "The text does not answer directly. It names united action, at least by what it calls the leading civilised countries, as one of the first conditions for freeing the working class.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on countries and nationality"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Each person's free development is the condition for everyone's.",
+      "decisions": [
+        {
+          "id": "mar-free-development",
+          "question": "What is the society for?",
+          "answer": "Free development. In the classless association, each person's free development is the condition for the free development of all.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, last sentence"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-stored-labour",
+          "question": "What is accumulated wealth for?",
+          "answer": "To widen and enrich the lives of workers. The text contrasts this with a society where workers exist to increase wealth.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on wage-labour and capital"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "mar-old-ideas",
+          "question": "What becomes of religion and inherited ideas?",
+          "answer": "The text expects a radical break with traditional ideas but sets no rule on belief. It repeats the charge that communism abolishes religion and morality, and answers by explaining why old ideas would change.",
+          "source": {
+            "ref": "manifesto1848",
+            "where": "Section II, on religious and philosophical charges"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "mar-worker",
+      "name": "Factory worker",
+      "situation": "Someone who owned nothing and lived by selling labour day to day.",
+      "gains": [
+        "Belongs to the class that rules during the transition",
+        "Work is meant to enrich life instead of adding to someone else's capital",
+        "Free public schooling for any children"
+      ],
+      "costs": [
+        "Equal liability to labour, with no exemptions listed",
+        "May be organised into an industrial army",
+        "Must first go through a violent revolution"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "mar-owner",
+      "name": "Former factory owner",
+      "situation": "Someone who lived from capital. The text says this kind of person must be swept out of the way and made impossible.",
+      "gains": [
+        "May still have products for personal use",
+        "Becomes one member of a classless association if the later stage arrives"
+      ],
+      "costs": [
+        "Loses capital by degrees, and any right to pass on or receive an inheritance",
+        "Pays a heavy graduated income tax meanwhile",
+        "Becomes liable to labour like everyone else",
+        "Is ruled by a class whose stated aim is to end theirs"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "mar-rebel",
+      "name": "Emigrant or rebel",
+      "situation": "Someone who leaves the country or resists the new order.",
+      "gains": [
+        "None stated"
+      ],
+      "costs": [
+        "All property confiscated",
+        "No hearing, appeal or way back is mentioned"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mar-peasant",
+      "name": "Small peasant",
+      "situation": "Someone working a small plot. The text says this older kind of property need not be abolished, because industry is already destroying it.",
+      "gains": [
+        "Soil improved under a common plan",
+        "Industry and more people come to the countryside"
+      ],
+      "costs": [
+        "Property in land is abolished, with no exception named for small plots",
+        "Farm work is the first target for industrial armies",
+        "Is called conservative, even reactionary, for trying to keep the plot"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mar-woman",
+      "name": "Working woman",
+      "situation": "A woman drawn into factory work in place of men, because machines need less strength.",
+      "gains": [
+        "The aim is that she no longer counts as a mere instrument of production",
+        "Prostitution is expected to end",
+        "Children schooled free"
+      ],
+      "costs": [
+        "No political or legal rights for women are spelled out",
+        "Who takes over housework and the care of infants is not said"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "mar-unable",
+      "name": "Person who cannot work",
+      "situation": "Someone too ill, disabled or old to labour.",
+      "gains": [
+        "None stated"
+      ],
+      "costs": [
+        "Liability to labour is equal for all, and no exemption is written down",
+        "No provision for care or income is mentioned"
+      ],
+      "addressed": "no"
+    },
+    {
+      "id": "mar-periphery",
+      "name": "Person in a less industrial country",
+      "situation": "Someone in one of the countries the text calls barbarian or semi-barbarian, made dependent on industrial ones.",
+      "gains": [
+        "Exploitation of one nation by another is expected to end"
+      ],
+      "costs": [
+        "The ten measures are written for the most advanced countries",
+        "The first move is left to what the text calls the leading civilised countries"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "The authors rejected utopian blueprints. Section III criticises Saint-Simon, Fourier, Owen and their followers for inventing plans of a future society, while crediting them with useful criticism. Treating the Manifesto as a utopia goes against its own argument.",
+    "Two stages are mixed here. The ten measures belong to a transition, and the text says they will differ between countries. The classless association that follows gets only a few sentences. Decisions say which stage they belong to where it matters.",
+    "Later states and parties that claimed this text are not represented here. Nothing in this seed describes what they did.",
+    "The Manifesto is a party polemic, written to persuade and to answer opponents. Some positions here are replies to accusations, not plans.",
+    "No slot is wholly silent, but many rest on one line of the ten measures. Slot notes list what the text leaves out, including health care, old age, courts, offices and working hours.",
+    "Shared question on land: the text abolishes property in land but names no new owner. 'Everyone in common' is an inference from what it says about capital. 'The state' would also be defensible for the transition.",
+    "Shared question on settlement left out: population is to be spread more evenly, but no kind of place is named.",
+    "Shared question on goods left out: buying and selling end, but no replacement is described.",
+    "Shared question on public finance left out: land rent and income tax are both listed for the transition, with no word on which is larger or what comes later.",
+    "Shared question on who makes the rules left out: the working class rules, but the text does not say whether directly or through representatives.",
+    "Shared question on raising children left out: the text covers schooling and exploitation, not who brings children up.",
+    "Shared questions on teaching, belief and travel left out: the text sets no rule on any of them. The confiscation of emigrants' property is a penalty for leaving, but the text does not say whether leaving is allowed.",
+    "Working hours left out: the only figure is the English ten-hours bill, cited in Section I as a past victory and not as a goal.",
+    "Not checked: the German original, the authors' later prefaces, their other writings, and scholarly commentary."
+  ]
+}

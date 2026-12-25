@@ -8,18 +8,26 @@ schema = json.loads((ROOT / "schema/utopia.schema.json").read_text())
 slot_ids = [s["id"] for s in json.loads((ROOT / "schema/slots.json").read_text())["slots"]]
 validator = Draft202012Validator(schema)
 
+shared = json.loads((ROOT / "schema/shared-questions.json").read_text())["questions"]
+
 def check(path):
-    errs = []
+    """Check a file. Returns (errors, document)."""
     try:
         doc = json.loads(path.read_text())
     except json.JSONDecodeError as e:
         return [f"not valid JSON: {e}"], None
+    errs = check_doc(doc)
+    if not errs and doc["id"] != path.parent.name:
+        errs.append(f"id '{doc['id']}' must equal folder name '{path.parent.name}'")
+    return errs, doc
+
+def check_doc(doc):
+    """Check a document that may not be a file yet. Returns a list of errors."""
+    errs = []
     for e in sorted(validator.iter_errors(doc), key=lambda e: list(e.absolute_path)):
         errs.append(f"{'/'.join(map(str, e.absolute_path)) or '(root)'}: {e.message[:200]}")
     if errs:
-        return errs, doc
-    if doc["id"] != path.parent.name:
-        errs.append(f"id '{doc['id']}' must equal folder name '{path.parent.name}'")
+        return errs
     missing = [s for s in slot_ids if s not in doc["slots"]]
     extra = [s for s in doc["slots"] if s not in slot_ids]
     if missing: errs.append(f"missing slots: {missing}")
@@ -44,11 +52,15 @@ def check(path):
                     errs.append(f"{w}: value {v!r} not in options")
                 if "min" in dom and not (isinstance(v, (int, float)) and dom["min"] <= v <= dom["max"]):
                     errs.append(f"{w}: value {v!r} outside {dom['min']}..{dom['max']}")
+    for q in shared:  # a shared question must keep its options, or comparison and the map ignore the answer
+        for d in doc["slots"][q["slot"]].get("decisions", []) if q["slot"] in doc["slots"] else []:
+            if d["question"] == q["question"] and d.get("parameter", {}).get("domain", {}).get("options") != q["options"]:
+                errs.append(f"slots/{q['slot']}/{d['id']}: a shared question must list exactly the options in schema/shared-questions.json")
     for a in doc["constraints"]["assumptions"]: cite(a.get("source"), f"assumptions/{a['id']}")
     for a in doc["constraints"]["stress_events"]: cite(a.get("source"), f"stress_events/{a['id']}")
     rids = [r["id"] for r in doc["roles"]]
     if len(rids) != len(set(rids)): errs.append("duplicate role ids")
-    return errs, doc
+    return errs
 
 def main():
     files = sorted((ROOT / "utopias").glob("*/utopia.json"))

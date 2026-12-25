@@ -1,0 +1,698 @@
+{
+  "schema_version": "0.1.0",
+  "id": "rousseau-republic",
+  "name": "Rousseau's republic of the general will",
+  "kind": "seed",
+  "summary": "The small self-governing state argued for in The Social Contract (1762). All citizens meet and vote on every law in person, because a people that hands lawmaking to deputies is no longer free. Officials can be removed at will, parties are discouraged, and whoever rejects a short civil creed can be banished.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "rousseau1762",
+      "title": "The Social Contract, in The Social Contract & Discourses (tr. G. D. H. Cole; Project Gutenberg eBook 46333)",
+      "author": "Jean-Jacques Rousseau",
+      "year": 1762,
+      "url": "https://www.gutenberg.org/ebooks/46333",
+      "access": "read_in_full",
+      "note": "The Social Contract, Books I to IV with Rousseau's footnotes, was read in full in English translation. The translator's introduction and the Discourses in the same volume were not used."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1762",
+      "note": "Eighteenth-century Europe, with ancient Rome and Sparta as the main examples. The book does not discuss technology."
+    },
+    "assumptions": [
+      {
+        "id": "rou-a1",
+        "statement": "The people always wants its own good but does not always see it, so it can be deceived and needs guidance.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book II, chapters III and VI"
+        }
+      },
+      {
+        "id": "rou-a2",
+        "statement": "Good laws only take hold in a people still young enough to accept them. Settled customs and prejudices cannot be reformed, except rarely after a violent upheaval.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book II, chapter VIII"
+        }
+      },
+      {
+        "id": "rou-a3",
+        "statement": "Citizens put public business ahead of private business. Once people say the state's affairs do not matter to them, it is lost.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book III, chapter XV"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "rou-s1",
+        "event": "The government takes over the power to make law",
+        "response": "The social compact is broken. Citizens regain their natural liberty and may be forced to obey, but are not bound to. The book expects every government to drift this way in time; fixed assemblies only prevent or postpone it.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book III, chapters X and XVIII"
+        }
+      },
+      {
+        "id": "rou-s2",
+        "event": "A stronger neighbour controls something the people needs",
+        "response": "Go without. The example is Thlascala, which did without salt sooner than buy it from the Mexicans or accept it as a gift, and kept its freedom.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book II, chapter X, footnote"
+        }
+      },
+      {
+        "id": "rou-s3",
+        "event": "War, famine or sedition strikes while the state is being founded",
+        "response": "No remedy is offered: the state will inevitably be overthrown. Laws should be founded only in peace and plenty, and someone who picks a time of public terror to pass laws is acting as a tyrant.",
+        "source": {
+          "ref": "rousseau1762",
+          "where": "Book II, chapter X"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A very small city whose founding members all agree to join.",
+      "decisions": [
+        {
+          "id": "rou-size",
+          "question": "How large should the state be?",
+          "answer": "Very small. The best people for good laws is one in which every member can be known by every other. No fixed number is given.",
+          "visible_as": "A city small enough for its whole citizen body to meet in one square.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter X; Book III, chapter XV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-consent",
+          "question": "How does a person become a member?",
+          "answer": "The founding compact is the one law that needs unanimous consent. Those who oppose it are left out and count as foreigners among citizens. Once a free state exists, living in its territory counts as consent.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter II"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "No ruling capital, and people spread evenly over the land.",
+      "decisions": [
+        {
+          "id": "rou-capital",
+          "question": "What happens if the state contains several towns?",
+          "answer": "Joining several towns into one state is called bad in itself. Where it cannot be avoided, no town is the capital: the seat of government moves from town to town, the country's estates meet in each by turn, and the land is peopled evenly with the same rights everywhere.",
+          "visible_as": "Several towns of similar standing, each with an assembly place, and no palace in any of them.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapter XIII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Private estates, held under the community's higher claim and limited by need and labour.",
+      "decisions": [
+        {
+          "id": "rou-land-owner",
+          "question": "Who owns the land?",
+          "answer": "Individuals are the lawful proprietors of their estates, but as trustees of the public good, and the community's right over all land comes first. A people settling new land may instead hold it in common, or divide it equally or by a scale the Sovereign sets.",
+          "parameter": {
+            "value": "individuals",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book I, chapter IX"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-first-claim",
+          "question": "How can someone rightfully claim empty land?",
+          "answer": "Three conditions apply. Nobody lives there yet, the claimant takes only what is needed to live on, and possession is taken by labour and cultivation, not by a ceremony.",
+          "visible_as": "Worked plots, with no flags or markers standing on untilled land.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book I, chapter IX"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Neither rich nor beggars; the lie of the land decides between farming, crafts and trade.",
+      "decisions": [
+        {
+          "id": "rou-wealth-gap",
+          "question": "How unequal may wealth be?",
+          "answer": "Wealth need not be identical, but nobody may be rich enough to buy another person or poor enough to have to sell himself. Law should keep pushing the extremes together, because circumstances keep pulling them apart.",
+          "parameter": {
+            "value": "moderate gaps only",
+            "domain": {
+              "options": [
+                "exact equality",
+                "moderate gaps only",
+                "no limit"
+              ]
+            }
+          },
+          "visible_as": "Houses that differ a little, with no mansions and no beggars.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter XI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-economy",
+          "question": "What should the country live from?",
+          "answer": "It depends on the ground. A barren or crowded land turns to crafts and exchanges its products. A fertile or thinly peopled one gives all its attention to farming and drives out the crafts. A long, convenient coast takes to shipping and commerce.",
+          "parameter": {
+            "value": "set by local conditions",
+            "domain": {
+              "options": [
+                "farming",
+                "crafts",
+                "commerce",
+                "set by local conditions"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter XI"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "Citizens serve in person; paying others to do public duty is a road to slavery.",
+      "decisions": [
+        {
+          "id": "rou-service-not-money",
+          "question": "Are public duties paid for with money?",
+          "answer": "As little as possible. In a truly free country citizens do everything with their own arms and nothing by means of money. Forced labour is held to be less opposed to liberty than taxes, and hired troops and deputies are signs of a state near its fall.",
+          "visible_as": "Citizens turning out in person for guard and public works, with no hired soldiers.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapter XV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Any service the state asks for is owed, and must be asked of all alike.",
+      "decisions": [
+        {
+          "id": "rou-service",
+          "question": "What work does a citizen owe the community?",
+          "answer": "Every service he can render, as soon as the Sovereign asks for it. The Sovereign alone judges what is important to the community, but it may not impose useless burdens or load one subject more than another.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "All citizens make law in person; a separate, removable government only carries it out.",
+      "decisions": [
+        {
+          "id": "rou-lawmaking",
+          "question": "Who makes the rules?",
+          "answer": "The assembled citizens make every law. Deputies are only stewards and can settle nothing: a law the people has not ratified in person is void. Laws must be general and may not name particular people.",
+          "parameter": {
+            "value": "everyone directly",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves"
+              ]
+            }
+          },
+          "visible_as": "An open square where the whole citizen body votes, in place of a parliament house.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapter XV; Book II, chapter VI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-assemblies",
+          "question": "How is the government kept in check?",
+          "answer": "Assemblies meet on dates fixed by law, and nobody may cancel or postpone them. Each opens with two separate votes: whether to keep the present form of government, and whether to leave the present officials in charge. While the assembly sits, the government's authority lapses.",
+          "visible_as": "A public calendar with assembly days that no official can remove.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapters XIII, XIV and XVIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-majority",
+          "question": "How large a majority is needed?",
+          "answer": "Only the founding compact needs everyone. After that the majority binds the rest. The graver the question, the closer the vote should come to unanimity; when an instant decision is needed, one vote is enough.",
+          "parameter": {
+            "value": "varies with gravity and urgency",
+            "domain": {
+              "options": [
+                "one vote is always enough",
+                "fixed large majority",
+                "varies with gravity and urgency",
+                "unanimity"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-executive",
+          "question": "What form should the government take?",
+          "answer": "It varies with size. As a rule democracy suits small states, aristocracy middling ones and monarchy large ones. A few people chosen by election is called the best kind of aristocracy, and hereditary aristocracy the worst of all governments. Strict democracy is said never to have existed. The people may change the form or the officials.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapters III, IV, V and XVIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-offices",
+          "question": "Are officials elected or drawn by lot?",
+          "answer": "Where the two methods are combined, posts that need special talent, such as military commands, are filled by choice. Posts that need only good sense, justice and integrity, such as judgeships, are filled by lot.",
+          "parameter": {
+            "value": "choice for skilled posts, lot for the rest",
+            "domain": {
+              "options": [
+                "all by election",
+                "all by lot",
+                "choice for skilled posts, lot for the rest"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter III"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-parties",
+          "question": "Are parties and factions allowed?",
+          "answer": "There should be no partial society within the state, and each citizen should think only his own thoughts. If such groups do exist, there should be as many as possible and none much stronger than another.",
+          "visible_as": "No party offices, banners or campaign posters.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter III"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-lawgiver",
+          "question": "Who drafts the founding laws?",
+          "answer": "A single exceptional lawgiver, often a foreigner in the examples given, who holds no office and no power to legislate. The people must approve the laws by free vote. Because ordinary people may not follow the reasoning, the lawgiver may credit the laws to the gods.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter VII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-forced-free",
+          "question": "What happens to someone who refuses to obey the general will?",
+          "answer": "The whole body compels him. This is described as forcing him to be free, since obeying the common law protects each citizen from depending on any other person.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book I, chapter VII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-death-penalty",
+          "question": "Can the state take a life?",
+          "answer": "Yes. A criminal who attacks social rights may be exiled as a breaker of the compact or killed as a public enemy, but only if he cannot be left alive without danger. A citizen must also accept death when told that the state needs it.",
+          "parameter": {
+            "value": "only when leaving the person alive is dangerous",
+            "domain": {
+              "options": [
+                "never",
+                "only when leaving the person alive is dangerous",
+                "for many crimes"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter V"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-tribunate",
+          "question": "Who guards the laws against the government or the people?",
+          "answer": "A tribunate can be set up where the parts of the state fall out of balance. It has no share in making or carrying out law, but it can stop anything from being done. To prevent abuse, the law should set periods when it does not sit.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter V"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-dictator",
+          "question": "What happens in an emergency that the laws cannot handle?",
+          "answer": "Only when the country's existence is at stake, one supreme ruler may be named who can silence the laws and do anything except make them. The term must be very short and can never be extended. The Roman example given is six months.",
+          "parameter": {
+            "value": 6,
+            "unit": "months at most",
+            "domain": {
+              "min": 0,
+              "max": 24
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VI"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Children depend on their father only while they need him; marriage is a civil matter.",
+      "decisions": [
+        {
+          "id": "rou-children",
+          "question": "Who raises children?",
+          "answer": "Children are in their father's care for as long as they need him, and then both sides are independent. A father can set terms for a child's welfare but cannot give away the child's liberty. The mother is not mentioned.",
+          "parameter": {
+            "value": "their parents",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book I, chapters II and IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-marriage",
+          "question": "Who has authority over marriage?",
+          "answer": "Marriage is a civil contract with civil effects. If the clergy alone could permit it, they would control inheritance, offices and citizenship, and so the state itself.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VIII, footnote on marriage"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Opinions are the state's business only where they touch the community; censors voice public judgment.",
+      "decisions": [
+        {
+          "id": "rou-speech",
+          "question": "What may be taught or said?",
+          "answer": "Subjects answer to the Sovereign for their opinions only as far as those matter to the community. Some speech is over the line: whoever says there is no salvation outside the Church should be driven out, unless the State is itself the Church.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-censors",
+          "question": "Who looks after public morals?",
+          "answer": "A censorship tribunal that declares what the public already judges right or shameful. Its rulings are void once they part from public opinion. It can preserve good morals while the laws are strong, but can never restore them.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land is measured by how many people it can feed.",
+      "decisions": [
+        {
+          "id": "rou-land-people",
+          "question": "How much land should the state have?",
+          "answer": "Enough to feed its inhabitants, with as many inhabitants as the land can feed. Too much land is hard to guard and badly farmed and invites wars of defence. Too little leads to wars of offence.",
+          "visible_as": "Fields matched to the number of people, with little idle land inside the border.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter X"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Members may quit the state, but not in its hour of need; war is fought between states, not persons.",
+      "decisions": [
+        {
+          "id": "rou-leave",
+          "question": "May people travel or leave?",
+          "answer": "A member can renounce the state, leave the country and recover his natural liberty and goods. The exception is leaving to escape obligations or service in the country's hour of need, which is punishable desertion. Ordinary travel is not discussed.",
+          "parameter": {
+            "value": "freely",
+            "domain": {
+              "options": [
+                "freely",
+                "with permission",
+                "not normally"
+              ]
+            }
+          },
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book III, chapter XVIII and its footnote"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-war",
+          "question": "How are enemies treated?",
+          "answer": "War is a relation between states. Enemy soldiers may be killed only while they bear arms, and once they surrender nobody has a right to their lives. A just prince may seize public property but respects the lives and goods of individuals. Neither prisoners nor conquered peoples can rightfully be enslaved.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book I, chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Liberty and equality are the aim; any tolerant religion is allowed on top of a required civil creed.",
+      "decisions": [
+        {
+          "id": "rou-belief",
+          "question": "What may people believe?",
+          "answer": "Every religion that tolerates others is tolerated, as long as its teachings do not conflict with a citizen's duties. Beyond the civil creed each person may hold any opinion. Having some religion is said to matter very much to the community.",
+          "parameter": {
+            "value": "anything, with public limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "visible_as": "Different places of worship in one city, none of them the seat of power.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-civil-creed",
+          "question": "What must every citizen profess?",
+          "answer": "A short civil creed fixed by the Sovereign: a powerful and good God who provides, a life to come, reward for the just and punishment for the wicked, and the sanctity of the social contract and the laws. It bans intolerance. Nobody can be made to believe it, but unbelievers can be banished. Anyone who publicly accepts it and then acts as if he does not believe it is put to death.",
+          "visible_as": "A few plain articles posted in public, with no commentary.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book IV, chapter VIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "rou-purpose",
+          "question": "What is the society for?",
+          "answer": "Liberty and equality are the two main aims of law, equality because liberty cannot last without it. The sign that a people is well governed is that its own citizens increase in number, not counting immigrants or colonies.",
+          "source": {
+            "ref": "rousseau1762",
+            "where": "Book II, chapter XI; Book III, chapter IX"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "rou-citizen",
+      "name": "Citizen",
+      "situation": "A full member with a vote in the assembly.",
+      "gains": [
+        "A direct vote on every law",
+        "Legal equality with every other citizen, whatever his strength or intelligence",
+        "Property and person protected by the whole community"
+      ],
+      "costs": [
+        "Frequent personal service, including fighting",
+        "Must obey laws he voted against, and is told he was mistaken about the general will",
+        "Must risk or give up his life when the state requires it"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "rou-magistrate",
+      "name": "Magistrate",
+      "situation": "An official charged with carrying out the laws.",
+      "gains": [
+        "Honour that grows with the trouble of the office",
+        "Real power to act between assemblies"
+      ],
+      "costs": [
+        "Can be removed whenever the people chooses",
+        "No right to bargain over the terms of the post",
+        "Loses all authority while the assembly sits"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "rou-unbeliever",
+      "name": "Unbeliever",
+      "situation": "Someone who does not accept God, a life to come or another article of the civil creed.",
+      "gains": [
+        "Cannot be compelled to believe",
+        "Other opinions are not the state's business"
+      ],
+      "costs": [
+        "Can be banished as an anti-social being",
+        "Put to death if he publicly accepts the creed and then acts as if he does not believe it"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "rou-woman",
+      "name": "Woman",
+      "situation": "A woman living in the republic. The book never says whether she has a vote.",
+      "gains": [
+        "None is stated for her in particular"
+      ],
+      "costs": [
+        "No place in the assembly is ever mentioned for her",
+        "Appears by name only in remarks on fertility and among those left out of a count of Roman citizens",
+        "The family is described through the father alone"
+      ],
+      "addressed": "no"
+    },
+    {
+      "id": "rou-objector",
+      "name": "Objector to the compact",
+      "situation": "Someone who lives in the territory but refused to join when the state was founded.",
+      "gains": [
+        "Cannot be made a subject without consent at the founding",
+        "May leave"
+      ],
+      "costs": [
+        "Counts as a foreigner among citizens",
+        "After the founding, staying is taken as consent to be ruled"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "rou-organiser",
+      "name": "Party organiser",
+      "situation": "Someone who wants to gather like-minded citizens to win votes.",
+      "gains": [
+        "Keeps his own single vote"
+      ],
+      "costs": [
+        "Partial societies should not exist in the state",
+        "Long debate and division are read as signs of the state's decline"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "This is a treatise on legitimate government, not a picture of an existing or imagined country. It allows for many forms of state and says the right one depends on size, climate and people. This seed follows its preferred case.",
+    "The shared question on community size is left out. The book wants a very small city but gives no number. Ten thousand citizens appears only as an arithmetic example.",
+    "The shared question on kind of place is left out. The book wants land peopled evenly and no capital, but never says whether most people live in towns, villages or farms.",
+    "The shared question on how goods reach people is left out. Private property and some exchange are assumed and commerce is distrusted, but no system of distribution is described.",
+    "The shared question on public finance is left out. No option fits, because the ideal is personal service in place of taxes. Book III, chapter VIII still assumes the government lives on contributions from what citizens produce beyond their needs.",
+    "The shared question on whether people must work is left out, and so are working hours. The duty stated is public service on demand, not a general duty to work.",
+    "The shared question on wild land is left out. The state's land should be farmed and peopled to its limit, but Book III, chapter VIII says barren land should stay uncultivated or be left to people it calls savages.",
+    "The land answer 'individuals' simplifies. The book also calls the state master of all its members' goods, in relation to them.",
+    "The belief answer could be argued either way: all tolerant religions are allowed, yet a shared civil creed is enforced by banishment and, for false profession, death.",
+    "The right to leave is stated by way of Grotius and then used in Rousseau's own argument. He adds the exception for desertion himself.",
+    "Slavery is called null and void in Book I, chapter IV. Book III, chapter XV grants that Greek liberty rested on slaves and says liberty may in some unhappy cases depend on them, while denying that this makes slavery legitimate.",
+    "Four chapters of Book IV draw mainly on Rome. The tribunate, dictatorship and censorship are discussed there as useful institutions, not as required parts of every republic.",
+    "The book says nothing about schools or about care of the sick and old. It promises, but does not contain, an account of how small states could join in confederations for defence.",
+    "Scholars disagree on whether forcing someone to be free and the civil religion protect liberty or threaten it. No scholarship was consulted for this draft, and the translation was not compared with the French."
+  ]
+}

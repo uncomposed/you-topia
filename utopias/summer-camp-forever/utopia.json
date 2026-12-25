@@ -10,7 +10,11 @@
     {"id": "scf2026", "title": "Summer Camp Forever: A Three-Layer Architecture for Mobile, Distributed, High-Quality Infrastructure (concept white paper and README)", "author": "uncomposed", "year": 2026, "url": null, "access": "read_in_full", "note": "Unpublished. This seed is a summary; the paper describes itself as a systems concept, not an engineering design."}
   ],
   "constraints": {
-    "tech": {"mode": "demonstrated", "value": "2026", "note": "Low-readiness technology is out of scope. If the design needs one, that is recorded as a finding."},
+    "tech": {
+      "mode": "demonstrated",
+      "value": "2026",
+      "note": "Low-readiness technology is out of scope. If the design needs one, that is recorded as a finding."
+    },
     "assumptions": [
       {"id": "scf-a1", "statement": "The pieces exist or have been demonstrated; the hard part is integrating them.", "source": {"ref": "scf2026", "where": "README, The bet"}},
       {"id": "scf-a2", "statement": "Automation can let service infrastructure stay concentrated and highly used while people spread out.", "source": {"ref": "scf2026", "where": "Section 1"}},
@@ -38,6 +42,7 @@
       "status": "stated",
       "stance": "Concentrate precision and shared capital; disperse people.",
       "decisions": [
+        {"id": "scf-shared-place", "question": "What kind of place do most people live in?", "answer": "People on the move, on land or at sea, are the design case. Staying put is allowed and treated as the easier case.", "parameter": {"value": "always on the move", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "source": {"ref": "scf2026", "where": "README; Section 16"}, "confidence": "high"},
         {"id": "scf-layers", "question": "Where does infrastructure sit?", "answer": "In three layers. Factories make precision components, mobile satellites pool food, fabrication, water, labs, repair and logistics, and lily pads keep immediate life support beside people.", "visible_as": "A distant factory, a movable hub of container modules, and small dwellings spread across open country.", "source": {"ref": "scf2026", "where": "Section 3"}, "confidence": "high"},
         {"id": "scf-nomadic", "question": "Do people stay put?", "answer": "They need not. The design case is people who are nomadic on land or at sea; stationary communities are the easier case.", "parameter": {"value": "nomadic allowed", "domain": {"options": ["stationary only", "seasonal migration", "nomadic allowed"]}}, "source": {"ref": "scf2026", "where": "README; Section 16"}, "confidence": "high"},
         {"id": "scf-migration", "question": "How does a community move?", "answer": "Like a blue/green deployment: services are set up and validated at the destination before people and lily pads move.", "visible_as": "A second, empty camp being readied ahead of the move.", "source": {"ref": "scf2026", "where": "Section 10"}, "confidence": "high"}
@@ -58,7 +63,10 @@
         {"id": "scf-fractionation", "question": "How is food packaged?", "answer": "Bulk inputs are split at the satellite into tracked, reusable containers that are returned, cleaned and recirculated.", "source": {"ref": "scf2026", "where": "Section 6.4"}, "confidence": "high"}
       ]
     },
-    "public_finance": {"status": "silent", "note": "The paper gives a service-cost equation but does not say who pays or how costs are shared."},
+    "public_finance": {
+      "status": "silent",
+      "note": "The paper gives a service-cost equation but does not say who pays or how costs are shared."
+    },
     "work": {
       "status": "stated",
       "stance": "Recurring human labour is designed out wherever possible.",
@@ -66,7 +74,10 @@
         {"id": "scf-automation", "question": "Who does the routine work?", "answer": "Machines: automated kitchens, warehousing, cleaning, calibration, delivery and repair. Maintenance labour per service is a tracked metric.", "source": {"ref": "scf2026", "where": "Sections 6, 7, 14"}, "confidence": "high"}
       ]
     },
-    "governance": {"status": "silent", "note": "Regulation is treated as a design input, but the paper says nothing about who decides or how disputes are settled."},
+    "governance": {
+      "status": "silent",
+      "note": "Regulation is treated as a design input, but the paper says nothing about who decides or how disputes are settled."
+    },
     "kinship_care": {
       "status": "stated",
       "stance": "Households of one to twelve; medical care layered by how fast each part can arrive.",
@@ -110,6 +121,7 @@
   "open_questions": [
     "Public finance, governance and education are silent: the source is an infrastructure concept, not a full society.",
     "Who owns satellites and factories, and on what terms people get service, is not stated.",
-    "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea."
+    "Known weak points listed by the source: reserves have addresses; reverse logistics; common-cause failures; shared services become queues and single points of failure; moving is not free; peak load competes with utilisation; medical care; nomadism at sea.",
+    "Most shared questions are left out: the source describes logistics and does not say who owns, pays, decides, teaches or raises children."
   ]
 }

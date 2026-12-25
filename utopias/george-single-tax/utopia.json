@@ -1,0 +1,742 @@
+{
+  "schema_version": "0.1.0",
+  "id": "george-single-tax",
+  "name": "Henry George's single-tax society",
+  "kind": "seed",
+  "summary": "An ordinary market country with one change: every tax is scrapped except one that takes nearly all the rent of land. Deeds stay in private hands, but idle land no longer pays. The money funds baths, libraries, theatres and railways, and Henry George expects poverty, most crime and the love of riches to fade.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "george1879",
+      "title": "Progress and Poverty (Memorial Edition, Doubleday and McClure, 1898; Project Gutenberg eBook 55308)",
+      "author": "Henry George",
+      "year": 1879,
+      "url": "https://www.gutenberg.org/ebooks/55308",
+      "access": "read_in_part",
+      "note": "Read for this draft: the preface, all of Books VI to IX, Chapters III to V of Book X, and the Conclusion. Books I to V and the rest of Book X were searched by keyword and read only in short passages. The book was finished in 1879. This edition is from 1898 and carries later notes, including an 1888 correction on patents."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1879",
+      "note": "Steam, railways, the telegraph and farm machinery. Invention is expected to speed up once wages rise."
+    },
+    "assumptions": [
+      {
+        "id": "geo-a1",
+        "statement": "Greed comes mostly from the fear of poverty. When everyone is sure of enough, people stop grabbing, as polite guests do at a dinner table.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book IX, Chapter IV"
+        }
+      },
+      {
+        "id": "geo-a2",
+        "statement": "The value of bare land can be told apart from the value of what is built on it, and is enough to pay all the costs of government in any civilized country.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book VIII, Chapters II and IV"
+        }
+      },
+      {
+        "id": "geo-a3",
+        "statement": "Landowners cannot pass a tax on land values on to tenants or buyers, because the tax does not reduce the supply of land.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book VIII, Chapter III"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "geo-s1",
+        "event": "A trade depression",
+        "response": "Depressions are blamed mainly on speculation in land. A tax near the full rental value makes it too costly to hold land idle, so the cause is expected to go and the slumps with it. No relief plan is given in case one comes anyway.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book VIII, Chapter III; Book IX, Chapter I"
+        }
+      },
+      {
+        "id": "geo-s2",
+        "event": "Landowners fight the tax",
+        "response": "A bitter struggle is expected from a rich and powerful interest. The answer is to keep old forms and titles, start by moving existing taxes onto land, and win over enough of the public to carry it politically.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book VIII, Chapters II and IV"
+        }
+      },
+      {
+        "id": "geo-s3",
+        "event": "The reform is refused and inequality keeps growing",
+        "response": "Voting rights alone do not save the republic. Votes are bought, city bosses rule, and popular government turns into despotism or anarchy.",
+        "source": {
+          "ref": "george1879",
+          "where": "Book X, Chapter IV"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A whole country, with an equal claim to its land for every child born there not only for those whose families bought it.",
+      "decisions": [
+        {
+          "id": "geo-scale",
+          "question": "How large is one community?",
+          "answer": "The unit is a country such as the United States or England. Its people as a whole hold its land.",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-birthright",
+          "question": "Who has a claim to the land?",
+          "answer": "Every human being, from birth. A child born in the poorest room in London has as much right to the Duke of Westminster's estates as the Duke's eldest son, and no earlier generation can sign that right away.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book VII, Chapter I"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Crowded cities thin out into homes with gardens, and lonely farms draw together, because nobody gains by holding empty land.",
+      "decisions": [
+        {
+          "id": "geo-spread",
+          "question": "What happens to crowded cities and empty country?",
+          "answer": "People spread from where they are too dense and gather where they are too sparse. Homes with gardens replace tenement houses, and farm districts fill up before settlers are pushed further out.",
+          "visible_as": "Detached homes with gardens where tenement blocks stood.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter III"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Land is common in substance though private in name. Everything people make stays fully private.",
+      "decisions": [
+        {
+          "id": "geo-land",
+          "question": "Who owns the land?",
+          "answer": "Land counts as common property. Names stay on the deeds, but the state takes the rent, so every member of the community shares the benefit of ownership.",
+          "parameter": {
+            "value": "everyone in common",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-titles",
+          "question": "What happens to existing land titles?",
+          "answer": "They stay. Holders keep possession and may buy, sell, give and bequeath land in any amount. Only the rent is confiscated, because formal seizure would be a needless shock and need more officials.",
+          "parameter": {
+            "value": "titles kept, rent taken",
+            "domain": {
+              "options": [
+                "titles kept, rent taken",
+                "state owns and leases to the highest bidder",
+                "titles and rent both kept"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-compensation",
+          "question": "Are landowners paid for what they lose?",
+          "answer": "No. Buying them out would only make producers go on paying them in another form. They keep their buildings and personal property.",
+          "parameter": {
+            "value": "nothing",
+            "domain": {
+              "options": [
+                "nothing",
+                "only future rises in value are taken",
+                "full market price"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VII, Chapter III"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-improvements",
+          "question": "Who owns buildings, crops and tools?",
+          "answer": "Whoever made or bought them, free of tax. An orchard, a house or a factory adds nothing to the bill, and an idle lot next door pays just as much. Only very old works, such as an ancient drained swamp, are in time counted as part of the land.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-monopolies",
+          "question": "Who runs railways and telegraphs?",
+          "answer": "The public. Businesses that are monopolies by nature belong to the state, for the same reason that it carries letters and keeps common roads.",
+          "visible_as": "Railway stations and telegraph offices run like post offices.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter III"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Free, untaxed trade hands out what people earn. The rent of land comes back to everyone as public benefits.",
+      "decisions": [
+        {
+          "id": "geo-goods",
+          "question": "How do most goods reach people?",
+          "answer": "People make, save, buy and sell without paying tax on any of it, and competition is kept rather than replaced by a plan.",
+          "parameter": {
+            "value": "bought in a market",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-two-shares",
+          "question": "How is the wealth that is produced divided?",
+          "answer": "Into two parts. One goes out as wages and interest, according to each person's part in production. The other, the rent of land, goes to the community and comes back equally as public benefits. Private incomes stay unequal, and no cap is set.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter II"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "One tax, on the value of bare land, replaces every other tax and grows as the country grows.",
+      "decisions": [
+        {
+          "id": "geo-tax",
+          "question": "What mainly pays for shared things?",
+          "answer": "Every tax is abolished except one on the value of land, not counting what has been built or planted on it.",
+          "parameter": {
+            "value": "rent or tax on land",
+            "domain": {
+              "options": [
+                "taxes on income or trade",
+                "rent or tax on land",
+                "common output, with no taxes",
+                "voluntary dues or fees"
+              ]
+            }
+          },
+          "visible_as": "One yearly land bill, based on a public valuation of every lot.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapters II and III"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-rent-share",
+          "question": "How much of the rent is taken?",
+          "answer": "Nearly all of it in the end. The first step is to move existing taxes onto land. The rate then climbs until owners keep only a small percentage, as the price of collecting the rent for the state.",
+          "parameter": {
+            "value": "nearly all",
+            "domain": {
+              "options": [
+                "enough to replace other taxes",
+                "nearly all",
+                "all"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-surplus",
+          "question": "What is the money spent on?",
+          "answer": "Beyond ordinary government, a growing surplus pays for things such as public baths, museums, libraries, gardens, lecture rooms, dancing halls, theatres and shooting galleries. Heat, light, power and water might be piped through the streets at public cost.",
+          "visible_as": "Public baths, dance halls and theatres in every town, and streets lined with fruit trees.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Nobody is made to work by law or by want. Wages are high because anyone can turn to open land instead.",
+      "decisions": [
+        {
+          "id": "geo-must-work",
+          "question": "Must people work?",
+          "answer": "Nobody is forced. With want gone, people are expected to work harder and better because they follow their own inclinations. A living beyond the public benefits still has to be earned.",
+          "parameter": {
+            "value": "no, it is a choice",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-wages",
+          "question": "What sets wages?",
+          "answer": "Employers compete for workers, instead of workers competing for jobs. They must also bid against each worker's option of self-employment on land that the tax has opened up.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-drudgery",
+          "question": "Who does the dull work?",
+          "answer": "The book names no group for it. High wages are expected to end hard routine toil. What remains is eased by short hours, changes of task, and turns of brain work and hand work. No number of hours is given.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "An elected republic that keeps its form but sheds most of its tax, court and prison business.",
+      "decisions": [
+        {
+          "id": "geo-rules",
+          "question": "Who makes the rules?",
+          "answer": "The reform works through existing republican government, where every man has an equal voice and officials depend on a popular vote. Democracy is held to work well only where wealth is fairly even.",
+          "parameter": {
+            "value": "elected representatives",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book X, Chapter IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-machinery",
+          "question": "How much government is left?",
+          "answer": "Tax collecting and tax policing are put at three-quarters, perhaps seven-eighths, of government business outside order, the military and the courts. That work goes, and running common property takes its place.",
+          "parameter": {
+            "value": 75,
+            "unit": "percent of other government business ended",
+            "domain": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          "visible_as": "Closed customs houses.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-courts",
+          "question": "What happens to courts, debts and prisons?",
+          "answer": "Land-title suits end. Laws that collect debts and enforce private contracts could be abolished too, an idea taken from Bentham. Theft fades as want fades, and many judges, lawyers and jailers are no longer needed.",
+          "visible_as": "Half-empty prisons and few law offices.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Parents support their own children. The weak, young, old and disabled share public benefits equally with the strong.",
+      "decisions": [
+        {
+          "id": "geo-children",
+          "question": "Who raises children?",
+          "answer": "Parents support their children by their own labour, which the book calls a law of nature. That labour goes untaxed, and children have an equal share in the public benefits paid for by land.",
+          "parameter": {
+            "value": "parents with public help",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter III; Book IX, Chapter II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-dependents",
+          "question": "What do people who cannot work receive?",
+          "answer": "An equal share of the public benefits, by right. Young children, frail old men, and lame and blind people are named. No pension, nursing or cash payment is described.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter II"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Free speech is a mark of progress. Universities and science can draw on land revenue, and ideas cannot be owned.",
+      "decisions": [
+        {
+          "id": "geo-speech",
+          "question": "What may be taught or said?",
+          "answer": "Freedom of speech and of the press is counted among the advances that make up civilization, and the reform is meant to extend liberty. No rule about teaching is set out.",
+          "parameter": {
+            "value": "anything",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book X, Chapter IV"
+          },
+          "confidence": "low"
+        },
+        {
+          "id": "geo-science",
+          "question": "Who pays for research and invention?",
+          "answer": "The public may, out of land revenue. It can reward discoverers and inventors, support scientific investigation, and set up universities and technical schools.",
+          "visible_as": "Free technical schools and laboratories beside the public library.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-patents",
+          "question": "Can anyone own an idea?",
+          "answer": "A writer keeps the right to a particular book, but nobody can own a discovery. The 1879 text defended both patents and copyrights. A later note withdraws that and calls patents a wrong and a check on invention.",
+          "parameter": {
+            "value": "copyright only",
+            "domain": {
+              "options": [
+                "patents and copyright",
+                "copyright only",
+                "neither"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter III, footnote 55 (correction dated 1888)"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land is there to be used. The tax opens idle land, parks and deer preserves, while some public resources are leased with limits.",
+      "decisions": [
+        {
+          "id": "geo-wild",
+          "question": "How is wild land treated?",
+          "answer": "Idle land is waste to be opened up. In England the tax would bring private parks, deer preserves and shooting grounds under cultivation. Land nobody wants has no value and so pays no tax.",
+          "parameter": {
+            "value": "turned to human use",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "visible_as": "Ploughed fields and houses where a lord's deer park used to be.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-seals",
+          "question": "How is a fragile common resource protected?",
+          "answer": "By a public lease with a limit, not by private ownership. The model is the fur-seal islands of Alaska, let to one company for rent plus a fee on each skin, with a yearly take of no more than 100,000 skins.",
+          "parameter": {
+            "value": 100000,
+            "unit": "seal skins per year",
+            "domain": {
+              "min": 0,
+              "max": 1000000
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book VIII, Chapter I, text and footnote 54"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Free trade with everyone, no customs houses, and armies expected to fade away.",
+      "decisions": [
+        {
+          "id": "geo-free-trade",
+          "question": "How does it trade with other countries?",
+          "answer": "Freely. Customs duties go along with every other tax, because a customs house works on trade like an artificial desert or mountain.",
+          "parameter": {
+            "value": "no duties",
+            "domain": {
+              "options": [
+                "no duties",
+                "duties for revenue only",
+                "protective tariff"
+              ]
+            }
+          },
+          "visible_as": "Ships unloading with no customs shed on the dock.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter I"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-armies",
+          "question": "Does it keep an army?",
+          "answer": "Not for long, it is hoped. Standing armies and public debts are blamed on the old land system. Debts are paid off from the tax, and armies are expected to disappear as people grow more independent and informed.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Once nobody fears poverty, people stop admiring riches and seek respect by serving others. Belief is free.",
+      "decisions": [
+        {
+          "id": "geo-belief",
+          "question": "What may people believe?",
+          "answer": "Belief is free, as in the American republic whose institutions the reform keeps. Believers and unbelievers have the same standing, and there is no state church.",
+          "parameter": {
+            "value": "anything",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "source": {
+            "ref": "george1879",
+            "where": "Book X, Chapter IV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "geo-status",
+          "question": "What do people admire?",
+          "answer": "Not wealth. Toiling to pile up more than one can use would look as odd as wearing half a dozen hats. People seek respect in other ways, and that brings skill and honesty into public work.",
+          "visible_as": "Plain dress among the well-off, and public honours for service.",
+          "source": {
+            "ref": "george1879",
+            "where": "Book IX, Chapter IV"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "geo-labourer",
+      "name": "Wage worker",
+      "situation": "A labourer, mechanic or clerk who owns no land.",
+      "gains": [
+        "Higher wages, with employers competing for workers",
+        "No tax on food, clothes, tools or a home",
+        "A real chance of self-employment on newly opened land"
+      ],
+      "costs": [
+        "No promised income, only the expectation of high wages and steady work",
+        "Private contracts, including those for pay, might no longer be enforced by law"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "geo-farmer",
+      "name": "Working farmer",
+      "situation": "Someone who works a small farm with family and perhaps some hired help.",
+      "gains": [
+        "No tax on house, barns, fences, crops or stock",
+        "Almost no tax at all where land is thinly settled",
+        "Closer neighbours, and land nearby for grown children"
+      ],
+      "costs": [
+        "The selling price of the farm's bare land falls towards nothing",
+        "The tax rises as the country around the farm fills up"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "geo-ground-rent",
+      "name": "Person living on ground rent",
+      "situation": "Someone whose whole living is rent from bare land. This role has it hardest. The book doubts that many such people exist, because most landowners also work or own other capital.",
+      "gains": [
+        "Keeps the title, any buildings and any personal property",
+        "Shares the public benefits like everyone else"
+      ],
+      "costs": [
+        "Loses nearly all income from the land, with no compensation",
+        "Buying the land honestly, even at a high price, gives no claim",
+        "The land can no longer be sold for much"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "geo-disabled",
+      "name": "Person unable to work",
+      "situation": "A frail old, disabled or blind person with no earnings.",
+      "gains": [
+        "An equal share in public benefits, as a right and not as charity"
+      ],
+      "costs": [
+        "The benefits named are things like libraries, baths and gardens, with no mention of cash, housing or nursing",
+        "How food and rent would be paid for is not explained"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "geo-woman",
+      "name": "Woman in a poor family",
+      "situation": "A woman now doing sweated work in a garret, or heavy work in the fields.",
+      "gains": [
+        "Higher family earnings and a better home",
+        "Release from work that is done only out of want"
+      ],
+      "costs": [
+        "The equal voice in public affairs is described as belonging to every man, and votes for women are never raised",
+        "She appears mostly as a wife, a mother or a victim of poverty, with no plan for her own standing"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "geo-native",
+      "name": "Native American",
+      "situation": "A member of a people being pushed off its land by settlers.",
+      "gains": [
+        "The book says plainly that frontier settlers cheat and abuse Native people, and denies that they are inferior by nature"
+      ],
+      "costs": [
+        "No return of land and no treaty right is proposed",
+        "Opening idle land is discussed for settlers, and no Native claim to it is mentioned there"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "This is a reform argument, not a story about an imagined country. The society is pieced together from predicted effects, mostly in Book IX, and many of the public services are offered as things that could be done, not as a fixed plan.",
+    "The book says it leaves details open, including how land revenue is split between local and national government.",
+    "The land question has two honest answers. Legal title stays with individuals, but the book insists that the land would really be common property. This seed follows the second.",
+    "The shared question on work is a judgement call. Nobody is forced, but the book also calls an idle person abnormal and expects nearly everyone to want to work.",
+    "The answers on elections and belief come from a description of the United States in 1879, whose institutions the reform leaves in place. The answer on speech is an inference from a passage about progress.",
+    "The shared question on what kind of place people live in is left out. The book wants cities thinned and farms drawn into villages, but it also expects people to go on gathering in cities, and names no main type of place.",
+    "The shared question on travel is left out. Freedom to move about is treated as already won, and no rule for the new society is stated.",
+    "The shared question on the length of the working day is left out. The book promises short hours but gives no number.",
+    "Books I to V, which hold the economic theory, were not read in full. Later criticism by economists and historians was not checked."
+  ]
+}

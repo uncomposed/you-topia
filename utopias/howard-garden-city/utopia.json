@@ -1,0 +1,149 @@
+{
+  "schema_version": "0.1.0",
+  "id": "howard-garden-city",
+  "name": "Howard's Garden City",
+  "kind": "seed",
+  "summary": "A planned town of 30,000 people ringed by farmland that stays farmland. The land is held in trust for the residents, and their ground rent pays for roads, schools and parks in place of local taxes. Homes and businesses can be private. When the town is full, a new one is started beyond the fields.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "howard1902", "title": "Garden Cities of To-morrow (second edition of To-morrow: A Peaceful Path to Real Reform; Project Gutenberg eBook 46134)", "author": "Ebenezer Howard", "year": 1902, "url": "https://www.gutenberg.org/ebooks/46134", "access": "read_in_full", "note": "Whole text read, including footnotes, index and postscript. The diagrams are images and were not seen, so nothing here rests on labels or figures that appear only in them."}
+  ],
+  "constraints": {
+    "tech": {"mode": "era", "value": "1902", "note": "British technology around 1900: railways, electric trams, electric motors and lighting. Most costs come from the first edition of 1898."},
+    "assumptions": [
+      {"id": "how-a1", "statement": "People crowd into cities because cities attract them, and will leave of their own accord for a place that attracts them more.", "source": {"ref": "howard1902", "where": "Introduction"}},
+      {"id": "how-a2", "statement": "People want both to co-operate and to act for themselves, so a plan that relies on only one of these fails.", "source": {"ref": "howard1902", "where": "Chapter IX, Some Difficulties Considered"}},
+      {"id": "how-a3", "statement": "Farmland can be bought cheaply before the town exists, and tenants will then freely offer enough rent to repay the loan and run the town.", "source": {"ref": "howard1902", "where": "Chapters I to III"}}
+    ],
+    "stress_events": [
+      {"id": "how-s1", "event": "The town reaches its full population and more people want to come", "response": "A new town is started beyond the farm belt, probably using powers from Parliament to obtain the land, and is linked to the first by fast transport.", "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}},
+      {"id": "how-s2", "event": "A protected shopkeeper overcharges, misdescribes goods or treats staff badly", "response": "Enough dissatisfied residents can ask the town to let space to a rival. The threat is meant to be enough in most cases.", "source": {"ref": "howard1902", "where": "Chapter VII, Semi-Municipal Enterprise"}},
+      {"id": "how-s3", "event": "The town's public services are run badly or dishonestly", "response": "Tenants become less willing to pay for them, so the town does less and private or co-operative groups do more.", "source": {"ref": "howard1902", "where": "Chapter VI, Administration"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A full town is 32,000 people. After that, newcomers go to a new town nearby.",
+      "decisions": [
+        {"id": "how-scale", "question": "How large is one community?", "answer": "One garden city is complete at 32,000 people. Several such towns may later form a linked group.", "parameter": {"value": "tens of thousands of people", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "a whole nation or more"]}}, "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}, "confidence": "high"},
+        {"id": "how-population", "question": "How many people live in the town and on its farms?", "answer": "About 30,000 in the town and about 2,000 on the farm estate around it.", "parameter": {"value": 30000, "unit": "people in the town", "domain": {"min": 1000, "max": 250000}}, "visible_as": "A compact town with thinly peopled farmland on every side.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-joining", "question": "How does someone join?", "answer": "A would-be tenant applies to the Assessment department, which sets the combined rent and rates at what an average tenant is found willing to pay.", "source": {"ref": "howard1902", "where": "Chapter VI, Administration, The Departments: Assessment"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "A round, planned town of 1,000 acres sits in 5,000 acres of farmland and grows by founding new towns.",
+      "decisions": [
+        {"id": "how-settlement", "question": "What kind of place do most people live in?", "answer": "Nearly everyone lives in a 1,000-acre town built near the centre of a 6,000-acre estate. The rent estimate counts the other 5,000 acres as farmland.", "parameter": {"value": "towns with countryside around them", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "visible_as": "A round town with a clear edge where the fields begin.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-rings", "question": "How is the town laid out?", "answer": "In rings. A garden of about five and a half acres is circled by public buildings, then a 145-acre park, a glass shopping arcade, houses, a 420-foot-wide green avenue, more houses, and factories along a circular railway. Six boulevards, each 120 feet wide, cut the rings into six wards.", "parameter": {"value": 6, "unit": "wards", "domain": {"min": 1, "max": 24}}, "visible_as": "Tree-lined ring roads and six broad spokes, with the town hall, theatre, library, museum and hospital round a central garden.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-lots", "question": "How much ground does a home get?", "answer": "There are 5,500 building lots averaging 20 by 130 feet, and none smaller than 20 by 100. The average lot houses five and a half people.", "parameter": {"value": 130, "unit": "feet of average lot depth, 20 feet wide", "domain": {"min": 50, "max": 400}}, "visible_as": "Narrow, deep house plots, some sharing gardens and a co-operative kitchen.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-growth", "question": "What happens when the town is full?", "answer": "It does not build on its farm belt. A new town is founded beyond the belt, with a belt of its own. Howard trusts the residents, as owners of the land, to refuse to build over it.", "parameter": {"value": "found a new town beyond the belt", "domain": {"options": ["found a new town beyond the belt", "build on the farm belt", "build taller and closer", "close the town to newcomers"]}}, "visible_as": "Fields, hedgerows and woods between one town and the next, never suburbs.", "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "The land is held in trust for the residents, who rent it. Homes and businesses can be private.",
+      "decisions": [
+        {"id": "how-property", "question": "Who owns the land?", "answer": "Four trustees hold the estate, first as security for the lenders who paid for it and then for the people of the town. Residents rent their sites.", "parameter": {"value": "a company or trust", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-farm-tenure", "question": "Can a farmer be outbid for the land?", "answer": "Yes, but the sitting tenant has an edge. The farmer stays by paying what a rival offers less about 10 per cent, and a rival who takes over must pay for improvements not yet used up.", "parameter": {"value": 10, "unit": "per cent discount for the sitting tenant", "domain": {"min": 0, "max": 100}}, "source": {"ref": "howard1902", "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate"}, "confidence": "high"},
+        {"id": "how-houses", "question": "Who builds and pays for the houses?", "answer": "Not the town, at least at first. It leases the plots, and workers can borrow to build from building societies, co-operatives, friendly societies or trade unions.", "parameter": {"value": "residents, with loans from mutual societies", "domain": {"options": ["residents, with loans from mutual societies", "the town", "private landlords", "employers"]}}, "visible_as": "Very varied house styles, because individual taste is encouraged.", "source": {"ref": "howard1902", "where": "Chapter VIII, Pro-Municipal Work"}, "confidence": "high"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Goods are bought and sold, but the town as landlord limits how many shops compete.",
+      "decisions": [
+        {"id": "how-allocation", "question": "How do most goods reach people?", "answer": "People buy from private and co-operative traders, and manufactured goods are sold in the glass arcade round the park. Farmers may sell to anyone, in town or beyond.", "parameter": {"value": "bought in a market", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials"]}}, "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"},
+        {"id": "how-shops", "question": "How many shops may compete in one trade?", "answer": "The town can promise a trader the only site for that trade in a ward. If customers grow dissatisfied, a set number of them can petition, and the town will let space to a rival.", "parameter": {"value": 1, "unit": "shops per trade in each ward's arcade", "domain": {"min": 1, "max": 50}}, "visible_as": "A glass arcade, called the Crystal Palace, circling the park. Much of it is winter garden rather than shops.", "source": {"ref": "howard1902", "where": "Chapter VII, Semi-Municipal Enterprise"}, "confidence": "high"},
+        {"id": "how-drink", "question": "May alcohol be sold?", "answer": "The landlord town could ban it, but Howard advises allowing it under reasonable rules and limiting the number of licensed houses. Banning it would keep away drinkers whom the town might help.", "parameter": {"value": "allowed, with few licensed houses", "domain": {"options": ["banned", "allowed, with few licensed houses", "sold only by the town", "unrestricted"]}}, "visible_as": "A few pubs, with plenty of other places to go.", "source": {"ref": "howard1902", "where": "Chapter VII, Semi-Municipal Enterprise"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "Ground rent is the only charge. It clears the land debt, then pays for everything shared.",
+      "decisions": [
+        {"id": "how-finance", "question": "What mainly pays for shared things?", "answer": "The town's whole income comes from site and farm rents, which replace local taxes. Tenants pay one sum, called rate-rent.", "parameter": {"value": "rent or tax on land", "domain": {"options": ["taxes on income or trade", "rent or tax on land", "common output, with no taxes", "voluntary dues or fees"]}}, "source": {"ref": "howard1902", "where": "Chapter II, The Revenue of Garden City: The Agricultural Estate"}, "confidence": "high"},
+        {"id": "how-budget", "question": "How much does each resident pay?", "answer": "About £2 a year on average for ground rent and local services together, or £64,000 in all. Of that, £9,600 is interest on the land, £4,400 repays the loan and £50,000 runs the town.", "parameter": {"value": 2, "unit": "pounds per person per year, 1898 prices", "domain": {"min": 0, "max": 20}}, "source": {"ref": "howard1902", "where": "Chapter III, The Revenue of Garden City: Town Estate"}, "confidence": "high"},
+        {"id": "how-land-debt", "question": "How is the land paid for?", "answer": "The estate is bought at £40 an acre, £240,000 in all, with money borrowed at an average of no more than 4 per cent. A fund set aside from rents repays it in 30 years.", "parameter": {"value": 4, "unit": "per cent interest a year", "domain": {"min": 0, "max": 15}}, "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet; repayment period in Chapter III"}, "confidence": "high"}
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Most work is for private firms, co-operatives or oneself. The town claims no monopoly of jobs.",
+      "decisions": [
+        {"id": "how-employers", "question": "Who employs people?", "answer": "At the outset mostly private individuals and groups, not the town. Howard rejects a single public employer, because people who fell out with its managers would have to leave.", "parameter": {"value": "mostly private firms and co-operatives", "domain": {"options": ["mostly private firms and co-operatives", "the town", "an even mix", "everyone works for themselves"]}}, "visible_as": "Factories, dairies and workshops of many owners on the town's outer ring, close enough to walk to.", "source": {"ref": "howard1902", "where": "Chapter IX, Some Difficulties Considered"}, "confidence": "high"},
+        {"id": "how-shop-staff", "question": "What protects shop workers from bad employers?", "answer": "Mainly their customers. A trader who underpays or mistreats staff risks losing public good-will, and the town may then let in a competitor. The employer can still hire and dismiss freely.", "source": {"ref": "howard1902", "where": "Chapter VII, Semi-Municipal Enterprise"}, "confidence": "high"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Tenants elect department boards. The town draws its power from being the landlord.",
+      "decisions": [
+        {"id": "how-governance", "question": "Who makes the rules?", "answer": "Rent-payers elect men or women to run departments such as roads, finance or education. The departments' chairs and vice-chairs form the Central Council, which controls the town plan and the budget.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "howard1902", "where": "Chapter VI, Administration, Election of Members of Board of Management"}, "confidence": "high"},
+        {"id": "how-building-rules", "question": "What does the town control about private houses?", "answer": "Sanitary rules are strictly enforced. Beyond that, the town mainly checks that houses keep to the street line or depart from it harmoniously, and leaves style to individual taste.", "parameter": {"value": "health rules and street line only", "domain": {"options": ["no control", "health rules and street line only", "approved designs only"]}}, "visible_as": "No two groups of houses alike, but an orderly line along each street.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"}
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Pensions come once the land is paid off. Care homes are run by outside charities on nearly free land.",
+      "decisions": [
+        {"id": "how-pensions", "question": "Who supports people in old age?", "answer": "The town plans to pension all its needy old citizens once the estate is fully paid for. Until then poor relief stays with outside authorities.", "parameter": {"value": "town pensions after the land is paid off", "domain": {"options": ["family only", "town pensions after the land is paid off", "town pensions from the start"]}}, "source": {"ref": "howard1902", "where": "Chapter V, Further Details of Expenditure, Balance available for Rates"}, "confidence": "high"},
+        {"id": "how-charities", "question": "Who looks after people who cannot manage alone?", "answer": "Charities invited by the town. They get 30 acres of sites on the estate at a token rent, and the town does not control them.", "parameter": {"value": 30, "unit": "acres for charitable institutions", "domain": {"min": 0, "max": 1000}}, "visible_as": "Homes and institutions dotted about the farmland, outside the town itself.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet; acreage in Chapter V"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Every child has a school place, on large green sites along the main avenue.",
+      "decisions": [
+        {"id": "how-schools", "question": "What schooling is provided?", "answer": "Schools for 6,400 children, a fifth of the population. Six sites of four acres each, with playgrounds and gardens, stand in the wide green avenue. The budget assumes that the town pays the whole cost.", "parameter": {"value": 24, "unit": "acres of school sites", "domain": {"min": 0, "max": 200}}, "visible_as": "Schools set in gardens in the middle of a 420-foot-wide avenue.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet; places and cost in Chapter V"}, "confidence": "high"}
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "A permanent farm belt, parks partly left natural, waste returned to the soil, and electric power in place of smoke.",
+      "decisions": [
+        {"id": "how-nature", "question": "How is wild land treated?", "answer": "Much of the 250 acres of town park would probably be left natural. Fields, hedgerows and woodland lie a few minutes away.", "parameter": {"value": "kept alongside farms and parks", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "visible_as": "Rough, unmown stretches inside the parks, beside the cricket pitches.", "source": {"ref": "howard1902", "where": "Chapter V, Further Details of Expenditure, Parks and Road Ornamentation; Chapter XII"}, "confidence": "high"},
+        {"id": "how-waste", "question": "What happens to the town's waste?", "answer": "Refuse and treated sewage go back to the estate's farms to keep the soil fertile.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet; sewage in Chapter II"}, "confidence": "high"},
+        {"id": "how-smoke", "question": "What powers the factories?", "answer": "Electricity drives all machinery, which keeps smoke down. The text does not say how the electricity is made, and it does list coal yards.", "parameter": {"value": "electricity", "domain": {"options": ["coal and steam", "electricity", "hand, wind and water"]}}, "visible_as": "Factories with no smoking chimneys.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"}
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "People move in and out by choice, and fast trains and trams link a group of towns.",
+      "decisions": [
+        {"id": "how-mobility", "question": "May people travel or leave?", "answer": "The scheme depends on people choosing to move. Howard treats leaving a town as an ordinary step that ends a resident's duties to its landlord and its lenders. He states no rule for Garden City itself.", "parameter": {"value": "freely", "domain": {"options": ["freely", "with permission", "not normally"]}}, "source": {"ref": "howard1902", "where": "Chapter XIII, The Future of London"}, "confidence": "low"},
+        {"id": "how-cluster", "question": "How are neighbouring towns connected?", "answer": "A 20-mile ring railway joins the outer towns, so the farthest is 10 miles or about 12 minutes away. Other lines reach a Central City 3 and a quarter miles away in 5 minutes, and electric trams serve the roads between.", "parameter": {"value": 3.25, "unit": "miles from each town to the Central City", "domain": {"min": 1, "max": 50}}, "visible_as": "A ring of small towns round a larger one, with rail lines crossing open country.", "source": {"ref": "howard1902", "where": "Chapter XII, Social Cities"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Life should join company with nature, and group effort with personal freedom. No creed is set.",
+      "decisions": [
+        {"id": "how-belief", "question": "What may people believe?", "answer": "Sites are kept for churches of whatever denominations the residents want. Worshippers and their friends pay to build and run them. Unbelief is not discussed.", "parameter": {"value": "anything", "domain": {"options": ["anything", "anything, with public limits", "one shared faith or creed"]}}, "visible_as": "Churches of several denominations along the main avenue.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "low"},
+        {"id": "how-purpose", "question": "What is this way of life meant to achieve?", "answer": "It should end the split between town and country, so that people can enjoy society and natural beauty together.", "source": {"ref": "howard1902", "where": "Introduction"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "how-worker", "name": "Factory worker", "situation": "Someone who left a crowded city for a job on the town's outer ring.", "gains": ["Work within an easy walk of home", "A plot for a cottage and a small garden", "A park or green avenue a few minutes away"], "costs": ["The house must be paid for, probably with a loan", "The plot is leased, never owned", "No limit on working hours is promised"], "addressed": "partly"},
+    {"id": "how-farmer", "name": "Farm tenant", "situation": "A farmer on the 5,000 acres round the town.", "gains": ["30,000 customers close by", "A 10 per cent edge over rival bidders", "Payment for unused improvements on leaving"], "costs": ["Rent rises as the land becomes more valuable", "The farm can be lost to someone who bids enough more", "Rent and rates estimated at half as much again as the old rent alone"], "addressed": "yes"},
+    {"id": "how-shopkeeper", "name": "Shopkeeper", "situation": "A trader with the only shop of its kind in a ward's stretch of the arcade.", "gains": ["Protection from sudden competition", "Little need to advertise"], "costs": ["Residents can bring in a rival", "Prices, quality and treatment of staff are all judged by the public"], "addressed": "yes"},
+    {"id": "how-dependent", "name": "Person who cannot support themselves", "situation": "Someone poor, ill or old who relies on others. Of those living on the estate, this person has the least secure position.", "gains": ["Institutions in open, healthy surroundings", "A promised pension for needy old citizens in time"], "costs": ["Pensions may wait until the land is paid off, planned to take 30 years", "Care depends on charities the town does not control", "Poor relief stays with outside authorities", "The text gives no plan for a tenant who cannot pay the rent"], "addressed": "partly"},
+    {"id": "how-displaced", "name": "Earlier occupant of the town site", "situation": "Someone already living or farming on the 1,000 acres where the town is built.", "gains": ["The move is gradual", "Neighbours elsewhere on the estate can stay"], "costs": ["Displaced to make room for the town", "No compensation or new home is described"], "addressed": "partly"},
+    {"id": "how-londoner", "name": "Londoner who stays behind", "situation": "A working tenant in London while others leave for the new towns.", "gains": ["Rents fall and larger homes become affordable", "Slums are eventually replaced by parks and allotments"], "costs": ["Fewer people are left to pay the city's debt, so local taxes rise", "The debt burden may become intolerable before terms are renegotiated"], "addressed": "yes"}
+  ],
+  "open_questions": [
+    "This is a practical proposal, not a story about a finished society. Howard says that the town plan is only suggestive and will probably be much changed, and that the finance may change in form. Some of the text is argument about what he expects to happen, not a rule.",
+    "Who owns the land could also be answered 'everyone in common': Howard calls it common ownership and says the land is in the hands of the people. This seed picks 'a company or trust' because legal title sits with four trustees. How trustees are replaced or held to account is not explained.",
+    "Voting is unclear. Members are elected by the rent-payers, but Chapter II says a farmer has a share equal to that of every adult. Whether lodgers, or wives who do not hold the lease, can vote is not stated.",
+    "Left out, 'Must people work?': the text promises plenty of work for those willing but states no duty to work. It also gives no length for the working day, though it condemns excessive hours.",
+    "Left out, 'Who raises children?': the text assumes family homes and public schools but never discusses child-rearing.",
+    "Left out, 'What may be taught or said?': the text covers school sites and costs, not what is taught or any limits on speech.",
+    "The answers on leaving and on belief are inferences, marked low confidence. The first rests on a remark about towns in general, the second on the offer of church sites.",
+    "Crime, courts, defence, inheritance, marriage and who does unpleasant work are not settled. Policing stays with outside authorities, and national law still applies.",
+    "Some figures do not match. The circular railway is 4 and a quarter miles in Chapter III but 5 and a half in the Chapter V cost table, and a fifth of 32,000 is 6,400 school places while other sums use 30,000 people.",
+    "Not checked: the diagrams, the 1898 first edition, later scholarship, or how the towns actually built on these ideas turned out."
+  ]
+}

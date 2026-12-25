@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOU-topia</title>
+<meta name="description" content="Explore other people's ideas of a perfect society, get dealt a life in one, and build your own.">
+<link rel="stylesheet" href="css/island.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/">YOU-topia</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">Explore</a>
+    <a href="#/compare" data-nav="compare">Compare</a>
+    <a href="#/build" data-nav="build">Build</a>
+    <a href="#/ai" data-nav="ai">Use your AI</a>
+    <a href="#/mine" data-nav="mine">Saved</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><noscript><p>This site draws its islands with JavaScript. Turn it on to see them, or read the utopias at github.com/uncomposed/you-topia.</p></noscript></main>
+<div id="say" class="toast" role="status" aria-live="polite"></div>
+<footer class="foot">
+  <label>Map style <select id="theme"><option value="chart">Sea chart</option><option value="night">Night</option><option value="woodcut">Woodcut</option></select></label>
+  <p>The style changes colours only. Fences, buildings and layout always mean the same thing.</p>
+  <p><a href="https://github.com/uncomposed/you-topia">Sources and data on GitHub</a></p>
+</footer>
+<!--config-->
+<script src="js/data.js"></script>
+<script src="js/island.js"></script>
+<script src="js/validate.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
