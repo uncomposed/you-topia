@@ -164,7 +164,7 @@
         {
           "id": "na-inheritance",
           "question": "Is there inheritance?",
-          "answer": "Yes. Children inherit from their parents, and a child who marries without the parents' consent may inherit no more than a third of their share.",
+          "answer": "Yes. Children inherit from their parents, but the children of a marriage made without the parents' consent may inherit no more than a third of their own parents' inheritance.",
           "source": {
             "ref": "bacon1627",
             "where": "Joabin on chastity and marriage"
@@ -243,7 +243,7 @@
         {
           "id": "na-offices",
           "question": "How is research divided?",
-          "answer": "Thirty-six named fellows work in nine offices, from collecting experiments abroad and in books to running new ones and drawing general laws from them. Novices, apprentices and many servants and attendants, men and women, work under them.",
+          "answer": "Thirty-six fellows work in nine named offices, from collecting experiments abroad and in books to running new ones and drawing general laws from them. Novices, apprentices and many servants and attendants, men and women, work under them.",
           "source": {
             "ref": "bacon1627",
             "where": "Salomon's House: employments and offices"
@@ -344,7 +344,7 @@
         {
           "id": "na-relief",
           "question": "Who helps a relative who has fallen on hard times?",
-          "answer": "At the family council, anyone distressed or decayed is given relief and enough to live on.",
+          "answer": "In a family about to hold the Feast of the Family, the council before it orders relief and enough to live on for anyone distressed or decayed. The book does not say who helps in other families.",
           "source": {
             "ref": "bacon1627",
             "where": "The Feast of the Family"
@@ -649,8 +649,8 @@
     },
     {
       "id": "na-stranger",
-      "name": "Shipwrecked stranger",
-      "situation": "A foreigner let in after landing in distress.",
+      "name": "Stranger in distress",
+      "situation": "A foreigner let in after arriving in distress, short of food or sick. The visitors' own ship was sound.",
       "gains": [
         "Food, lodging and medicine at state cost",
         "May go home, or stay with a good living"
@@ -664,7 +664,7 @@
   ],
   "open_questions": [
     "The book is unfinished: it ends after the account of Salomon's House, with a note that the rest was not completed. Law, government, the economy and schooling may be silent for that reason.",
-    "Left out because the text gives no clear answer: where most people live, who owns land, how people get homes, how most goods reach people, what pays for shared things, whether people must work and for how long, who makes the rules now, who raises children, who cares for the sick and old, what may be said, how wild land is treated, and what people may believe in general.",
+    "Left out because the text gives no clear answer: where most people live, who owns land, how people get homes, how most goods reach people, what pays for shared things, whether people must work and for how long, who makes the rules now, who raises children, who cares for the sick and old, what may be said apart from secrecy towards strangers, how wild land is treated, and what people may believe in general.",
     "The book shows nobody poor, punished or in the lowest work, apart from a few passing words. That is not evidence that there are none.",
     "The book calls Bensalem perfectly chaste and denies that men there love men. It describes no place for anyone who does."
   ]

@@ -1942,7 +1942,7 @@
    }
   },
   "cavendish-blazing-world": {
-   "key": "One absolute Empress and one religion keep the peace, while each kind of animal-person runs its own branch of science.",
+   "key": "One absolute Empress and one religion keep the peace, while each kind of animal-person follows the work that suits it, many of them in the sciences.",
    "problem": {
     "option": null,
     "text": "Many rulers, many religions and many laws split a people into factions and war.",
@@ -1970,7 +1970,7 @@
    },
    "tech": {
     "option": "it is a helper, not the point",
-    "text": "Science fills the societies and wins the war abroad, but the peace at home rests on one ruler and one faith.",
+    "text": "Science fills the societies and wins the war abroad. The peace at home rests on one ruler and one faith, and the Empress uses fire-stone, star-stone and water pipes in her chapels to keep that faith alive.",
     "rests": [
      "cav-species-work",
      "cav-war"
@@ -2797,7 +2797,7 @@
    },
    "tech": {
     "option": "it hardly comes up",
-    "text": "The plan rests on land, arms and voting procedure, with balls and boxes as its only equipment.",
+    "text": "The plan rests on land, arms and voting procedure. Its equipment is balls and boxes for the ballot, printed laws, and muskets and cannon for the musters.",
     "rests": [
      "tech"
     ]
@@ -3059,7 +3059,7 @@
    },
    "lever": {
     "option": "how work is organised",
-    "text": "Work is split into short, chosen spells in small rival teams, inside one shared building. Every worker becomes a partner and shareholder.",
+    "text": "Work is split into short, chosen spells in small rival teams. People share one building and the land around it. Every worker becomes a partner and shareholder.",
     "rests": [
      "fou-series",
      "fou-sessions",
