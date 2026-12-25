@@ -1,0 +1,1493 @@
+{
+ "_note": "What sets each collected utopia apart: the problem it sees, what it changes, and what it takes for granted about people and technology. These are our readings, written by an AI, and are shown as readings. 'rests' lists the assumptions (or rules) by id, or the place in the source, that each reading comes from. This is not part of the utopia format. 'axes' places it from 0 (low) to 4 (high); null means the source does not settle it, so it never counts as being alike. On the technology axis, 0 means it hardly comes up, 2 that it helps but the plan would stand without it, 3 that much of the plan counts on it, and 4 that the plan fails without it. 'chosen' marks a null that is a real answer: the utopia leaves the matter to each community or nation, which is different from saying nothing.",
+ "questions": [
+  {
+   "id": "lever",
+   "question": "What does it change to make life better?",
+   "brief": "What it changes",
+   "options": [
+    "who owns things",
+    "who rules",
+    "how children are raised",
+    "each group makes its own rules",
+    "the equipment people live with"
+   ]
+  },
+  {
+   "id": "people",
+   "question": "What does it think people are like?",
+   "brief": "What people are like",
+   "options": [
+    "their conditions shape them",
+    "they are good enough as they are",
+    "they need teaching or guiding",
+    "they are born for different work",
+    "they differ, so let them choose",
+    "it does not say"
+   ]
+  },
+  {
+   "id": "tech",
+   "question": "What part does technology play?",
+   "brief": "Technology",
+   "options": [
+    "it is built around its own equipment",
+    "it needs modern industry to work",
+    "it makes wealth, but cannot end poverty alone",
+    "it is a helper, not the point",
+    "only for work nobody enjoys",
+    "it hardly comes up"
+   ]
+  }
+ ],
+ "utopias": {
+  "plato-republic": {
+   "key": "Only trained philosophers may rule, and everyone keeps to the one job that suits them.",
+   "problem": {
+    "option": null,
+    "text": "What is justice? It looks for the answer in a city first, then in one person. Cities go wrong when people meddle in work they are not fit for, and split into rich and poor.",
+    "rests": [
+     {
+      "where": "Book II, on the larger letters; Book IV"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "Philosophers rule. They and the soldiers under them may own nothing.",
+    "rests": [
+     "plato-guardian-property",
+     {
+      "where": "Book III, end; Book V"
+     }
+    ]
+   },
+   "people": {
+    "option": "they are born for different work",
+    "text": "Each person is born suited to one kind of work, and does best by keeping to it.",
+    "rests": [
+     "plato-a1"
+    ]
+   },
+   "tech": {
+    "option": "it hardly comes up",
+    "text": "Hand crafts, farming and war gear are simply there. The plan is about who does which job.",
+    "rests": [
+     "tech"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 0,
+     "why": "Only philosophers, chosen by years of testing, rule.",
+     "rests": [
+      "plato-philosopher-rulers"
+     ]
+    },
+    "state": {
+     "at": 4,
+     "why": "The rulers settle each person's work, and censor what they hear.",
+     "rests": [
+      "plato-philosopher-rulers",
+      "plato-one-job",
+      "plato-censorship"
+     ]
+    },
+    "own": {
+     "at": 1,
+     "why": "Rulers and soldiers own nothing. Everyone else keeps property.",
+     "rests": [
+      "plato-land",
+      "plato-guardian-property"
+     ]
+    },
+    "choice": {
+     "at": 0,
+     "why": "Each person is given one job for life, and stories are censored.",
+     "rests": [
+      "plato-one-job",
+      "plato-censorship"
+     ]
+    },
+    "equal": {
+     "at": 0,
+     "why": "People are sorted into three classes. A child can be moved up or down if its nature does not fit.",
+     "rests": [
+      "plato-three-classes",
+      {
+       "where": "Book III, the tale of the metals"
+      }
+     ]
+    },
+    "sex": {
+     "at": 2,
+     "why": "Women guardians may rule and fight, but the book calls women weaker in every pursuit.",
+     "rests": [
+      "plato-women"
+     ]
+    },
+    "move": {
+     "at": null,
+     "why": "The book does not say whether citizens may leave.",
+     "rests": []
+    },
+    "tech": {
+     "at": 0,
+     "why": "The plan is about who does which job.",
+     "rests": [
+      "tech"
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "The founders send everyone over ten away and raise the children afresh.",
+     "rests": [
+      "plato-founding"
+     ]
+    }
+   }
+  },
+  "more-utopia": {
+   "key": "Nobody owns anything, so nobody needs money, and six hours' work a day is enough.",
+   "problem": {
+    "option": null,
+    "text": "Where a few own everything, the rest are driven to want and to theft.",
+    "rests": [
+     {
+      "where": "Book I"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "Nobody owns land or uses money, and everybody works.",
+    "rests": [
+     {
+      "where": "Of their Trades, and Manner of Life"
+     }
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "People work steadily without pay when everyone works and nobody can pile up wealth.",
+    "rests": [
+     "more-a1"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "They are quick to learn useful arts such as printing, and they hatch eggs by gentle heat. But the short working day comes from everyone working, not from machines.",
+    "rests": [
+     {
+      "where": "Book II, on farming, trades and learning"
+     }
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 2,
+     "why": "Families elect magistrates every year. Those choose a Prince, who serves for life.",
+     "rests": [
+      "more-shared-rules",
+      "more-prince"
+     ]
+    },
+    "state": {
+     "at": 3,
+     "why": "Officials see that everyone works, and give leave to travel. There are few laws.",
+     "rests": [
+      "more-shared-work",
+      "more-passport",
+      "more-law"
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "Nobody owns land, houses or goods.",
+     "rests": [
+      "more-shared-land",
+      "more-shared-goods"
+     ]
+    },
+    "choice": {
+     "at": 1,
+     "why": "Everyone must farm and learn a trade, and homes change by lot.",
+     "rests": [
+      "more-shared-work",
+      "more-homes"
+     ]
+    },
+    "equal": {
+     "at": 2,
+     "why": "Citizens live alike, but they keep slaves.",
+     "rests": [
+      "more-shared-goods",
+      "more-slaves"
+     ]
+    },
+    "sex": {
+     "at": 1,
+     "why": "Women learn trades and attend lectures. But wives serve their husbands, who may punish them.",
+     "rests": [
+      "more-wives"
+     ]
+    },
+    "move": {
+     "at": 1,
+     "why": "Leaving your city needs a passport, and going without one is punished.",
+     "rests": [
+      "more-shared-travel"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Useful arts are welcome, but the rules do the work.",
+     "rests": [
+      {
+       "where": "Book II, on farming, trades and learning"
+      }
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "Property and money are gone altogether.",
+     "rests": [
+      "more-shared-land",
+      "more-money"
+     ]
+    }
+   }
+  },
+  "campanella-city-of-the-sun": {
+   "key": "Nobody has a home or family of their own, so that they love the city instead.",
+   "problem": {
+    "option": null,
+    "text": "Self-love, which grows from having a home, a wife and children of one's own.",
+    "rests": [
+     "cam-a1"
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "Goods, homes and even partners are held in common, under priest-philosophers.",
+    "rests": [
+     "cam-a1",
+     "cam-common"
+    ]
+   },
+   "people": {
+    "option": "they are born for different work",
+    "text": "Magistrates place each child by natural bent and birth star, and expect them to do that work gladly.",
+    "rests": [
+     "cam-a3"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "Science is honoured, and crafts and inventors are painted on the city walls. There are a few marvels, such as wagons that sail against the wind.",
+    "rests": [
+     "cam-walls",
+     "tech"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 1,
+     "why": "A priest-philosopher and three princes rule. Everyone over twenty is heard in council, and the people can change lower officials.",
+     "rests": [
+      "cam-rulers",
+      "cam-council"
+     ]
+    },
+    "state": {
+     "at": 4,
+     "why": "Officials assign work, beds and partners, and share out the goods.",
+     "rests": [
+      "cam-common",
+      "cam-breeding",
+      "cam-must-work"
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "Everything is common and shared out by magistrates.",
+     "rests": [
+      "cam-common"
+     ]
+    },
+    "choice": {
+     "at": 0,
+     "why": "Officials assign work, beds and even who has children with whom.",
+     "rests": [
+      "cam-must-work",
+      "cam-breeding"
+     ]
+    },
+    "equal": {
+     "at": 1,
+     "why": "Nobody is richer, but those who know most rule, and captives are sold or worked.",
+     "rests": [
+      "cam-hoh",
+      "cam-captives"
+     ]
+    },
+    "sex": {
+     "at": 2,
+     "why": "Both are taught every art, but the work itself is divided between them.",
+     "rests": [
+      "cam-women-work"
+     ]
+    },
+    "move": {
+     "at": null,
+     "why": "The book does not say whether citizens may leave.",
+     "rests": []
+    },
+    "tech": {
+     "at": 2,
+     "why": "Science and crafts are honoured, but the rules do the work.",
+     "rests": [
+      "cam-walls"
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "Private homes, families and goods all go.",
+     "rests": [
+      "cam-bedrooms",
+      "cam-common",
+      "cam-children"
+     ]
+    }
+   }
+  },
+  "rousseau-republic": {
+   "key": "Citizens make every law themselves, in person, and never through representatives.",
+   "problem": {
+    "option": null,
+    "text": "People obey rules that someone else made for them, so they are not free.",
+    "rests": [
+     {
+      "where": "Book I, chapters I and VI"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who rules",
+    "text": "Citizens meet and vote on every law in person.",
+    "rests": [
+     {
+      "where": "Book III, chapters XII to XV"
+     }
+    ]
+   },
+   "people": {
+    "option": "they need teaching or guiding",
+    "text": "The people always wants its own good but does not always see it, so it needs guidance.",
+    "rests": [
+     "rou-a1"
+    ]
+   },
+   "tech": {
+    "option": "it hardly comes up",
+    "text": "The book does not discuss it.",
+    "rests": [
+     "tech"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 4,
+     "why": "The assembled citizens vote on every law. Officials only carry the laws out.",
+     "rests": [
+      "rou-lawmaking",
+      "rou-executive"
+     ]
+    },
+    "state": {
+     "at": 3,
+     "why": "The law binds everyone, and anyone who refuses it is made to obey.",
+     "rests": [
+      "rou-forced-free"
+     ]
+    },
+    "own": {
+     "at": 2,
+     "why": "People own their land, but hold it as trustees of the public good, and the community's claim comes first.",
+     "rests": [
+      "rou-land-owner"
+     ]
+    },
+    "choice": {
+     "at": 1,
+     "why": "Whoever refuses the common will is made to obey, and everyone must profess a short civic creed.",
+     "rests": [
+      "rou-forced-free",
+      "rou-belief"
+     ]
+    },
+    "equal": {
+     "at": 3,
+     "why": "Nobody may be rich enough to buy another person.",
+     "rests": [
+      "rou-wealth-gap"
+     ]
+    },
+    "sex": {
+     "at": null,
+     "why": "The book gives no rule on this.",
+     "rests": []
+    },
+    "move": {
+     "at": 2,
+     "why": "A member may give up the state and go, with exceptions.",
+     "rests": [
+      "rou-leave"
+     ]
+    },
+    "tech": {
+     "at": null,
+     "why": "The book does not discuss it.",
+     "rests": [
+      "tech"
+     ]
+    },
+    "change": {
+     "at": 3,
+     "why": "A people must be founded anew, on laws a lawgiver drafts for it.",
+     "rests": [
+      "rou-consent",
+      "rou-lawgiver"
+     ]
+    }
+   }
+  },
+  "marx-engels-manifesto": {
+   "key": "Workers take power by force, and private ownership of land and factories ends.",
+   "problem": {
+    "option": null,
+    "text": "A few own the land and factories, and everyone else must sell their labour to live.",
+    "rests": [
+     {
+      "where": "Section I"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "Workers take power and end private ownership of land and factories.",
+    "rests": [
+     {
+      "where": "Section II"
+     }
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Ideas and habits come from how people live, so new conditions make new habits.",
+    "rests": [
+     "mar-a1"
+    ]
+   },
+   "tech": {
+    "option": "it needs modern industry to work",
+    "text": "Only modern industry makes the plan possible. Earlier risings of workers had to fail, it says, because the conditions for success did not exist yet. It needs industry as a whole, not one machine.",
+    "rests": [
+     {
+      "where": "Section I; Section II, before the ten measures; Section III, on critical-utopian socialism"
+     }
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 3,
+     "why": "The working class as a whole rules, until ruling is no longer needed.",
+     "rests": [
+      "mar-ruling-class",
+      "mar-politics-ends"
+     ]
+    },
+    "state": {
+     "at": 3,
+     "why": "The workers' state takes over production. Once classes are gone, public power is no longer political.",
+     "rests": [
+      "mar-ruling-class",
+      "mar-politics-ends"
+     ]
+    },
+    "own": {
+     "at": 3,
+     "why": "Land and factories are shared. People keep what they need to live.",
+     "rests": [
+      "mar-land-owner",
+      "mar-personal-goods"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "At first all must work. Later, each person's free development is the aim.",
+     "rests": [
+      "mar-duty-to-work",
+      "mar-free-development"
+     ]
+    },
+    "equal": {
+     "at": 4,
+     "why": "Classes are meant to disappear.",
+     "rests": [
+      "mar-politics-ends",
+      {
+       "where": "Section II, after the ten measures"
+      }
+     ]
+    },
+    "sex": {
+     "at": 3,
+     "why": "It aims to end women's place as mere instruments of production, and says little more.",
+     "rests": [
+      "mar-women"
+     ]
+    },
+    "move": {
+     "at": null,
+     "why": "It gives no general rule. In the first stage, people who emigrate lose their property.",
+     "rests": [
+      "mar-emigrants-rebels"
+     ]
+    },
+    "tech": {
+     "at": 4,
+     "why": "Workers could not win, it says, before modern industry had made the conditions for it.",
+     "rests": [
+      {
+       "where": "Section III, on critical-utopian socialism"
+      }
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "All existing social conditions are overthrown by force.",
+     "rests": [
+      "mar-revolution"
+     ]
+    }
+   }
+  },
+  "george-single-tax": {
+   "key": "Keep the market, and scrap every tax except one on land.",
+   "problem": {
+    "option": null,
+    "text": "Landowners take the gains of progress, so poverty grows alongside wealth.",
+    "rests": [
+     {
+      "where": "Introductory chapter"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "One tax takes nearly all the rent of land, so land in effect belongs to everyone. Every other tax goes.",
+    "rests": [
+     "geo-land",
+     "geo-tax"
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Greed comes mostly from the fear of poverty, and fades when everyone is sure of enough.",
+    "rests": [
+     "geo-a1"
+    ]
+   },
+   "tech": {
+    "option": "it makes wealth, but cannot end poverty alone",
+    "text": "Invention makes far more wealth, but has not eased the toil of the poor. Once land rent is shared, it should.",
+    "rests": [
+     {
+      "where": "Introductory chapter; Book IX"
+     }
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 3,
+     "why": "Voters elect the government, as before.",
+     "rests": [
+      "geo-rules"
+     ]
+    },
+    "state": {
+     "at": 2,
+     "why": "Tax collecting and most policing shrink. Government turns to running common property for everyone.",
+     "rests": [
+      "geo-machinery"
+     ]
+    },
+    "own": {
+     "at": 2,
+     "why": "The rent of land is shared. Everything people make stays private.",
+     "rests": [
+      "geo-land",
+      "geo-improvements"
+     ]
+    },
+    "choice": {
+     "at": 4,
+     "why": "Nobody is told how to work or live.",
+     "rests": [
+      "geo-must-work"
+     ]
+    },
+    "equal": {
+     "at": 3,
+     "why": "All have an equal right to land, though wages still differ.",
+     "rests": [
+      "geo-birthright",
+      "geo-two-shares"
+     ]
+    },
+    "sex": {
+     "at": null,
+     "why": "The book gives no rule on this.",
+     "rests": []
+    },
+    "move": {
+     "at": null,
+     "why": "The book argues for free trade, but gives no rule on people leaving.",
+     "rests": []
+    },
+    "tech": {
+     "at": 2,
+     "why": "Invention adds wealth, but the land tax itself does not need it.",
+     "rests": [
+      {
+       "where": "Introductory chapter; Book IX"
+      }
+     ]
+    },
+    "change": {
+     "at": 2,
+     "why": "It starts with one tax. It expects poverty to end, and government to become one great co-operative.",
+     "rests": [
+      "geo-tax",
+      {
+       "where": "Book IX, Chapter IV"
+      }
+     ]
+    }
+   }
+  },
+  "bellamy-looking-backward": {
+   "key": "The whole nation becomes one company. It employs everyone and gives everyone the same income.",
+   "problem": {
+    "option": null,
+    "text": "Private businesses fight and waste one another's work, so a few are rich and most are poor.",
+    "rests": [
+     {
+      "where": "Chapter XXII"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "The nation is the only owner and employer, and gives everyone equal credit.",
+    "rests": [
+     "bel-land",
+     "bel-credit"
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "Human nature is the same as ever. Most crime came from unequal wealth, so it faded with it.",
+    "rests": [
+     "bel-a2"
+    ]
+   },
+   "tech": {
+    "option": "it makes wealth, but cannot end poverty alone",
+    "text": "However far invention went, it says, it could never end poverty while private firms competed. Ending that waste does. Inventions that save work then spread fast, because everyone gains.",
+    "rests": [
+     {
+      "where": "Chapter XI; Chapter XXII"
+     },
+     "bel-heat"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 2,
+     "why": "There is an elected President, but workers may not vote for him until they leave the army of workers.",
+     "rests": [
+      "bel-president"
+     ]
+    },
+    "state": {
+     "at": 3,
+     "why": "The nation is the only employer, but Congress passes next to no laws.",
+     "rests": [
+      "bel-land",
+      "bel-rules"
+     ]
+    },
+    "own": {
+     "at": 3,
+     "why": "The nation owns all land and business. People keep personal things.",
+     "rests": [
+      "bel-land",
+      "bel-inherit"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "Work is required from 21 to 45. Beyond that, people spend, speak and believe as they like.",
+     "rests": [
+      "bel-mustwork",
+      "bel-publish",
+      "bel-belief"
+     ]
+    },
+    "equal": {
+     "at": 3,
+     "why": "Everyone gets the same income, but workers are ranked.",
+     "rests": [
+      "bel-credit",
+      {
+       "where": "Chapter XII, on grades of workers"
+      }
+     ]
+    },
+    "sex": {
+     "at": 2,
+     "why": "Women get the same income, but serve in a separate army with lighter jobs, chosen as fit for their sex.",
+     "rests": [
+      "bel-women",
+      "bel-credit"
+     ]
+    },
+    "move": {
+     "at": 4,
+     "why": "Almost anyone may emigrate at any time.",
+     "rests": [
+      "bel-leave"
+     ]
+    },
+    "tech": {
+     "at": 3,
+     "why": "It grows out of an age of steam and giant firms, but says the wealth comes mostly from ending waste.",
+     "rests": [
+      {
+       "where": "Chapter V; Chapter XXII"
+      }
+     ]
+    },
+    "change": {
+     "at": 3,
+     "why": "All business passes to the nation, but homes, families and Congress remain.",
+     "rests": [
+      "bel-land",
+      "bel-children",
+      "bel-rules"
+     ]
+    }
+   }
+  },
+  "morris-nowhere": {
+   "key": "There is no government, money or property, and people work for the pleasure of it.",
+   "problem": {
+    "option": null,
+    "text": "People were made to toil without end at needless, shoddy goods, for other people's profit.",
+    "rests": [
+     {
+      "where": "Chapter XV"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "Property, money and government are gone, and people share what they make.",
+    "rests": [
+     {
+      "where": "Chapters XI to XV"
+     }
+    ]
+   },
+   "people": {
+    "option": "their conditions shape them",
+    "text": "People like work that is useful and freely chosen. Bad conditions are what make them hate it.",
+    "rests": [
+     "mor-a1"
+    ]
+   },
+   "tech": {
+    "option": "only for work nobody enjoys",
+    "text": "Machines do the jobs that are a burden by hand. Where hand work is a pleasure, people have dropped the machine.",
+    "rests": [
+     "mor-machines"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 4,
+     "why": "Neighbours meet and vote on common matters.",
+     "rests": [
+      "mor-rules"
+     ]
+    },
+    "state": {
+     "at": 0,
+     "why": "There is no government, only neighbours' meetings.",
+     "rests": [
+      "mor-rules",
+      {
+       "where": "Chapter XI"
+      }
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "Private property has been abolished.",
+     "rests": [
+      "mor-land",
+      "mor-goods"
+     ]
+    },
+    "choice": {
+     "at": 4,
+     "why": "People choose their work, their reading and their way of life.",
+     "rests": [
+      "mor-duty",
+      "mor-speech"
+     ]
+    },
+    "equal": {
+     "at": 4,
+     "why": "There are no rich or poor, and no masters.",
+     "rests": [
+      "mor-land",
+      "mor-goods"
+     ]
+    },
+    "sex": {
+     "at": 2,
+     "why": "Nobody is master, but women do most of the housekeeping and wait at table.",
+     "rests": [
+      "mor-housework"
+     ]
+    },
+    "move": {
+     "at": 4,
+     "why": "People move about as they please.",
+     "rests": [
+      "mor-travel"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Much better machines take the work that is a burden by hand. The rest is done by hand.",
+     "rests": [
+      "mor-machines"
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "A revolution ended property, money and government.",
+     "rests": [
+      "mor-land",
+      {
+       "where": "Chapter XVII"
+      }
+     ]
+    }
+   }
+  },
+  "kropotkin-commune": {
+   "key": "Take what you need and work five hours a day by choice, with no state and no wages.",
+   "problem": {
+    "option": null,
+    "text": "A few have seized what many generations built together.",
+    "rests": [
+     {
+      "where": "Chapter I"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "Land, homes and workshops are held in common, with no state and no wages.",
+    "rests": [
+     "kro-land",
+     "kro-money"
+    ]
+   },
+   "people": {
+    "option": "they are good enough as they are",
+    "text": "People as they are will work without wages or force, if the work is chosen, short and healthy.",
+    "rests": [
+     "kro-a1"
+    ]
+   },
+   "tech": {
+    "option": "it needs modern industry to work",
+    "text": "Well-being for all is possible, it says, because people can now produce so much more. Machines are what make a five-hour day enough, and they take over housework too.",
+    "rests": [
+     "kro-housework",
+     "kro-energy",
+     {
+      "where": "Chapter II, section I"
+     }
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 4,
+     "why": "The people concerned settle things by agreement. No one makes laws for them.",
+     "rests": [
+      "kro-rules"
+     ]
+    },
+    "state": {
+     "at": 0,
+     "why": "There is no government at all.",
+     "rests": [
+      "kro-rules"
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "Land, homes and workshops are common property.",
+     "rests": [
+      "kro-land"
+     ]
+    },
+    "choice": {
+     "at": 3,
+     "why": "People choose their work, but are expected to give their hours.",
+     "rests": [
+      "kro-duty"
+     ]
+    },
+    "equal": {
+     "at": 4,
+     "why": "There are no wages, and scarce things go to the sick and children first.",
+     "rests": [
+      "kro-money",
+      "kro-scarcity"
+     ]
+    },
+    "sex": {
+     "at": 3,
+     "why": "Machines and shared services take over housework. Raising children is still left to mothers.",
+     "rests": [
+      "kro-housework",
+      "kro-children"
+     ]
+    },
+    "move": {
+     "at": 4,
+     "why": "Anyone may leave and join or start another group.",
+     "rests": [
+      "kro-leaving"
+     ]
+    },
+    "tech": {
+     "at": 4,
+     "why": "It says well-being for all is possible because of how much people can now produce.",
+     "rests": [
+      {
+       "where": "Chapter II, section I"
+      },
+      "kro-housework"
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "The state, wages and private property all go, though not in a single stroke.",
+     "rests": [
+      "kro-land",
+      "kro-money",
+      {
+       "where": "Chapter V"
+      }
+     ]
+    }
+   }
+  },
+  "howard-garden-city": {
+   "key": "Build new towns whose own ground rent pays for everything the town shares.",
+   "problem": {
+    "option": null,
+    "text": "Cities are crowded and dear, while the countryside empties.",
+    "rests": [
+     {
+      "where": "Author's introduction"
+     }
+    ]
+   },
+   "lever": {
+    "option": "who owns things",
+    "text": "The town's land is held in trust, and its rent pays for roads, schools and parks.",
+    "rests": [
+     "how-property",
+     "how-finance"
+    ]
+   },
+   "people": {
+    "option": "they are good enough as they are",
+    "text": "People want both to work together and to act for themselves. They move of their own accord to a place that attracts them more.",
+    "rests": [
+     "how-a1",
+     "how-a2"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "Electric power keeps smoke down and railways link the towns. The plan itself rests on who holds the land.",
+    "rests": [
+     "how-smoke",
+     "how-cluster"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 3,
+     "why": "People who pay rent elect those who run the town.",
+     "rests": [
+      "how-governance"
+     ]
+    },
+    "state": {
+     "at": 2,
+     "why": "The town runs shared services, and leaves most business to private people.",
+     "rests": [
+      "how-governance",
+      "how-employers"
+     ]
+    },
+    "own": {
+     "at": 2,
+     "why": "The land is held in trust. Homes and businesses can be private.",
+     "rests": [
+      "how-property",
+      "how-houses"
+     ]
+    },
+    "choice": {
+     "at": 3,
+     "why": "People work and live as they choose, within the town's building rules.",
+     "rests": [
+      "how-employers",
+      "how-building-rules"
+     ]
+    },
+    "equal": {
+     "at": 2,
+     "why": "Incomes still differ, but rent pays for schools and parks for all.",
+     "rests": [
+      "how-employers",
+      "how-schools"
+     ]
+    },
+    "sex": {
+     "at": null,
+     "why": "Women may be elected to run the town. It says little else on this.",
+     "rests": [
+      "how-governance"
+     ]
+    },
+    "move": {
+     "at": 4,
+     "why": "Leaving a town is an ordinary step.",
+     "rests": [
+      "how-mobility"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Electric power and railways help, but the plan rests on who holds the land.",
+     "rests": [
+      "how-smoke",
+      "how-cluster"
+     ]
+    },
+    "change": {
+     "at": 2,
+     "why": "It starts with one town. The aim is to rebuild the country as linked new towns, but wages and private business remain.",
+     "rests": [
+      "how-growth",
+      "how-employers",
+      {
+       "where": "Introduction; Chapter XII"
+      }
+     ]
+    }
+   }
+  },
+  "gilman-herland": {
+   "key": "A country of women that treats raising children as its most important work.",
+   "problem": {
+    "option": null,
+    "text": "Where people compete, as in the visitors' America of 1915, many are poor.",
+    "rests": [
+     "gil-poverty",
+     "gil-a2"
+    ]
+   },
+   "lever": {
+    "option": "how children are raised",
+    "text": "Raising children well is the whole country's first task, done by trained co-mothers.",
+    "rests": [
+     "gil-raise",
+     "gil-rearing"
+    ]
+   },
+   "people": {
+    "option": "they need teaching or guiding",
+    "text": "Better people can be made by careful education, and by choosing who has children.",
+    "rests": [
+     "gil-a3"
+    ]
+   },
+   "tech": {
+    "option": "it is a helper, not the point",
+    "text": "Their science is as good as the visitors' own, and they have electric vehicles. The plan rests on motherhood.",
+    "rests": [
+     "tech",
+     "gil-a2"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": 2,
+     "why": "A respected Land Mother leads, and every town has a council.",
+     "rests": [
+      "gil-landmother",
+      "gil-councils"
+     ]
+    },
+    "state": {
+     "at": 2,
+     "why": "There are leaders, councils and laws, but no punishment.",
+     "rests": [
+      "gil-landmother",
+      "gil-councils",
+      "gil-laws",
+      "gil-punishment"
+     ]
+    },
+    "own": {
+     "at": 4,
+     "why": "The country and its food are shared.",
+     "rests": [
+      "gil-land",
+      "gil-eating"
+     ]
+    },
+    "choice": {
+     "at": 2,
+     "why": "Women choose their trade, but the nation decides who may have children.",
+     "rests": [
+      "gil-work",
+      "gil-unfit"
+     ]
+    },
+    "equal": {
+     "at": 3,
+     "why": "Nobody is poor, but women judged unfit may not be mothers.",
+     "rests": [
+      "gil-poverty",
+      "gil-unfit"
+     ]
+    },
+    "sex": {
+     "at": null,
+     "why": "There are no men in the country until three visitors arrive.",
+     "rests": [
+      "gil-descent"
+     ]
+    },
+    "move": {
+     "at": null,
+     "why": "One woman leaves with the visitors, with her country's approval. No general rule is given.",
+     "rests": [
+      "gil-contact"
+     ]
+    },
+    "tech": {
+     "at": 2,
+     "why": "Their science is as good as the visitors' own, but is not the point.",
+     "rests": [
+      "tech"
+     ]
+    },
+    "change": {
+     "at": 4,
+     "why": "A whole society grew anew over two thousand years, without men.",
+     "rests": [
+      "gil-descent"
+     ]
+    }
+   }
+  },
+  "nozick-framework": {
+   "key": "Not one perfect society but many, under a state that only protects rights. You may leave any, and join any that will take you.",
+   "problem": {
+    "option": null,
+    "text": "No one society could suit everyone, and nobody has the right to force one on the rest.",
+    "rests": [
+     "noz-a1"
+    ]
+   },
+   "lever": {
+    "option": "each group makes its own rules",
+    "text": "There are many communities, each with its own rules, which people may join or leave.",
+    "rests": [
+     "noz-a3"
+    ]
+   },
+   "people": {
+    "option": "they differ, so let them choose",
+    "text": "People differ so much that no single way of life could be best for all.",
+    "rests": [
+     "noz-a1"
+    ]
+   },
+   "tech": {
+    "option": "it hardly comes up",
+    "text": "The argument does not depend on it.",
+    "rests": [
+     "tech"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": null,
+     "why": "Each community decides this for itself.",
+     "rests": [
+      "noz-inside-rules"
+     ],
+     "chosen": "each community decides"
+    },
+    "state": {
+     "at": 1,
+     "why": "The state only protects people's rights and property.",
+     "rests": [
+      "noz-minimal"
+     ]
+    },
+    "own": {
+     "at": 1,
+     "why": "Property is private, though a community may choose to share.",
+     "rests": [
+      "noz-shared-land"
+     ]
+    },
+    "choice": {
+     "at": 4,
+     "why": "Nobody may force a way of life on anyone.",
+     "rests": [
+      "noz-exit",
+      "noz-no-guarantee"
+     ]
+    },
+    "equal": {
+     "at": null,
+     "why": "No pattern of equality is set. Each community may choose one.",
+     "rests": [
+      "noz-inside-rules"
+     ],
+     "chosen": "each community decides"
+    },
+    "sex": {
+     "at": null,
+     "why": "Our source gives no rule on this.",
+     "rests": []
+    },
+    "move": {
+     "at": 4,
+     "why": "Anyone may leave a community. Joining one depends on it taking you.",
+     "rests": [
+      "noz-shared-leave"
+     ]
+    },
+    "tech": {
+     "at": null,
+     "why": "The argument does not discuss it.",
+     "rests": [
+      "tech"
+     ]
+    },
+    "change": {
+     "at": 3,
+     "why": "The state shrinks to protecting rights and property.",
+     "rests": [
+      "noz-minimal"
+     ]
+    }
+   }
+  },
+  "summer-camp-forever": {
+   "key": "Automation makes sure of a minimum of goods and services everywhere, from big cities to people on the move.",
+   "problem": {
+    "option": null,
+    "text": "City services do not reach people who live somewhere remote or on the move.",
+    "rests": [
+     "scf-place",
+     "scf-nomadic"
+    ]
+   },
+   "lever": {
+    "option": "the equipment people live with",
+    "text": "Automated factories, movable stations and small home units bring the services to people wherever they live. Nations keep only a few jobs, and communities run themselves.",
+    "rests": [
+     "scf-layers",
+     "scf-minimum",
+     "scf-shared-rules",
+     "scf-nation"
+    ]
+   },
+   "people": {
+    "option": "it does not say",
+    "text": "What it takes for granted is about machines, not about what people are like.",
+    "rests": [
+     "scf-a1",
+     "scf-a2",
+     "scf-a3"
+    ]
+   },
+   "tech": {
+    "option": "it is built around its own equipment",
+    "text": "The factories are fully automated, and machines run the kitchens, repairs, labs and delivery. It is not a return to simpler tools, though some communities might choose that.",
+    "rests": [
+     "scf-factory-work",
+     "scf-automation",
+     "scf-primitive"
+    ]
+   },
+   "axes": {
+    "rule": {
+     "at": null,
+     "chosen": "each community decides",
+     "why": "Each community decides this for itself.",
+     "rests": [
+      "scf-shared-rules"
+     ]
+    },
+    "state": {
+     "at": 1,
+     "why": "Nations decide only on pollution, land use and keeping the factories working.",
+     "rests": [
+      "scf-nation"
+     ]
+    },
+    "own": {
+     "at": null,
+     "chosen": "each nation decides",
+     "why": "Each nation chooses who owns the shared equipment: perhaps a co-operative, the government or a corporation. Who owns the land is not said.",
+     "rests": [
+      "scf-infrastructure-owner"
+     ]
+    },
+    "choice": {
+     "at": null,
+     "why": "People may live where they like, but it does not say who sets the rules of daily life.",
+     "rests": []
+    },
+    "equal": {
+     "at": null,
+     "chosen": "each nation decides",
+     "why": "Each nation decides whether there are ranks. The author would much prefer equality, with protections.",
+     "rests": [
+      "scf-equality"
+     ]
+    },
+    "sex": {
+     "at": null,
+     "chosen": "each nation decides",
+     "why": "Each nation decides. The author would much prefer equal treatment, with protections.",
+     "rests": [
+      "scf-equality"
+     ]
+    },
+    "move": {
+     "at": null,
+     "chosen": "each nation decides",
+     "why": "Each nation decides whether people may leave their community. The author hopes they may.",
+     "rests": [
+      "scf-shared-leave"
+     ]
+    },
+    "tech": {
+     "at": 4,
+     "why": "Automation keeps the services running. Without it, they stop.",
+     "rests": [
+      "scf-automation"
+     ]
+    },
+    "change": {
+     "at": 3,
+     "why": "Nations keep only a few jobs, and basic goods and services reach people anywhere. The paper alone only adds the services.",
+     "rests": [
+      "scf-nation",
+      "scf-minimum"
+     ]
+    }
+   }
+  }
+ },
+ "axes": [
+  {
+   "id": "rule",
+   "name": "Who makes the rules",
+   "low": "A few people",
+   "high": "Everyone, in person"
+  },
+  {
+   "id": "state",
+   "name": "How much government",
+   "low": "None at all",
+   "high": "It directs most of life"
+  },
+  {
+   "id": "own",
+   "name": "Property",
+   "low": "Mostly private",
+   "high": "Everything is shared"
+  },
+  {
+   "id": "choice",
+   "name": "Daily life",
+   "low": "The community sets it",
+   "high": "Each person chooses"
+  },
+  {
+   "id": "equal",
+   "name": "Class and rank",
+   "low": "Ranked by class",
+   "high": "No classes"
+  },
+  {
+   "id": "sex",
+   "name": "Women and men",
+   "low": "Men come first",
+   "high": "Treated alike"
+  },
+  {
+   "id": "move",
+   "name": "Leaving",
+   "low": "You may not",
+   "high": "You are free to go"
+  },
+  {
+   "id": "tech",
+   "name": "Technology",
+   "low": "Hardly matters",
+   "high": "The plan fails without it"
+  },
+  {
+   "id": "change",
+   "name": "How much changes",
+   "low": "One reform",
+   "high": "Nearly everything"
+  }
+ ]
+}

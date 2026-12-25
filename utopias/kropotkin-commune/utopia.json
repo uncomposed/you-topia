@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.1.0",
+  "id": "kropotkin-commune",
+  "name": "Kropotkin's free commune",
+  "kind": "seed",
+  "summary": "Anarchist communism from The Conquest of Bread. A great city and its region hold land, homes and workshops in common, with no state and no wages. People work about five hours a day at jobs they choose, take freely what is plentiful, and share out what is scarce, with the sick and children first. Groups may turn away people who do not pull their weight.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "kropotkin1892", "title": "The Conquest of Bread (Vanguard Press, New York, 1926 printing, with the author's preface of January 1913; Project Gutenberg eBook 23428)", "author": "Peter Kropotkin", "year": 1892, "url": "https://www.gutenberg.org/ebooks/23428", "access": "read_in_full", "note": "Preface, all seventeen chapters and the footnotes were read in this English text. The 1892 date is that of the first book edition and is not stated in the text, which also carries later additions, such as figures for 1904 and 1912. The French original and Fields, Factories, and Workshops, to which the book often refers, were not checked."}
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1892",
+      "note": "Steam, early electricity, chemical manures and glasshouses, with a few figures updated to 1912. The book insists that its farming yields were already being reached somewhere."
+    },
+    "assumptions": [
+      {"id": "kro-a1", "statement": "People as they are, neither better nor worse, will work without wages or force when the work is chosen, short and healthy.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section I"}},
+      {"id": "kro-a2", "statement": "Truly lazy people are rare. Most idleness comes from illness, bad teaching or the wrong job.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section IV"}},
+      {"id": "kro-a3", "statement": "Ordinary people can organise food and housing for a great city faster and more fairly than officials can.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section III; Chapter VI, Dwellings, section II"}}
+    ],
+    "stress_events": [
+      {"id": "kro-s1", "event": "The old order collapses, trade stops and the city must be fed", "response": "Volunteers in each block take over the food stores and list what is there. Within forty-eight hours tables of stocks are printed by the million, and the food service is expected to run smoothly in ten days. Until work restarts, everyone eats, former enemies included.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, sections III and IV"}},
+      {"id": "kro-s2", "event": "Hostile neighbours cut the city off for a year or two", "response": "Workers leave the luxury trades, farm the surrounding land and make substitutes for what no longer arrives.", "source": {"ref": "kropotkin1892", "where": "Chapter XVI, The Decentralization of Industry, section III"}},
+      {"id": "kro-s3", "event": "Idlers become numerous", "response": "The commune looks first for the cause, such as poor health, bad schooling or dull work. Groups may also part with members who do not do their share.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, sections III and IV"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A commune is a great city with its region, millions strong, joined to others by free agreement.",
+      "decisions": [
+        {"id": "kro-size", "question": "How large is one community?", "answer": "About 3.6 million: Paris with the two departments of Seine and Seine-et-Oise, on about 1.5 million acres. Other passages round this to 3.5 million.", "parameter": {"value": "hundreds of thousands or more", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "hundreds of thousands or more", "a whole nation or more"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XVII, Agriculture, section II"}, "confidence": "high"},
+        {"id": "kro-federation", "question": "How do communes join up?", "answer": "They federate freely, in some cases into nations, and need not follow present national frontiers. Large labour associations run railways and docks between communes.", "source": {"ref": "kropotkin1892", "where": "Preface (dated January 1913)"}, "confidence": "high"},
+        {"id": "kro-entry", "question": "How does a person come to share in what an association offers?", "answer": "By joining. In the book's sample contract, a newcomer picks a producing group or starts one that makes necessaries, and gets the use of houses, stores, streets, transport, schools and museums. Each group may turn an applicant away.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section III"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "City people keep their city and also farm the land around it; nobody is made to live in a communal block.",
+      "decisions": [
+        {"id": "kro-place", "question": "What kind of place do most people live in?", "answer": "In the worked example most people live in Paris itself, a city of two million, and go out to farm the parks and estates around it. Village communes exist alongside.", "parameter": {"value": "large cities", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "visible_as": "A great city ringed by market gardens and glasshouses.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section VII"}, "confidence": "high"},
+        {"id": "kro-city-farms", "question": "Where does a city's food come from?", "answer": "Mostly from its own region. The Paris commune would put 494,000 acres under grain, about the same under meadow and fodder, and up to 25,000 under fruit and vegetables. Some exchange with other regions remains.", "visible_as": "Hundreds of acres of glass and steam-ploughed fields where country estates stood.", "source": {"ref": "kropotkin1892", "where": "Chapter XVII, Agriculture, section I; acreages in the closing note"}, "confidence": "high"},
+        {"id": "kro-homes", "question": "Do people live in communal blocks?", "answer": "Not as a rule. A phalanstery, one huge shared hotel, may suit some people for a time. Most prefer separate homes for a family or a group of friends.", "parameter": {"value": "separate homes", "domain": {"options": ["separate homes", "mixed", "one communal building"]}}, "visible_as": "Flats and small houses, not dormitories.", "source": {"ref": "kropotkin1892", "where": "Chapter X, Agreeable Work, section II"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Land, factories, houses, food and clothing stores are all taken into common ownership together.",
+      "decisions": [
+        {"id": "kro-land", "question": "Who owns the land?", "answer": "Land, houses, factories, roads and even education stop being private and become common property. Taking only some of them is expected to fail.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody", "the town or local community"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter II, Well-Being for All, section I; partial measures in Chapter IV, section III"}, "confidence": "high"},
+        {"id": "kro-houses", "question": "How do people get a home?", "answer": "Neighbourhood volunteers list every empty, crowded and oversized home in a few days, and slum families choose flats from the list. Rent ends and landlords get no compensation. An owner whose house just fits the family stays put.", "parameter": {"value": "homes are shared out, with nothing to pay", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Mansions divided into flats for several families.", "source": {"ref": "kropotkin1892", "where": "Chapter VI, Dwellings, sections I to III"}, "confidence": "high"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Take freely what is plentiful; share out what is scarce, with the weakest first.",
+      "decisions": [
+        {"id": "kro-taking", "question": "How do most goods reach people?", "answer": "There is no limit on anything the commune has in abundance. Food, clothing and lodging are free, and people take clothes from communal stores or have them made.", "parameter": {"value": "taken freely as needed", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials", "basics shared out, the rest bought"]}}, "visible_as": "Shops with open doors and no tills.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section IV; clothing in Chapter VII"}, "confidence": "high"},
+        {"id": "kro-scarcity", "question": "Who comes first when something runs short?", "answer": "The sick, then children and the aged. Milk is kept for children and delicacies for the sick. At the extreme, a strong man gets dry bread.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section IV"}, "confidence": "high"},
+        {"id": "kro-money", "question": "Are people paid for their work?", "answer": "No. Wages end altogether, in coin or in labour-notes, because no one can measure one person's share in what all have made.", "parameter": {"value": "no pay of any kind", "domain": {"options": ["no pay of any kind", "labour-notes", "wages in money"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XIII, The Collectivist Wages System, section III"}, "confidence": "high"},
+        {"id": "kro-luxury", "question": "How does someone get a piano or a telescope?", "answer": "By joining the association that makes them and giving it part of the free half of the day. Thousands of such clubs supply what the commune does not guarantee.", "visible_as": "Workshops busy in the afternoon with people making their own instruments.", "source": {"ref": "kropotkin1892", "where": "Chapter IX, The Need for Luxury, section V"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "Shared things are paid for in working hours, not in money.",
+      "decisions": [
+        {"id": "kro-funding", "question": "What mainly pays for shared things?", "answer": "Work pays for them. The sample contract asks each member for 1,200 to 1,500 hours a year in food, clothing, housing, sanitation, transport and the like. It asks for no money, and gives free use of all the groups produce.", "parameter": {"value": "everyone's work, with no taxes", "domain": {"options": ["taxes on income or trade", "a charge on land", "everyone's work, with no taxes", "voluntary dues or fees"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section III"}, "confidence": "high"}
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "About five hours of chosen useful work a day until middle age; social pressure, not force.",
+      "decisions": [
+        {"id": "kro-duty", "question": "Must people work?", "answer": "Nobody is compelled to work, and hunger is not used as a threat. Members are still expected to give their hours, and those who refuse are likely to feel their neighbours' coolness.", "parameter": {"value": "expected, but not forced", "domain": {"options": ["yes, by law", "expected, but not forced", "no, it is a choice", "only some classes work"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, sections I and III"}, "confidence": "high"},
+        {"id": "kro-hours", "question": "How long is an ordinary working day?", "answer": "Five hours of necessary work, which the book sometimes puts at four or five and says could fall to three. The duty runs from about twenty to forty-five or fifty. At least five more hours a day are left for science, art or hobbies.", "parameter": {"value": 5, "unit": "hours per day", "domain": {"min": 0, "max": 14}}, "source": {"ref": "kropotkin1892", "where": "Chapter VIII, Ways and Means, section II"}, "confidence": "high"},
+        {"id": "kro-refusers", "question": "What happens to someone who will not work, or whom no group will take?", "answer": "That person lives apart, like an invalid. The commune gladly gives necessaries if it is rich enough. Neighbours will probably treat the person as a ghost of the old society.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section III"}, "confidence": "high"},
+        {"id": "kro-dirty-work", "question": "Who does the unpleasant work?", "answer": "No special class. Jobs are redesigned until they are clean and safe, and work varies between hand and brain, farm and factory. The book bets that a scientist put to five hours in the sewers would soon make them as clean as a laboratory.", "visible_as": "Factories as light and clean as laboratories; authors setting their own type.", "source": {"ref": "kropotkin1892", "where": "Chapter X, Agreeable Work, section I; sewers in Chapter XII, section IV"}, "confidence": "high"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "No state, parliament or code of laws; free groups make agreements and can part company.",
+      "decisions": [
+        {"id": "kro-rules", "question": "Who makes the rules?", "answer": "There is no government. Free groups, and free federations of groups, settle matters by agreement among the people concerned.", "parameter": {"value": "nobody: people agree among themselves", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "visible_as": "No parliament, town hall uniforms or courthouse.", "source": {"ref": "kropotkin1892", "where": "Chapter III, Anarchist Communism, section II"}, "confidence": "high"},
+        {"id": "kro-delegates", "question": "How do distant groups settle a question?", "answer": "They send delegates who know the subject. The delegates bring back a draft agreement, not a law, and each group may accept or refuse it. The model is Europe's railway companies and the postal union.", "parameter": {"value": "each group may refuse", "domain": {"options": ["each group may refuse", "majority binds all", "delegates decide"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter III, Anarchist Communism, section II; railways in Chapter XI, section I"}, "confidence": "high"},
+        {"id": "kro-exclusion", "question": "What happens to a member who lets the group down?", "answer": "The group asks that person to leave and find other comrades. It sets no fines, president or code of penalties. The book sees courts and prisons as a cause of new evils.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section III"}, "confidence": "high"}
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Mothers raise children if they wish, freed from kitchen drudgery and from the general work duty.",
+      "decisions": [
+        {"id": "kro-children", "question": "Who raises children?", "answer": "Mothers do, if they choose to. Women busy raising their children are excused the five-hour duty, and housework is organised to leave them time for social life. Fathers are given no stated part.", "parameter": {"value": "parents with public help", "domain": {"options": ["their parents", "parents with public help", "the community together", "the state"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter X, Agreeable Work, section II; exemption in Chapter VIII, section II"}, "confidence": "high"},
+        {"id": "kro-housework", "question": "Who does the housework?", "answer": "Machines and shared services. The book points to an American plan in which a cart serves each block, taking boots, dishes, linen and carpets and returning them clean next morning. One kitchen fire cooks for fifty homes, and families may still eat at their own table.", "parameter": {"value": 50, "unit": "homes per kitchen", "domain": {"min": 1, "max": 500}}, "visible_as": "A collection cart at each door; one kitchen chimney per block.", "source": {"ref": "kropotkin1892", "where": "Chapter X, Agreeable Work, section II"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Schooling joins hand and brain; publishing and invention belong to volunteers, not the state or the market.",
+      "decisions": [
+        {"id": "kro-speech", "question": "What may be taught or said?", "answer": "People may argue whatever they like so long as they hold no power over others. An author with something new to say finds helpers who like the idea, and they print it together.", "parameter": {"value": "anything", "domain": {"options": ["anything", "anything, with some limits", "only what is approved"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section III; publishing in Chapter IX, section III"}, "confidence": "high"},
+        {"id": "kro-school", "question": "How are children taught?", "answer": "All learn manual work as well as book learning, much of it outdoors: geometry by measuring a tree, physics by building a boat. Teachers are volunteers and university grades go.", "visible_as": "Classes in fields, boatyards and workshops.", "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section IV; also Chapter VIII, section II"}, "confidence": "high"}
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land is there to be improved and farmed hard; sun and wind are hoped to replace coal.",
+      "decisions": [
+        {"id": "kro-wild-land", "question": "How is wild land treated?", "answer": "Unproductive land is to be put to use, poor soil enriched and new tracts cleared. The Paris plan does leave 494,000 acres, about a third, for houses, roads, parks and forests together.", "parameter": {"value": "turned to human use", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section II; acreage in the closing note to Chapter XVII"}, "confidence": "high"},
+        {"id": "kro-energy", "question": "What powers it?", "answer": "Steam and electricity first, with machines doing the heavy work. The book expects sun and wind to be used soon, and hopes a later inventor will make sunlight replace coal from underground.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section VII; solar machine in Chapter XVII, section VI"}, "confidence": "high"}
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Anyone may leave, and no border guards are needed; a hostile world can be outlasted by self-supply.",
+      "decisions": [
+        {"id": "kro-leaving", "question": "May people travel or leave?", "answer": "A person who dislikes the terms may look for others elsewhere in the world, or gather people and start an association on new principles.", "parameter": {"value": "freely", "domain": {"options": ["freely", "with permission", "not normally"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XII, Objections, section III"}, "confidence": "high"},
+        {"id": "kro-rich-incomer", "question": "What if a millionaire moves in?", "answer": "Nothing needs to stop him. Nobody is poor enough to work for him, so his gold is only metal. Critics ask if anarchist police will search travellers at the frontier; the book answers that there is no need.", "visible_as": "No customs house on the frontier.", "source": {"ref": "kropotkin1892", "where": "Chapter IV, Expropriation, sections I and II"}, "confidence": "high"},
+        {"id": "kro-countryside", "question": "How does the commune deal with peasants who have not joined?", "answer": "It sends friendly envoys, not inspectors or armed collectors. It offers tools, clothes and lamps in exchange for food, and never paper money.", "source": {"ref": "kropotkin1892", "where": "Chapter V, Food, section VI"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Bread first, then leisure: life is for science, art and work done with pleasure.",
+      "decisions": [
+        {"id": "kro-purpose", "question": "What is life for once everyone is fed?", "answer": "Leisure to develop the mind. Science, discovery and art are to be open to everyone, not kept for a few.", "source": {"ref": "kropotkin1892", "where": "Chapter IX, The Need for Luxury, section I"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "kro-worker", "name": "City worker", "situation": "An adult in the great city who used to rent a slum room and make luxury goods for export.", "gains": ["A decent home with no rent", "About five hours of necessary work a day, ending by fifty", "Free food, clothing, schools and laboratories"], "costs": ["Luxury trades stop, so the old craft may go and farm work take its place", "Extra comforts cost part of your free hours", "In a severe shortage the strong are fed last"], "addressed": "yes"},
+    {"id": "kro-mother", "name": "Mother", "situation": "A woman raising young children.", "gains": ["Excused the five-hour duty while raising them", "Laundry, dishes and most cooking done by machines and shared services", "Milk kept for children when it is scarce"], "costs": ["Raising children is still treated as women's work", "The book gives fathers no share of it"], "addressed": "partly"},
+    {"id": "kro-unwanted", "name": "Person no group will take", "situation": "Someone who refuses the work, cannot do anything useful, or is turned away by every group for whatever reason. This is the hardest place in the book's commune.", "gains": ["A stated right to live", "No prison, fine or forced labour", "Free to leave or to start another group"], "costs": ["Necessaries come only if the commune is rich enough", "Likely to be shunned as a ghost of the old society", "Those who cannot work are put under the same terms as those who will not", "No court or office to appeal to is described"], "addressed": "partly"},
+    {"id": "kro-sick", "name": "Sick or frail person", "situation": "Someone too ill or weak for ordinary work.", "gains": ["First claim on scarce food and delicacies", "Necessary clothing guaranteed like everyone else's"], "costs": ["Special articles beyond ordinary needs are left at first to private goodwill", "No organised system of care is described"], "addressed": "partly"},
+    {"id": "kro-landlord", "name": "Former landlord", "situation": "An owner of rented houses or a mansion when the revolution comes.", "gains": ["Keeps a home that fits the family", "Shares in the common food like everyone else", "May work beside former opponents"], "costs": ["Loses rents and spare rooms without compensation", "Has no servants", "Hated figures of the old order may suffer revenge in the first days, which the book calls mere incidents"], "addressed": "yes"},
+    {"id": "kro-peasant", "name": "Peasant outside the commune", "situation": "A farmer in a district that has not joined and still lives on the old individual system.", "gains": ["Free of landlord, tax collector and mortgage", "Tools, clothes and lamps in exchange for food", "No forced collection of the harvest"], "costs": ["Rural homes stay poorer than the city's for a time", "The city plans to manage without farmers who refuse to supply it"], "addressed": "yes"}
+  ],
+  "open_questions": [
+    "This is a political argument, not a story about a finished place. The author says his methods only show what might be done and that real life will settle the details. Many decisions here come from worked examples or sample contracts.",
+    "Shared belief question left out: the text sets no rule on religion. It claims absolute liberty for each person, imagines city monuments that are no longer temples, and says no more.",
+    "Answers that needed judgement: 'large cities' rests on the Paris example. 'Parents with public help' rests on mothers' release from work and housework. 'Anything' for speech rests on a remark about theorists and on how authors publish. 'Turned to human use' sits beside a plan that keeps some parks and forests.",
+    "One key sentence exempts 'women, engaged in the education of their children' from work. The comma leaves it unclear whether all women are meant; this page reads it as mothers raising children.",
+    "Marriage, divorce, burial, violent crime and organised defence of the commune are not settled in the text. It expects few idlers and little crime, and does not say who acts against a violent person.",
+    "The text calls some peoples savages and uses a racial slur in a passage on hard work. It also expects colonised peoples to free themselves. How its commune would treat them in practice is not described.",
+    "The farming yields and work-hour sums are the author's own and were not checked. Scholarship on the book was not consulted."
+  ]
+}

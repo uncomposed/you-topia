@@ -1,0 +1,33 @@
+/* Island drawing. Structure is fixed; only these colours change with the theme. */
+:root {
+  --sea: #cfe3ee; --shoal: #dcecf4; --shoal2: #e9f4f8; --cliff: #b98a4a; --land: #f3e7bd; --field: #e6d493;
+  --plot0: #ecd98f; --plot1: #e2c56c; --plot2: #f7edc6; --plot3: #d9cf9a; --tree: #2c6a86; --roof0: #d06a12; --roof1: #1f5f99; --roof2: #7a4a21;
+  --wall: #fffaf0; --draw: #14304a; --accent: #f08a24; --road: #fff8e2;
+}
+[data-theme="night"] {
+  --sea: #10243b; --shoal: #17304c; --shoal2: #1e3b5a; --cliff: #0a1828; --land: #35506b; --field: #3f5d79;
+  --plot0: #436280; --plot1: #4c6d8c; --plot2: #3a5671; --plot3: #55779a; --tree: #8fc1d6; --roof0: #f0a13c; --roof1: #7db7e8; --roof2: #c98b4a;
+  --wall: #fff1cf; --draw: #07131f; --accent: #ffc05c; --road: #5d7c99;
+}
+[data-theme="woodcut"] {
+  --sea: #ffffff; --shoal: #ffffff; --shoal2: #ffffff; --cliff: #1a1a1a; --land: #ffffff; --field: #ffffff;
+  --plot0: #ffffff; --plot1: #ececec; --plot2: #ffffff; --plot3: #dcdcdc; --tree: #1a1a1a; --roof0: #1a1a1a; --roof1: #6b6b6b; --roof2: #a5a5a5;
+  --wall: #ffffff; --draw: #1a1a1a; --accent: #1a1a1a; --road: #ffffff;
+}
+.island { display: block; width: 100%; height: auto; overflow: visible; }
+.island path, .island circle, .island ellipse { stroke-linejoin: round; stroke-linecap: round; }
+.shoal { fill: var(--shoal); } .shoal2 { fill: var(--shoal2); } .cliff { fill: var(--cliff); stroke: var(--draw); stroke-width: 1; }
+.land { fill: var(--land); stroke: var(--draw); stroke-width: 1.200; } .field { fill: var(--field); }
+.plot-0 { fill: var(--plot0); } .plot-1 { fill: var(--plot1); } .plot-2 { fill: var(--plot2); } .plot-3 { fill: var(--plot3); }
+.hedge { fill: none; stroke: var(--draw); stroke-width: 2.600; } .gridline { fill: none; stroke: var(--draw); stroke-width: 1.200; }
+.furrow { fill: none; stroke: var(--draw); stroke-width: .6; opacity: .45; }
+.fence { fill: none; stroke: var(--draw); stroke-width: 1.500; } .fence-posts { fill: none; stroke: var(--draw); stroke-width: 9; stroke-dasharray: 1.500 6; stroke-linecap: butt !important; }
+.road { fill: none; stroke: var(--road); stroke-width: 5; } .trail { fill: none; stroke: var(--draw); stroke-width: 1.500; stroke-dasharray: 1 5; }
+.cleared { fill: var(--land); }
+.square { fill: var(--road); opacity: .9; }
+.wall { fill: var(--wall); stroke: var(--draw); stroke-width: .9; } .paper { fill: var(--wall); stroke: var(--draw); stroke-width: .8; } .wool { fill: var(--wall); stroke: var(--draw); stroke-width: .6; }
+.roof { stroke: var(--draw); stroke-width: .8; } .roof-0 { fill: var(--roof0); } .roof-1 { fill: var(--roof1); } .roof-2 { fill: var(--roof2); }
+.tent { fill: var(--roof0); stroke: var(--draw); stroke-width: .9; } .tree { fill: var(--tree); stroke: var(--land); stroke-width: .7; }
+.accent { fill: var(--accent); stroke: var(--draw); stroke-width: .7; } .ink { fill: none; stroke: var(--draw); stroke-width: 1; } .thin { stroke-width: .6; } .ink-fill { fill: var(--draw); } .stripe { stroke: var(--wall); stroke-width: 1.400; }
+.jetty { stroke: var(--cliff); stroke-width: 5; fill: none; } .wake { fill: none; stroke: var(--draw); stroke-width: .9; stroke-dasharray: 3 4; opacity: .6; }
+.barrier { stroke: var(--accent); stroke-width: 3; } .seawall { fill: none; stroke: var(--draw); stroke-width: 9; } .seawall-top { fill: none; stroke: var(--wall); stroke-width: 6.500; }

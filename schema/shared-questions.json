@@ -1,0 +1,175 @@
+{
+  "version": "0.4.0",
+  "about": "Closed questions asked the same way of every utopia: one main question per slot ('questions'), a few extra ones ('more'), and one with a number ('numbers'). A utopia answers one by including a decision whose question matches the text exactly and whose parameter domain lists the same options in the same order (or, for a number, the same min and max). If no option fits, keep the question text, leave the parameter out and answer in words. Leaving a question out is allowed and shows as 'does not say'. These answers drive comparison, matching, the survey and the drawn map.",
+  "questions": [
+    {
+      "id": "shared-membership-scale",
+      "slot": "membership_scale",
+      "question": "How large is one community?",
+      "options": [
+        "a few dozen people",
+        "a few hundred people",
+        "a few thousand people",
+        "tens of thousands of people",
+        "hundreds of thousands or more",
+        "a whole nation or more"
+      ]
+    },
+    {
+      "id": "shared-settlement",
+      "slot": "settlement",
+      "question": "What kind of place do most people live in?",
+      "options": [
+        "scattered homes",
+        "villages",
+        "towns with countryside around them",
+        "large cities",
+        "always on the move"
+      ]
+    },
+    {
+      "id": "shared-property",
+      "slot": "property",
+      "question": "Who owns the land?",
+      "options": [
+        "individuals",
+        "the state",
+        "everyone in common",
+        "a company or trust",
+        "nobody",
+        "the town or local community"
+      ]
+    },
+    {
+      "id": "shared-allocation",
+      "slot": "allocation",
+      "question": "How do most goods reach people?",
+      "options": [
+        "bought in a market",
+        "equal shares or equal credit",
+        "taken freely as needed",
+        "handed out by officials",
+        "basics shared out, the rest bought"
+      ]
+    },
+    {
+      "id": "shared-public-finance",
+      "slot": "public_finance",
+      "question": "What mainly pays for shared things?",
+      "options": [
+        "taxes on income or trade",
+        "a charge on land",
+        "everyone's work, with no taxes",
+        "voluntary dues or fees"
+      ]
+    },
+    {
+      "id": "shared-work",
+      "slot": "work",
+      "question": "Must people work?",
+      "options": [
+        "yes, by law",
+        "expected, but not forced",
+        "no, it is a choice",
+        "only some classes work"
+      ]
+    },
+    {
+      "id": "shared-governance",
+      "slot": "governance",
+      "question": "Who makes the rules?",
+      "options": [
+        "everyone directly",
+        "elected representatives",
+        "trained experts or guardians",
+        "one ruler",
+        "nobody: people agree among themselves",
+        "people picked by lottery"
+      ]
+    },
+    {
+      "id": "shared-kinship-care",
+      "slot": "kinship_care",
+      "question": "Who raises children?",
+      "options": [
+        "their parents",
+        "parents with public help",
+        "the community together",
+        "the state"
+      ]
+    },
+    {
+      "id": "shared-education-knowledge",
+      "slot": "education_knowledge",
+      "question": "What may be taught or said?",
+      "options": [
+        "anything",
+        "anything, with some limits",
+        "only what is approved"
+      ]
+    },
+    {
+      "id": "shared-nature",
+      "slot": "nature",
+      "question": "How is wild land treated?",
+      "options": [
+        "left alone",
+        "kept alongside farms and parks",
+        "turned to human use"
+      ]
+    },
+    {
+      "id": "shared-mobility-outside",
+      "slot": "mobility_outside",
+      "question": "May people travel or leave?",
+      "options": [
+        "freely",
+        "with permission",
+        "not normally"
+      ]
+    },
+    {
+      "id": "shared-meaning-culture",
+      "slot": "meaning_culture",
+      "question": "What may people believe?",
+      "options": [
+        "anything",
+        "anything, with public limits",
+        "one shared faith or creed"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "id": "shared-hours",
+      "slot": "work",
+      "question": "How long is an ordinary working day?",
+      "unit": "hours per day",
+      "min": 0,
+      "max": 14
+    }
+  ],
+  "more": [
+    {
+      "id": "shared-homes",
+      "slot": "property",
+      "question": "How do people get a home?",
+      "options": [
+        "they buy it or build it",
+        "they rent it",
+        "homes are shared out, with nothing to pay"
+      ]
+    },
+    {
+      "id": "shared-care",
+      "slot": "kinship_care",
+      "question": "Who looks after people who are sick or old?",
+      "options": [
+        "their family",
+        "a public service",
+        "the whole community together",
+        "whoever they can pay"
+      ]
+    }
+  ]
+}

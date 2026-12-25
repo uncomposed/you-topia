@@ -1,0 +1,445 @@
+{
+ "bellamy-looking-backward": {
+  "shared-settlement": {
+   "note": "The book shows Boston and mentions villages, but never says where most people live."
+  },
+  "shared-nature": {
+   "note": "The book does not discuss wild land."
+  },
+  "shared-hours": {
+   "note": "Hours differ by trade and no usual figure is given.",
+   "rules": [
+    "bel-hours"
+   ]
+  }
+ },
+ "campanella-city-of-the-sun": {
+  "shared-membership-scale": {
+   "note": "The text gives the city's measurements but no population."
+  },
+  "shared-education-knowledge": {
+   "note": "No general rule is stated. There is one official book of the sciences and there are rules for poets, but also constant debate.",
+   "rules": [
+    "cam-poets"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "Explorers and ambassadors go abroad and exile is a punishment, but nothing says whether ordinary citizens may go."
+  },
+  "shared-care": {
+   "note": "The text does not say who looks after the sick or old in general.",
+   "rules": [
+    "cam-disabled"
+   ]
+  }
+ },
+ "george-single-tax": {
+  "shared-settlement": {
+   "note": "The book names no main type of place.",
+   "rules": [
+    "geo-spread"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "Freedom to move about is treated as already won, and no rule for the new society is stated."
+  },
+  "shared-care": {
+   "note": "The book says what people who cannot work receive, not who looks after them.",
+   "rules": [
+    "geo-dependents"
+   ]
+  },
+  "shared-hours": {
+   "note": "The book promises short hours but gives no number."
+  }
+ },
+ "gilman-herland": {
+  "shared-settlement": {
+   "note": "Villages, towns and cities all appear, with no word on where most people live."
+  },
+  "shared-allocation": {
+   "note": "How goods are shared out is not explained.",
+   "rules": [
+    "gil-poverty"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "The book never says how shared things are paid for."
+  },
+  "shared-governance": {
+   "note": "Leaders are chosen, but the book does not say by whom.",
+   "rules": [
+    "gil-landmother"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "No rule is stated on what may be taught or said."
+  },
+  "shared-mobility-outside": {
+   "note": "People move freely inside the country. Nobody could leave until the visitors came.",
+   "rules": [
+    "gil-contact"
+   ]
+  },
+  "shared-care": {
+   "note": "A visitor asks what is done with the old and the disabled, and gets no direct answer."
+  },
+  "shared-hours": {
+   "note": "No length is given for a working day."
+  }
+ },
+ "howard-garden-city": {
+  "shared-work": {
+   "note": "The text promises plenty of work for those willing, but states no duty to work."
+  },
+  "shared-kinship-care": {
+   "note": "The text assumes family homes and public schools, but never discusses who raises children."
+  },
+  "shared-education-knowledge": {
+   "note": "The text covers school sites and costs, not what is taught or any limits on speech.",
+   "rules": [
+    "how-schools"
+   ]
+  },
+  "shared-care": {
+   "note": "No single answer is given.",
+   "rules": [
+    "how-pensions",
+    "how-charities"
+   ]
+  },
+  "shared-hours": {
+   "note": "The text condemns excessive hours but gives no figure."
+  }
+ },
+ "kropotkin-commune": {
+  "shared-meaning-culture": {
+   "note": "The text sets no rule on religion. It claims absolute liberty for each person."
+  },
+  "shared-care": {
+   "note": "The text puts the sick first when something runs short, but this page has no rule on who looks after them.",
+   "rules": [
+    "kro-scarcity"
+   ]
+  }
+ },
+ "marx-engels-manifesto": {
+  "shared-settlement": {
+   "note": "No kind of place is named. People are to be spread more evenly.",
+   "rules": [
+    "mar-town-country"
+   ]
+  },
+  "shared-allocation": {
+   "note": "Buying and selling end, but no replacement is described.",
+   "rules": [
+    "mar-buying-selling"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "Land rent and income tax are both listed for the transition, with no word on which is larger or what comes later.",
+   "rules": [
+    "mar-land-rent",
+    "mar-income-tax"
+   ]
+  },
+  "shared-governance": {
+   "note": "The working class rules, but the text does not say whether directly or through representatives.",
+   "rules": [
+    "mar-ruling-class",
+    "mar-politics-ends"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "The text covers schooling and exploitation, not who brings children up.",
+   "rules": [
+    "mar-family"
+   ]
+  },
+  "shared-education-knowledge": {
+   "note": "The text sets no rule on what may be taught or said.",
+   "rules": [
+    "mar-school-control"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "The text does not say whether leaving is allowed.",
+   "rules": [
+    "mar-emigrants-rebels"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "The text sets no rule on belief.",
+   "rules": [
+    "mar-old-ideas"
+   ]
+  },
+  "shared-homes": {
+   "note": "The text does not say how people would get a home."
+  },
+  "shared-care": {
+   "note": "The text says nothing about health care, disability or old age."
+  },
+  "shared-hours": {
+   "note": "The only figure is the English ten-hours bill, cited as a past victory and not as a goal."
+  }
+ },
+ "more-utopia": {
+  "shared-public-finance": {
+   "note": "The text describes a war reserve, but never says how ordinary shared costs are met.",
+   "rules": [
+    "more-reserve"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "Mothers nurse and children eat in the common halls, but none of the listed answers clearly fits."
+  },
+  "shared-education-knowledge": {
+   "note": "No general rule was found on what may be taught or said.",
+   "rules": [
+    "more-education"
+   ]
+  }
+ },
+ "morris-nowhere": {
+  "shared-membership-scale": {
+   "note": "The book names communes, wards and parishes but gives no numbers.",
+   "rules": [
+    "mor-commune"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "The book says what most people do believe, and mentions no rule about it.",
+   "rules": [
+    "mor-faith"
+   ]
+  },
+  "shared-homes": {
+   "note": "No general rule is given.",
+   "rules": [
+    "mor-house-use"
+   ]
+  },
+  "shared-care": {
+   "note": "A carver is ill for two months, and doctors and nurses are mentioned, but not who provides them."
+  },
+  "shared-hours": {
+   "note": "No hours are given."
+  }
+ },
+ "nozick-framework": {
+  "shared-membership-scale": {
+   "note": "Each community inside the framework would answer this for itself."
+  },
+  "shared-settlement": {
+   "note": "The secondary source reports no position on this."
+  },
+  "shared-public-finance": {
+   "note": "Each community inside the framework would answer this for itself.",
+   "rules": [
+    "noz-tax"
+   ]
+  },
+  "shared-work": {
+   "note": "Each community inside the framework would answer this for itself."
+  },
+  "shared-governance": {
+   "note": "Each community inside the framework would answer this for itself.",
+   "rules": [
+    "noz-minimal",
+    "noz-inside-rules"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "Not checked: the section read does not discuss children."
+  },
+  "shared-education-knowledge": {
+   "note": "Not covered in the sections read."
+  },
+  "shared-nature": {
+   "note": "Not covered in the sections read."
+  },
+  "shared-meaning-culture": {
+   "note": "Each community inside the framework would answer this for itself.",
+   "rules": [
+    "noz-plural"
+   ]
+  },
+  "shared-homes": {
+   "note": "Each community inside the framework would answer this for itself.",
+   "rules": [
+    "noz-entitlement"
+   ]
+  },
+  "shared-care": {
+   "note": "Not covered in the sections read."
+  },
+  "shared-hours": {
+   "note": "Each community inside the framework would answer this for itself."
+  }
+ },
+ "plato-republic": {
+  "shared-membership-scale": {
+   "note": "A thousand defenders is the only figure, and the total population is not given.",
+   "rules": [
+    "plato-size"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "Citizens feed the guardians, but the text does not say how the charge is shared out.",
+   "rules": [
+    "plato-upkeep"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "The State does so for guardians. The text sets no such rule for farmers and craftsmen, who are most of the people.",
+   "rules": [
+    "plato-nurseries"
+   ]
+  },
+  "shared-nature": {
+   "note": "A search of the text found nothing on wild land."
+  },
+  "shared-mobility-outside": {
+   "note": "Guardians have no money for journeys of pleasure, and merchants go abroad, but there is no general rule on leaving."
+  },
+  "shared-homes": {
+   "note": "No rule covers everyone.",
+   "rules": [
+    "plato-guardian-property"
+   ]
+  },
+  "shared-care": {
+   "note": "The text says who is treated, not who does the caring.",
+   "rules": [
+    "plato-incurable"
+   ]
+  },
+  "shared-hours": {
+   "note": "No length of working day was found."
+  }
+ },
+ "rousseau-republic": {
+  "shared-membership-scale": {
+   "note": "The book wants a very small city but gives no number.",
+   "rules": [
+    "rou-size"
+   ]
+  },
+  "shared-settlement": {
+   "note": "The book wants land peopled evenly and no capital, but never says whether most people live in towns, villages or farms.",
+   "rules": [
+    "rou-capital"
+   ]
+  },
+  "shared-allocation": {
+   "note": "Private property and some exchange are assumed and commerce is distrusted, but no system is described.",
+   "rules": [
+    "rou-economy"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "None of the listed answers fits, because the ideal is personal service in place of taxes.",
+   "rules": [
+    "rou-service-not-money"
+   ]
+  },
+  "shared-work": {
+   "note": "The duty stated is public service on demand, not a general duty to work.",
+   "rules": [
+    "rou-service"
+   ]
+  },
+  "shared-nature": {
+   "note": "The state's land should be farmed and peopled to its limit, but barren land left uncultivated.",
+   "rules": [
+    "rou-land-people"
+   ]
+  },
+  "shared-homes": {
+   "note": "The book does not say how people get a home."
+  },
+  "shared-care": {
+   "note": "The book says nothing about care of the sick and old."
+  },
+  "shared-hours": {
+   "note": "No hours are given."
+  }
+ },
+ "summer-camp-forever": {
+  "shared-membership-scale": {
+   "note": "Communities may be any size, up to a metropolis, so none of the listed sizes was picked.",
+   "rules": [
+    "scf-community-size"
+   ]
+  },
+  "shared-property": {
+   "note": "The nation decides how land is used, but who owns it is not said.",
+   "rules": [
+    "scf-nation"
+   ]
+  },
+  "shared-allocation": {
+   "note": "Everyone is sure of a minimum, but it is not said how people get it or the rest.",
+   "rules": [
+    "scf-minimum",
+    "scf-channels"
+   ]
+  },
+  "shared-public-finance": {
+   "note": "The paper gives a service-cost equation but does not say who pays."
+  },
+  "shared-work": {
+   "note": "The factories need no workers, but it is not said whether people must work at anything else.",
+   "rules": [
+    "scf-factory-work",
+    "scf-automation"
+   ]
+  },
+  "shared-governance": {
+   "note": "Each community decides for itself, so no single answer fits.",
+   "rules": [
+    "scf-shared-rules"
+   ]
+  },
+  "shared-kinship-care": {
+   "note": "The source does not say who raises children."
+  },
+  "shared-education-knowledge": {
+   "note": "The source does not discuss this."
+  },
+  "shared-nature": {
+   "note": "The source does not set a rule for wild land as such.",
+   "rules": [
+    "scf-place"
+   ]
+  },
+  "shared-mobility-outside": {
+   "note": "Each nation decides, so no single answer fits.",
+   "rules": [
+    "scf-shared-leave"
+   ]
+  },
+  "shared-meaning-culture": {
+   "note": "The source does not discuss belief."
+  },
+  "shared-homes": {
+   "note": "The source does not say how people get a home."
+  },
+  "shared-care": {
+   "note": "The source describes how help arrives, not who looks after people day to day.",
+   "rules": [
+    "scf-medical"
+   ]
+  },
+  "shared-hours": {
+   "note": "No hours are given."
+  },
+  "shared-settlement": {
+   "note": "It is meant to serve every kind of place, so none of the listed ones was picked.",
+   "rules": [
+    "scf-shared-place"
+   ]
+  }
+ }
+}

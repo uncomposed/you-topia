@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1.0",
+  "id": "morris-nowhere",
+  "name": "Morris's Nowhere",
+  "kind": "seed",
+  "summary": "England long after a workers' revolution, in William Morris's 1890 romance. There is no money, private property, government, court, prison or school. Goods are free for the asking, neighbours decide things in open meetings, and work is so enjoyable that people worry about running out of it.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "morris1890", "title": "News from Nowhere; or, An Epoch of Rest (1908 Longmans, Green edition; Project Gutenberg eBook 3261)", "author": "William Morris", "year": 1890, "url": "https://www.gutenberg.org/ebooks/3261", "access": "read_in_full", "note": "All 32 chapters read in this edition. The front matter dates the first printing to the Commonweal serial of 1890, and the first English book edition, revised, to 1891. The versions were not compared."}
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1890",
+      "note": "Mostly handicraft and simple river works, with two imagined additions: greatly improved machines for irksome work, and an unexplained power called force in place of steam."
+    },
+    "assumptions": [
+      {"id": "mor-a1", "statement": "People want to work when the work is useful, freely chosen and pleasant. Dislike of work comes from bad conditions, not from human nature.", "source": {"ref": "morris1890", "where": "Chapter XV"}},
+      {"id": "mor-a2", "statement": "Most violent crime came from private property, from the idea that women belong to men, and from family tyranny, so it nearly disappears with them.", "source": {"ref": "morris1890", "where": "Chapter XII"}},
+      {"id": "mor-a3", "statement": "Living this way for about 150 years makes fair dealing a habit that is easier to keep than to break.", "source": {"ref": "morris1890", "where": "Chapter XII"}}
+    ],
+    "stress_events": [
+      {"id": "mor-s1", "event": "A rejected lover attacks his rival with an axe and is involved in a killing", "response": "In the struggle the rival kills the attacker. Nobody is arrested or tried. The survivor is overcome with remorse, and his neighbours look for a quiet house where he can recover.", "source": {"ref": "morris1890", "where": "Chapters XXIV and XXV"}},
+      {"id": "mor-s2", "event": "People begin to fear that pleasant work will run out", "response": "Hammond expects no shortage. Work can always be made finer and slower, art and science have no end, abandoned trades may be taken up again, and other lands, especially North America, still need repair.", "source": {"ref": "morris1890", "where": "Chapter XV"}},
+      {"id": "mor-s3", "event": "After the civil war, comfort threatens to turn into dullness", "response": "The danger passes as people begin to take pleasure in their work and to decorate what they make.", "source": {"ref": "morris1890", "where": "Chapter XVIII"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A whole country with about its 1890s population, spread out and run in small local units.",
+      "decisions": [
+        {"id": "mor-population", "question": "How many people live in the country?", "answer": "About as many as at the end of the nineteenth century, but spread across the land. Some have gone to settle other countries, where they were wanted and called for.", "visible_as": "Houses almost everywhere, but no crowded districts except the old City of London.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "high"},
+        {"id": "mor-commune", "question": "What is the local unit of management?", "answer": "A commune, a ward or a parish. The three names now mean nearly the same thing. The book gives no head count.", "parameter": {"value": "commune, ward or parish", "domain": {"options": ["single household", "commune, ward or parish", "region", "nation"]}}, "source": {"ref": "morris1890", "where": "Chapter XIV"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "The big industrial cities are gone. The country is one garden of houses, villages, small towns and woods.",
+      "decisions": [
+        {"id": "mor-dwellings", "question": "What kind of place do most people live in?", "answer": "Houses, sheds and workshops are scattered through the whole country, which is described as a garden. Villages and small towns remain among them, and outside the wastes and forests a house is nearly always in sight.", "parameter": {"value": "scattered homes", "domain": {"options": ["scattered homes", "villages", "towns with countryside around them", "large cities", "always on the move"]}}, "visible_as": "Cottages with full gardens, and large shared houses like old colleges where homes are far apart.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "low"},
+        {"id": "mor-cities", "question": "What happened to the big cities?", "answer": "The manufacturing centres have disappeared, and so has most of built-up London. Smaller towns were kept and largely rebuilt, with more open space in the middle.", "parameter": {"value": "broken up", "domain": {"options": ["kept", "shrunk", "broken up"]}}, "visible_as": "Forest from Kensington to Epping, and an apricot orchard in Trafalgar Square.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "high"},
+        {"id": "mor-households", "question": "Who lives together?", "answer": "Separate households are the rule, made up of house-mates who are used to each other. Any good-tempered person may join one if content to live as the others there do.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Private property is abolished and its laws went with it. Homes follow use and need.",
+      "decisions": [
+        {"id": "mor-land", "question": "Who owns the land?", "answer": "Private property has been abolished, and the narrator calls the system complete Communism. He makes the point at Port Meadow, a common pasture at Oxford still used as one.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody", "the town or local community"]}}, "visible_as": "Fields without owners' signs, and a common meadow full of geese.", "source": {"ref": "morris1890", "where": "Chapter XXVII; see also Chapter XII"}, "confidence": "high"},
+        {"id": "mor-house-use", "question": "What if someone else needs an occupied house?", "answer": "In the one case shown, the occupant moves. When neighbours want a lonely house on the downs for a man in distress, they take it for granted that the occupant will leave once told.", "source": {"ref": "morris1890", "where": "Chapter XXV"}, "confidence": "high"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "No money, prices or wages. People take goods from markets and shops for the asking.",
+      "decisions": [
+        {"id": "mor-goods", "question": "How do most goods reach people?", "answer": "People walk into shops and markets and leave with what they want, without paying. In one shop two children fill the visitor's tobacco bag and give him a jewelled pipe.", "parameter": {"value": "taken freely as needed", "domain": {"options": ["bought in a market", "equal shares or equal credit", "taken freely as needed", "handed out by officials", "basics shared out, the rest bought"]}}, "visible_as": "Shops with counters and full shelves but no prices or tills, sometimes staffed by children.", "source": {"ref": "morris1890", "where": "Chapter VI"}, "confidence": "high"},
+        {"id": "mor-money", "question": "Is money used?", "answer": "No. The boatman does not understand an offer of pay, and says Victorian coins belong in a museum that is short of exhibits.", "parameter": {"value": "none", "domain": {"options": ["none", "foreign trade only", "internal and foreign"]}}, "visible_as": "Old coins in museum cases.", "source": {"ref": "morris1890", "where": "Chapter II"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "No tax or public purse is described. Shared works are built by neighbours who are supported by everyone's work.",
+      "decisions": [
+        {"id": "mor-common-works", "question": "What mainly pays for shared things?", "answer": "Labour, not money. A district that agrees on a new bridge builds it. Even a neighbour who refuses to help still supports the builders through his own work. No tax is mentioned.", "parameter": {"value": "everyone's work, with no taxes", "domain": {"options": ["taxes on income or trade", "a charge on land", "everyone's work, with no taxes", "voluntary dues or fees"]}}, "visible_as": "Handsome stone and oak bridges built by the people who live beside them.", "source": {"ref": "morris1890", "where": "Chapter XIV"}, "confidence": "high"}
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Nobody is forced to work, but nearly everyone wants to. Dull work goes to machines, or is given up.",
+      "decisions": [
+        {"id": "mor-duty", "question": "Must people work?", "answer": "People are expected to work because it is how to live happily, but no force backs this up. In the early days idle people served in shops, reportedly under compulsion at one time. That is said to be over.", "parameter": {"value": "expected, but not forced", "domain": {"options": ["yes, by law", "expected, but not forced", "no, it is a choice", "only some classes work"]}}, "visible_as": "Road-menders laughing over their picks, with embroidered coats piled at the roadside.", "source": {"ref": "morris1890", "where": "Chapter XII; for the idle, Chapter VI"}, "confidence": "high"},
+        {"id": "mor-machines", "question": "When are machines used?", "answer": "For work that would be irksome by hand. Work that is pleasant by hand is done without them. Many machines were quietly dropped in the half-century after the revolution.", "parameter": {"value": "only for irksome work", "domain": {"options": ["none", "only for irksome work", "wherever possible"]}}, "visible_as": "Scythes in the hayfield, and self-moving barges on the river.", "source": {"ref": "morris1890", "where": "Chapter XV; Chapter XXVII"}, "confidence": "high"},
+        {"id": "mor-unpleasant", "question": "What happens to work nobody can bear?", "answer": "It stops. When a job proves too disagreeable or troublesome, people give it up and go without what it made.", "source": {"ref": "morris1890", "where": "Chapter XV"}, "confidence": "high"},
+        {"id": "mor-housework", "question": "Who keeps house?", "answer": "Mostly women. They cook, wait at table and sweep in the guest houses, and old Hammond defends this as skilled work that clever women enjoy. Women also make hay and carve stone.", "parameter": {"value": "mostly women", "domain": {"options": ["mostly women", "shared equally", "mostly men", "machines"]}}, "visible_as": "Women carrying breakfast to guests at the Hammersmith Guest House.", "source": {"ref": "morris1890", "where": "Chapter IX; also Chapters III, XXI and XXVI"}, "confidence": "high"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "No government, courts, police or prisons. Neighbours vote in open meetings and rely on remorse and social pressure.",
+      "decisions": [
+        {"id": "mor-rules", "question": "Who makes the rules?", "answer": "The whole people act as the parliament. Neighbours meet locally in an assembly called the Mote and vote on common matters by majority. Personal matters are left to each person.", "parameter": {"value": "everyone directly", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "visible_as": "The old Houses of Parliament used as a market and a store for manure.", "source": {"ref": "morris1890", "where": "Chapter XI; Chapter XIV"}, "confidence": "high"},
+        {"id": "mor-mote", "question": "How does the Mote settle a dispute?", "answer": "If a few object, the matter waits for the next meeting, where hands are counted. If the losing side will not yield, it is debated a third time, and then they always give way. If the vote stays close, nothing changes.", "parameter": {"value": 3, "unit": "debates at most, in practice", "domain": {"min": 1, "max": 10}}, "visible_as": "A great hall beside each market, and summer meetings in the fields by the river.", "source": {"ref": "morris1890", "where": "Chapter XIV"}, "confidence": "high"},
+        {"id": "mor-prisons", "question": "Are there prisons?", "answer": "No. There are no criminal or civil courts either. Someone who does harm while sick or mad is restrained until cured.", "parameter": {"value": false, "domain": {"options": [true, false]}}, "source": {"ref": "morris1890", "where": "Chapter VII; Chapter XII"}, "confidence": "high"},
+        {"id": "mor-violence", "question": "What happens to someone who kills?", "answer": "No punishment. The person is expected to feel remorse and make what amends they can, at least by openly admitting the wrong. Killings are said to be rare.", "source": {"ref": "morris1890", "where": "Chapter XII"}, "confidence": "high"},
+        {"id": "mor-coventry", "question": "How is an unbearable neighbour dealt with?", "answer": "First with advice to leave, then with a warning that he must go or everyone will stop speaking to him. This happened to a rejected lover in a house near Maple-Durham.", "source": {"ref": "morris1890", "where": "Chapter XXIV"}, "confidence": "high"}
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Families last as long as affection does. Mothers are honoured, and no law holds a couple together.",
+      "decisions": [
+        {"id": "mor-children", "question": "Who raises children?", "answer": "Mainly their mothers. Hammond describes women as the bearers and rearers of children. No public nursery appears. While Dick and Clara were apart, their two children stayed with a relative, and Clara was mostly there too.", "parameter": {"value": "their parents", "domain": {"options": ["their parents", "parents with public help", "the community together", "the state"]}}, "source": {"ref": "morris1890", "where": "Chapter IX"}, "confidence": "low"},
+        {"id": "mor-marriage", "question": "Can couples separate?", "answer": "Yes, whenever the love is gone, and no court is involved. Dick and Clara lived together two years, parted for about a year, and are now coming back together.", "parameter": {"value": "at will, no court", "domain": {"options": ["not allowed", "by court", "at will, no court"]}}, "source": {"ref": "morris1890", "where": "Chapter IX"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "No schools and no set lessons. People learn when they want to, and read and write what they like.",
+      "decisions": [
+        {"id": "mor-speech", "question": "What may be taught or said?", "answer": "What a person writes and reads is a private matter, and everyone does as they please. A dustman writes reactionary novels, and an old man openly praises the days of competition.", "parameter": {"value": "anything", "domain": {"options": ["anything", "anything, with some limits", "only what is approved"]}}, "source": {"ref": "morris1890", "where": "Chapter XIV; also Chapters III and XXII"}, "confidence": "high"},
+        {"id": "mor-schools", "question": "How do children learn?", "answer": "Without schools. Most can read by four from books lying about. They learn to swim, ride, cook and do practical work by copying adults, and few read much before fifteen.", "parameter": {"value": false, "domain": {"options": [true, false]}}, "visible_as": "Parties of children camping in Kensington wood for weeks in summer. Eton is now an open house of study.", "source": {"ref": "morris1890", "where": "Chapter V"}, "confidence": "high"}
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "The land is tended like a garden, with wild pieces kept on purpose. Smoke and steam power are gone.",
+      "decisions": [
+        {"id": "mor-wild", "question": "How is wild land treated?", "answer": "Wastes and forests are kept because people like them and can afford them. The forests also supply timber, and sheep graze the northern hills.", "parameter": {"value": "kept alongside farms and parks", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "visible_as": "Woods running through old London, and birds of prey over the Thames.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "high"},
+        {"id": "mor-energy", "question": "What powers machines and transport?", "answer": "An unexplained power called force, which has replaced steam on barges and road vehicles. It is available at or near people's homes. The narrator does not understand it and does not ask.", "visible_as": "Loaded barges moving upstream with no sail, oar or smoke, and furnaces without smoke.", "source": {"ref": "morris1890", "where": "Chapter XXIV; Chapter VII"}, "confidence": "high"}
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "People move freely. Rival nations have disappeared, and strangers are welcomed as guests.",
+      "decisions": [
+        {"id": "mor-travel", "question": "May people travel or leave?", "answer": "People are free to move about. Ellen thinks most do not change homes often, apart from pleasure trips at hay-time and harvest.", "parameter": {"value": "freely", "domain": {"options": ["freely", "with permission", "not normally"]}}, "visible_as": "Guest houses that ask no payment, and tents in the hayfields.", "source": {"ref": "morris1890", "where": "Chapter XXVIII"}, "confidence": "high"},
+        {"id": "mor-nations", "question": "How does it deal with other countries?", "answer": "The system of rival nations is gone. Peoples keep their own looks, buildings and customs, and quarrels between them are said to be rare and easily settled.", "source": {"ref": "morris1890", "where": "Chapter XIV"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Life on earth is enough. Pleasure in making things has replaced both luxury and the hope of heaven.",
+      "decisions": [
+        {"id": "mor-faith", "question": "What do people believe in?", "answer": "The continuing life of humankind. Hammond says the old assured belief in heaven and hell has gone. People now find it easy to value humanity because those around them are free and happy.", "visible_as": "A village church decked with flowers for the haymaking feast.", "source": {"ref": "morris1890", "where": "Chapter XVIII"}, "confidence": "high"},
+        {"id": "mor-art", "question": "What place does art have?", "answer": "It is part of ordinary work, so it no longer has a separate name. It grew after the civil war, when people free from overwork began to decorate what they made.", "visible_as": "Carved pipes, embroidered work clothes and a dustman dressed in gold.", "source": {"ref": "morris1890", "where": "Chapter XVIII"}, "confidence": "high"},
+        {"id": "mor-mayday", "question": "How is the past remembered?", "answer": "Every May-day the eastern communes of London hold a feast for the Clearing of Misery, on the sites of the worst slums. Girls sing old songs of protest whose meaning they no longer grasp.", "visible_as": "Dancing and singing on mounds where slum houses stood.", "source": {"ref": "morris1890", "where": "Chapter X"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "mor-craftsman", "name": "Boatman and metalworker", "situation": "Someone like Dick, who ferries people, works gold and steel, and goes up the river for the hay harvest.", "gains": ["Work chosen and changed at will", "Food, clothes and lodging without payment", "Praise for skilled hands"], "costs": ["A lost vote in the Mote must be accepted", "No court or contract to turn to when a partner leaves"], "addressed": "yes"},
+    {"id": "mor-housekeeper", "name": "Woman keeping a guest house", "situation": "Someone like Annie, who serves breakfast, sweeps the hall and looks after guests.", "gains": ["Housekeeping is respected as skilled work", "No money worries about children's futures", "Free to leave a partner"], "costs": ["Waiting on men at table still falls to women", "Her looks are remarked on constantly", "When the visitor questions the arrangement, Hammond answers with jokes"], "addressed": "partly"},
+    {"id": "mor-slayer", "name": "Man who has killed", "situation": "The survivor of the axe attack near Maple-Durham. He has it hardest of the people the book shows.", "gains": ["No arrest, trial or prison", "Neighbours who try to find him a place to recover"], "costs": ["Remorse so strong that his friends fear suicide", "Pressed to go overseas, or to live alone", "No process that can formally clear him"], "addressed": "yes"},
+    {"id": "mor-grumbler", "name": "Grumbler", "situation": "Ellen's old relative at Runnymede, who thinks competition made people livelier and books better.", "gains": ["Says what he thinks without penalty", "No hard work for years, and time to read"], "costs": ["Treated as a harmless oddity", "Feels looked down on, so he will not live in a big shared house"], "addressed": "yes"},
+    {"id": "mor-idler", "name": "Idle person in the early years", "situation": "A descendant of the old employing class, in the first generations after the revolution.", "gains": ["A place in the new society, mostly serving in shops"], "costs": ["Idleness was treated as a hereditary disease", "Some were reportedly forced to work", "The women were mocked as ugly, and still are in later stories"], "addressed": "partly"},
+    {"id": "mor-ellen", "name": "Much-admired young woman", "situation": "Ellen, aged twenty, who moved to a quiet cottage partly because her beauty kept upsetting men.", "gains": ["Works hard when she likes", "Speaks her mind and studies history", "Not sold to a rich man, as she thinks she would have been in the past"], "costs": ["She changed her home to stop troubling men", "Moving away did not stop the visitors", "She worries that people who ignore history could repeat it, and few share her concern"], "addressed": "partly"}
+  ],
+  "open_questions": [
+    "The story is told as a dream or vision. Its narrator sees only London and the Thames in a few June days, and most of the explanation comes from one old man, Hammond, who loves his own age. The book does not test his claims.",
+    "Morris was a socialist writing for a socialist paper, and the book argues against both the 1890s and State Socialism. Scholarly criticism was not consulted for this draft.",
+    "Question left out, size of one community: the book names communes, wards and parishes but gives no numbers.",
+    "Question left out, what people may believe: the book says what most people do believe, and mentions no rule about it.",
+    "Question left out, length of the working day: no hours are given.",
+    "Two answers are marked as guesses because the option is an inference. The book never says what kind of place most people live in, since villages and small towns also thrive. It also gives no direct account of who raises children day to day.",
+    "The land answer rests on private property being abolished and on the word Communism. The book does not set out a rule for land.",
+    "Care for the sick and disabled is barely described. A carver is ill for two months, and doctors and nurses are mentioned, but not who provides them.",
+    "Trade between countries is not explained, although Rhine-type and Bordeaux wine and Latakia tobacco are on hand and the London docks are in use.",
+    "Hammond calls killings rare, yet the book mentions two fatal love quarrels: the one near Maple-Durham, and another a month before the visit that cost three lives (Chapter VI).",
+    "Ellen calls the old man at Runnymede her grandfather in Chapters XXII and XXIII and her father from Chapter XXVII on.",
+    "The year is never stated. A bridge opened in 2003 is called not very old, and Hammond counts at least 150 years of the present way of life."
+  ]
+}

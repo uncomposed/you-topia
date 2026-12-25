@@ -1,0 +1,152 @@
+{
+  "schema_version": "0.1.0",
+  "id": "gilman-herland",
+  "name": "Gilman's Herland",
+  "kind": "seed",
+  "summary": "A sealed highland nation of three million women who bear daughters without men. Work, land and child-rearing are shared, nobody is poor, and wrongdoing is treated, not punished. Most women may have one child, women judged unfit are kept from having any, and outsiders are held under guard.",
+  "authors": ["uncomposed (drafted with Claude)"],
+  "forked_from": null,
+  "sources": [
+    {"id": "gilman1915", "title": "Herland (Project Gutenberg eBook 32)", "author": "Charlotte Perkins Gilman", "year": 1915, "url": "https://www.gutenberg.org/ebooks/32", "access": "read_in_full", "note": "All twelve chapters read in the Project Gutenberg text. The sequel, With Her in Ourland, and Gilman's other writings were not used."}
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1915",
+      "note": "The narrator judges their mechanical and scientific development fully equal to that of his own day. They have electric motor vehicles but the visitors' aeroplane is new to them, and they know almost no geology. Birth without fathers is a premise of the story, not a technology."
+    },
+    "assumptions": [
+      {"id": "gil-a1", "statement": "Women can bear daughters without fathers, and that power is inherited.", "source": {"ref": "gilman1915", "where": "Chapter 5, A Unique History"}},
+      {"id": "gil-a2", "statement": "Love for one's own child can widen into love for every child, and is a strong enough motive to run a whole economy without competition.", "source": {"ref": "gilman1915", "where": "Chapter 8, The Girls of Herland"}},
+      {"id": "gil-a3", "statement": "Better people can be made over centuries by choosing who bears children and by careful education. The women themselves are unsure how much is due to each.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}}
+    ],
+    "stress_events": [
+      {"id": "gil-s1", "event": "War, a volcanic outburst that buries the army and closes the only pass, and then a slave revolt that kills the masters, the boys, the mothers and the old women", "response": "The surviving young women kill the rebels. Five or six hundred are left, with some older slave women who teach them trades. They farm, bury the dead and care for one another until one bears a child without a father.", "source": {"ref": "gilman1915", "where": "Chapter 5, A Unique History"}},
+      {"id": "gil-s2", "event": "The population grows fivefold every thirty years and fills the land", "response": "People live on rations while they look for an answer. They give up grazing animals and replant the forests for food, refuse to seize land from others, and settle on about one child each.", "source": {"ref": "gilman1915", "where": "Chapter 6, Comparisons Are Odious"}},
+      {"id": "gil-s3", "event": "Three armed men arrive by aeroplane and one fires a revolver", "response": "A crowd of unarmed women surrounds them, carries them indoors and drugs them. An escape is watched the whole way and ends in recapture, with no added penalty beyond a stronger guard.", "source": {"ref": "gilman1915", "where": "Chapter 2, Rash Advances; Chapter 4, Our Venture"}}
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "One nation of about three million women and girls, all descended from one mother, held at a fixed number.",
+      "decisions": [
+        {"id": "gil-scale", "question": "How large is one community?", "answer": "The whole country acts as one community. The people think of themselves as one family and one unit, not as separate towns.", "parameter": {"value": "a whole nation or more", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "hundreds of thousands or more", "a whole nation or more"]}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-population", "question": "How many people live there?", "answer": "About three million, all female, on ten or twelve thousand square miles, roughly the size of Holland.", "parameter": {"value": 3000000, "unit": "people", "domain": {"min": 100000, "max": 20000000}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-cap", "question": "How is the number of people set?", "answer": "After overcrowding brought a decline in standards, the women met in council, worked out how many people the land could keep at the standard they wanted, and decided to bear no more than that.", "parameter": {"value": "fixed to what the land can support", "domain": {"options": ["no limit", "fixed to what the land can support", "shrinking on purpose"]}}, "visible_as": "Open country and roomy gardens, with no crowded quarter anywhere.", "source": {"ref": "gilman1915", "where": "Chapter 6, Comparisons Are Odious"}, "confidence": "high"},
+        {"id": "gil-descent", "question": "Who belongs by birth?", "answer": "Everyone descends from one woman who began bearing daughters without a father about two thousand years ago. There are no surnames, but records trace each person back to that First Mother.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"}
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Villages, towns and cities set in farmed gardens and food forests, with private rooms for each person instead of family homes.",
+      "decisions": [
+        {"id": "gil-towns", "question": "What are the towns like?", "answer": "Houses of dull rose-coloured stone stand among groves and gardens, with larger white buildings that look public. Visitors notice no dirt, smoke or noise.", "visible_as": "Pink stone houses scattered through green gardens, thickening into linked palaces around open squares.", "source": {"ref": "gilman1915", "where": "Chapter 2, Rash Advances"}, "confidence": "high"}
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "The land is treated as belonging to the whole people. No private estates, rents or inheritance are described.",
+      "decisions": [
+        {"id": "gil-rooms", "question": "How do people get a home?", "answer": "Every child has a separate bedroom with its own washing facilities. An outer room for receiving friends is added as a mark of coming of age. Couples and families have no separate houses. No payment for a home is mentioned.", "parameter": {"value": "homes are shared out, with nothing to pay", "domain": {"options": ["they buy it or build it", "they rent it", "homes are shared out, with nothing to pay"]}}, "visible_as": "Many small, equal apartments and no family houses.", "source": {"ref": "gilman1915", "where": "Chapter 11, Our Difficulties"}, "confidence": "medium"},
+        {"id": "gil-land", "question": "Who owns the land?", "answer": "The women regard the country as theirs together and plan its use as one unit. The book describes no legal title and no private holdings.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody", "the town or local community"]}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "medium"}
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Everyone has plenty and nobody is poor. The narrator admits he says little about how the economy works.",
+      "decisions": [
+        {"id": "gil-eating", "question": "Where do people eat?", "answer": "At eating-houses open to anyone, in garden restaurants, or from meals sent to their rooms or carried to the woods. No payment is mentioned.", "parameter": {"value": "shared eating-houses", "domain": {"options": ["private kitchens", "shared eating-houses", "both equally"]}}, "visible_as": "Garden eating-places with small tables under the trees, and no home kitchens.", "source": {"ref": "gilman1915", "where": "Chapter 11, Our Difficulties"}, "confidence": "high"},
+        {"id": "gil-poverty", "question": "Is anyone poor?", "answer": "No. When a visitor says his countrymen hardly know what poverty is, a tutor says her people do not know either, and asks him to explain it.", "source": {"ref": "gilman1915", "where": "Chapter 6, Comparisons Are Odious"}, "confidence": "high"}
+      ]
+    },
+    "public_finance": {
+      "status": "silent",
+      "note": "The whole book was read. It never says how shared buildings, roads, schools or temples are paid for. It mentions no taxes, dues or money of their own, and the narrator says he has said little about the economics of the place."
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Women do every kind of work, each in the line she likes best, with no competition or wage offered as a spur.",
+      "decisions": [
+        {"id": "gil-work", "question": "Must people work?", "answer": "Everyone shown has work, and every girl expects to choose a trade. The women are puzzled by the idea that work needs a spur, since they like it. No law forcing work is mentioned.", "parameter": {"value": "expected, but not forced", "domain": {"options": ["yes, by law", "expected, but not forced", "no, it is a choice", "only some classes work"]}}, "source": {"ref": "gilman1915", "where": "Chapter 5, A Unique History"}, "confidence": "medium"},
+        {"id": "gil-critics", "question": "How does work get better over time?", "answer": "Girls who show an early habit of noticing faults or suggesting changes are trained as critics or inventors. Some of the highest officials do nothing but study a branch of work in order to improve it.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"}
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Chosen leaders, local councils and very young laws. Wrongdoing is treated like an illness, not punished.",
+      "decisions": [
+        {"id": "gil-landmother", "question": "Who leads the country?", "answer": "A Land Mother, whom a tutor compares to a president or king. The present one has earned a name meaning great and wise thinker. Leaders are said to be chosen, but the book does not say by whom or for how long.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-councils", "question": "How are urgent matters decided?", "answer": "Every town and village holds a council. When an aeroplane flew over, they quickly settled on one plan for the whole country.", "source": {"ref": "gilman1915", "where": "Chapter 8, The Girls of Herland"}, "confidence": "high"},
+        {"id": "gil-laws", "question": "How long do laws last?", "answer": "No law is over a hundred years old, and most are under twenty.", "parameter": {"value": 100, "unit": "years, age of the oldest law", "domain": {"min": 1, "max": 2000}}, "source": {"ref": "gilman1915", "where": "Chapter 6, Comparisons Are Odious"}, "confidence": "high"},
+        {"id": "gil-punishment", "question": "What happens to people who do wrong?", "answer": "There is said to be no punishment, only prevention and cure, sometimes including being kept apart as a patient would be. They say they have had nobody the visitors would call a criminal for six hundred years.", "parameter": {"value": "treatment only", "domain": {"options": ["treatment only", "mild penalties", "prison and penalties"]}}, "source": {"ref": "gilman1915", "where": "Chapter 10, Their Religions and Our Marriages"}, "confidence": "high"}
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Bearing a child is an honour with limits. Women judged unfit are kept from it, and only the most skilled raise children.",
+      "decisions": [
+        {"id": "gil-raise", "question": "Who raises children?", "answer": "Trained co-mothers raise the children, and the whole nation counts them as its own. A mother lives closely with her baby for a first year, often nursing for two or more, and then steps back unless child care is her work.", "parameter": {"value": "the community together", "domain": {"options": ["their parents", "parents with public help", "the community together", "the state"]}}, "visible_as": "Nursery houses and gardens in the warm south, with no stairs, corners or fire.", "source": {"ref": "gilman1915", "where": "Chapter 9, Our Relations and Theirs"}, "confidence": "high"},
+        {"id": "gil-children", "question": "How many children may a woman have?", "answer": "For most women, one. Being encouraged to bear more is the highest honour the state gives, and a line of such Over Mothers is the nearest thing to an aristocracy. Conception comes from a strong longing for a child, so women who are not to bear turn their minds to work and to other babies.", "parameter": {"value": 1, "unit": "children for most women", "domain": {"min": 0, "max": 5}}, "source": {"ref": "gilman1915", "where": "Chapter 6, Comparisons Are Odious"}, "confidence": "high"},
+        {"id": "gil-unfit", "question": "Who may not have children?", "answer": "Women held unfit. The nation set out to breed out what it calls the lowest types. A girl showing bad qualities was urged to give up motherhood as a social duty. The book does not say who makes the judgment.", "parameter": {"value": "those judged unfit are kept from it", "domain": {"options": ["anyone may", "those judged unfit are kept from it", "only a chosen few may"]}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-desire", "question": "What happens to women who feel sexual desire?", "answer": "The feeling has almost died out. Women who showed it now and then were treated as throwbacks and were often denied motherhood because of it.", "source": {"ref": "gilman1915", "where": "Chapter 8, The Girls of Herland"}, "confidence": "high"},
+        {"id": "gil-rearing", "question": "May a mother raise her own child?", "answer": "Only if she is judged fit for it. Care of babies counts as education, the highest art, and is given only to the most able. A mother who is not among them stays near the child but is not in charge.", "parameter": {"value": "only if judged fit", "domain": {"options": ["always", "only if judged fit", "never"]}}, "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"}
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Children learn all day through designed games and never know they are being taught. Expert training starts when they are half grown.",
+      "decisions": [
+        {"id": "gil-games", "question": "How are young children taught?", "answer": "Through games and simple choices that build judgment and will. Teachers have been inventing better games for about sixteen hundred years. Young children never know they are in school.", "visible_as": "Playgrounds full of odd apparatus and no school building for small children.", "source": {"ref": "gilman1915", "where": "Chapter 9, Our Relations and Theirs"}, "confidence": "high"}
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "The whole country is a tended garden. Forests were replanted for food, all waste returns to the soil, and only useful animals stay.",
+      "decisions": [
+        {"id": "gil-wild", "question": "How is wild land treated?", "answer": "All of it is managed. Whole forests were replanted so that every tree bears food. One beautiful tree was kept and worked on for nine hundred years until its seeds could be eaten.", "parameter": {"value": "turned to human use", "domain": {"options": ["left alone", "kept alongside farms and parks", "turned to human use"]}}, "visible_as": "Forests pruned like orchards, with stone seats and fountains in the glades.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-soil", "question": "What happens to waste?", "answer": "Food scraps, plant waste from timber and textile work, and treated solids from sewage all go back into the soil.", "source": {"ref": "gilman1915", "where": "Chapter 7, Our Growing Modesty"}, "confidence": "high"},
+        {"id": "gil-animals", "question": "Which animals are kept?", "answer": "Cats are the one common pet. They are bred to kill mice and moles, to leave birds alone and to make almost no noise. Father cats are few and live in walled gardens. Cattle, sheep, dogs and horses were given up because the land was needed for people.", "visible_as": "Silent cats, tame birds, and no livestock at all.", "source": {"ref": "gilman1915", "where": "Chapter 4, Our Venture"}, "confidence": "high"}
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Cliffs seal the country. Outsiders are caught, studied and taught, and open contact with the world is refused.",
+      "decisions": [
+        {"id": "gil-outsiders", "question": "What happens to outsiders who arrive?", "answer": "They are caught and held. The three visiting men were drugged, kept in a fortress for six months, taught the language and questioned, and then watched wherever they went.", "visible_as": "An old stone fortress on a cliff, used for guests who may not leave.", "source": {"ref": "gilman1915", "where": "Chapter 8, The Girls of Herland"}, "confidence": "high"},
+        {"id": "gil-expulsion", "question": "What happens to an outsider who attacks someone?", "answer": "A man who tried to force himself on his wife was overpowered, tied up and drugged. The local Over Mother tried him and ordered him to go home. His wife had wanted him killed.", "source": {"ref": "gilman1915", "where": "Chapter 11, Our Difficulties"}, "confidence": "high"},
+        {"id": "gil-contact", "question": "Is the country open to the world?", "answer": "Not yet. A council, told of disease, ignorance and fighting elsewhere, refused open contact until Ellador, a Herland woman leaving with the men, returned and her report was approved. A man who would not promise to keep the location secret was told he would stay a prisoner for ever.", "parameter": {"value": "closed, pending a report", "domain": {"options": ["open", "closed, pending a report", "closed for good"]}}, "visible_as": "Sheer cliffs on every side and no road out.", "source": {"ref": "gilman1915", "where": "Chapter 12, Expelled"}, "confidence": "high"}
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "One shared religion of motherhood and growth. Life is for the children to come, not for an afterlife.",
+      "decisions": [
+        {"id": "gil-belief", "question": "What may people believe?", "answer": "The book shows one faith held by the whole country: a loving mother-like power that works through people and wants their growth. No dissenter appears, and no rule about disbelief is given.", "parameter": {"value": "one shared faith or creed", "domain": {"options": ["anything", "anything, with public limits", "one shared faith or creed"]}}, "source": {"ref": "gilman1915", "where": "Chapter 10, Their Religions and Our Marriages"}, "confidence": "medium"},
+        {"id": "gil-temples", "question": "What do temples do?", "answer": "Every village has one. Women with a gift for it give set hours there to help anyone in grief, doubt or a quarrel. The only rituals are great pageants of march, dance and song.", "visible_as": "A small temple in every village, with a woman at work inside, ready to talk.", "source": {"ref": "gilman1915", "where": "Chapter 10, Their Religions and Our Marriages"}, "confidence": "high"},
+        {"id": "gil-afterlife", "question": "What do they think happens after death?", "answer": "Their religion teaches nothing about living for ever. Ellador finds the idea foolish and disagreeable. She wants her child and her child's child to go on, not herself.", "source": {"ref": "gilman1915", "where": "Chapter 10, Their Religions and Our Marriages"}, "confidence": "high"}
+      ]
+    }
+  },
+  "roles": [
+    {"id": "gil-citizen", "name": "Working mother", "situation": "An ordinary grown woman, such as a forester, with one child.", "gains": ["Work she chose, and training in any subject she wants", "Two rooms of her own, good food and near-perfect health", "A close first year with her baby"], "costs": ["One child only, in a country that values motherhood above everything", "Trained women take over the child's care unless she is judged fit", "No country to move to if she disagrees"], "addressed": "yes"},
+    {"id": "gil-unfit-person", "name": "Woman judged unfit for motherhood", "situation": "Someone whose temper, selfishness or sexual feeling is seen as a fault not to be passed on.", "gains": ["Shares in the country's plenty", "Faults are treated as errors to be helped, not as sins"], "costs": ["Kept from bearing a child, the one thing the country holds most sacred", "Asked to agree to it herself as a duty", "If she bears a child anyway, she may not raise it", "The book names no judge and no appeal"], "addressed": "partly"},
+    {"id": "gil-overmother", "name": "Over Mother", "situation": "A woman encouraged to bear more than one child because her line is admired.", "gains": ["The highest honour the state can give", "Standing passed down in her line, and for some a judge's place"], "costs": ["Trained women still take over the care of her children unless she is judged fit"], "addressed": "partly"},
+    {"id": "gil-child", "name": "Child", "situation": "A girl growing up anywhere in the country.", "gains": ["Safety, play and patient teachers everywhere", "No talk of sin or punishment", "The whole country open to explore"], "costs": ["Mostly raised by trained women, not only by her own mother", "Her habits are watched from early on for gifts and for faults"], "addressed": "yes"},
+    {"id": "gil-alima", "name": "Woman attacked by an outsider", "situation": "Alima, who married one of the visiting men as part of a national hope for fathers.", "gains": ["Neighbours come at once when she calls", "A trial that takes her side and sends him away"], "costs": ["The court seems to weigh the harm by its effect on a possible fatherhood", "He is not killed, as she wanted", "She moves to the highest forests until he is gone"], "addressed": "yes"},
+    {"id": "gil-outsider", "name": "Captured visitor", "situation": "A man who came uninvited by air.", "gains": ["Good food, clothes, teaching and courtesy", "Marriage and a welcome if he adapts, as one man did"], "costs": ["Months shut in a fortress and constant watching after that", "Studied and reported on across the country as a possible father", "Life in prison, or perhaps worse, if he will not keep the country secret"], "addressed": "yes"},
+    {"id": "gil-below", "name": "Forest people below the cliffs", "situation": "People of the lowland forests, whom both the narrator and the women call savages.", "gains": ["Left alone by the women"], "costs": ["No contact, trade or help from the rich country above", "The visiting men talk of civilising or exterminating them, though not in front of the women"], "addressed": "partly"}
+  ],
+  "open_questions": [
+    "The story is a satire on the America of 1915. Three visiting men with fixed ideas about women tell and test it, and the narrator says he writes from memory after losing his notes. This page records what he reports, not what can be known apart from him.",
+    "The text supports selective breeding openly, and the narrator uses the word eugenics. One passage describes appealing to an unfit woman's sense of duty; another says the unfit are not allowed to bear. How a refusal was handled, beyond keeping her from raising the child, is not said.",
+    "The narrator says the founders were of 'Aryan stock' and calls the people a 'pure stock'. Critics have written about race and eugenics in Gilman's work, but none of that writing was checked for this draft.",
+    "The founders kept slaves. Older slave women survived and taught them trades. Everyone alive now descends from one other woman, and the book does not say how the slave women were treated.",
+    "When the council considers the man who will not keep the secret, a tutor says anaesthesia would be kinder than prison for life and another says safer. This sounds like a proposal to kill him, but the text does not say so outright.",
+    "Forest guides say that men who went up before never came back. The book does not explain what happened to them.",
+    "A visitor asks what is done with the old and the disabled. No direct answer is given for either.",
+    "Questions left out. Settlement: villages, towns and cities all appear, with no word on where most people live. Allocation: how goods are shared out is not explained. Public finance: silent. Governance: leaders are 'chosen', by whom is not said. Teaching and speech: no rule is stated. Travel: people move freely inside the country, but nobody could leave until the visitors came, and one woman then did.",
+    "No length is given for a working day, so the question about hours is left out.",
+    "The land, work and belief answers are marked as our reading. The passages were seen, but matching them to a fixed option is a reading of general description."
+  ]
+}
