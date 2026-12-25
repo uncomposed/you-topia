@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Twelve situations</title>
+<meta name="claude:search" content="A short picture quiz about the best place you can imagine. You settle twelve situations with a tap each, choose the answer you would defend hardest, and meet a famous utopia that settles it differently, with the passage behind its answer. Yellow is you and blue is the book. Similar to a voting quiz, but with no score and no closest match.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&family=Literata:opsz,wght@7..72,500&display=swap">
+<style>
+:root{color-scheme:light;--you:#ffc21f;--them:#3d55e8;--ink:#1a1530;--paper:#fff;--soft:#ece8f3;--me:var(--you)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--you);color:var(--ink);font:17px/1.45 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip}
+body.white{background:var(--paper)}
+main{outline:0}
+.in{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7.4vw,44px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+svg *{vector-effect:none}
+.c,.w,.g,.k{stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.c{fill:var(--me)}.w{fill:#fff}.g{fill:#c9c2d8}.k{fill:var(--ink)}
+.n{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.thin{stroke-width:1.7}.fat{stroke-width:4}.dash{stroke-dasharray:4 5}
+.them{--me:#7f92ff}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:18px}
+.strip button,.strip span{min-height:0;aspect-ratio:1;border-radius:6px;background:rgba(26,21,48,.14);display:grid;align-items:center;overflow:hidden}
+.strip .done{background:#fff}.strip .now{box-shadow:0 0 0 3px var(--ink)}
+.intro{margin-bottom:14px;max-width:34em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 14px}
+.opts button{background:#fff;border-radius:14px;padding:8px 10px 11px;display:flex;flex-direction:column;gap:6px;font-weight:700;line-height:1.2;box-shadow:0 0 0 2px var(--ink);transition:transform .12s}
+.opts svg{max-height:132px}
+.opts button:active{transform:scale(.97)}
+.opts [aria-pressed=true]{background:var(--ink);color:#fff}
+.opts [aria-pressed=true] svg,.opts [aria-pressed=true] .multi{background:#fff;border-radius:8px}
+.opts.three{grid-template-columns:1fr}.opts.three button,.opts.five button:last-child{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:14px}
+.opts.five button:last-child{grid-column:span 2}
+.other{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:99px;padding:9px 15px;box-shadow:inset 0 0 0 2px var(--ink);line-height:1.2;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.big{background:var(--ink);color:#fff;font-weight:700;border-radius:99px;padding:13px 24px;text-align:center}
+.big:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.bar button{white-space:nowrap}.plain{text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+textarea,input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 13px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.say{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+.grid button{background:#fff;border-radius:12px;box-shadow:0 0 0 2px var(--ink);padding:6px 7px 9px;line-height:1.15;font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:4px}
+.grid b{font-size:15px;font-weight:800}
+.world{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;width:100%;background:rgba(255,255,255,.5);border-radius:12px;padding:8px 12px;margin:0 0 22px;line-height:1.25}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.two>div{line-height:1.2}.two .t{margin-bottom:8px;max-width:190px}
+.grid .dim{box-shadow:none;background:rgba(255,255,255,.5)}
+.multi{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.duel{display:grid;grid-template-columns:1fr 1fr}
+.duel>div{padding:14px 12px 18px}.duel .a{padding-left:max(12px,calc((100vw - 728px)/2))}.duel .b{padding-right:max(12px,calc((100vw - 728px)/2))}
+.duel .a{background:var(--you)}.duel .b{background:var(--them);color:#fff}
+.duel .card{background:#fff;color:var(--ink);border-radius:12px;padding:8px;margin:8px 0 10px}
+.duel h3{font-size:16px;font-weight:700}.duel p{font-weight:800;font-size:20px;line-height:1.15}
+.duel p+p{margin-top:6px}.duel small{display:block;font-size:14px;font-weight:500;line-height:1.3;margin-top:6px}
+.quote{background:var(--them);color:#fff}
+.quote .in{padding-top:6px;padding-bottom:26px}
+blockquote{margin:0 0 12px;font:500 clamp(20px,5.4vw,27px)/1.35 Literata,Georgia,serif;text-wrap:pretty}
+.quote .in p+p{margin-top:10px}
+.sec{margin-top:34px}.sec>p{margin-top:6px;max-width:38em}
+details{border-top:2px solid var(--soft)}details:last-child{border-bottom:2px solid var(--soft)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;padding:8px 0;line-height:1.2;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary b{display:block}summary span span{font-size:15px}
+.t{border-radius:8px;padding:4px;background:var(--you);--me:#fff}.t.b{background:var(--them);--me:#fff}
+.t .w,.t .g{fill:#fff}.t.x{background:var(--soft)}
+.body{padding:2px 0 16px;max-width:38em}.body q{font-family:Literata,Georgia,serif;quotes:"“" "”"}.body p+p{margin-top:8px}
+h3.grp{margin:22px 0 8px}
+.who{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-top:2px solid var(--soft);align-items:start}
+.who button{min-height:36px;padding:4px 0;text-decoration:underline;text-underline-offset:3px;margin-right:12px}
+.who button.on{font-weight:800;text-decoration-thickness:3px}
+.who.mine svg{background:var(--you);border-radius:8px;--me:#fff}
+.who svg{--me:#7f92ff}
+.note{font-size:15px;margin-top:26px;max-width:42em}
+.bar{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);z-index:2}
+.bar .in{padding-top:10px;padding-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+@media(min-width:680px){.opts{grid-template-columns:repeat(3,1fr)}.opts.four{grid-template-columns:repeat(2,1fr)}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three button{display:flex}.opts.five button:last-child{grid-column:auto;display:flex}.grid{grid-template-columns:repeat(4,1fr)}.duel p{font-size:24px}.duel .card{max-width:300px}}
+@media(max-width:359px){.opts.three button{grid-template-columns:100px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="app" tabindex="-1"></main>
+<script>
+{
+/*DATA*/
+const KEY = 'twelve-situations-1';
+const SPECIAL = {left: 'Each community decides for itself', undecided: 'I haven’t decided', confused: 'I don’t understand', own: 'In my own words'};
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fresh = () => ({name: '', ans: {}, at: 0, view: 'quiz', k: null, b: null, met: false, moved: {}, world: ''});
+let S = fresh();
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.ans) S = {...S, ...o}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const Q = k => QS.find(q => q.k === k), all = () => QS.every(q => S.ans[q.k]);
+const words = (k, m) => !m ? '' : m.a === 'own' ? (m.t || SPECIAL.own) : real(m) ? m.a.map(x => Q(k).o['abcdef'.indexOf(x)]).join('; ') : SPECIAL[m.a];
+const theirs = (k, r) => r.a === 'silent' ? 'The book doesn’t say' : r.a === 'none' ? 'None of these answers fit' : letters(r).map(x => Q(k).o['abcdef'.indexOf(x)]).join('; ');
+const theirPic = r => r.a === 'split' ? r.parts : r.a;
+const sureWord = {high: 'The passage says so plainly.', medium: 'The passage points this way, with some reading in.', low: 'This one is a guess. The book never quite says it.'};
+const own = w => /s$/.test(w) ? w + '’' : w + '’s';
+const quoteText = t => (/^[a-z]/.test(t) ? '… ' : '') + t + (/[.!?]$/.test(t) ? '' : ' …');
+let busy = false, pending = null;
+
+function go(o) { Object.assign(S, o); pending = null; save(); draw(); scrollTo(0, 0); app.focus({preventScroll: true}); }
+
+function quiz() {
+  const q = QS[S.at], m = S.ans[q.k], n = q.o.length, picked = pending || (real(m) ? m.a : []), done = all();
+  const strip = QS.map((x, i) => { const a = S.ans[x.k]; const c = (a ? 'done' : '') + (i === S.at ? ' now' : '');
+    return a || i === S.at ? `<button class="${c}" data-at="${i}" aria-label="Question ${i + 1}, ${x.n}${a ? ', answered' : ''}">${a ? pic(x.k, real(a) ? a.a[0] : a.a) : ''}</button>` : `<span class="${c}"></span>`; }).join('');
+  return `<div class="in"><div class="strip">${strip}</div>
+  ${S.at === 0 && !done ? '<p class="intro">Picture the best place you can imagine. “Here” means that place. Settle twelve situations, one tap each.</p>' : ''}
+  <h1>${esc(q.q)}</h1>${q.many ? '<p style="margin-top:8px">Pick all that are true.</p>' : ''}
+  <div class="opts ${['', '', '', 'three', 'four', 'five', 'six'][n]}">${q.o.map((o, i) => { const l = 'abcdef'[i]; return `<button data-o="${l}" aria-pressed="${picked.includes(l)}">${pic(q.k, l)}<span>${esc(o)}</span></button>`; }).join('')}</div>
+  ${q.many ? `<div class="row" style="margin:0 0 16px"><button class="big" id="next" ${picked.length ? '' : 'disabled'}>That’s all of them</button></div>` : ''}
+  <div class="other">${Object.keys(SPECIAL).map(s => `<button class="chip" data-s="${s}" aria-pressed="${!!m && m.a === s}">${SPECIAL[s]}</button>`).join('')}</div>
+  <div class="say" id="say" ${m && m.a === 'own' ? '' : 'hidden'}><label for="mine">What happens in your place?</label><textarea id="mine" rows="3" maxlength="400">${esc(m && m.t || '')}</textarea><div class="row"><button class="big" id="keep">Keep this answer</button></div></div>
+  ${done ? '<div class="row"><button class="plain" id="back">Back to my twelve</button></div>' : S.at ? '<div class="row"><button class="plain" id="prev">Back one</button></div>' : '<p class="note">Your answers stay on this device. The questions come first, and the books come after the twelfth.</p>'}</div>`;
+}
+function answer(m) {
+  const k = QS[S.at].k, was = S.ans[k];
+  if (S.met && JSON.stringify(was) !== JSON.stringify(m)) S.moved[k] = true;
+  S.ans[k] = m; save();
+}
+function onward() { if (all()) return go({view: S.world ? 'mine' : 'world'}); let i = S.at; do i = (i + 1) % 12; while (S.ans[QS[i].k]); go({at: i}); }
+function pick(m) { if (busy) return; answer(m); draw(); busy = true; setTimeout(() => { busy = false; onward(); }, 320); }
+
+function world() {
+  return `<div class="in"><h1 style="font-size:24px;margin-bottom:10px">One more thing, about your world</h1><p class="intro">It isn’t one of the twelve. Some rules only make sense if people’s work is needed, so this keeps the comparison fair.</p>
+  <h1>${WORLD.q}</h1><div class="opts four">${WORLD.o.map((o, i) => `<button data-w="${'abcd'[i]}" aria-pressed="${S.world === 'abcd'[i]}">${pic('world', 'abcd'[i])}<span>${o}</span></button>`).join('')}</div>
+  <div class="other">${['undecided', 'confused'].map(s => `<button class="chip" data-w="${s}" aria-pressed="${S.world === s}">${SPECIAL[s]}</button>`).join('')}</div></div>`;
+}
+const worldWords = w => WORLD.o[step(w)] || SPECIAL[w] || '';
+function mine() {
+  return `<div class="in"><h1>Your place, in twelve pictures</h1>
+  <p style="margin-top:10px;font-size:19px">Which answer would you defend hardest? Tap it, and you’ll meet a book that settled it differently.</p>
+  <div class="grid">${QS.map(q => { const m = S.ans[q.k]; return `<button data-k="${q.k}" class="${real(m) ? '' : 'dim'}">${pic(q.k, m.a)}<span><b>${q.n}</b><br>${esc(words(q.k, m).slice(0, 70))}</span></button>`; }).join('')}</div>
+  <p id="hint" role="status"></p>
+  <button class="world" id="world">${pic('world', S.world)}<span><b>How much people have to work</b><br>${esc(worldWords(S.world))}</span></button>
+  <label for="name">Name your place</label><input id="name" maxlength="60" value="${esc(S.name)}" autocomplete="off">
+  <div class="row"><button class="big" id="copy">Copy my answers</button><button class="chip" id="edit">Change an answer</button><button class="chip" id="wipe">Start over</button></div>
+  <div class="say" id="out" hidden><label for="text">Your answers as text</label><textarea id="text" rows="10" readonly></textarea></div>
+  <p class="note">Answers in your own words are kept and copied, but this page cannot compare them. The books’ answers were read by an AI, and no person has checked them.</p></div>`;
+}
+function asText() {
+  const d = new Date();
+  return `${S.name || 'My place'}: twelve situations\n${d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}\n\n` + QS.map((q, i) => {
+    const m = S.ans[q.k]; return `${i + 1}. ${q.n}. ${q.q}\n   ${m.a === 'own' ? 'In my own words: ' : ''}${words(q.k, m)}${S.moved[q.k] ? ' (changed after meeting the books)' : ''}`; }).join('\n') + `\n\nAbout my world. ${WORLD.q}\n   ${worldWords(S.world)}`;
+}
+
+function reading(k, b) {
+  const r = b.a[k];
+  if (r.a === 'silent') return `<p>${esc(r.note || 'Nothing on this was found.')}</p>`;
+  return (r.quote ? `<p><q>${esc(quoteText(r.quote))}</q></p>` : '') + `<p>${esc(r.note)}</p><p>${esc(r.where)}. ${r.a === 'none' ? '' : sureWord[r.sure]}</p>`;
+}
+const GROUP = {unsure: n => `Different answers on ${n}, but maybe different worlds too`, worlds: n => `Different worlds on ${n}`, agree: n => `You agree on ${n}`, split: n => `You split on ${n}`, partly: n => `You half agree on ${n}`, nothing: n => `Nothing to compare on ${n}`};
+function meet() {
+  const k = S.k, q = Q(k), b = BOOKS.find(x => x.id === S.b), r = b.a[k], m = S.ans[k], c = verdict(S.ans, S.world, b, k), t = tally(S.ans, S.world, b), rv = rivals(S.ans, S.world, k), g = gap(S.world, b), bw = b.world, at = rv.indexOf(b);
+  const head = {worlds: `You and ${b.who} start from different worlds`, unsure: `You and ${b.who} answer differently here`, split: `You and ${b.who} split here`, agree: `You and ${b.who} agree here`, partly: `You and ${b.who} half agree here`}[c] || `${b.who} on this one`;
+  const rowsOf = g => t[g].filter(x => x !== k).map(x => { const y = S.ans[x], z = b.a[x], cc = compare(y, z);
+    const why = g === 'agree' ? words(x, y) : `You: ${words(x, y)}<br>${b.who}: ${theirs(x, z)}`;
+    return `<details><summary><span class="t">${pic(x, real(y) ? y.a[0] : y.a)}</span><span><b>${Q(x).n}</b><span>${g === 'agree' ? esc(why) : `You: ${esc(words(x, y).slice(0, 90))}<br>${esc(b.who)}: ${esc(theirs(x, z))}`}</span></span><span class="t b ${z.a === 'silent' || z.a === 'none' ? 'x' : ''}">${pic(x, [].concat(theirPic(z))[0])}</span></summary><div class="body"><p><b>${esc(Q(x).q)}</b></p>${reading(x, b)}</div></details>`; }).join('');
+  const groups = ['agree', 'split', 'worlds', 'unsure', 'partly', 'nothing'].map(g => { const h = rowsOf(g), n = t[g].filter(x => x !== k).length; return n ? `<h3 class="grp">${GROUP[g](n)}${c === g ? ' more' : ''}</h3>${h}` : ''; }).join('');
+  const by = q.o.map((o, i) => { const l = 'abcdef'[i], bs = BOOKS.filter(x => letters(x.a[k]).includes(l)); return `<div class="who ${real(m) && m.a.includes(l) ? 'mine' : ''}">${pic(k, l)}<div><b>${esc(o)}</b>${real(m) && m.a.includes(l) ? ' (you)' : ''}<br>${bs.length ? bs.map(x => quiet(x) ? `<span>${esc(x.who)}, too quiet to compare</span> ` : `<button data-b="${x.id}" class="${x === b ? 'on' : ''}">${esc(x.who)}</button>`).join(' ') : 'No book here says this.'}</div></div>`; }).join('');
+  const sil = BOOKS.filter(x => x.a[k].a === 'silent').map(x => x.who), non = BOOKS.filter(x => x.a[k].a === 'none').map(x => x.who), qt = BOOKS.filter(quiet);
+  const low = shaky(b);
+  return `<div style="background:#fff"><div class="in" style="padding-bottom:16px"><h1>${esc(head)}</h1><p style="margin-top:10px;font-size:19px">${esc(q.q)}</p></div></div>
+  <div class="duel"><div class="a"><h3>${esc(S.name || 'Your place')}</h3><div class="card">${pic(k, m.a)}</div><p>${esc(words(k, m))}</p></div>
+  <div class="b them"><h3>${esc(b.who)}, <i>${esc(b.book)}</i></h3><div class="card">${pic(k, theirPic(r))}</div>${r.a === 'split' ? `<p>${esc(theirs(k, r))}</p><small>It differs by group.</small>` : `<p>${esc(theirs(k, r))}</p>`}</div></div>
+  <div class="quote"><div class="in">${r.quote ? `<blockquote>${esc(quoteText(r.quote))}</blockquote>` : ''}<p>${esc(r.note)}</p>
+  <p>${esc(b.book)}, ${esc(b.year)}${r.where ? '. ' + esc(r.where) : ''}. ${r.sure && r.a !== 'none' ? sureWord[r.sure] : ''} ${b.text ? `<a href="${esc(b.text)}">Read the book</a>` : ''}</p>${b.id === 'owen-villages' ? '<p>Quotation taken from page scans. Its wording has not been rechecked.</p>' : ''}</div></div>
+  <div style="background:#fff"><div class="in">
+  <div class="sec" style="margin-top:14px"><h2>${g === 'far' ? 'Your worlds are not alike' : g === 'near' ? 'Your worlds are alike in one way' : 'How alike are your worlds?'}</h2><p>${WORLD.q}</p>
+  <div class="two"><div><div class="t">${pic('world', S.world)}</div>You: <b>${esc(worldWords(S.world))}</b></div><div><div class="t b ${bw.a === 'silent' ? 'x' : ''}">${pic('world', bw.a)}</div>${esc(b.who)}: <b>${bw.a === 'silent' ? 'The book doesn’t say' : esc(worldWords(bw.a))}</b></div></div>
+  <div class="body" style="padding-bottom:0">${bw.quote ? `<p><q>${esc(quoteText(bw.quote))}</q> ${esc(bw.where)}.</p>` : ''}<p>${esc(bw.note)}</p>
+  ${c === 'worlds' ? `<p>This question turns on whether people’s work is needed, so we don’t count it as a disagreement. What ${esc(b.who)} would say in a world like yours, nobody knows.</p>` : c === 'unsure' ? '<p>This question turns on whether people’s work is needed. We can’t tell if you start from the same place, so we don’t call this a disagreement.</p>' : c === 'split' && rests(k, m, b) ? `<p>${'This question turns on whether people’s work is needed. You start close together there, so the split stands.'}</p>` : c === 'split' ? '<p>This question does not turn on that, so the split stands either way.</p>' : ''}</div></div>
+  <div class="sec"><h2>The other eleven</h2><p>${esc(b.line)}. The book answers ${answered(b)} of the 12${low ? `, and ${low} of those ${low === 1 ? 'is a guess' : 'are guesses'}` : ''}. Tap a row for the passage.</p>${groups}</div>
+  <div class="sec"><h2>Everyone on this question</h2><p>Tap a name to meet that book here.</p><div style="margin-top:12px">${by}</div>
+  ${non.length ? `<p class="note" style="margin-top:12px">Answers in a way none of these fit: ${esc(non.join(', '))}.</p>` : ''}${sil.length ? `<p class="note" style="margin-top:12px">Doesn’t say: ${esc(sil.join(', '))}.</p>` : ''}</div>
+  <p class="note">An AI read these books and chose every answer and passage. No person who knows the books has checked them. Long books were searched, not read right through, so “doesn’t say” can mean “not found”.</p>
+  <p class="note">You meet books from a world like yours first, then those with a clear passage, then those that share more of your other answers. That is not a closest match: when we tested one, it changed too easily to trust. Too quiet to compare: ${qt.map(x => `${esc(x.who)} (${answered(x)} of 12)`).join(' and ')}. Nozick is left out because the book itself has not been read.</p>
+  </div></div>
+  <div class="bar"><div class="in"><button class="plain" id="grid">My twelve</button>${rv.length > (at < 0 ? 0 : 1) ? `<button class="big" id="other">${at < 0 ? 'Meet one who differs' : `Meet the next (${at + 1} of ${rv.length})`}</button>` : ''}</div></div>`;
+}
+
+function draw() {
+  if (S.view !== 'quiz' && !all()) S.view = 'quiz';
+  if (S.view !== 'quiz' && !S.world) S.view = 'world';
+  if (S.view === 'meet' && !BOOKS.some(b => b.id === S.b)) S.view = 'mine';
+  document.body.className = S.view === 'meet' ? 'white' : '';
+  app.innerHTML = {quiz, world, mine, meet}[S.view]();
+}
+let editing = false;
+app.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || busy) return;
+  const d = t.dataset, $ = i => document.getElementById(i);
+  if (d.at) return go({at: +d.at});
+  if (d.o) {
+    const q = QS[S.at];
+    if (!q.many) return pick({a: [d.o]});
+    let l = pending || (real(S.ans[q.k]) ? S.ans[q.k].a : []);
+    l = l.includes(d.o) ? l.filter(x => x !== d.o) : d.o === 'a' ? ['a'] : [...l.filter(x => x !== 'a'), d.o];
+    pending = l.sort(); draw(); app.querySelector(`[data-o=${d.o}]`).focus(); return;
+  }
+  if (d.w) return go({world: d.w, view: 'mine'});
+  if (d.s === 'own') { $('say').hidden = false; $('mine').focus(); return; }
+  if (d.s) return pick({a: d.s});
+  if (d.k) {
+    if (editing) { editing = false; return go({view: 'quiz', at: QS.findIndex(q => q.k === d.k)}); }
+    if (!real(S.ans[d.k])) { $('hint').textContent = 'There is no picked answer to compare here. Tap another picture, or change this answer.'; return; }
+    const rv = rivals(S.ans, S.world, d.k);
+    if (!rv.length) { $('hint').textContent = 'No book here clearly disagrees with you on that one. Try another.'; return; }
+    return go({view: 'meet', k: d.k, b: rv[0].id, met: true});
+  }
+  if (d.b) return go({b: d.b});
+  switch (t.id) {
+    case 'next': if (pending || real(S.ans[QS[S.at].k])) { answer({a: pending || S.ans[QS[S.at].k].a}); onward(); } break;
+    case 'keep': { const v = $('mine').value.trim(); if (!v) { $('mine').focus(); break; } answer({a: 'own', t: v}); onward(); break; }
+    case 'world': go({view: 'world'}); break;
+    case 'prev': go({at: S.at - 1}); break;
+    case 'back': case 'grid': go({view: 'mine'}); break;
+    case 'other': { const rv = rivals(S.ans, S.world, S.k), i = rv.findIndex(b => b.id === S.b); go({b: rv[(i + 1) % rv.length].id}); break; }
+    case 'edit': editing = !editing; t.setAttribute('aria-pressed', editing); $('hint').textContent = editing ? 'Tap the picture you want to change.' : ''; if (editing) scrollTo(0, 0); break;
+    case 'wipe': if (t.dataset.sure) { S = fresh(); editing = false; go({}); } else { t.dataset.sure = 1; t.textContent = 'Tap again to erase all twelve'; } break;
+    case 'copy': { const x = asText(); $('text').value = x; $('out').hidden = false;
+      (navigator.clipboard ? navigator.clipboard.writeText(x) : Promise.reject()).then(() => t.textContent = 'Copied', () => { $('text').focus(); $('text').select(); t.textContent = 'Select and copy below'; }); break; }
+  }
+});
+app.addEventListener('input', e => { if (e.target.id === 'name') { S.name = e.target.value; save(); } });
+draw();
+}
+</script></body></html>

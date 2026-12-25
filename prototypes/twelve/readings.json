@@ -1,0 +1,2124 @@
+[
+ {
+  "id": "plato-republic",
+  "who": "Plato",
+  "book": "Republic",
+  "year": "about 375 BC",
+  "line": "Philosophers rule, rulers and soldiers own nothing, and poets are censored",
+  "text": "https://www.gutenberg.org/cache/epub/1497/pg1497-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "all things are produced more plentifully and easily and of a better quality when one man does one thing which is natural to him",
+    "where": "Book II",
+    "sure": "medium",
+    "note": "One person, one job, with rulers keeping out both wealth and poverty. The book cares more about justice than plenty.",
+    "second": "c"
+   },
+   "ground": {
+    "a": "a",
+    "quote": "should they ever acquire homes or lands or moneys of their own, they will become housekeepers and husbandmen instead of guardians",
+    "where": "Book III",
+    "sure": "low",
+    "note": "Rulers and soldiers may own no land. That farmers own theirs is a guess from this line."
+   },
+   "coat": {
+    "a": "split",
+    "quote": "they should agree to receive from the citizens a fixed rate of pay, enough to meet the expenses of the year and no more",
+    "where": "Book III (guardians); Book II (others)",
+    "sure": "high",
+    "note": "Rulers and soldiers are given fixed supplies and own nothing. Farmers, craftsmen and traders buy and sell.",
+    "parts": [
+     "a",
+     "d"
+    ]
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "all others equally with them, must be compelled or induced to do their own work in the best way",
+    "where": "Book IV",
+    "sure": "medium",
+    "note": "Everyone has an appointed occupation; no specific penalty for refusing is given."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "when the true philosopher kings are born in a State, one or more of them",
+    "where": "Book VII",
+    "sure": "high",
+    "note": "A small group, or even one person, picked by long training and tests."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "agreement of the naturally superior and inferior, as to the right to rule of either, both in states and individuals",
+    "where": "Book IV",
+    "sure": "high",
+    "note": "The best-educated few rule and the rest accept it; numbers never decide."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "the corrupt and incurable souls they will put an end to themselves",
+    "where": "Book III",
+    "sure": "high",
+    "note": "Said of people the judges think cannot be cured. They are put to death."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Tales about the gods are censored, but what happens to a private doubter is not stated."
+   },
+   "baby": {
+    "a": "split",
+    "quote": "no parent is to know his own child, nor any child his parent",
+    "where": "Book V",
+    "sure": "medium",
+    "note": "Children of rulers and soldiers are raised in common and never know their parents. Craftsmen seem to raise their own.",
+    "parts": [
+     "a",
+     "c"
+    ]
+   },
+   "worse": {
+    "a": [
+     "b",
+     "d",
+     "e"
+    ],
+    "quote": "he has to descend in the scale and become a husbandman or artisan",
+    "where": "Book III",
+    "sure": "medium",
+    "note": "There are three classes and only one of them rules. Slaves are assumed to exist. Cowards are pushed down a class."
+   },
+   "different": {
+    "a": "c",
+    "quote": "and so the whole city would be one and not many",
+    "where": "Book IV",
+    "sure": "medium",
+    "note": "The three classes do live differently, but they are assigned to it. Nobody chooses."
+   },
+   "change": {
+    "a": "d",
+    "quote": "select a spot whence they can best suppress insurrection, if any prove refractory within",
+    "where": "Book III",
+    "sure": "high",
+    "note": "Soldiers are placed where they can stop a revolt, and changing the schooling is banned. It is meant to last."
+   }
+  },
+  "world": {
+   "a": "a",
+   "quote": "all things are produced more plentifully and easily and of a better quality when one man does one thing which is natural to him",
+   "where": "Book II",
+   "sure": "medium",
+   "note": "Everyone has one job, and plenty comes from doing it well."
+  }
+ },
+ {
+  "id": "more-utopia",
+  "who": "More",
+  "book": "Utopia",
+  "year": "1516",
+  "line": "No money, shared goods, a six-hour working day, and slaves",
+  "text": "https://www.gutenberg.org/cache/epub/2130/pg2130-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "there, where no man has any property, all men zealously pursue the good of the public",
+    "where": "Book II, closing speech",
+    "sure": "high",
+    "note": "Nobody owns anything and everybody works. Wanting only plain things comes second.",
+    "second": "b"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "the people consider themselves rather as tenants than landlords",
+    "where": "Book II, opening",
+    "sure": "high",
+    "note": "Nobody has any property. Homes are swapped by lot every ten years."
+   },
+   "coat": {
+    "a": "c",
+    "quote": "takes whatsoever he or his family stand in need of, without either paying for it or leaving anything in exchange",
+    "where": "Of Their Traffic",
+    "sure": "high",
+    "note": "Goods sit in open storehouses, and the father of each family fetches what it needs."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "from the great numbers among them that are neither suffered to be idle nor to be employed in any fruitless labour",
+    "where": "Of Their Trades",
+    "sure": "high",
+    "note": "Officials make sure nobody is idle. The exact penalty for refusing is not given."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "when anything of great importance is set on foot, it is sent to the Syphogrants, who, after they have communicated it to the families",
+    "where": "Of Their Magistrates",
+    "sure": "high",
+    "note": "Families elect officials every year. On great matters the officials ask the families first."
+   },
+   "outvoted": {
+    "a": "none",
+    "quote": "after they have communicated it to the families that belong to their divisions, and have considered it among themselves, make report to the senate",
+    "where": "Book II, Of their magistrates",
+    "sure": "medium",
+    "note": "Elected councils decide after asking households. Nothing says what binds the person who loses."
+   },
+   "harm": {
+    "a": "c",
+    "quote": "For the most part slavery is the punishment even of the greatest crimes",
+    "where": "Book II, Of Their Slaves, and of Their Marriages",
+    "sure": "medium",
+    "note": "Convicts work in chains. Death is kept for a few cases, such as slaves who rebel."
+   },
+   "religion": {
+    "a": "b",
+    "quote": "They never raise any that hold these maxims, either to honours or offices, nor employ them in any public trust",
+    "where": "Book II, Of the religions of the Utopians",
+    "sure": "high",
+    "note": "Almost every religion is free. People who say the soul dies with the body cannot hold office or argue it in public."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "Every child is nursed by its own mother if death or sickness does not intervene",
+    "where": "Of Their Traffic",
+    "sure": "high",
+    "note": "Children live in large family households; there are shared nursery rooms and priests have charge of education."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c",
+     "e"
+    ],
+    "quote": "They are kept at perpetual labour, and are always chained",
+    "where": "Of Their Slaves",
+    "sure": "high",
+    "note": "Slaves are convicts, condemned foreigners and poor volunteers. Wives serve husbands, who may punish them."
+   },
+   "different": {
+    "a": "b",
+    "quote": "some live unmarried and chaste, and abstain from eating any sort of flesh",
+    "where": "Book II, Of the religions of the Utopians",
+    "sure": "low",
+    "note": "Religious groups may choose a stricter life and are honoured, but laws and customs are otherwise uniform and living is in full view."
+   },
+   "change": {
+    "a": "silent",
+    "note": "Public matters may only be discussed in council or the full assembly, on pain of death. Changing the whole set-up never comes up."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "it is so far from being true that this time is not sufficient for supplying them with plenty of all things, either necessary or convenient, that it is rather too much",
+   "where": "Book II, Of Their Trades",
+   "sure": "high",
+   "note": "“This time” is a six-hour working day, with nobody idle."
+  }
+ },
+ {
+  "id": "campanella-city-of-the-sun",
+  "who": "Campanella",
+  "book": "The City of the Sun",
+  "year": "1602, printed 1623",
+  "line": "Priest-philosophers rule, nobody owns anything, and work takes four hours a day",
+  "text": "https://www.gutenberg.org/cache/epub/2816/pg2816-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "while duty and work are distributed among all, it only falls to each one to work for about four hours every day",
+    "where": "On work and slavery",
+    "sure": "high",
+    "note": "Common goods and shared labour; love of the State, itself traced to having no property, is second.",
+    "second": "c"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "All things are common with them, and their dispensation is by the authority of the magistrates.",
+    "where": "Reply on common property",
+    "sure": "medium",
+    "note": "The passage covers everything people have. It does not single out land."
+   },
+   "coat": {
+    "a": "d",
+    "quote": "The keepers of clothes for the different rings are wont to distribute them",
+    "where": "On clothing",
+    "sure": "high",
+    "note": "Clothes are changed four times a year, as decided by the officer of health."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "condemns him to the punishment for the crime of which he is accused—viz., for injury, for despondency, for pride, for ingratitude, for sloth, etc.",
+    "where": "On judges",
+    "sure": "high",
+    "note": "Sloth, meaning laziness, is on the list of crimes. The book adds that nobody in fact refuses to work."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "even by himself alone nothing is done; all business is discharged by the four together",
+    "where": "On government",
+    "sure": "medium",
+    "note": "One priest-ruler and three others decide together, and the three always agree with the one. All four are picked for what they know."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "the race is managed for the good of the commonwealth, and not of private individuals, and the magistrates must be obeyed",
+    "where": "On magistracies and breeding",
+    "sure": "high",
+    "note": "Everyone over twenty may speak in council and lower magistrates change by popular wish, but Hoh and the three princes decide and are not removable."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "When there is a case in which great injury has been done, it is punished with death",
+    "where": "On judges",
+    "sure": "high",
+    "note": "Otherwise retaliation, an eye for an eye; Hoh may pardon."
+   },
+   "religion": {
+    "a": "c",
+    "quote": "against the liberty of the republic, or against God, or against the supreme magistrates, there is immediate censure without pity",
+    "where": "On judges",
+    "sure": "low",
+    "note": "Crimes against God bring death. Someone who quietly believes something else is not discussed."
+   },
+   "baby": {
+    "a": "c",
+    "quote": "they commit the education of the children, who, as it were, are the element of the republic, to the care of magistrates",
+    "where": "On children",
+    "sure": "high",
+    "note": "Mothers nurse for two years or more in common temples, then children go to masters and mistresses."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c",
+     "e"
+    ],
+    "quote": "sell those whom they have taken in war or keep them for digging ditches and other hard work without the city",
+    "where": "On commerce",
+    "sure": "medium",
+    "note": "Captives are sold or put to hard labour. Convicts lose privileges. Women seem to be kept out of the top jobs."
+   },
+   "different": {
+    "a": "c",
+    "quote": "by degrees they are accustomed to the ways of the city, the mistress of all",
+    "where": "On war",
+    "sure": "low",
+    "note": "Said of conquered cities, which are brought round to the same way of life."
+   },
+   "change": {
+    "a": "b",
+    "quote": "each one is asked separately to say what is wanting in the State, and which of the magistrates have discharged their duties rightly",
+    "where": "On the councils",
+    "sure": "medium",
+    "note": "Everyone over twenty can complain in council, but the top four rulers decide and are never removed."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "it only falls to each one to work for about four hours every day",
+   "where": "On work",
+   "sure": "high",
+   "note": "Four hours are enough because the work is shared among everyone."
+  }
+ },
+ {
+  "id": "andreae-christianopolis",
+  "who": "Andreae",
+  "book": "Christianopolis",
+  "year": "1619",
+  "line": "No money or private houses, one faith, and schooling for girls but no vote",
+  "text": "https://archive.org/stream/christianopolis00andr/christianopolis00andr_djvu.txt",
+  "a": {
+   "enough": {
+    "a": "b",
+    "quote": "yet by the grace of God or the generosity of nature, there is always abundance, since gluttony and drunkenness are entirely unknown",
+    "where": "IX Mills and Bakeries",
+    "sure": "high",
+    "note": "Nobody overeats or drinks too much, so a modest supply is plenty. Shared work comes second.",
+    "second": "d"
+   },
+   "ground": {
+    "a": "silent",
+    "note": "The city farms the land and stores what it grows, but the book never says in law who owns the soil."
+   },
+   "coat": {
+    "a": "d",
+    "quote": "They have only two suits of clothes, one for their work, one for the holidays ; and for all classes they are made alike.",
+    "where": "XXIV Furniture; XXXV Measure",
+    "sure": "medium",
+    "note": "There is no private money. An official sees that everyone is supplied in equal measure, so “my share” nearly fits too."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "If a person is physically strong, he is never permitted to deny the republic his efforts",
+    "where": "XCVII Foreigners and Paupers",
+    "sure": "high",
+    "note": "Work is required of the able-bodied; excess leisure is also called disgraceful."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "the triumvirate is the safest form of government, when it admits only the best in the state",
+    "where": "XXVII The Triumvirate; XCIII The Councilmen",
+    "sure": "high",
+    "note": "Three leaders and 24 councillors, picked for faith, honesty and experience."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "the triumvirate is the safest form of government, when it admits only the best in the state",
+    "where": "XXVII, The Triumvirate",
+    "sure": "medium",
+    "note": "Leaders and councils decide by agreeing among themselves. No public vote is described."
+   },
+   "harm": {
+    "a": "d",
+    "quote": "If at last he continues to resist and is stubborn, they expel him from the republic.",
+    "where": "LXXXVII Absolution; XIX Penalties",
+    "sure": "medium",
+    "note": "Hard labour and blows come first. Judges avoid the death penalty where they can."
+   },
+   "religion": {
+    "a": "c",
+    "quote": "not to accept Him, such a man is a horror to the state and not at all to be tolerated",
+    "where": "LXXXVI, before Absolution and Excommunication",
+    "sure": "high",
+    "note": "“Him” is Christ. Stubborn offenders are shut out of the church and then expelled."
+   },
+   "baby": {
+    "a": "c",
+    "quote": "The state itself is a parent to each.",
+    "where": "LIII The Pupils; XCI Widowhood",
+    "sure": "high",
+    "note": "Children live with their parents until they are six, then at the state college."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c"
+    ],
+    "quote": "In the church and in the council hall they have no voice",
+    "where": "LXXXIX Women; LXXXVII",
+    "sure": "high",
+    "note": "Women have no say in church or government. Offenders are put to lowly labour, beaten or expelled."
+   },
+   "different": {
+    "a": "c",
+    "quote": "If at last he continues to resist and is stubborn, they expel him from the republic",
+    "where": "LXXXVII, Absolution and Excommunication",
+    "sure": "low",
+    "note": "Said of a stubborn offender. Clothes, houses and faith are much the same for everyone."
+   },
+   "change": {
+    "a": "b",
+    "quote": "a thing can be improved in method, they rejoice greatly",
+    "where": "XCIII The Councilmen",
+    "sure": "medium",
+    "note": "Councillors improve things and welcome criticism, but keep to the old path. No way for the public to do it is given."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "They have very few working hours, yet no less is accomplished than in other places",
+   "where": "Chapter XVI",
+   "sure": "high",
+   "note": "Everyone works, so nobody works long."
+  }
+ },
+ {
+  "id": "bacon-new-atlantis",
+  "who": "Bacon",
+  "book": "New Atlantis",
+  "year": "1627",
+  "line": "A hidden island whose college of researchers decides which discoveries to share",
+  "text": "https://www.gutenberg.org/cache/epub/2434/pg2434-images.html",
+  "a": {
+   "enough": {
+    "a": "a",
+    "quote": "the enlarging of the bounds of human empire, to the effecting of all things possible",
+    "where": "Father of Salomon's House's speech",
+    "sure": "medium",
+    "note": "This is the aim of the island’s research college, which improves crops, foods and medicines. The island was already fertile.",
+    "second": "e"
+   },
+   "ground": {
+    "a": "silent",
+    "note": ""
+   },
+   "coat": {
+    "a": "a",
+    "quote": "excellent dies, and, many others; and shops likewise",
+    "where": "Father of Salomon's House's speech",
+    "sure": "medium",
+    "note": "Shops, merchants and salaries are mentioned, but nobody is shown buying a coat."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "Refusing to work is not mentioned."
+   },
+   "rule": {
+    "a": "d",
+    "quote": "When the king had forbidden to all his people navigation into any part that was not under his crown",
+    "where": "Governor's second talk",
+    "sure": "medium",
+    "note": "Kings make the laws. The oldest laws were meant to last for ever."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "he did ordain the interdicts and prohibitions which we have touching entrance of strangers",
+    "where": "The Governor's account of King Solamona",
+    "sure": "low",
+    "note": "The king sets the rules and no vote is mentioned. Someone who disagrees is not discussed."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "Fines are given for faking wonders. Violence is not mentioned."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "they have some few stirps of Jews yet remaining among them, whom they leave to their own religion",
+    "where": "The narrator on Joabin",
+    "sure": "medium",
+    "note": "Jews are left alone and trusted, though the narrator says this is partly because they respect Christ. Unbelievers are not mentioned."
+   },
+   "baby": {
+    "a": "a",
+    "quote": "any man that shall live to see thirty persons descended of his body alive together",
+    "where": "Feast of the Family",
+    "sure": "low",
+    "note": "Life is built around the family and its father. Daily care is not described."
+   },
+   "worse": {
+    "a": [
+     "c"
+    ],
+    "quote": "and the women only stand about him, leaning against the wall",
+    "where": "Feast of the Family",
+    "sure": "medium",
+    "note": "Only a father gets the feast and the honour. Servants exist, but their rights are not described."
+   },
+   "different": {
+    "a": "silent",
+    "note": "Living by different rules is not discussed."
+   },
+   "change": {
+    "a": "d",
+    "quote": "to give perpetuity to that which was in his time so happily established",
+    "where": "Governor's second talk",
+    "sure": "medium",
+    "note": "Said of the founding king’s laws. Unhappy citizens never come up."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "Its researchers build engines and grow better crops. How much work people still do is not said."
+  }
+ },
+ {
+  "id": "winstanley-law-of-freedom",
+  "who": "Winstanley",
+  "book": "The Law of Freedom",
+  "year": "1652",
+  "line": "Free storehouses, yearly officers, no buying or selling, and hard labour or death for lawbreakers",
+  "text": "https://raw.githubusercontent.com/uwgraphics/VEP2_TCP_SimpleText/7f17f7ab87560c8ea24a82d35789a11fd7e03e53/A6/A66685.txt",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "as every one works to advance the Common Stock, so every one shall have a free use of any commodity in the Storehouse",
+    "where": "Chapter V, Storehouses",
+    "sure": "high",
+    "note": "The land is already fruitful; ending rent, buying and selling and planting in common is what removes want."
+   },
+   "ground": {
+    "a": "c",
+    "quote": "To have the Earth set free from all Kingly Bondage of Lords of Manors, and oppressing Landlords",
+    "where": "Chapter I",
+    "sure": "high",
+    "note": "The earth is a common treasury. Calling land your own against others is a crime."
+   },
+   "coat": {
+    "a": "c",
+    "quote": "every family as they want such things as they cannot make, they shall go to these shops, and fetch without money",
+    "where": "Chapter I, Short Declaration",
+    "sure": "high",
+    "note": "Cloth is fetched free as needed; only constant waste is policed (law 61)."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "if still he continue idle, he shall be delivered into the taskmasters hand, who shall set him to work for twelve months",
+    "where": "Chapter VI, law 17",
+    "sure": "high",
+    "note": "Private warning, open reproof and whipping come first; people over forty are freed from work anyway."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "A Parliament is the highest Court of Equity in a Land, and it is to be chosen every year",
+    "where": "Chapter IV, Parliament in general",
+    "sure": "high",
+    "note": "A yearly elected Parliament enacts, after publishing the law and giving the people a month to object; only men are given the vote."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "if no Objection come in from the people within one month, they may then take the peoples silence as a consent thereto",
+    "where": "Chapter 4, work of a Parliament",
+    "sure": "medium",
+    "note": "An elected Parliament makes the law, then gives the people a month to object. After that it binds everyone."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "shall lose eye for eye, tooth for (...), limb for limb, life for life",
+    "where": "Chapter VI, law 10",
+    "sure": "high",
+    "note": "Injury is repaid blow for blow. The gap is in the printed text."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "no man shall be troubled for his judgment or practice in the things of his God, so he live quiet in the Land",
+    "where": "Laws, law 6",
+    "sure": "high",
+    "note": "But preaching for money is punished by death."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "his parents shall teach him a civil and humble behavior toward all men. Then send him to School",
+    "where": "Chapter V, Education",
+    "sure": "high",
+    "note": "Families live apart and raise their own children, with schools and with Overseers checking."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c"
+    ],
+    "quote": "All those who have lost their Freedom, shall be clothed in white woolen cloth, that they may be distinguished from others",
+    "where": "Chapter VI, law 42",
+    "sure": "medium",
+    "note": "Offenders become servants marked by their clothes. Only men can vote or hold office."
+   },
+   "different": {
+    "a": "c",
+    "quote": "to be a binding Rule to the whole Land",
+    "where": "Chapter 4, work of a Parliament",
+    "sure": "low",
+    "note": "Said of new laws. Buying or selling land is punished by death, and no separate communities are mentioned."
+   },
+   "change": {
+    "a": "d",
+    "quote": "an Army is to be made use of to resist and destroy all who endeavor to keep up or bring in Kingly Bondage again",
+    "where": "Chapter IV, Work of a fighting Army",
+    "sure": "medium",
+    "note": "Ordinary laws can change every year. Bringing back kings or private land is a capital crime."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "there will be plenty of all Earthly Commodities, with less labor and trouble then now it is under Monarchy",
+   "where": "Chapter I",
+   "sure": "medium",
+   "note": "Everyone works until the age of forty, and then is free of it."
+  }
+ },
+ {
+  "id": "harrington-oceana",
+  "who": "Harrington",
+  "book": "Oceana",
+  "year": "1656",
+  "line": "A cap on land, secret ballots and turns in office, with a Senate that proposes and a people that decides",
+  "text": "https://www.gutenberg.org/cache/epub/2801/pg2801-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "our agrarian causes their industry to flow with milk and honey",
+    "where": "Model, debate on the prerogative (agrarian passage)",
+    "sure": "medium",
+    "note": "An “agrarian” is a limit on how much land one person may own. The author worries more about civil war than shortage."
+   },
+   "ground": {
+    "a": "a",
+    "quote": "every man who is at present possessed, or shall hereafter be possessed, of an estate in land",
+    "where": "Thirteenth order",
+    "sure": "high",
+    "note": "Land is private, with a legal cap on how much one family can hold."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "earns his shilling by the day at his labor",
+    "where": "Model, debate on the prerogative",
+    "sure": "high",
+    "note": "People live on wages, trade and property. Land is capped, but large differences remain."
+   },
+   "refuse": {
+    "a": "c",
+    "quote": "such as live upon their own revenues in plenty, without engagement either to the tilling of their lands, or other work for their livelihood",
+    "where": "Model, Archon's speech on nobility",
+    "sure": "medium",
+    "note": "Said of gentry who live on their rents. Nothing is said about a poor person who will not work."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "that which is proposed by authority of the Senate, and commanded by the people, is the law of Oceana",
+    "where": "Epitome of the Whole Commonwealth",
+    "sure": "high",
+    "note": "An elected Senate proposes and an elected assembly votes. Servants and women have no vote."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "proposed by the authority of the Senate to the prerogative tribe, and resolved by the major vote of the same in the affirmative",
+    "where": "Model of the Commonwealth, order on the prerogative tribe",
+    "sure": "high",
+    "note": "The people's elected assembly decides by majority, but only on what the Senate proposes; servants have no vote."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "Whether he shall be put to death",
+    "where": "Model, order on the prerogative as court",
+    "sure": "low",
+    "note": "Death is on the list of sentences the people may pass. Assault and murder are not named."
+   },
+   "religion": {
+    "a": "b",
+    "quote": "to that way of worship which they shall choose, being not popish, Jewish, or idolatrous",
+    "where": "Model of the Commonwealth, order on parishes",
+    "sure": "high",
+    "note": "Other Protestant congregations are protected beside a national church."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "sends not his sons within the ninth year of their age to some one of the schools of a tribe",
+    "where": "Model, twenty-sixth order",
+    "sure": "high",
+    "note": "Parents raise children, then boys must go to public school from nine to fifteen. It is free for the poor."
+   },
+   "worse": {
+    "a": [
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "quote": "distributes the people into freemen or citizens and servants, while such",
+    "where": "Model, first order",
+    "sure": "high",
+    "note": "Servants have no part in government and women are off the rolls. Top offices need money, and two provinces are ruled from outside."
+   },
+   "different": {
+    "a": "b",
+    "quote": "they are desired to make choice, and such manner as they best like, of certain magistrates in every one of their congregations",
+    "where": "Model of the Commonwealth, order on parishes",
+    "sure": "low",
+    "note": "Congregations may run their own worship. Nobody can opt out of the ordinary law."
+   },
+   "change": {
+    "a": "d",
+    "quote": "if we would be settled, here is that which will stand, and last forever",
+    "where": "Model, speech before the Epitome",
+    "sure": "high",
+    "note": "Ordinary laws can be amended. Trying to change the government itself can bring execution without appeal."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "People work for wages. How much work is needed never comes up."
+  }
+ },
+ {
+  "id": "cavendish-blazing-world",
+  "who": "Cavendish",
+  "book": "The Blazing World",
+  "year": "1666",
+  "line": "One Empress rules animal-people who study nature, then she wages war from submarines",
+  "text": "https://www.gutenberg.org/cache/epub/51783/pg51783-images.html",
+  "a": {
+   "enough": {
+    "a": "e",
+    "quote": "in most parts were as pleasant, healthful, rich, and fruitful, as Nature could make them",
+    "where": "First Part, arrival at Paradise",
+    "sure": "medium",
+    "note": "Said of one rich region. No earlier shortage is mentioned.",
+    "second": "d"
+   },
+   "ground": {
+    "a": "silent",
+    "note": ""
+   },
+   "coat": {
+    "a": "a",
+    "quote": "they used no Coyn, but all their Traffick was by exchange of several Commodities",
+    "where": "First Part, on the court",
+    "sure": "medium",
+    "note": "People trade goods without coins. How ordinary people get clothes is not described."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "Each kind of people has its own job. Idleness is not mentioned."
+   },
+   "rule": {
+    "a": "d",
+    "quote": "we are resolved to have but one Emperor, to whom we all submit with one obedience",
+    "where": "First Part, on government",
+    "sure": "high",
+    "note": "The Emperor gives the Empress absolute power to rule, and she makes and unmakes laws."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "so we are resolved to have but one Emperor, to whom we all submit with one obedience",
+    "where": "First Part, the statesmen's answer",
+    "sure": "high",
+    "note": "Absolute monarchy; the Empress has absolute power to rule as she pleases."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "Punishment is said to matter, but none is described."
+   },
+   "religion": {
+    "a": "c",
+    "quote": "allowing it but one Religion, one Language, and one Government",
+    "where": "Epilogue to the Reader",
+    "sure": "medium",
+    "note": "The Empress also says belief must not be forced, and wins people over by persuasion."
+   },
+   "baby": {
+    "a": "silent",
+    "note": "Raising children is not described."
+   },
+   "worse": {
+    "a": [
+     "c",
+     "d"
+    ],
+    "quote": "None was allowed to use or wear Gold but those of the Imperial Race, which were the onely Nobles of the State",
+    "where": "First Part, on the court",
+    "sure": "high",
+    "note": "Rank goes by birth and jobs go by species. Women are barred from public jobs."
+   },
+   "different": {
+    "a": "c",
+    "quote": "but one soveraign, one Religion, one Law, and one Language, so that all the World might be but as one united Family, without divisions",
+    "where": "First Part, the Duchess's advice",
+    "sure": "medium",
+    "note": "This is advice given to the Empress. The animal-peoples have separate churches but one law."
+   },
+   "change": {
+    "a": "c",
+    "quote": "if they cannot endure to be Subjects, they may create Worlds of their own, and Govern themselves as they please",
+    "where": "Epilogue",
+    "sure": "low",
+    "note": "The author says this to her readers, inviting them to invent worlds of their own. Inside the story only the Empress changes things."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "Each kind of people has its own job. How much work is needed never comes up."
+  }
+ },
+ {
+  "id": "rousseau-republic",
+  "who": "Rousseau",
+  "book": "The Social Contract",
+  "year": "1762",
+  "line": "Citizens vote on every law in person and must obey the result",
+  "text": "https://www.gutenberg.org/cache/epub/46333/pg46333-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "the social state is advantageous to men only when all have something and none too much",
+    "where": "Social Contract, I.ix note",
+    "sure": "medium",
+    "note": "People do best under laws they make themselves, with limits on being rich. Rousseau cares more about freedom than goods.",
+    "second": "b"
+   },
+   "ground": {
+    "a": "a",
+    "quote": "the right which each individual has to his own estate is always subordinate to the right which the community has over all",
+    "where": "Book I, chapter IX",
+    "sure": "high",
+    "note": "People own their land, but the community’s claim comes first."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "what he gains is civil liberty and the proprietorship of all he possesses",
+    "where": "Social Contract, I.viii",
+    "sure": "medium",
+    "note": "Property is private, within limits. Shopping is not described."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "A citizen owes any service the assembly asks for. Idleness itself is not discussed."
+   },
+   "rule": {
+    "a": "a",
+    "quote": "Every law the people has not ratified in person is null and void",
+    "where": "Social Contract, III.xv",
+    "sure": "high",
+    "note": "Citizens assemble and vote, and the majority binds; elected magistrates only carry laws out."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "Apart from this primitive contract, the vote of the majority always binds all the rest.",
+    "where": "Social Contract, Book IV chapter 2",
+    "sure": "high",
+    "note": "Only the founding agreement needs everybody. Staying in the country counts as agreeing."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "in putting the guilty to death, we slay not so much the citizen as an enemy",
+    "where": "Social Contract, II.v",
+    "sure": "high",
+    "note": "Death or exile. But the state may not kill anyone it could safely let live."
+   },
+   "religion": {
+    "a": "b",
+    "quote": "tolerance should be given to all religions that tolerate others, so long as their dogmas contain nothing contrary to the duties of citizenship",
+    "where": "Social Contract, Book IV chapter 8",
+    "sure": "high",
+    "note": "Everyone must accept a short civic creed, which includes belief in God. Those who refuse can be banished."
+   },
+   "baby": {
+    "a": "a",
+    "quote": "the children remain attached to the father only so long as they need him for their preservation",
+    "where": "Social Contract, I.ii",
+    "sure": "low",
+    "note": "This describes families before any state. How his finished state raises children is not said."
+   },
+   "worse": {
+    "a": [
+     "b"
+    ],
+    "quote": "by violating its laws he ceases to be a member of it",
+    "where": "Social Contract, II.v",
+    "sure": "medium",
+    "note": "All citizens have the same rights and slavery is void. Whether women count as citizens is not said."
+   },
+   "different": {
+    "a": "c",
+    "quote": "whoever refuses to obey the general will shall be compelled to do so by the whole body",
+    "where": "Social Contract, Book I chapter 7",
+    "sure": "high",
+    "note": "You may leave the country, but not live by other rules inside it."
+   },
+   "change": {
+    "a": "a",
+    "quote": "there is in the State no fundamental law that cannot be revoked, not excluding the social compact itself",
+    "where": "Social Contract, III.xviii",
+    "sure": "high",
+    "note": "Regular assemblies must vote each time on whether to keep the form of government."
+   }
+  },
+  "world": {
+   "a": "a",
+   "quote": "the civil State can subsist only so long as men's labour brings them a return greater than their needs",
+   "where": "Book III, chapter VIII",
+   "sure": "high",
+   "note": "Without people’s work there is nothing to run a state on."
+  }
+ },
+ {
+  "id": "mercier-year-2440",
+  "who": "Mercier",
+  "book": "Memoirs of the Year 2500",
+  "year": "1771, in English 1772",
+  "line": "A law-bound king, a small tax paid unasked, old books burned and obedient wives",
+  "text": "https://archive.org/stream/bim_eighteenth-century_an-deux-mille-quatre-ce_mercier-louis-sebastien_1795/bim_eighteenth-century_an-deux-mille-quatre-ce_mercier-louis-sebastien_1795_djvu.txt",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "we have not that number of idle subjects, which, like stagnating humours, impedes the circulation of the body politic",
+    "where": "Chapter XXIII The Bread, the Wine",
+    "sure": "high",
+    "note": "No idle servants, monks or luxury trades, so a few hours’ work a day is enough.",
+    "second": "b"
+   },
+   "ground": {
+    "a": "a",
+    "quote": "No man blushes to till his own ground, and to improve it to the highest degree possible.",
+    "where": "On Commerce",
+    "sure": "medium",
+    "note": "Even the king farms a few acres of his own. Some labourers own no land."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "he agreed for the price of my new dress",
+    "where": "Chapter III-IV New Clothes; The Porters",
+    "sure": "high",
+    "note": "The visitor buys clothes in a shop with a gold coin; rich and poor still exist, though extreme inequality is gone."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "if he be found fit for nothing but to eat, he is banished the city",
+    "where": "Chapter XXIV The Prince a Publican",
+    "sure": "high",
+    "note": "Officials find the idler a job first. The case described is someone living off the free public tables."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "The legislative power of the kingdom is lodged in the states assembled.",
+    "where": "Chapter XXXVI The Form of Government",
+    "sure": "medium",
+    "note": "“The states” is a national assembly that meets every two years. How its members are chosen is not said."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "decided by the majority of voices",
+    "where": "The Form of Government",
+    "sure": "medium",
+    "note": "This is how the national assembly votes."
+   },
+   "harm": {
+    "a": "e",
+    "quote": "Justice has full power to condemn him to death",
+    "where": "Chapter XVI Execution of a Criminal",
+    "sure": "high",
+    "note": "A murderer is shot after a solemn ceremony. Robbers are not executed."
+   },
+   "religion": {
+    "a": "b",
+    "quote": "we should only banish him from amongst us, if he became an enemy to the public good",
+    "where": "The Communion of the Two Infinities",
+    "sure": "medium",
+    "note": "Said of an atheist. First comes shame, then lessons in physics, then exile for the stubborn."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "they have no other preceptors",
+    "where": "Chapter XXXVIII The Women; Chapter XII",
+    "sure": "medium",
+    "note": "“They” are the children’s mothers, who teach them at first. Colleges take over later."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c"
+    ],
+    "quote": "she, depending entirely on her husband, is the better disposed to fidelity and obedience",
+    "where": "Chapter XXXVIII The Women; Chapter XV",
+    "sure": "high",
+    "note": "Male citizens are called equal. Wives depend on their husbands by law, and offenders lose their freedom."
+   },
+   "different": {
+    "a": "b",
+    "quote": "modifies those that are peculiar to it, agreeable to its soil, its position, its commerce",
+    "where": "The Form of Government",
+    "sure": "medium",
+    "note": "Provinces adjust their own laws but obey the general ones."
+   },
+   "change": {
+    "a": "a",
+    "quote": "All is there decided by the majority of voices.",
+    "where": "Chapter XXXVI The Form of Government",
+    "sure": "medium",
+    "note": "The assembly makes new laws every two years. Replacing the whole system is not discussed."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "a few hours of labour are sufficient for the public wants",
+   "where": "Chapter XXIII",
+   "sure": "high",
+   "note": "A few hours are enough because there are no idle servants or luxury trades."
+  }
+ },
+ {
+  "id": "fourier-phalanx",
+  "who": "Fourier",
+  "book": "Selections from the Works of Fourier",
+  "year": "early 1800s, this English edition 1901",
+  "line": "About 1,600 people of unequal means in one great building, switching jobs every two hours and paid in shares of the year's product",
+  "text": "https://archive.org/stream/selectionsfromw00fourgoog/selectionsfromw00fourgoog_djvu.txt",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "The difference between the one and the other is the difference between truth and falsehood, between riches and poverty",
+    "where": "X Of Association",
+    "sure": "high",
+    "note": "People share work, homes and profits in place of separate households and wages. That saves waste and makes work attractive."
+   },
+   "ground": {
+    "a": "e",
+    "quote": "Every Phalanx buys up shares, on demand, at the rate of the last appraisement",
+    "where": "Chapter 18, Distribution",
+    "sure": "medium",
+    "note": "Land, buildings and stock are held as shares. Members may own few or many."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "which will be shared by the poor, as well as the rich, in spite of the extreme inequality of fortunes",
+    "where": "VI Of the Vices of Civilisation",
+    "sure": "medium",
+    "note": "Incomes are unequal on purpose. But poor members are lent a decent suit against what they will earn."
+   },
+   "refuse": {
+    "a": "b",
+    "quote": "people possess a guarantee of well-being, of a minimum sufficient for the present and the future",
+    "where": "XIV Attractive Labour",
+    "sure": "low",
+    "note": "Everyone is promised a minimum. The book expects that nobody would refuse work this attractive."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "But a Phalanx en masse, directed by its Areopagus of experts",
+    "where": "XVIII Distribution",
+    "sure": "low",
+    "note": "An “Areopagus” is a council. Experts and elders direct things, and some people earn votes by saving."
+   },
+   "outvoted": {
+    "a": "b",
+    "quote": "keep aloof from an enterprise in which he has no confidence",
+    "where": "Chapter 18",
+    "sure": "low",
+    "note": "This is only about business ventures. No rule is given for other shared decisions."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "The book says nobody will need hanging any more. Violence is not discussed."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "There will be worship and priests. How doubters are treated is not said."
+   },
+   "baby": {
+    "a": "c",
+    "quote": "the male and female nurses in whose charge he is placed hasten to conduct him to all the workshops",
+    "where": "IV Of Education",
+    "sure": "high",
+    "note": "Nurses, elders and older children bring the child up. Parents see the child at bedtime."
+   },
+   "worse": {
+    "a": [
+     "f"
+    ],
+    "quote": "of the capital entitling one to a vote",
+    "where": "X Of Association",
+    "sure": "low",
+    "note": "One way to get a vote is to have saved enough. Other ways exist but are not named."
+   },
+   "different": {
+    "a": "silent",
+    "note": "Great variety is wanted, but inside one system. Living by other rules is not discussed."
+   },
+   "change": {
+    "a": "silent",
+    "note": "Fourier thinks this order is where history is heading. Members changing it is not discussed."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "Work is made so attractive that people want it. How much is needed was not found."
+  }
+ },
+ {
+  "id": "owen-villages",
+  "who": "Owen",
+  "book": "Report to the County of Lanark",
+  "year": "1821",
+  "line": "Villages of about 1,200 that farm by spade, eat together and school children from age two",
+  "text": "https://www.marxists.org/reference/subject/economics/owen/society/ch03.htm",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "but from some defect in the mode of distributing this extraordinary addition of new wealth throughout society",
+    "where": "Report to the County of Lanark, Part I",
+    "sure": "high",
+    "note": "Science already makes enough. What is missing is a fair way to share it out.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "none",
+    "quote": "",
+    "where": "Part III",
+    "sure": "high",
+    "note": "It depends who founds the village: a landowner, a company, a parish or the members themselves."
+   },
+   "coat": {
+    "a": "c",
+    "quote": "each may be freely permitted to receive from the general store of the community whatever they may require",
+    "where": "Report to the County of Lanark, Part III",
+    "sure": "high",
+    "note": "Clothes are to be one plain, settled pattern."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "The idle are to be trained into good habits. Someone who goes on refusing is never considered."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "Their affairs should be conducted by a committee composed of all the members of the association between certain ages",
+    "where": "Report to the County of Lanark, Part III",
+    "sure": "high",
+    "note": "An age group, such as 35 to 45, runs things so that no elections are needed. Some villages are run by whoever founded them."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "Their affairs should be conducted by a committee composed of all the members of the association between certain ages",
+    "where": "Report to Lanark, Part III",
+    "sure": "medium",
+    "note": "The governing age group decides. Everyone gets a turn when they reach that age."
+   },
+   "harm": {
+    "a": "b",
+    "quote": "Courts of law, prisons, and punishments, would not be required.",
+    "where": "Report to the County of Lanark, Part III",
+    "sure": "medium",
+    "note": "The book expects serious wrongdoing to vanish with better training. Treatment of a real attacker is a guess."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Villages have places of worship. No rule about belief is given."
+   },
+   "baby": {
+    "a": "c",
+    "quote": "the children shall be trained together, as though they were literally all of one family",
+    "where": "Report to the County of Lanark, Part III",
+    "sure": "high",
+    "note": "Children sleep and learn together from the age of two, with parents nearby."
+   },
+   "worse": {
+    "a": [
+     "a"
+    ],
+    "quote": "The only distinction which can be found, of the least utility, in these associations, is that of age or experience.",
+    "where": "Report to the County of Lanark, Part III",
+    "sure": "medium",
+    "note": "Only one age group rules, but everyone passes through it."
+   },
+   "different": {
+    "a": "b",
+    "quote": "The peculiar mode of governing these establishments will depend on the parties who form them",
+    "where": "Report to Lanark, Part III",
+    "sure": "low",
+    "note": "Whole villages may be run differently. Differing inside one is not discussed."
+   },
+   "change": {
+    "a": "silent",
+    "note": "The book expects many improvements. Members who reject the whole plan are not discussed."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "so easily and pleasantly, that the occupation will be experienced, to be little more than a recreation",
+   "where": "Report to Lanark, Part III",
+   "sure": "medium",
+   "note": "Machines and shared work leave each person little to do."
+  }
+ },
+ {
+  "id": "marx-engels-manifesto",
+  "who": "Marx and Engels",
+  "book": "The Communist Manifesto",
+  "year": "1848",
+  "line": "Workers take power and end private ownership of land and factories",
+  "text": "https://www.gutenberg.org/cache/epub/61/pg61-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "The conditions of bourgeois society are too narrow to comprise the wealth created by them.",
+    "where": "Chapter I",
+    "sure": "medium",
+    "note": "Industry already makes the wealth. Owning it together frees it.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "capital is converted into common property, into the property of all members of society",
+    "where": "Section II",
+    "sure": "low",
+    "note": "This is about capital in general. Private land is abolished, but no new owner is named."
+   },
+   "coat": {
+    "a": "silent",
+    "note": "Buying and selling are abolished and nobody loses 'the power to appropriate the products of society', but no way of sharing out goods is given."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "'Equal liability of all to labour' is a transition measure with no penalty stated; the objection that work will cease is waved off."
+   },
+   "rule": {
+    "a": "silent",
+    "note": "Production is run by 'a vast association of the whole nation' and public power 'will lose its political character'; how it decides is not said."
+   },
+   "outvoted": {
+    "a": "silent",
+    "note": "Mentions winning \"the battle of democracy\" and an association of free individuals, but no rule for disagreement in the finished society."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "Only that law and morality change with material conditions; crime in the new society is not mentioned."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Reports the charge that communism abolishes all religion and answers only that ideas change with class society; no rule about believers is given."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "Free education for all children in public schools.",
+    "where": "Chapter II",
+    "sure": "low",
+    "note": "This is a step on the way. Who does the daily care afterwards is not said."
+   },
+   "worse": {
+    "a": [
+     "a"
+    ],
+    "quote": "we shall have an association, in which the free development of each is the condition for the free development of all",
+    "where": "Chapter II",
+    "sure": "medium",
+    "note": "Classes have gone, and with them the ranks they made."
+   },
+   "different": {
+    "a": "silent",
+    "note": "Free development of each is the condition for the free development of all, but nothing on groups living by other rules; small experiments are criticised only as a road."
+   },
+   "change": {
+    "a": "silent",
+    "note": "All past property forms are said to change with history, but nothing is said about altering the finished society."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "“Equal liability of all to labour” is listed as a step on the way. How much work the finished society needs is not said."
+  }
+ },
+ {
+  "id": "george-single-tax",
+  "who": "George",
+  "book": "Progress and Poverty",
+  "year": "1879",
+  "line": "Land rent pays for everything, and every other tax is dropped",
+  "text": "https://www.gutenberg.org/cache/epub/55308/pg55308-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "It is not necessary to confiscate land; it is only necessary to confiscate rent.",
+    "where": "Book VIII chapter II",
+    "sure": "high",
+    "note": "The public takes the rent of land, so workers keep what they earn. New inventions then add more.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "land, no matter in whose name it stood, or in what parcels it was held, would be really common property",
+    "where": "Book VIII, Chapter II",
+    "sure": "medium",
+    "note": "Names stay on the deeds, so \"a person\" nearly fits. But the public takes the rent."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "wealth would be distributed in accordance with the degree in which the industry, skill, knowledge, or prudence of each contributed to the common stock",
+    "where": "Book IX chapter III",
+    "sure": "high",
+    "note": "George says outright that people would not all have the same."
+   },
+   "refuse": {
+    "a": "c",
+    "quote": "The non-producer would no longer roll in luxury while the producer got but the barest necessities of animal existence.",
+    "where": "Book IX chapter III",
+    "sure": "medium",
+    "note": "You live on what you make. George doubts that many people would choose to be idle."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "Society would thus approach the ideal of Jeffersonian democracy, the promised land of Herbert Spencer, the abolition of government.",
+    "where": "Book IX chapter IV",
+    "sure": "low",
+    "note": "George keeps the elected government of the United States and trims it."
+   },
+   "outvoted": {
+    "a": "silent",
+    "note": "George praises the popular vote, but never says what binds the people who lose."
+   },
+   "harm": {
+    "a": "c",
+    "quote": "policemen, detectives, prisons, and penitentiaries, would, like the administration of the civil law, cease to make such a drain",
+    "where": "Book IX chapter IV",
+    "sure": "low",
+    "note": "Prisons shrink as poverty ends, but are not said to close. The death penalty never comes up."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "every religious belief or non-belief stands on the same footing",
+    "where": "Book X",
+    "sure": "medium",
+    "note": "Said with approval of the American republic, which George keeps."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "The father who is told that from his labor he must support his children must acquiesce, for such is the natural decree",
+    "where": "Book VIII chapter III",
+    "sure": "medium",
+    "note": "Parents raise their children. Public money adds schools, playgrounds and libraries."
+   },
+   "worse": {
+    "a": "silent",
+    "note": "George says everyone has an equal right to land. Votes for women, foreigners and prisoners are not settled."
+   },
+   "different": {
+    "a": "silent",
+    "note": "Freedom and cooperation are praised. Groups living by other rules never come up."
+   },
+   "change": {
+    "a": "silent",
+    "note": "The book explains how to win the reform, not how to undo it."
+   }
+  },
+  "world": {
+   "a": "a",
+   "quote": "Stop labor in any community, and wealth would vanish almost as the jet of a fountain vanishes when the flow of water is shut off.",
+   "where": "Book II, Chapter IV",
+   "sure": "high",
+   "note": "George also imagined machines doing all the work, and warned that whoever owned the land would then take everything."
+  }
+ },
+ {
+  "id": "bellamy-looking-backward",
+  "who": "Bellamy",
+  "book": "Looking Backward",
+  "year": "1888",
+  "line": "One national employer, equal credit for all, and work ends at 45",
+  "text": "https://www.gutenberg.org/cache/epub/25439/pg25439-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "the organization of the industry of the nation under a single control, so that all its processes interlock, has multiplied the total product",
+    "where": "Chapter XXII",
+    "sure": "high",
+    "note": "The credit goes to organisation. Machines alone, the book says, could never have ended poverty.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "b",
+    "quote": "the nation is the sole capitalist and land-owner",
+    "where": "Chapter XI",
+    "sure": "high",
+    "note": "People rent their homes from the nation."
+   },
+   "coat": {
+    "a": "b",
+    "quote": "A credit corresponding to his share of the annual product of the nation is given to every citizen on the public books",
+    "where": "Chapter IX",
+    "sure": "high",
+    "note": "Everyone gets the same yearly credit and spends it as they like at public stores."
+   },
+   "refuse": {
+    "a": "e",
+    "quote": "A man able to do duty, and persistently refusing, is sentenced to solitary imprisonment on bread and water till he consents.",
+    "where": "Chapter XII",
+    "sure": "high",
+    "note": "You can retire early on half pay, but only after serving until 33."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "It is rarely that Congress, even when it meets, considers any new laws of consequence",
+    "where": "Chapter XIX",
+    "sure": "low",
+    "note": "New laws are rare. Who elects Congress is not said."
+   },
+   "outvoted": {
+    "a": "split",
+    "quote": "The army is not allowed to vote for President?\" \"Certainly not. That would be perilous to its discipline",
+    "where": "Chapter 17",
+    "sure": "low",
+    "note": "People still working cannot vote for President and must obey officers. Retired men elect the President.",
+    "parts": [
+     "a",
+     "c"
+    ]
+   },
+   "harm": {
+    "a": "b",
+    "quote": "We have no jails nowadays. All cases of atavism are treated in the hospitals.",
+    "where": "Chapter XIX",
+    "sure": "high",
+    "note": "“Atavism” means a throwback. Violent crime is treated as an inherited illness."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "The nation supplies any person or number of persons with buildings on guarantee of the rent, and they remain tenants while they pay it.",
+    "where": "Chapter 26",
+    "sure": "high",
+    "note": "There is no national church. Any group can rent a hall and hire a preacher."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "therefore he is properly nurtured out of the common stock",
+    "where": "Chapter XXV",
+    "sure": "high",
+    "note": "Parents look after children, the nation pays, and school lasts until 21."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "c"
+    ],
+    "quote": "the President is elected by vote of all the men of the nation who are not connected with the industrial army",
+    "where": "Chapter XVII",
+    "sure": "medium",
+    "note": "Women cannot vote for President or be President. People who refuse to work are locked up."
+   },
+   "different": {
+    "a": "c",
+    "quote": "A man able to do duty, and persistently refusing, is sentenced to solitary imprisonment on bread and water till he consents.",
+    "where": "Chapter 12",
+    "sure": "low",
+    "note": "This is about work, which nobody can opt out of. Tastes, spending and worship are free."
+   },
+   "change": {
+    "a": "silent",
+    "note": "Congress can change laws slowly, but nothing is said about changing the whole system."
+   }
+  },
+  "world": {
+   "a": "a",
+   "quote": "we all have to do in turn whatever work is done for society",
+   "where": "Chapter XI",
+   "sure": "high",
+   "note": "Everyone works from 21 to 45. Inventions lighten the work but do not replace it."
+  }
+ },
+ {
+  "id": "morris-nowhere",
+  "who": "Morris",
+  "book": "News from Nowhere",
+  "year": "1890",
+  "line": "No money, no government, and work done for pleasure",
+  "text": "https://www.gutenberg.org/cache/epub/3261/pg3261-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "private property being abolished, all the laws and all the legal ‘crimes’ which it had manufactured of course came to an end",
+    "where": "Chapter XII",
+    "sure": "low",
+    "note": "This passage is about crime. Elsewhere the book credits the end of property and of making things nobody needs.",
+    "second": "b"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "the present rest and happiness of complete Communism",
+    "where": "Chapter XXVII",
+    "sure": "medium",
+    "note": "The narrator says this while passing a common meadow. Elsewhere private property is said to be abolished."
+   },
+   "coat": {
+    "a": "c",
+    "quote": "whatever you have left behind, you can get in this market again",
+    "where": "Chapter VI",
+    "sure": "high",
+    "note": "A guest takes a pipe and tobacco from a shop and pays nothing."
+   },
+   "refuse": {
+    "a": "a",
+    "quote": "there is a kind of fear growing up amongst us that we shall one day be short of work",
+    "where": "Chapter XV",
+    "sure": "medium",
+    "note": "Laziness is described as a disease that has almost died out. No penalty is mentioned."
+   },
+   "rule": {
+    "a": "a",
+    "quote": "when the Mote comes together again there is a regular discussion and at last a vote by show of hands",
+    "where": "Chapter XIV",
+    "sure": "high",
+    "note": "A “Mote” is a meeting of neighbours. The book denies these are laws, since nobody enforces them."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "the doing or not doing something affects everybody, the majority must have their way",
+    "where": "Chapter 14",
+    "sure": "high",
+    "note": "A close vote is put off and argued again. The losers may refuse to help with the work."
+   },
+   "harm": {
+    "a": "a",
+    "quote": "when any violence is committed, we expect the transgressor to make any atonement possible to him",
+    "where": "Chapter XII",
+    "sure": "high",
+    "note": "There are no prisons and no punishment. People who are ill or mad are held until they recover."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "What people read and write is their own business. Religion is not named there."
+   },
+   "baby": {
+    "a": "a",
+    "quote": "respected as a child-bearer and rearer of children",
+    "where": "Chapter IX",
+    "sure": "medium",
+    "note": "Families raise children. There are no schools, though everyone helps teach."
+   },
+   "worse": {
+    "a": [
+     "a"
+    ],
+    "quote": "in a society of men who are free and equal",
+    "where": "Chapter XIV",
+    "sure": "medium",
+    "note": "No property, prisons or servants. Women mostly keep house, which the book presents as their choice."
+   },
+   "different": {
+    "a": "b",
+    "quote": "there is no unvarying conventional set of rules by which people are judged",
+    "where": "Chapter 9",
+    "sure": "medium",
+    "note": "Households differ and you can move to one that suits you. On shared matters the majority still binds you."
+   },
+   "change": {
+    "a": "a",
+    "quote": "the majority must have their way",
+    "where": "Chapter XIV",
+    "sure": "low",
+    "note": "The majority rule covers any shared matter. Changing the whole system is not discussed."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "All work which would be irksome to do by hand is done by immensely improved machinery",
+   "where": "Chapter XV",
+   "sure": "medium",
+   "note": "People do the rest by hand for pleasure, and worry about running out of it."
+  }
+ },
+ {
+  "id": "kropotkin-commune",
+  "who": "Kropotkin",
+  "book": "The Conquest of Bread",
+  "year": "1892",
+  "line": "No state, no wages, and about five hours of work a day",
+  "text": "https://www.gutenberg.org/cache/epub/23428/pg23428-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "All is for all! If the man and the woman bear their fair share of work, they have a right to their fair share",
+    "where": "Chapter I Our Riches",
+    "sure": "high",
+    "note": "Machines already make society rich, but a few people own them. Sharing them makes enough for all.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "This rich endowment, painfully won, builded, fashioned, or invented by our ancestors, must become common property",
+    "where": "Chapter II",
+    "sure": "high",
+    "note": "The endowment is houses, fields, factories, roads and even education."
+   },
+   "coat": {
+    "a": "c",
+    "quote": "the right of each to take what he needs from the communal stores, or to have it made for him at the tailors",
+    "where": "Chapter VII Clothing",
+    "sure": "high",
+    "note": "Only scarce things, such as fur, would be shared out by count."
+   },
+   "refuse": {
+    "a": "b",
+    "quote": "If we are rich enough to give you the necessaries of life we shall be delighted to give them to you.",
+    "where": "Chapter XII Objections",
+    "sure": "medium",
+    "note": "They keep the basics if there is enough to go round, but lose the rest. Neighbours also give them the cold shoulder."
+   },
+   "rule": {
+    "a": "e",
+    "quote": "mutual agreement replaces law in order to regulate individual interests in view of a common object",
+    "where": "Chapter III Anarchist Communism",
+    "sure": "high",
+    "note": "Free groups send people with proposals, and each group may refuse. Parliaments and majorities are rejected."
+   },
+   "outvoted": {
+    "a": "b",
+    "quote": "go and look for other conditions elsewhere in the wide world, or else seek adherents and organize with them on novel principles",
+    "where": "Chapter 12",
+    "sure": "medium",
+    "note": "Said to someone who does not like the work agreement. Rule by majority is attacked elsewhere in the book."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "Judges, courts and prisons are rejected as a source of new evils. Violence itself is not discussed."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Religion appears only historically or as a comparison; no rule for believers."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "organize your household in such a way as to enable her to",
+    "where": "Chapter X Agreeable Work",
+    "sure": "medium",
+    "note": "Families stay, housework is lifted off women, and schooling is free."
+   },
+   "worse": {
+    "a": [
+     "a"
+    ],
+    "quote": "Half humanity subjected to the slavery of the hearth would still have to rebel against the other half.",
+    "where": "Chapter X Agreeable Work",
+    "sure": "medium",
+    "note": "The book demands equal claims for everyone, women included."
+   },
+   "different": {
+    "a": "a",
+    "quote": "seek adherents and organize with them on novel principles. We prefer our own.",
+    "where": "Chapter 12",
+    "sure": "high",
+    "note": "Dissenters may leave or organise on their own principles."
+   },
+   "change": {
+    "a": "c",
+    "quote": "or else seek adherents and organize with them on novel principles. We prefer our own.",
+    "where": "Chapter XII Objections",
+    "sure": "low",
+    "note": "Said to one unhappy member, not to a majority."
+   }
+  },
+  "world": {
+   "a": "b",
+   "quote": "four or five hours a day would suffice, on condition, be it well understood, that all men work",
+   "where": "Chapter VIII",
+   "sure": "high",
+   "note": "Machines help, but the sum only works if everyone does a share."
+  }
+ },
+ {
+  "id": "howard-garden-city",
+  "who": "Howard",
+  "book": "Garden Cities of To-morrow",
+  "year": "1902",
+  "line": "A town ringed by farmland, held in trust and paid for by ground rent",
+  "text": "https://www.gutenberg.org/cache/epub/46134/pg46134-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "the entire increment of value gradually created becomes the property of the municipality",
+    "where": "Chapter II",
+    "sure": "high",
+    "note": "The town shares its ground, so rising rents pay for public things."
+   },
+   "ground": {
+    "a": "e",
+    "quote": "who hold it in trust, first, as a security for the debenture-holders, and, secondly, in trust for the people of Garden City",
+    "where": "Chapter I",
+    "sure": "high",
+    "note": "Four trustees hold the whole estate, and residents rent their plots."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "Here manufactured goods are exposed for sale, and here most of that class of shopping",
+    "where": "Chapter I",
+    "sure": "high",
+    "note": "Ordinary shops, wages and profits stay."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "Only people willing to work are discussed (they will find jobs), along with pensions for the needy old."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "are elected by the rate-renters to serve on one or more departments, and the Chairmen and Vice-Chairmen of the departments constitute the Central Council",
+    "where": "Chapter VI",
+    "sure": "high",
+    "note": "An elected council runs the town. Parliament still stands above it."
+   },
+   "outvoted": {
+    "a": "a",
+    "quote": "it becomes at once clothed with far larger powers for carrying out the will of the people",
+    "where": "Chapter 6",
+    "sure": "low",
+    "note": "Majority rule is hinted at, not stated. People who lose may start their own scheme."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "Police will seldom be needed, the book says. No punishment is mentioned."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "other sites are reserved for churches, of such denominations as the religious beliefs of the people may determine",
+    "where": "Chapter 1",
+    "sure": "high",
+    "note": "Worshippers pay for their own churches. Having no religion is not mentioned."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "six sites, each of four acres, are occupied by public schools and their surrounding play-grounds and gardens",
+    "where": "Chapter I",
+    "sure": "high",
+    "note": "Family homes, with schools paid for out of the town’s rents."
+   },
+   "worse": {
+    "a": [
+     "a"
+    ],
+    "quote": "the farmer would have a share equal to that of every adult in the administration of such money",
+    "where": "Chapter II",
+    "sure": "medium",
+    "note": "Every adult has an equal share. But voters are called “rate-renters”, which may leave some people out."
+   },
+   "different": {
+    "a": "b",
+    "quote": "These manage their affairs in their own way, subject, of course, to the general law of the land",
+    "where": "Chapter 1",
+    "sure": "medium",
+    "note": "Said of manufacturers and others in the town."
+   },
+   "change": {
+    "a": "a",
+    "quote": "Each generation should build to suit its own needs",
+    "where": "Chapter XII",
+    "sure": "low",
+    "note": "Said of rebuilding towns. Undoing the shared ownership of the land is not discussed."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "The town promises jobs to everyone willing. How much work is needed never comes up."
+  }
+ },
+ {
+  "id": "hossain-sultanas-dream",
+  "who": "Hossain",
+  "book": "Sultana's Dream",
+  "year": "1905",
+  "line": "A garden country where women study and govern, and men are kept indoors",
+  "text": "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+  "a": {
+   "enough": {
+    "a": "a",
+    "quote": "Our fields are tilled by means of electricity, which supplies motive power for other hard work as well",
+    "where": "The whole story",
+    "sure": "high",
+    "note": "Heat from the sun, water from the clouds and electric ploughs end want."
+   },
+   "ground": {
+    "a": "silent",
+    "note": ""
+   },
+   "coat": {
+    "a": "silent",
+    "note": "There is trade and industry. How goods are shared out is not said."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "The working day is two hours and nobody sits idle. Refusing is not discussed."
+   },
+   "rule": {
+    "a": "d",
+    "quote": "the good Queen, who is so sagacious and far-sighted and who has made all these rules",
+    "where": "The whole story",
+    "sure": "high",
+    "note": "The Queen inherits her throne and rules by order."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "in the meanwhile they should remain where they were",
+    "where": "The whole story",
+    "sure": "medium",
+    "note": "The Queen overrules the men who ask to be let out. There is no sign of voting."
+   },
+   "harm": {
+    "a": "d",
+    "quote": "The liar is asked to leave this land for good and never to come to it again",
+    "where": "The whole story",
+    "sure": "low",
+    "note": "This is the penalty for lying. The book says violent crime no longer exists."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Their religion is Love and Truth. Other faiths are not mentioned."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "gentlemen are kept in the Mardanas to mind babies, to cook and to do all sorts of domestic work",
+    "where": "The whole story",
+    "sure": "low",
+    "note": "Men at home mind the babies, and the state pays for girls’ schools. Whether the men are the fathers is not said."
+   },
+   "worse": {
+    "a": [
+     "c"
+    ],
+    "quote": "We shut our men indoors",
+    "where": "The whole story",
+    "sure": "high",
+    "note": "Men are kept indoors because they are men. The story turns the seclusion of women upside down."
+   },
+   "different": {
+    "a": "c",
+    "quote": "in the meanwhile they should remain where they were",
+    "where": "The whole story",
+    "sure": "low",
+    "note": "Said to men who wanted to go back to their old jobs. Living by other rules is not discussed."
+   },
+   "change": {
+    "a": "b",
+    "quote": "they prayed to be restored to their respective offices",
+    "where": "The whole story",
+    "sure": "low",
+    "note": "Some male officials petition the Queen and are told to stay where they are."
+   }
+  },
+  "world": {
+   "a": "c",
+   "quote": "Our fields are tilled by means of electricity, which supplies motive power for other hard work as well",
+   "where": "The whole story",
+   "sure": "medium",
+   "note": "People still work, but the narrator’s guide finishes in two hours."
+  }
+ },
+ {
+  "id": "wells-modern-utopia",
+  "who": "Wells",
+  "book": "A Modern Utopia",
+  "year": "1905",
+  "line": "A world state with a minimum wage, ruled by volunteers who keep a strict code",
+  "text": "https://www.gutenberg.org/cache/epub/6424/pg6424-images.html",
+  "a": {
+   "enough": {
+    "a": "d",
+    "quote": "resources of the world and the energy of mankind, were they organised sanely, are amply sufficient to supply every material need of every living human",
+    "where": "Chapter 5 §1",
+    "sure": "medium",
+    "note": "A world state owns the land and energy, sets a minimum wage and limits births. Science helps.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "b",
+    "quote": "The World State in this ideal presents itself as the sole landowner of the earth",
+    "where": "Chapter 3, section 4",
+    "sure": "high",
+    "note": "Towns hold land under the World State and lease it out."
+   },
+   "coat": {
+    "a": "a",
+    "quote": "his clothing, his jewels, the tools of his employment, his books, the objects of art he may have bought or made",
+    "where": "Chapter 3 §5",
+    "sure": "high",
+    "note": "Clothes are yours to buy. Some people are richer, above a guaranteed minimum."
+   },
+   "refuse": {
+    "a": "c",
+    "quote": "But he will get neither shelter nor food, except at the price of his freedom, unless he can produce money.",
+    "where": "Chapter 5 §3",
+    "sure": "high",
+    "note": "You may be idle if you have money. If not, the state offers work, not a handout."
+   },
+   "rule": {
+    "a": "c",
+    "quote": "Not only are they the only administrators, lawyers, practising doctors, and public officials of almost all kinds, but they are the only voters.",
+    "where": "Chapter 9 §8",
+    "sure": "high",
+    "note": "The “samurai” are volunteers who pass tests and live by a strict code. Only they can vote."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "Practically all political power vests in the samurai.",
+    "where": "Chapter 9, The Samurai",
+    "sure": "medium",
+    "note": "Volunteers called samurai hold the votes and the offices. Everyone else may criticise."
+   },
+   "harm": {
+    "a": "d",
+    "quote": "Perhaps islands will be chosen, islands lying apart from the highways of the sea, and to these the State will send its exiles",
+    "where": "Chapter 5 §2",
+    "sure": "high",
+    "note": "Even murderers are not killed. Young and first offenders go to special schools."
+   },
+   "religion": {
+    "a": "a",
+    "quote": "with religious belief and procedure the modern State has no concern",
+    "where": "Chapter 6, Women in a Modern Utopia",
+    "sure": "medium",
+    "note": "Temples and priests are free. But the ruling samurai must give up ritual religion."
+   },
+   "baby": {
+    "a": "b",
+    "quote": "it pays her a certain gratuity upon the birth of a child, and continues to pay at regular intervals sums sufficient to keep her",
+    "where": "Chapter 6 §3",
+    "sure": "high",
+    "note": "Children grow up at home. The state pays the mother and runs the schools."
+   },
+   "worse": {
+    "a": [
+     "b",
+     "d",
+     "f"
+    ],
+    "quote": "Practically all political power vests in the samurai.",
+    "where": "Chapter 9 §8; Chapter 5; Chapter 6 §4",
+    "sure": "low",
+    "note": "Offenders are exiled, people outside the samurai cannot vote, and men who earn too little may not marry."
+   },
+   "different": {
+    "a": "b",
+    "quote": "the modern Utopia should not refuse a grouped marriage to three or more freely consenting persons",
+    "where": "Chapter 6, Women in a Modern Utopia",
+    "sure": "medium",
+    "note": "One world law, with wide personal freedom under it. People who will not keep the law go to islands."
+   },
+   "change": {
+    "a": "b",
+    "quote": "the triennial council that revises and alters the Rule",
+    "where": "Chapter 9 §8",
+    "sure": "medium",
+    "note": "“Triennial” means every three years. Only the samurai vote on it, so others must join them or persuade them."
+   }
+  },
+  "world": {
+   "a": "c",
+   "quote": "there need now at the present moment be no appreciable toil in the world",
+   "where": "Chapter 3, section 6",
+   "sure": "high",
+   "note": "Wells says a working class will become unnecessary. People still take jobs for money."
+  }
+ },
+ {
+  "id": "gilman-herland",
+  "who": "Gilman",
+  "book": "Herland",
+  "year": "1915",
+  "line": "A country of women who share land, work and the raising of children",
+  "text": "https://www.gutenberg.org/cache/epub/32/pg32-images.html",
+  "a": {
+   "enough": {
+    "a": "none",
+    "quote": "They did effectually and permanently limit the population in numbers, so that the country furnished plenty for the fullest, richest life for all",
+    "where": "Chapter 6",
+    "sure": "medium",
+    "note": "They agreed to limit births, so there is plenty for everyone. Careful farming comes next.",
+    "second": "a"
+   },
+   "ground": {
+    "a": "c",
+    "quote": "To them the country was a unit—it was theirs.",
+    "where": "Chapter 7",
+    "sure": "medium",
+    "note": "No legal title is described, and no private holdings either."
+   },
+   "coat": {
+    "a": "silent",
+    "note": "Nobody is rich or poor. How the residents get their clothes is never said."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "Nobody can imagine refusing, so nobody is shown doing it."
+   },
+   "rule": {
+    "a": "b",
+    "quote": "And we live together without any ‘head,’ in that sense—just our chosen leaders",
+    "where": "Chapter 10",
+    "sure": "medium",
+    "note": "Leaders are chosen, but the book does not say how."
+   },
+   "outvoted": {
+    "a": "c",
+    "quote": "meanwhile there was high council being held among the wisest of them all",
+    "where": "Chapter 12, Expelled",
+    "sure": "low",
+    "note": "A council of the wisest decides whether to open the country. Nobody is ever shown being outvoted."
+   },
+   "harm": {
+    "a": "d",
+    "quote": "The sentence was: “You must go home!”",
+    "where": "Chapter 11",
+    "sure": "high",
+    "note": "The sentence on a visiting man who attacked his wife. For their own people only treatment is mentioned."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "They share one gentle religion and are curious about others. No rule for a doubter is given."
+   },
+   "baby": {
+    "a": "c",
+    "quote": "The care of babies involves education, and is entrusted only to the most fit",
+    "where": "Chapter 7",
+    "sure": "high",
+    "note": "The mother stays close for a year or two, then specialists lead."
+   },
+   "worse": {
+    "a": [
+     "d",
+     "e"
+    ],
+    "quote": "those held unfit are not allowed even that",
+    "where": "Chapter 6",
+    "sure": "medium",
+    "note": "Women judged unfit may not have children, and the three foreign men are watched."
+   },
+   "different": {
+    "a": "c",
+    "quote": "That we never allowed",
+    "where": "Chapter 7, Our Growing Modesty",
+    "sure": "low",
+    "note": "Said of women judged unfit who wanted to raise their own children."
+   },
+   "change": {
+    "a": "a",
+    "quote": "We have no laws over a hundred years old, and most of them are under twenty.",
+    "where": "Chapter 6",
+    "sure": "medium",
+    "note": "They keep revising their laws and feel no duty to the past. How they do it is not said."
+   }
+  },
+  "world": {
+   "a": "silent",
+   "note": "Everyone works and likes it. How much is needed never comes up."
+  }
+ },
+ {
+  "id": "summer-camp-forever",
+  "who": "Summer Camp Forever",
+  "book": "the Summer Camp Forever paper",
+  "year": "2026",
+  "line": "Automated factories supply everyone, from city dwellers to people on the move",
+  "text": "",
+  "a": {
+   "enough": {
+    "a": "a",
+    "quote": "If driving, delivery, storage, food preparation, cleaning, calibration, inventory handling, repair, utilities, and selected diagnostics become increasingly automated, capital can remain concentrated",
+    "where": "16. Conclusion",
+    "sure": "high",
+    "note": "Automation is the enabling condition; pooling shared capital at satellites is the second reason. It is about good services away from cities, not ending poverty.",
+    "second": "d"
+   },
+   "ground": {
+    "a": "silent",
+    "note": ""
+   },
+   "coat": {
+    "a": "silent",
+    "note": "Clothing never comes up; nearby it says the system optimizes access to capabilities, not ownership of appliances, and discusses cost per service, but not who pays or what anyone's share is."
+   },
+   "refuse": {
+    "a": "silent",
+    "note": "less recurring human labor and 'user time returned' are goals, but no duty to work or entitlement is stated."
+   },
+   "rule": {
+    "a": "silent",
+    "note": "existing food, aviation and medical regulations are design inputs; no decision-making body is described."
+   },
+   "outvoted": {
+    "a": "silent",
+    "note": "Nothing on voting, disagreement or who governs; only machines, layers and service targets."
+   },
+   "harm": {
+    "a": "silent",
+    "note": "only technical safety and failure tables; no crime."
+   },
+   "religion": {
+    "a": "silent",
+    "note": "Religion is never mentioned."
+   },
+   "baby": {
+    "a": "silent",
+    "note": "a lily pad holds one to twelve people; children and schooling are never mentioned."
+   },
+   "worse": {
+    "a": "silent",
+    "note": "no rights or ranks; only 'users' and 'people'."
+   },
+   "different": {
+    "a": "silent",
+    "note": "Allows customised local designs, migration and staying put, but that is equipment and lifestyle, not living by different rules."
+   },
+   "change": {
+    "a": "silent",
+    "note": "calls itself a systems concept with starting hypotheses to test; nothing on residents changing it."
+   }
+  },
+  "world": {
+   "a": "c",
+   "quote": "less recurring human labor",
+   "where": "16. Conclusion",
+   "sure": "medium",
+   "note": "The paper still counts repair work done by people. Its author has since said the factories are fully automated."
+  }
+ }
+]

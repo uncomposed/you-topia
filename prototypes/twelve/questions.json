@@ -1,0 +1,14 @@
+[
+{"k":"enough","n":"Enough","q":"Why is there enough for everybody here?","o":["Machines and science make more","People want less","People are better","Things are organised differently","Nature gives plenty","God puts it right"]},
+{"k":"ground","n":"Ground","q":"Who owns the ground your home stands on?","o":["A person","The state","Everyone together","The town","A company or trust","Nobody"]},
+{"k":"coat","n":"Coat","q":"You need a winter coat. How do you get it?","o":["Buy it, and some can afford more","Use my share, the same as everyone’s","Take one, nobody counts","Someone in charge gives me the one I’m due"]},
+{"k":"refuse","n":"Refuse","q":"A healthy grown-up decides never to work. What happens?","o":["Nothing","A basic minimum","Nothing from the rest of us","Neighbours shut them out","Punished or made to work"]},
+{"k":"rule","n":"Rule","q":"A new rule is needed that affects everyone. Who decides?","o":["Everyone, by voting","People everyone elects","A smaller chosen group","One ruler","Nobody, people settle it themselves","Nobody can change the laws"]},
+{"k":"outvoted","n":"Outvoted","q":"You disagree with nearly everyone about something that affects you all. What happens?","o":["The majority decides and I go along","Nobody is bound, I can stay out","The people in charge decide"]},
+{"k":"harm","n":"Harm","q":"Someone badly hurts another person on purpose. What is the harshest thing that can happen to them?","o":["Asked to make up for it","Treated like a patient","Locked up or made to work","Sent away","Killed"]},
+{"k":"religion","n":"Religion","q":"Someone follows a different religion, or none. What happens?","o":["Nothing","Allowed with limits","Not allowed"]},
+{"k":"baby","n":"Baby","q":"Who brings up a child, day to day?","o":["Parents alone","Parents with public help","The community together"]},
+{"k":"worse","n":"Worse","q":"Does anyone here have fewer rights than the rest?","many":true,"o":["Nobody","People being punished","Women, or men","A lower group","Servants, slaves or foreigners","People without property"]},
+{"k":"different","n":"Different","q":"Some people want to live by different rules, inside here. Can they?","o":["Yes, that’s the point","Only within limits","No"]},
+{"k":"change","n":"Change","q":"Most people come to think the whole set-up is wrong. What can they do?","o":["Change it","Ask the few who can","Go and start another","Nothing"]}
+]
