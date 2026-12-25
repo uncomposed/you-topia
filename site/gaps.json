@@ -82,7 +82,7 @@
    ]
   },
   "shared-care": {
-   "note": "A visitor asks what is done with the old and the disabled, and gets no direct answer."
+   "note": "A visitor wonders what is done with the old and the disabled, and the book never says."
   },
   "shared-hours": {
    "note": "No length is given for a working day."
@@ -110,6 +110,12 @@
   },
   "shared-hours": {
    "note": "The text condemns excessive hours but gives no figure."
+  },
+  "shared-homes": {
+   "note": "Howard hopes workers will build with loans, but expects that private builders may do it. No one way is the rule.",
+   "rules": [
+    "how-houses"
+   ]
   }
  },
  "kropotkin-commune": {
@@ -185,12 +191,6 @@
   }
  },
  "more-utopia": {
-  "shared-public-finance": {
-   "note": "The text describes a war reserve, but never says how ordinary shared costs are met.",
-   "rules": [
-    "more-reserve"
-   ]
-  },
   "shared-kinship-care": {
    "note": "Mothers nurse and children eat in the common halls, but none of the listed answers clearly fits."
   },
