@@ -39,7 +39,7 @@ Clear errors by island:
 | Winstanley | 4, 0, 0 | Plato | 4, 1, 1 |
 | | | Rousseau | 2, 1, 3 |
 
-**Harrington** gave half of the ten's round 3 errors, then none in its fourth round from two auditors, who also caught both planted errors. That is one quiet round, not proof that it is clean. **Rousseau** is the only island that gave more in its last round than before, and all three had been raised earlier as debatable.
+**Harrington** gave half of the ten's round 3 errors, then none in its fourth round from two auditors, who also caught both planted errors. That is one quiet round, not proof that it is clean. **Rousseau** gave the most in the extra round, three, and all three had been raised earlier as debatable.
 
 ## The half-life
 
