@@ -4,7 +4,7 @@ A collection of people's ideas of utopia, written as structured data so they can
 
 People think different things are important, so their utopias emphasise different things. This repo holds those utopias, a website that draws each one as an island, and a small server that lets a visitor's own AI agent help them write one.
 
-**Status:** first version. The site is built from this repo and works on a laptop and a phone, but it is **not published**, and no person outside the project has tried it. What has and has not been checked is in `docs/handoff.md`.
+**Status:** first version. The site is built from this repo and published at [you-topia.dev](https://you-topia.dev). It works on a laptop and a phone, and no person outside the project has tried it. What has and has not been checked is in `docs/handoff.md`.
 
 ## What a visitor can do
 
