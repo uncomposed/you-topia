@@ -26,7 +26,7 @@
   const find = id => (shared && shared.id === id ? shared : null) || all().find(u => u.id === id) || get('visited', []).find(u => u.id === id) || mineBy(id);
   const nameOf = u => u.name || 'Unnamed utopia';
   const draw = (u, label) => Island.draw(u, { seed: M.seedOf(u), label });
-  const source = u => { if (u.kind !== 'seed') return `by ${u.authors.join(', ') || 'someone who gave no name'}`; const s = u.sources[0]; return `${s.author}, ${s.title.replace(/ \(.*/, '')}, ${s.year < 0 ? `about ${-s.year} BC` : s.year}`; };
+  const source = u => { if (u.kind !== 'seed') return `by ${u.authors.join(', ') || 'someone who gave no name'}`; const s = u.sources[0]; return `${s.author}, ${s.title.replace(/ \(.*|: .*/, '')}, ${s.year < 0 ? `about ${-s.year} BC` : s.year}`; };
   // One plain line about a society. Collected ones have a written line (site/captions.json); the rest are built from their own answers, never from a guess.
   const TAG = { property: ['private land', 'state-owned land', 'shared land', 'land held in trust', 'land no one owns', 'land the town owns'], allocation: ['markets', 'equal shares', 'goods for the taking', 'goods given out by officials', 'basics shared and the rest bought'], governance: ['everyone votes on laws', 'elected rulers', 'rule by experts', 'one ruler', 'no rulers', 'rulers picked by lottery'] };
   const tag = u => { if (u.kind === 'seed' && D.captions[u.id]) return D.captions[u.id]; const v = ['property', 'allocation', 'governance'].map(k => { const q = M.question(k), a = M.answer(u, q); return a?.value === undefined || a.guess ? null : TAG[k][q.options.indexOf(a.value)]; }), h = M.answer(u, D.shared.numbers[0])?.value; const t = [...v, h !== undefined ? `a ${h}-hour day` : null].filter(Boolean).join(', '); return t ? M.cap(t) : ''; };
@@ -42,17 +42,60 @@
   // ---------------------------------------------------------------- the 3D world behind the pages
   // Each page says what the world should show. Without the world, nothing here does anything and the flat drawings are used.
   const root = document.documentElement, World = window.World, live = () => root.classList.contains('w3'); let onSlot = null, staged = null;
-  const item = u => ({ id: u.kind === 'seed' ? u.id : 'p' + M.tailOf(u), doc: u, seed: M.seedOf(u), hours: M.answer(u, D.shared.numbers[0])?.value });
-  const pinsOf = u => Island.describe(u).filter(x => x.seen || x.sign).map(x => { const a = M.answer(u, M.question(x.slot)); return { slot: x.slot, label: a?.value !== undefined ? M.show(M.question(x.slot), a.value) : PLAIN[x.slot] }; });
+  // What sets a collected utopia apart (site/ideas.json). These are readings, so they are always labelled as such.
+  const IDEAS = D.ideas.questions, ideaOf = (u, k) => ((u.kind === 'seed' && D.ideas.utopias[u.id]) || {})[k], sharing = (u, k) => D.utopias.filter(x => ideaOf(x, k)?.option === ideaOf(u, k).option);
+  const techOf = u => { const t = u.constraints.tech; return { era: `Technology of ${/^-\d+$/.test(t.value) ? t.value.slice(1) + ' BC' : t.value}`, demonstrated: `Only what exists by ${t.value}`, unlimited: 'Any technology at all' }[t.mode] || ''; };
+  // Everything the islands can be grouped by: the big ideas first, then the shared questions.
+  const sorter = id => { const i = IDEAS.find(x => 'idea-' + x.id === id), q = M.shared.find(x => x.id === id); return i ? { show: M.cap, options: i.options, val: u => ideaOf(u, i.id)?.option, none: 'Not sorted yet' } : q ? { show: o => M.show(q, o), options: q.options, none: 'No clear answer', val: u => { const a = M.answer(u, q); return a && !a.guess ? a.value : undefined; } } : null; };
+  const placeOf = (u, rests) => rests.map(x => x.where || (x === 'tech' ? null : ([...u.constraints.assumptions, ...D.slots.flatMap(s => u.slots[s.id].decisions || [])].find(y => y.id === x).source || {}).where)).filter((x, i, a) => x && a.indexOf(x) === i), restsOn = (u, k) => placeOf(u, ideaOf(u, k).rests);
+  // Where each one stands on the axes, and which others stand nearest and furthest. A null place means the source does not say.
+  const AXES = D.ideas.axes, known = u => AXES.filter(a => ideaOf(u, 'axes')?.[a.id].at != null);
+  const gaps = (u, v) => known(u).filter(a => known(v).includes(a)).map(a => ({ a, gap: Math.abs(ideaOf(u, 'axes')[a.id].at - ideaOf(v, 'axes')[a.id].at) }));
+  function ranked(u) { // compared only with those placed on enough of the same axes to make it fair
+    const need = Math.min(6, known(u).length); return D.utopias.filter(v => v.id !== u.id).map(v => ({ v, g: gaps(u, v) })).filter(x => x.g.length >= need).map(x => ({ ...x, far: x.g.reduce((n, y) => n + y.gap, 0) / x.g.length })).sort((x, y) => x.far - y.far);
+  }
+  const axisNames = l => l.map(x => x.a.name.toLowerCase()).join(', ');
+  const pip = (at, cls) => `<i class="${cls}" style="left:${at * 25}%"></i>`;
+  function axisHTML(u, a) {
+    const x = ideaOf(u, 'axes')[a.id], at = n => D.utopias.filter(v => v.id !== u.id && ideaOf(v, 'axes')[a.id].at === n).map(nameOf), said = x.at !== null, same = said ? at(x.at) : [], end = said ? at(x.at >= 2 ? 0 : 4) : [];
+    return `<details class="axis"><summary><b>${esc(a.name)}</b>${said ? '' : ' <em>does not say</em>'}<span class="track" aria-hidden="true">${[0, 1, 2, 3, 4].filter(n => at(n).length).map(n => pip(n, 'o')).join('')}${said ? pip(x.at, 'me') : ''}</span><span class="ends"><span>${esc(a.low)}</span><span>${esc(a.high)}</span></span>${said ? `<span class="vh">Place ${x.at + 1} of 5, counting from the first.</span>` : ''}</summary>
+      <p>${esc(x.why)}</p>${x.rests.length ? `<p class="cite">${esc(placeOf(u, x.rests).join('; ') || 'Our note on its technology')}</p>` : ''}
+      ${said ? `<p class="hint">Same place: ${esc(same.join(', ') || 'none of the others')}.</p>` : ''}${end.length ? `<p class="hint">At the far end: ${esc(end.join(', '))}.</p>` : ''}</details>`;
+  }
+  function axesHTML(u) {
+    if (!ideaOf(u, 'axes')) return ''; const r = ranked(u), near = r[0], far = r[r.length - 1], alike = near.g.filter(x => x.gap === 0), split = [...near.g].sort((x, y) => y.gap - x.gap)[0], worst = [...far.g].sort((x, y) => y.gap - x.gap).filter(x => x.gap >= 2).slice(0, 4);
+    const card = (t, v, why) => `<a href="#/compare/${encodeURIComponent(u.id)}/${encodeURIComponent(v.id)}"><small>${t}</small><b>${esc(nameOf(v))}</b><span>${esc(why)}</span></a>`;
+    return `<section class="stands"><h2>Most like, most unlike</h2><div class="kin">${card('Most like', near.v, `${alike.length ? `Same place on: ${axisNames(alike)}. ` : ''}${split.gap ? `Furthest apart on: ${axisNames([split])}.` : ''}`)}${card('Most unlike', far.v, `Furthest apart on: ${axisNames(worst)}.`)}</div>
+      ${known(u).length < AXES.length ? `<p class="hint">Compared on only ${known(u).length} of the ${AXES.length} lines below, because the source does not settle the others.</p>` : ''}
+      <h2>Where it stands</h2><p class="hint">The large dot is ${esc(nameOf(u))}. The small ones are the others. Tap a line for the reason.</p>
+      ${AXES.map(a => axisHTML(u, a)).join('')}
+      <p class="hint">These places are our reading of the sources, in five steps. An AI, Claude, chose them, and no scholar has checked them.</p></section>`;
+  }
+  // Two utopias on the same lines, the widest gap first.
+  const twoAxes = (A, B) => AXES.map(a => { const [x, y] = [A, B].map(u => ideaOf(u, 'axes')[a.id]); return { a, x, y, gap: x.at === null || y.at === null ? -1 : Math.abs(x.at - y.at) }; }).sort((p, q) => q.gap - p.gap).map(({ a, x, y, gap }) => `<details class="axis"><summary><b>${esc(a.name)}</b> <em>${gap < 0 ? 'cannot be compared' : gap === 0 ? 'same place' : gap === 1 ? 'close' : gap === 2 ? 'apart' : 'far apart'}</em><span class="track" aria-hidden="true">${x.at === null ? '' : pip(x.at, gap === 0 ? 'me left' : 'me')}${y.at === null ? '' : pip(y.at, gap === 0 ? 'me two right' : 'me two')}</span><span class="ends"><span>${esc(a.low)}</span><span>${esc(a.high)}</span></span></summary>${[[A, x], [B, y]].map(([u, z]) => `<p><b>${esc(nameOf(u))}:</b> ${esc(z.why)}</p>`).join('')}</details>`).join('');
+  function ideasHTML(u) {
+    const quiet = D.slots.filter(s => u.slots[s.id]?.status === 'silent').map(s => PLAIN[s.id].toLowerCase()), t = u.constraints.tech, has = ideaOf(u, 'problem'), as = u.constraints.assumptions;
+    const row = i => { const x = ideaOf(u, i.id), n = sharing(u, i.id).length; return `<div id="idea-${i.id}"><dt>${esc(i.brief)}</dt><dd><b>${esc(M.cap(x.option))}</b><p>${esc(x.text)}</p><p>${n === 1 ? `<span class="alone">The only one of the ${D.utopias.length} like this.</span>` : `${n} of the ${D.utopias.length} share this.`} <button class="link" data-by="idea-${i.id}">See all, grouped by this</button></p></dd></div>`; };
+    if (!has && !as.length && !t.mode) return '';
+    return `<section class="ideas"><h2>${has ? 'What sets it apart' : 'What it counts on'}</h2><dl>
+      ${has ? `<div><dt>The problem it sees</dt><dd><b>${esc(has.text)}</b></dd></div>${IDEAS.map(row).join('')}` : t.mode ? `<div><dt>Technology</dt><dd><b>${esc(techOf(u))}</b>${t.note ? `<p>${esc(t.note)}</p>` : ''}</dd></div>` : ''}
+      ${as.length ? `<div><dt>It only works if this is true</dt><dd><ul class="plain">${as.map(a => `<li>${esc(a.statement)}</li>`).join('')}</ul></dd></div>` : ''}
+      ${has && quiet.length ? `<div><dt>It says nothing about</dt><dd><b>${esc(M.cap(quiet.join(', ')))}</b></dd></div>` : ''}</dl>
+      ${has ? `<details class="fold"><summary>Where these readings come from</summary><p class="hint">An AI, Claude, sorted the utopias this way from the sources. It is a reading, not the source's own words, and no scholar has checked it.</p><ul class="plain">${[{ id: 'problem', brief: 'The problem it sees' }, ...IDEAS].map(i => { const w = restsOn(u, i.id); return `<li><b>${esc(i.brief)}:</b> ${esc(w.join('; ') || 'our note on its technology')}</li>`; }).join('')}</ul></details>` : ''}</section>`;
+  }
+  const item = u => ({ works: IDEAS.find(i => i.id === 'tech').options.indexOf(ideaOf(u, 'tech')?.option), id: u.kind === 'seed' ? u.id : 'p' + M.tailOf(u), doc: u, seed: M.seedOf(u), hours: M.answer(u, D.shared.numbers[0])?.value });
+  const pinsOf = u => Island.describe(u).filter(x => x.seen || x.sign).map(x => { const q = M.question(x.slot), a = M.answer(u, q); return { slot: x.slot, label: SHORT[x.slot], ask: a ? q.question : PLAIN[x.slot], answer: a ? (a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer)) + (a.guess ? ' (our guess)' : '') : brief(u.slots[x.slot].stance || '') }; }).concat(ideaOf(u, 'tech') ? { slot: 'tech', label: 'Technology', ask: 'What part does technology play?', answer: M.cap(ideaOf(u, 'tech').option) } : []);
+  const SHORT = { membership_scale: 'Size', settlement: 'Homes', property: 'Land', allocation: 'Goods', public_finance: 'Shared costs', work: 'Work', governance: 'Rules', kinship_care: 'Children', education_knowledge: 'Learning', nature: 'Nature', mobility_outside: 'Leaving', meaning_culture: 'Beliefs' };
   function stage(v, slotFn) { onSlot = slotFn || null; staged = v; if (!live()) return; root.dataset.stage = v.kind; fitPad(); World.show(v); }
   function fitPad() { const phone = innerWidth <= 960, k = root.dataset.stage, m = main.getBoundingClientRect(), folded = root.classList.contains('folded'); World.pad(folded ? { t: 60 } : k === 'sea' ? { t: phone ? 60 : 40, l: phone || $('.grouped') ? 0 : 420 } : phone ? { b: innerHeight - Math.min(m.top, innerHeight), t: 80 } : { r: innerWidth - m.left, t: 50 }); }
   function wake() {
     const cv = $('#world'), force = /[?&]3d\b/.test(location.search); if (!World || (get('flat', false) && !force)) return; World.stubborn = force; cv.hidden = false; root.classList.add('w3');
-    const ok = World.start(cv, $('#pins'), { open: id => { const u = all().find(x => item(x).id === id); if (u) location.hash = url(u); }, slot: s => onSlot && onSlot(s), off: why => { sleep(); if (why !== 'asked') say('Showing the flat version, because the 3D one was too much for this device.'); route(); },
+    const ok = World.start(cv, $('#pins'), { open: id => { const u = all().find(x => item(x).id === id); if (u) location.hash = url(u); }, slot: s => onSlot && onSlot(s), out: () => { if (staged?.kind === 'isle') location.hash = '#/'; }, off: why => { sleep(); if (why !== 'asked') say('Showing the flat version, because the 3D one was too much for this device.'); route(); },
       clock: (t, what, night) => { $('#clock').textContent = what ? `${t} ${what}` : t; const b = $('#dusk'); b.setAttribute('aria-label', night ? 'Skip to morning' : 'Skip to night'); b.className = night ? 'to-day' : 'to-night'; } });
     if (!ok) return sleep(); $('#hud').hidden = false; $('#flat').textContent = 'Use the flat version'; addEventListener('resize', () => live() && fitPad());
     $('#dusk').onclick = () => World.dusk(); $('#sound').onclick = e => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); World.sound(on); };
     $('#fold').onclick = e => { const f = root.classList.toggle('folded'); e.currentTarget.setAttribute('aria-expanded', !f); e.currentTarget.setAttribute('aria-label', f ? 'Show the page' : 'Hide the page and look around'); fitPad(); if (staged && staged.kind !== 'sea' && staged.kind !== 'life') World.back(); };
+    main.addEventListener('scroll', () => World.hush(), { passive: true }); // give the page the whole device while it moves
     main.addEventListener('focusin', e => { const a = e.target.closest('.isle'); if (a && root.dataset.stage === 'sea' && a.matches(':focus-visible')) World.highlight(a.dataset.id); });
   }
   function sleep() { root.classList.remove('w3', 'folded'); delete root.dataset.stage; $('#world').hidden = true; $('#hud').hidden = true; $('#pins').replaceChildren(); $('#flat').textContent = 'Use the 3D version'; }
@@ -63,13 +106,13 @@
     shared = null;
     const mine = get('mine', []), by = get('group', '');
     const card = u => `<li><a class="isle" data-id="${esc(item(u).id)}" href="${url(u)}">${live() ? '' : draw(u)}<b>${esc(nameOf(u))}</b><span>${esc(tag(u) || 'Open it to see how it works')}</span><small>${esc(source(u))}</small></a></li>`;
-    const sea = () => { const q = M.shared.find(x => x.id === $('#group').value), us = all(), val = u => { const a = M.answer(u, q); return a && !a.guess ? a.value : undefined; }; let groups = null;
-      if (q) { const opts = q.options || [...new Set(us.map(val).filter(v => v !== undefined))].sort((x, y) => x - y); groups = [...opts.map(o => ({ label: M.show(q, o), ids: us.filter(u => val(u) === o).map(u => item(u).id) })), { label: 'No clear answer', ids: us.filter(u => val(u) === undefined).map(u => item(u).id) }].filter(g => g.ids.length); }
+    const sea = () => { const q = sorter($('#group').value), us = all(), val = q?.val; let groups = null;
+      if (q) { const opts = q.options || [...new Set(us.map(val).filter(v => v !== undefined))].sort((x, y) => x - y); groups = [...opts.map(o => ({ label: q.show(o), ids: us.filter(u => val(u) === o).map(u => item(u).id) })), { label: q.none, ids: us.filter(u => val(u) === undefined).map(u => item(u).id) }].filter(g => g.ids.length); }
       stage({ kind: 'sea', groups, list: us.map(u => ({ ...item(u), name: nameOf(u), line: tag(u) })) }); };
     const groups = () => {
-      const s = $('#group') ? $('#group').value : by, q = M.shared.find(x => x.id === s); if (!q) return `<ul class="sea">${all().map(card).join('')}</ul>`;
-      const val = u => { const a = M.answer(u, q); return a && !a.guess ? a.value : undefined; }, opts = q.options || [...new Set(all().map(val).filter(v => v !== undefined))].sort((x, y) => x - y);
-      const sets = [...opts.map(o => [M.show(q, o), all().filter(u => val(u) === o)]), ['No clear answer', all().filter(u => val(u) === undefined)]];
+      const s = $('#group') ? $('#group').value : by, q = sorter(s); if (!q) return `<ul class="sea">${all().map(card).join('')}</ul>`;
+      const val = q.val, opts = q.options || [...new Set(all().map(val).filter(v => v !== undefined))].sort((x, y) => x - y);
+      const sets = [...opts.map(o => [q.show(o), all().filter(u => val(u) === o)]), [q.none, all().filter(u => val(u) === undefined)]];
       return sets.filter(x => x[1].length).map(([o, us]) => `<section class="group"><h2>${esc(o)}</h2><ul class="sea">${us.map(card).join('')}</ul></section>`).join('');
     };
     page('Explore', `
@@ -77,7 +120,7 @@
         <p>Each island is one answer, drawn from a book or by a visitor. Open one to see how it works, be given a random life there, and decide if you would stay.</p>
         <p class="row"><a class="btn" href="#/build">Build your own</a> <a class="btn quiet" href="#/role">Give me a random life</a></p>
       <div class="sorter"><label for="group">Group the islands by</label>
-        <select id="group"><option value="">nothing</option>${M.shared.map(q => `<option value="${q.id}"${q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</select></div></div>
+        <select id="group"><option value="">nothing</option><optgroup label="Big ideas">${IDEAS.map(q => `<option value="idea-${q.id}"${'idea-' + q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup><optgroup label="Rules">${M.shared.map(q => `<option value="${q.id}"${q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup></select></div></div>
       <div id="sea">${groups()}</div></div>${mine.length ? '' : '<p class="note">Utopias you build show up here too.</p>'}`);
     $('#group').onchange = e => { set('group', e.target.value); $('#sea').innerHTML = groups(); $('.shore').classList.toggle('grouped', !!e.target.value); sea(); };
     $('.shore').classList.toggle('grouped', !!by); sea();
@@ -107,15 +150,18 @@
     const seen = Island.describe(u), here = seen.filter(x => x.seen || x.sign), saved = !given && u !== shared && get('mine', []).some(x => x.id === u.id), seed = u.kind === 'seed', parent = parentOf(u);
     const d = parent ? M.diff(u, parent) : null, wasOf = dec => { const c = d && d.changed.find(c => c.now.id === dec.id && c.now.kind === 'rule'); return c ? { by: nameOf(parent), text: c.was.text } : null; };
     const touched = k => !!d && [...d.changed, ...d.added, ...d.removed].some(c => (c.now || c.was).kind === 'rule' && (c.now || c.was).slot === k);
-    const t = u.constraints.tech, tech = { era: `Technology of ${/^-\d+$/.test(t.value) ? t.value.slice(1) + ' BC' : t.value}`, demonstrated: `Only what exists by ${t.value}`, unlimited: 'Any technology at all' }[t.mode] || 'Which technology it may use has not been chosen';
     const quiet = D.slots.filter(s => u.slots[s.id]?.status === 'silent').map(s => PLAIN[s.id].toLowerCase()), undrawn = D.slots.filter(s => u.slots[s.id]?.status === 'stated' && !here.some(x => x.slot === s.id)).map(s => s.id), nd = d ? d.changed.length + d.removed.length + d.added.length : 0;
     const means = x => { const q = M.question(x.slot), a = M.answer(u, q), n = u.slots[x.slot].decisions?.length || 0; return `<b>${esc(PLAIN[x.slot])}: ${esc(a ? (a.value !== undefined ? M.show(q, a.value) : brief(a.decision.answer)) : plural(n, 'rule'))}</b>${a?.guess ? ' (our guess)' : ''}`; };
+    // Every point there is to visit: technology, then each area the utopia says something about.
+    const points = [...(ideaOf(u, 'tech') ? ['tech'] : []), ...D.slots.filter(s => u.slots[s.id]?.status === 'stated').map(s => s.id)];
     const alsoQ = M.shared.filter(q => q !== M.question(q.slot) || !here.some(x => x.slot === q.slot)).map(q => [q, M.answer(u, q)]).filter(x => x[1]), own = seed || u.forked_from ? [] : M.extras(u);
     page(nameOf(u), `
       ${given ? `<p class="sent"><span><b>${esc(u.authors.join(', ') || 'Someone')}</b> sent you their idea of a perfect society.</span> ${given.saved ? `<span>You saved ${given.saved === 'old' ? 'another version of this before' : 'this already'}.</span>${given.saved === 'old' ? ' <button class="btn quiet" id="keep">Replace it with this one</button> <button class="btn quiet" id="both">Keep both</button>' : ''}` : '<button class="btn quiet" id="keep">Save a copy</button>'}</p>${given.had ? `<details class="fold" open><summary><h2>How this differs from the one you saved</h2></summary>${given.had.summary !== u.summary ? `<p><b>Its description</b> ${esc(u.summary)}</p><p class="was">Yours says: ${esc(given.had.summary)}</p>` : ''}${changesHTML(u, given.had, 'Yours')}</details>` : ''}` : ''}
-      <div class="visit"><div class="head-side"><h1>${esc(nameOf(u))}</h1><p class="by">${esc(source(u))}${parent ? `. Changed from <a href="${url(parent)}">${esc(nameOf(parent))}</a>${nd ? `, with <button class="link" id="jump">${plural(nd, 'change')}</button>` : ''}` : ''}</p>
-          <p class="summary">${esc(u.summary || tag(u))}</p>
-          <p class="row">${lives(u).length ? `<a class="btn" href="#/role/${encodeURIComponent(u.id)}">Give me a random life here</a>` : ''}
+      <div class="visit"><div class="head-side"><p class="crumb"><a href="#/">All islands</a></p><h1>${esc(nameOf(u))}</h1><p class="by">${esc(source(u))}${parent ? `. Changed from <a href="${url(parent)}">${esc(nameOf(parent))}</a>${nd ? `, with <button class="link" id="jump">${plural(nd, 'change')}</button>` : ''}` : ''}</p>
+          <p class="summary">${esc(ideaOf(u, 'key') || u.summary || tag(u))}</p>
+          ${points.length ? `<p class="row"><button class="btn" id="walk">Walk through ${points.length === 1 ? 'its one point' : `all ${points.length} points`}</button></p>` : ''}
+          ${axesHTML(u)}${ideasHTML(u)}${ideaOf(u, 'key') ? `<h2>In short</h2><p>${esc(u.summary)}</p>` : ''}
+          <p class="row">${lives(u).length ? `<a class="btn quiet" href="#/role/${encodeURIComponent(u.id)}">Give me a random life here</a>` : ''}
             ${saved ? `<a class="btn quiet" href="#/edit/${encodeURIComponent(u.id)}">Edit</a> <a class="btn quiet" href="#/yours/${encodeURIComponent(u.id)}">Share</a>` : `<a class="btn quiet" href="#/fork/${encodeURIComponent(u.id)}">Make my own version</a>`}
             <a class="btn quiet" href="#/compare/${encodeURIComponent(u.id)}${parent ? '/' + encodeURIComponent(parent.id) : ''}">Compare</a></p></div>
         <div class="map-side"><div class="map" id="map">${draw(u, `Drawn island of ${nameOf(u)}`)}</div><div id="read" class="read" aria-live="polite"></div>
@@ -131,25 +177,36 @@
             ? `<details class="area" id="a-${s.id}"${!seed && !u.forked_from || touched(s.id) ? ' open' : ''}><summary><b>${esc(PLAIN[s.id])}${touched(s.id) ? ' (changed)' : ''}</b><span>${!seed && !u.forked_from ? '' : esc(x.stance)}</span></summary>${x.decisions.map(c => decisionHTML(u, c, wasOf(c))).join('')}${x.note ? `<p class="hint">${esc(x.note)}</p>` : ''}</details>`
             : `<div class="area empty" id="a-${s.id}"><b>${esc(PLAIN[s.id])}</b><span>${esc(x.status === 'unreviewed' ? 'Not checked yet. ' : '')}${esc(x.note || 'Says nothing.')}</span></div>`; }).join('')}
           ${u.roles.length ? `<h2>Who lives here</h2><ul class="people">${u.roles.map(r => `<li><b>${esc(r.name)}</b><p>${esc(r.situation)}</p>${lists(r)}</li>`).join('')}</ul>` : ''}
-          <h2>What it needs to work</h2><p>${esc(tech)}. ${esc(t.note || '')}</p>
-          ${u.constraints.assumptions.length ? `<ul class="plain">${u.constraints.assumptions.map(a => `<li>${esc(a.statement)}</li>`).join('')}</ul>` : ''}
+          ${ideaOf(u, 'tech') && u.constraints.tech.note ? `<h2>The technology it has</h2><p>${esc(techOf(u))}. ${esc(u.constraints.tech.note)}</p>` : ''}
           ${u.constraints.stress_events.length ? `<h2>When things go wrong</h2><dl>${u.constraints.stress_events.map(a => `<dt>${esc(a.event)}</dt><dd>${esc(a.response)}</dd>`).join('')}</dl>` : ''}
           ${u.open_questions.length ? `<details class="fold"><summary><h2>${parent ? `Doubts about the original, ${esc(nameOf(parent))}` : 'Doubts and gaps'}</h2></summary><ul class="plain">${u.open_questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></details>` : ''}
           ${u.sources.some(s => s.access !== 'own_words') ? `<details class="fold"><summary><h2>${parent ? 'Sources of the original' : 'Sources'}</h2></summary><ul class="plain">${u.sources.filter(s => s.access !== 'own_words').map(s => `<li>${/^https:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}, ${esc(s.author)}. ${esc({ read_in_full: 'Read in full.', read_in_part: 'Read in part.', via_secondary: 'Not read; known through another source.' }[s.access] || '')} ${esc(s.note || '')}</li>`).join('')}</ul></details>` : ''}
         </div></div>`);
-    const show = slot => {
-      const a = seen.find(x => x.slot === slot); if (!u.slots[slot] || u.slots[slot].status !== 'stated') return;
+    $$('[data-by]').forEach(b => (b.onclick = () => { set('group', b.dataset.by); location.hash = '#/'; }));
+    const isles = all(), nextUp = isles[(isles.findIndex(x => x.id === u.id) + 1) % isles.length]; $('#onward').href = url(nextUp); $('#onward').title = nameOf(nextUp);
+    // One point at a time. Next always goes to one not seen yet, so nothing is missed and nothing comes round twice.
+    const trail = [], went = new Set(); let now = null;
+    const nameP = k => (k === 'tech' ? 'Technology' : PLAIN[k]), nextOf = () => { const i = points.indexOf(now); return [...points.slice(i + 1), ...points.slice(0, i)].find(k => !went.has(k)); };
+    const show = (slot, back) => {
+      if (!points.includes(slot)) return; if (!back && now && now !== slot) trail.push(now); now = slot; went.add(slot); main.classList.add('touring');
       $$('[data-see]').forEach(b => b.setAttribute('aria-expanded', b.dataset.see === slot));
       const lit = slot === 'membership_scale' ? 'settlement' : slot; $('#map').dataset.on = slot; $$('#map [data-slot]').forEach(g => g.classList.toggle('on', g.dataset.slot === lit));
-      const first = a?.answer ? a.answer.decision : (M.answer(u, M.question(slot)) || {}).decision, x = u.slots[slot];
-      $('#read').innerHTML = `${first ? decisionHTML(u, first) : `<div class="dec"><h4>${esc(PLAIN[slot])}</h4><p>${esc(x.stance)}</p></div>`}<p><button class="link" data-area="${slot}">See all rules on ${esc(PLAIN[slot].toLowerCase())}</button></p>`;
-      $('#read').scrollIntoView({ block: 'nearest' });
+      const x = u.slots[slot], a = seen.find(y => y.slot === slot), all = x ? x.decisions : [], first = x ? (a?.answer ? a.answer.decision : (M.answer(u, M.question(slot)) || {}).decision) || all[0] : null, rest = all.filter(d => d !== first), left = points.length - went.size;
+      const rules = `${first ? decisionHTML(u, first, wasOf(first)) : ''}${rest.length ? `<details class="more-on"><summary>${plural(rest.length, 'more rule')} on this</summary>${rest.map(d => decisionHTML(u, d, wasOf(d))).join('')}</details>` : ''}`;
+      const body = slot === 'tech' ? `<div class="dec"><h4>What part does technology play?</h4><p><b>${esc(M.cap(ideaOf(u, 'tech').option))}.</b> ${esc(ideaOf(u, 'tech').text)}</p>${u.constraints.tech.note ? `<p>${esc(techOf(u))}. ${esc(u.constraints.tech.note)}</p>` : ''}<p class="cite">Our reading. ${esc(restsOn(u, 'tech').join('; '))}</p></div>` : rules;
+      $('#read').innerHTML = `<div class="steps"><button class="link" id="overview">Overview</button><span>${went.size} of ${points.length} seen</span></div><h2 tabindex="-1">${esc(nameP(slot))}</h2>${body}${left ? '' : '<p><b>You have seen every point.</b></p>'}
+        <div class="bar"><button class="btn quiet" id="prev"${trail.length ? '' : ' disabled'}>Back</button>${left ? `<button class="btn" id="next">Next: ${esc(nameP(nextOf()))}</button>` : `<a class="btn" href="${url(nextUp)}">Next island</a>`}</div>`;
+      if ($('#next')) $('#next').onclick = () => go(nextOf()); $('#prev').onclick = () => go(trail.pop(), true); $('#overview').onclick = overview;
+      if (live()) main.scrollTop = 0; else $('#read').scrollIntoView({ block: 'nearest' });
     };
-    $$('[data-rule]').forEach(b => (b.onclick = () => { const d = u.slots[b.dataset.in].decisions.find(x => x.id === b.dataset.rule); $('#read').innerHTML = `${decisionHTML(u, d)}<p><button class="link" data-area="${b.dataset.in}">See all rules on ${esc(PLAIN[b.dataset.in].toLowerCase())}</button></p>`; $('#read').scrollIntoView({ block: 'nearest' }); }));
+    const go = (slot, back) => { show(slot, back); if (live() && !World.look(slot)) World.back(); // not everything has a building of its own
+      $('#read h2').focus({ preventScroll: true }); };
+    const overview = () => { main.classList.remove('touring'); now = null; trail.length = 0; $('#read').innerHTML = ''; $('#map').dataset.on = ''; $$('#map .on').forEach(g => g.classList.remove('on')); if (live()) World.back(); main.scrollTop = 0; if ($('#walk')) { $('#walk').textContent = went.size < points.length ? `Carry on: ${points.length - went.size} left to see` : 'Walk through them again'; $('#walk').focus({ preventScroll: true }); } };
+    if ($('#walk')) $('#walk').onclick = () => { if (went.size === points.length) went.clear(); go(points.find(k => !went.has(k))); };
+    $$('[data-rule]').forEach(b => (b.onclick = () => { go(b.dataset.in); const m = $('.more-on'); if (m) m.open = true; }));
     $('#map').onclick = e => { const g = e.target.closest('[data-slot]'); if (g) show(g.dataset.slot); };
-    $$('[data-see]').forEach(b => (b.onclick = () => { show(b.dataset.see); if (live()) World.look(b.dataset.see); }));
+    $$('[data-see]').forEach(b => (b.onclick = () => go(b.dataset.see)));
     stage({ kind: 'isle', item: item(u), pins: pinsOf(u) }, s => { root.classList.remove('folded'); fitPad(); show(s); });
-    $('#read').onclick = e => { const a = e.target.closest('[data-area]'); if (!a) return; const x = $('#a-' + a.dataset.area); x.open = true; x.scrollIntoView({ block: 'start' }); $('summary', x)?.focus({ preventScroll: true }); };
     if ($('#jump')) $('#jump').onclick = () => { $('#diff').open = true; $('#diff').scrollIntoView(); $('#diff summary').focus({ preventScroll: true }); };
     if ($('#keep')) $('#keep').onclick = e => { store(u); e.target.closest('.sent').innerHTML = '<span>Saved. You will find it under Saved.</span>'; };
     if ($('#both')) $('#both').onclick = e => { store(asCopy(u)); e.target.closest('.sent').innerHTML = '<span>Both are saved. You will find them under Saved.</span>'; };
@@ -213,6 +270,7 @@
     page('Compare', `<h1>Compare two utopias</h1>
       <div class="pair heads"><div>${pick('ca', A, 'First utopia')}<div class="map">${draw(A)}</div></div><div>${pick('cb', B, 'Second utopia')}<div class="map">${draw(B)}</div></div></div>
       ${kin ? `<h2>What ${esc(nameOf(kin[0]))} changed</h2>${changesHTML(...kin)}<h2>Question by question</h2>` : twins ? `<h2>How ${esc(nameOf(B))} differs from ${esc(nameOf(A))}</h2>${changesHTML(B, A)}<h2>Question by question</h2>` : ''}
+      ${ideaOf(A, 'problem') && ideaOf(B, 'problem') ? `<section class="big"><h2>The big ideas</h2>${[{ id: 'problem', brief: 'The problem it sees' }, ...IDEAS].map(i => { const [x, y] = [A, B].map(u => ideaOf(u, i.id)), eq = x.option && x.option === y.option; return `<div class="cmp ${x.option ? (eq ? 'same' : 'different') : ''}"><h3>${esc(i.brief)} ${x.option ? `<em>${eq ? 'Same' : 'Different'}</em>` : ''}</h3><div class="pair">${[[A, x], [B, y]].map(([u, z]) => `<div><span class="who">${esc(nameOf(u))}</span>${z.option ? `<b>${esc(M.cap(z.option))}</b>` : ''}<p>${esc(z.text)}</p></div>`).join('')}</div></div>`; }).join('')}<p class="hint">These four are our readings of the sources. Each utopia's own page says where they come from.</p></section><section class="stands"><h2>Where each one stands</h2><p class="key2"><i class="me"></i> ${esc(nameOf(A))} <i class="me two"></i> ${esc(nameOf(B))}</p>${twoAxes(A, B)}</section><h2>Rule by rule</h2>` : ''}
       <p class="summary">${total ? `${plural(total, 'question')} of ${rows.length} can be matched directly: ${n('same')} the same, ${n('close') ? n('close') + ' close, ' : ''}${n('different')} different.` : 'None of their answers can be matched directly.'}</p>
       ${total ? `<ul class="plain">${[['Same', 'same'], ['Close', 'close'], ['Different', 'different']].filter(x => n(x[1])).map(([t, k]) => `<li><b>${t}:</b> ${list(rows.filter(x => x.result === k))}</li>`).join('')}</ul>` : ''}
       <p>${total < 5 ? '<b>That is too few to say how alike they are.</b> ' : ''}Only answers read in the book, or picked by an author, are counted. Answers in someone\u2019s own words, our readings and our guesses are shown for you to judge. Nor are ${left.length + right.length ? `the <button class="link" id="tomore">${left.length + right.length} other rules at the end</button>` : 'other rules'}.${n('close') ? ' Close means an hour or less apart.' : ''}</p>
@@ -597,6 +655,7 @@
   // ---------------------------------------------------------------- pages
   let first = true;
   function page(title, html) {
+    main.classList.remove('touring');
     main.innerHTML = html; root.classList.remove('folded'); if (live() && !/^#\/(u|s|role|build|fork|edit|yours|compare)?(\/|$)/.test(location.hash || '#/')) stage({ kind: 'idle' }); if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'YOU-topia' : title + ' | YOU-topia';
     if (!first) { window.scrollTo(0, 0); main.scrollTop = 0; const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } first = false;
   }

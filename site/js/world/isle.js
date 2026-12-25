@@ -6,8 +6,9 @@
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const CORE = 0.25;
 
+  // works: how it treats technology, as an index into K.works, where known.
   // hours: the length of a working day, if the utopia gives one. before: the island this one replaces, so only what changed rises again.
-  function build(doc, { seed, hours, detail = 1, before = null }) {
+  function build(doc, { seed, hours, detail = 1, before = null, works = -1 }) {
     const a = window.Island.answers(doc), ix = s => (a[s] ? a[s].index : -1), st = K.styleOf(seed);
     let R = rng(seed); const layer = n => (R = rng(seed + n));
     const own = ix('property'), place = ix('settlement'), size = ix('membership_scale'), wild = ix('nature'), travel = ix('mobility_outside');
@@ -39,7 +40,9 @@
     else if (place === 3) { built = 0.58; for (let r = 0; r < 4; r++) { const q = 0.32 + r * 0.075, m = Math.round(20 + r * 5); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283 + r * 0.1; if (k % 5 !== 4 && inside(q * Math.cos(t), q * Math.sin(t), 0.84)) houses.push([q * Math.cos(t), q * Math.sin(t), t]); } } }
     else if (place === 4) { built = 0; villages = [[-0.52, 0.2], [0.5, -0.1], [0.12, 0.55]].map(([x, y]) => [x * base, y * base]); villages.forEach(([x, y], i) => { const m = Math.min(4 + i * 2, 7); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283; houses.push([x + 0.12 * Math.cos(t), y + 0.12 * Math.sin(t)]); } }); }
     else { const rings = n > 30 ? 3 : 2; built = 0.32 + rings * 0.085; for (let r = 0; r < rings; r++) { const q = 0.33 + r * 0.09, m = Math.round((n / rings) * (0.75 + r * 0.25)); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283 + r * 0.2; if (inside(q * Math.cos(t), q * Math.sin(t), 0.86)) houses.push([q * Math.cos(t), q * Math.sin(t), t]); } } }
-    const clear = (x, y, g = 0) => Math.hypot(x, y) > Math.max(built, CORE) + g && villages.every(v => Math.hypot(v[0] - x, v[1] - y) > 0.2 + g);
+    // the clearest spot between the town and the shore, for the building that shows its technology
+    let shop = null; if (K.works[works]) for (let i = 0; i < 40; i++) { const t = (i / 40) * 6.283, x = Math.cos(t) * 0.68 * base, y = Math.sin(t) * 0.68 * base; if (inWood(x, y) || y < -0.25 || Math.abs(t - 1.15) < 0.4) continue; const d = Math.min(...houses.map(h => Math.hypot(h[0] - x, h[1] - y)), 0.4) + (y > 0 ? 0.03 : 0); if (!shop || d > shop[2]) shop = [x, y, d]; }
+    const clear = (x, y, g = 0) => (!shop || Math.hypot(shop[0] - x, shop[1] - y) > 0.16 + g) && Math.hypot(x, y) > Math.max(built, CORE) + g && villages.every(v => Math.hypot(v[0] - x, v[1] - y) > 0.2 + g);
     const fieldOK = (x, y, g = 0.03) => inside(x, y, 0.82) && clear(x, y, g) && !inWood(x, y) && far(houses, x, y, 0.06);
 
     // ---- the ground, painted once onto a texture: grass, sand, fields, paths
@@ -67,6 +70,7 @@
     if (built) soft(0, 0, built + 0.09, shade(st.grass, 0.06)); villages.forEach(v => soft(v[0], v[1], 0.23, shade(st.grass, 0.07)));
     const PATH = '#dcc79a', roads = [], road = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2 + (R() - 0.5) * 0.12, my = (y1 + y2) / 2 + (R() - 0.5) * 0.12, pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14, k = 1 - t; pts.push([k * k * x1 + 2 * k * t * mx + t * t * x2, k * k * y1 + 2 * k * t * my + t * t * y2]); } roads.push(pts); for (const [w, c] of [[20, 'rgba(120,95,55,.35)'], [14, PATH]]) { g.strokeStyle = c; g.lineWidth = w * u; g.lineCap = 'round'; g.beginPath(); pts.forEach(p => g.lineTo(px(p[0]), px(p[1]))); g.stroke(); } };
     layer('paths'); if (place === 4) villages.forEach((v, i) => road(v[0], v[1], ...villages[(i + 1) % 3])); else villages.forEach(v => road(0, 0, v[0], v[1]));
+    if (shop) road(0, 0, shop[0], shop[1]);
     const hk = coast(1.15), harbour = [hx * hk, hy * hk]; road(0, CORE * 0.6, harbour[0] * 0.93, harbour[1] * 0.93);
     if (built) { road(-CORE, 0, -0.68 * base, 0.12); road(CORE, 0, 0.68 * base, 0.05); g.strokeStyle = PATH; g.lineWidth = 11 * u; for (let r = CORE + 0.035; r < built; r += 0.088) { g.beginPath(); g.arc(px(0), px(0), r * N * 0.5, 0, 7); g.stroke(); } }
     soft(0, 0, CORE + 0.06, '#e7d9b6', 1); g.strokeStyle = 'rgba(140,110,70,.22)'; g.lineWidth = 2 * u; for (let r = 0.05; r < CORE; r += 0.045) { g.beginPath(); g.arc(px(0), px(0), r * N * 0.5, 0, 7); g.stroke(); }
@@ -90,10 +94,11 @@
     const mark = (slot, x, y, up = 1, r = 6) => { anchors[slot] = { x: x * S, y: Y(x, y) + up, z: y * S, dist: r }; };
     const layout = [size, place, own].join(); Object.assign(sig, { settlement: layout, property: [layout, wild].join(), nature: [wild, size, place].join(), allocation: ix('allocation') + '|' + size, governance: ix('governance') + '|' + size, kinship_care: ix('kinship_care') + '|' + size, meaning_culture: ix('meaning_culture') + '|' + size, mobility_outside: travel + '|' + size, signs: window.Island.describe(doc).filter(x => x.sign).map(x => x.slot).join() + size });
 
+    if (shop) { sig.tech = works + '|' + size; stand('tech', shop[0], shop[1], q => K.works[works](q, st), { s: 1.15 }); mark('tech', shop[0], shop[1], works < 1 ? 2 : 1.2, 7); }
     layer('houses'); const uniform = own === 1 || own === 3;
     for (const [x, y, t] of houses) stand('settlement', x, y, q => (place === 4 ? K.tent(q, R) : K.house(q, R, st, place === 3 ? { w: 0.5, d: 0.46, h: uniform ? 0.95 : 0.7 + R() * 0.75, plain: uniform, tall: true } : { w: uniform ? 0.55 : 0.46 + R() * 0.2, h: uniform ? 0.4 : 0.34 + R() * 0.16, plain: uniform })), { ry: t !== undefined ? Math.PI / 2 - t : (R() - 0.5) * (uniform ? 0 : 1.6), late: 0.1 });
     if (place === 4) stand('settlement', 0.28 * base, 0.3 * base, K.wagon, { s: 1.1, ry: 0.4 });
-    if (size >= 0 || place >= 0) mark('settlement', ...(villages[0] || (houses[Math.floor(houses.length * 0.3)] || [0.35, 0.2])), 1, 7);
+    if (size >= 0 || place >= 0) mark('settlement', ...(villages[0] || houses[Math.floor(houses.length * 0.3)] || [0.35, 0.2]).slice(0, 2), 1.2, 7);
 
     const G = ix('allocation'), V = ix('governance'), C = ix('meaning_culture'), H = ix('kinship_care');
     if (G >= 0) { stand('allocation', -0.155, 0.055, q => K.allocation[G](q, st), { ry: 0.35, s: 0.95 }); mark('allocation', -0.155, 0.055, 1.1, 5); }
@@ -136,7 +141,7 @@
     const things = b.geometry(); things.computeBoundingSphere();
     const at = (x, y) => new T.Vector3(x * S, Y(x, y), y * S);
     const chimneys = place === 4 ? villages.map(v => at(...v)) : houses.filter((_, i) => i % 4 === 0).slice(0, 14).map(h => at(h[0], h[1]).add(new T.Vector3(0, 0.75, 0)));
-    return { doc, seed, sig, st, land, map, shoal, things, anchors, at, Y, coast, S, houses: houses.map(h => [h[0], h[1]]), spots, villages, harbour, chimneys, travel, place, hours, radius: base * 0.98 * S, town: !!built,
+    return { doc, seed, sig, st, land, map, shoal, things, anchors, at, Y, coast, S, houses: houses.map(h => [h[0], h[1]]), spots, villages, harbour, chimneys, travel, works, place, hours, radius: base * 0.98 * S, town: !!built,
       dispose() { land.dispose(); shoal.dispose(); things.dispose(); map.dispose(); } };
   }
   window.WorldIsle = { build, S, rng, smooth };

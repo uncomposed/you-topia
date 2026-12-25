@@ -15,7 +15,7 @@ def load(p): return json.loads((ROOT / p).read_text())
 def data_js():
     utopias = [json.loads(p.read_text()) for p in sorted((ROOT / "utopias").glob("*/utopia.json"))]
     data = {"slots": load("schema/slots.json")["slots"], "shared": load("schema/shared-questions.json"),
-            "schema": load("schema/utopia.schema.json"), "utopias": utopias, "captions": load("site/captions.json"), "gaps": load("site/gaps.json"), "links": load("site/links.json"),
+            "schema": load("schema/utopia.schema.json"), "utopias": utopias, "captions": load("site/captions.json"), "gaps": load("site/gaps.json"), "links": load("site/links.json"), "ideas": load("site/ideas.json"),
             "passages": {p.parent.name: json.loads(p.read_text()) for p in (ROOT / "utopias").glob("*/passages.json")}}
     # "<" is escaped so that no text in a utopia can close the script tag it sits in.
     return "window.YT_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"

@@ -89,5 +89,18 @@ for(const id in L)if(id!=='_note'){const ls=M.lines(J(`utopias/${id}/utopia.json
 for(const r in L[id]){if(by.get(r)?.kind!=='rule')bad.push(id+': no rule '+r);for(const [k,p] of Object.entries(L[id][r])){const l=by.get(k);if(!l||!(l.head+' '+l.text).toLowerCase().includes(p.toLowerCase()))bad.push(`${id}: ${r} > ${k}: ${p}`)}}}console.log(bad.join('\\n'))"""
 bad += [x for x in subprocess.run(["node", "-e", js3, str(ROOT)], capture_output=True, text=True, check=True).stdout.split("\n") if x]
 
+# Every seed has a full set of big ideas, from the listed options, and each rests on something real.
+ideas = json.loads((ROOT / "site/ideas.json").read_text()); options = {q["id"]: q["options"] for q in ideas["questions"]}
+for d in docs.values() if isinstance(docs, dict) else docs:
+    known = {"tech"} | {a["id"] for a in d["constraints"]["assumptions"]} | {x["id"] for s in d["slots"].values() for x in s.get("decisions", [])}; mine = ideas["utopias"].get(d["id"], {})
+    if set(mine) != {"key", "axes", "problem", *options}: bad.append(f"{d['id']}: big ideas missing or extra")
+    if set(mine["axes"]) != {a["id"] for a in ideas["axes"]}: bad.append(f"{d['id']}: axes missing or extra")
+    for k, v in mine["axes"].items():
+        if v["at"] not in (None, 0, 1, 2, 3, 4) or not v["why"] or (v["at"] is not None and not v["rests"]) or any(isinstance(r, str) and r not in known for r in v["rests"]): bad.append(f"{d['id']}: axis {k} is not backed up")
+    for k, v in mine.items():
+        if k in ("key", "axes"): continue
+        if k in options and v["option"] not in options[k]: bad.append(f"{d['id']}: {k} is not a listed option")
+        if not v["rests"] or any(isinstance(r, str) and r not in known for r in v["rests"]): bad.append(f"{d['id']}: {k} rests on nothing real")
+
 print("\n".join(bad) or f"ok: {len(cases)} documents judged the same by both validators; {len(docs)} seeds draw, link and fork")
 sys.exit(1 if bad else 0)

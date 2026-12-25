@@ -37,7 +37,7 @@ Copy the folder, give it a new `id`, set `forked_from` to the original's `id`, a
 - **Seeds need citations.** A `"kind": "seed"` utopia represents a published work. Every decision needs a `source` with a location, and `confidence` must be honest: `high` only if you checked the source text itself, `medium` for a secondary source, `low` for memory or inference. Use `unreviewed` for slots you did not check.
 - **Shared questions.** To answer one, copy its `question` text exactly and give the `parameter` its exact `domain`. If no option fits, keep the question, leave `parameter` out and answer in words. Never force an option. If a source gives no clear answer, leave the question out and say why in `site/gaps.json`.
 - **Passages.** For a seed whose text is online, add the opening words of each rule's passage to `passages.json`, then run `python scripts/check_passages.py` (it downloads the books).
-- **New seeds** also need a line in `site/captions.json`. It must be true of the book as a whole, so do not build it from a low-confidence answer. Then list in `site/links.json`, for each rule, the other lines that would be wrong if it changed, with the words in them that would be. `tests/test_all.py` checks the ids and the words.
+- **New seeds** also need an entry in `site/ideas.json`: the key difference, the big ideas and a place on each axis, each with a reason and what it rests on. If the source does not settle an axis, use `null` and say so. New seeds also need a line in `site/captions.json`. It must be true of the book as a whole, so do not build it from a low-confidence answer. Then list in `site/links.json`, for each rule, the other lines that would be wrong if it changed, with the words in them that would be. `tests/test_all.py` checks the ids and the words.
 - **No copied text.** Describe a source in your own words. Do not paste passages from books, even public-domain ones, beyond a few words.
 - **Parameters.** When an answer is a number or one of a few options, add a `parameter` with a `domain`. The domain is the range a survey may move it within. It is your person's choice, not the source's.
 - **`visible_as` is a design suggestion.** It says what a visitor might see in a rendered world because of this decision. Leave it out if nothing comes to mind.
@@ -51,6 +51,6 @@ Lenses, modules, merging two utopias, recorded pitches and submitting through th
 ## Changing the site or the server
 
 - Run `python scripts/validate.py`, `python tests/test_all.py` and, after building, `node tests/flow.js` and `node tests/world.js` before and after.
-- A drawn meaning must be the same in `site/js/island.js` (flat) and `site/js/world/isle.js` (3D). Change both.
+- A drawn meaning must be the same in `site/js/island.js` (flat) and `site/js/world/isle.js` (3D). Change both. One exception: the building that shows how a utopia treats technology stands only in 3D; the flat version says it in words.
 - `scripts/validate.py` and `site/js/validate.js` must agree. `tests/test_all.py` checks that they do.
 - Never fill a gap for the visitor, never lose their words, and never show a guess as a fact.

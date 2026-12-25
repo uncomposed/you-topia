@@ -63,15 +63,16 @@
     const shoal = new T.Mesh(isle.shoal, shoalMaterial); shoal.renderOrder = 1;
     node.land = land; node.things = things; node.group.add(shoal, land, things); node.boats = [];
     if (isle.travel === 0 || isle.travel === 1) for (let i = 0; i < (isle.travel ? 1 : 3); i++) { const m = new T.Mesh(boatGeo, plainMat); m.castShadow = true; m.scale.setScalar(1.5); node.group.add(m); node.boats.push({ m, i }); }
+    node.drones = []; if (isle.works === 0) for (let i = 0; i < 5; i++) { const m = new T.Mesh(droneGeo, plainMat); m.castShadow = true; m.scale.setScalar(1.25); node.group.add(m); node.drones.push(m); }
   }
-  let boatGeo, plainMat; const still = { value: 9 };
-  const sigOf = v => JSON.stringify([window.Island.answers(v.doc), v.seed, window.Island.describe(v.doc).filter(x => x.sign).map(x => x.slot)], (k, x) => (k === 'decision' ? undefined : x));
+  let boatGeo, droneGeo, plainMat; const still = { value: 9 };
+  const sigOf = v => JSON.stringify([window.Island.answers(v.doc), v.seed, v.works, window.Island.describe(v.doc).filter(x => x.sign).map(x => x.slot)], (k, x) => (k === 'decision' ? undefined : x));
   function ensure(v, pos) { // v: { id, doc, seed, hours }
     let n = nodes.get(v.id); if (!n) { n = { id: v.id, group: new T.Group(), pos: new T.Vector3(), goal: new T.Vector3() }; const p = pos || berth(); n.pos.copy(p); n.goal.copy(p); n.group.position.copy(p); scene.add(n.group); nodes.set(v.id, n); }
     if (pos) n.goal.copy(pos); n.v = v; return n;
   }
   const berth = () => new T.Vector3(0, 0, (portrait() ? 30 : 34)); // open water in front of the others, for something new
-  function dress(n, detail) { const sig = sigOf(n.v); if (n.sig === sig && n.detail >= detail) return false; const morph = n.sig !== undefined && n.sig !== sig; const isle = I.build(n.v.doc, { seed: n.v.seed, hours: n.v.hours, detail, before: n.sig === sig || morph ? n.isle : null }); n.sig = sig; n.detail = detail; n.fresh = morph || n.rises ? false : undefined; n.rises = false; if (n.fresh === undefined) n.fresh = true; put(n, isle); if (focus === n) people(n); return true; }
+  function dress(n, detail) { const sig = sigOf(n.v); if (n.sig === sig && n.detail >= detail) return false; const morph = n.sig !== undefined && n.sig !== sig; const isle = I.build(n.v.doc, { seed: n.v.seed, hours: n.v.hours, works: n.v.works, detail, before: n.sig === sig || morph ? n.isle : null }); n.sig = sig; n.detail = detail; n.fresh = morph || n.rises ? false : undefined; n.rises = false; if (n.fresh === undefined) n.fresh = true; put(n, isle); if (focus === n) people(n); return true; }
 
   // ---------------------------------------------------------------- where things are on the sea
   const portrait = () => W / H < 0.85;
@@ -184,15 +185,32 @@
   function relabel() {
     pins.replaceChildren(); labels = []; const add = (cls, html, get, act, title) => { const e = document.createElement(act ? 'button' : 'div'); e.className = 'pin ' + cls; e.innerHTML = html; if (act) { e.type = 'button'; e.tabIndex = -1; e.onclick = act; } if (title) e.title = title; pins.append(e); labels.push({ e, get, cls }); return e; }, text = s => { const d = document.createElement('i'); d.textContent = s; return d.innerHTML; };
     if (view.kind === 'sea') { blocks = [...document.querySelectorAll('.lead > *, .top nav, .top .brand, .foot p')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left, r.top, r.right, r.bottom]); for (const x of view.list) add('name', `<b>${text(x.name)}</b><span>${text(x.line || '')}</span>`, () => { const n = nodes.get(x.id); return n && spot(n.group.position.x, 0, n.group.position.z + (n.isle ? n.isle.radius * 0.92 : 9)); }, () => handlers.open?.(x.id)); for (const t of clusterTags) add('cluster', `${text(t.text)}`, () => spot(t.pos.x, 0, t.pos.z)); }
-    if ((view.kind === 'isle' || view.kind === 'build') && focus?.isle) for (const p of view.pins || []) { const a = focus.isle.anchors[p.slot]; if (a) add('dot', `<b>${text(p.label)}</b>`, () => { const g = focus.group.position; return spot(g.x + a.x, a.y + 0.35, g.z + a.z); }, () => { look(p.slot); handlers.slot?.(p.slot); }).dataset.slot = p.slot; }
+    if ((view.kind === 'isle' || view.kind === 'build') && focus?.isle) for (const p of view.pins || []) { const a = focus.isle.anchors[p.slot]; if (a) add('dot', `<b><i>${text(p.label)}</i><u>${text(p.ask)}</u><em>${text(p.answer)}</em></b>`, () => { const g = focus.group.position; return spot(g.x + a.x, a.y + 0.35, g.z + a.z); }, () => { look(p.slot); handlers.slot?.(p.slot); }).dataset.slot = p.slot; }
     if (view.kind === 'pair') view.both.forEach(x => add('name', `<b>${text(x.name)}</b>`, () => { const n = nodes.get(x.id); return n && spot(n.group.position.x, 0, n.group.position.z + 10); }));
     if (view.kind === 'life') add('you', `<b>You</b>`, () => { const h = hero && (hero.at || hero.pos); if (!h) return null; const g = crowd.n.group.position; return spot(g.x + h.x, h.y + 0.62, g.z + h.z); });
   }
   let blocks = []; // where the page's own words are, so names keep clear of them
-  function place() { const taken = view.kind === 'sea' ? blocks.slice() : []; const on = labels.map(l => ({ l, p: l.get() })).filter(x => { const ok = x.p && x.p.x > -90 && x.p.x < W + 90 && x.p.y > 0 && x.p.y < H - padNow.b * 0.96 + 40 && x.p.x < W - padNow.r + 40; x.l.e.style.visibility = ok ? 'visible' : 'hidden'; return ok; }).sort((a, b) => a.p.z - b.p.z);
-    for (const { l, p } of on) { l.w ||= l.e.offsetWidth; l.h ||= l.e.offsetHeight; const r = [p.x - l.w / 2, p.y, p.x + l.w / 2, p.y + l.h], hit = l.cls === 'name' || l.cls === 'dot' ? taken.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]) : false; const small = (hit || (l.cls === 'dot' && QUIET.has(l.e.dataset.slot))) && !l.e.classList.contains('on'); l.e.classList.toggle('min', small); if (!small) taken.push(r); l.e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; l.e.style.opacity = l.cls === 'name' ? clamp(2.4 - Math.max(0, (p.z - 0.985) * 90), 0.35, 1) : 1; } }
-  const QUIET = new Set(['settlement', 'property', 'nature', 'kinship_care']); // shown as plain dots until touched, so the view stays clear
-  function look(slot) { const a = focus?.isle?.anchors[slot]; labels.forEach(l => l.e.classList.toggle('on', l.e.dataset.slot === slot)); if (!a) return; note(4); fly({ y: a.y * 0.6, dist: fit(a.dist * 0.62, a.dist * 0.42), pitch: 0.42, track: { x: a.x, z: a.z } }, 1.3); goal.yaw = pose.yaw; }
+  function place() { const taken = view.kind === 'sea' ? blocks.slice() : [[0, 0, W, padNow.t * 1.25], [0, 0, 310, portrait() ? 0 : 130]]; near(); const on = labels.map(l => ({ l, p: l.get() })).filter(x => { const ok = x.p && x.p.x > -90 && x.p.x < W + 90 && x.p.y > 0 && x.p.y < H - padNow.b * 0.96 + 40 && x.p.x < W - padNow.r + 40; x.l.e.style.visibility = ok ? 'visible' : 'hidden'; return ok; }).sort((a, b) => rank(a.l) - rank(b.l) || a.p.z - b.p.z);
+    for (const { l, p } of on) {
+      const lit = l.e.classList.contains('on'); if (l.lit !== lit || !l.w) { l.lit = lit; l.e.classList.remove('min'); l.e.style.setProperty('--up', '0px'); l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; }
+      if (l.cls === 'dot') { place1(l, p, lit, taken); continue; }
+      const edge = lit && l.cls === 'name' ? clamp(p.x, l.w / 2 + 4, Math.max(l.w / 2 + 4, W - l.w / 2 - 4)) : p.x; p.x = edge; const r = [p.x - l.w / 2, p.y, p.x + l.w / 2, p.y + l.h], hit = l.cls === 'name' && taken.some(q => overlap(r, q)); const small = hit && !lit; l.e.classList.toggle('min', small); if (!small) taken.push(r); l.e.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; l.e.style.opacity = l.cls === 'name' ? clamp(2.4 - Math.max(0, (p.z - 0.985) * 90), 0.35, 1) : 1; } }
+  const overlap = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1], QUIET = new Set(['settlement', 'property', 'nature']); // the last to get words when there is little room
+  const rank = l => (l.e.classList.contains('on') ? 0 : l.e.dataset.slot === 'tech' ? 1 : QUIET.has(l.e.dataset.slot) ? 3 : 2);
+  const STEMS = [0, -16, 20, 40, 60, 80, 100, 120].flatMap(k => [[k, 0], [k, 0.25], [k, -0.25], [k, 0.47], [k, -0.47]]);
+  // A marker on a building. It stands on a taller stem when that keeps its words clear of the others, and shrinks to a dot only if nothing fits.
+  function place1(l, p, lit, taken) {
+    const wide = W - padNow.r, fit1 = q => clamp(q, l.w / 2 + 6, Math.max(l.w / 2 + 6, wide - l.w / 2 - 6)); let x = fit1(p.x); const box = up => [x - l.w / 2, p.y - l.h - up, x + l.w / 2, p.y - 20 - up]; let up = 0, fits = false;
+    if (lit) { up = Math.min(0, p.y - l.h - padNow.t * 1.25 - 4); fits = true; } else for (const [k, side] of [l.was || STEMS[0], ...STEMS]) { x = fit1(p.x + side * l.w); if (box(k)[1] > padNow.t * 1.25 && !taken.some(q => overlap(box(k), q))) { up = k; fits = true; l.was = [k, side]; break; } }
+    if (fits) taken.push(box(up)); l.e.classList.toggle('min', !fits); l.e.style.setProperty('--up', (lit ? 0 : up).toFixed(0) + 'px'); l.e.style.setProperty('--dx', (fits ? p.x - x : 0).toFixed(1) + 'px'); l.e.style.opacity = 1;
+    l.e.style.transform = `translate(${(fits ? x : p.x).toFixed(1)}px, ${(p.y - (lit ? up : 0)).toFixed(1)}px)`;
+  }
+  // On a touch screen nothing can hover, so the island nearest the middle says what it is.
+  function near() {
+    if (view.kind !== 'sea' || !coarse || clusterTags.length) return; let best = null, d0 = 1e9; const names = labels.filter(l => l.cls === 'name');
+    for (const l of names) { const p = l.get(); if (!p) continue; const d = Math.hypot(p.x - W / 2, (p.y - H * 0.54) * 1.3) - (l.e.classList.contains('on') ? 40 : 0); if (d < d0) { d0 = d; best = l; } } names.forEach(l => l.e.classList.toggle('on', l === best));
+  }
+  function look(slot) { const a = focus?.isle?.anchors[slot]; labels.forEach(l => l.e.classList.toggle('on', l.e.dataset.slot === slot)); if (!a) return false; note(4); fly({ y: a.y * 0.6, dist: fit(a.dist * 0.62, a.dist * 0.42), pitch: 0.42, track: { x: a.x, z: a.z } }, 1.3); goal.yaw = pose.yaw; return true; }
 
   // ---------------------------------------------------------------- touch, mouse, wheel
   let drag = null; const pointers = new Map();
@@ -211,7 +229,7 @@
     canvas.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === '+' || e.key === '=') goal.dist = zoom(goal.dist * 0.85); else if (e.key === '-') goal.dist = zoom(goal.dist * 1.18); else if (k) { stop(); if (view.kind === 'sea') { goal.x += k[0] * 8; goal.z += k[1] * 8; } else { goal.yaw += k[0] * 0.2; goal.pitch = clamp(goal.pitch - k[1] * 0.1, 0.1, 1.35); } } else return; e.preventDefault(); lastTouch = U.time.value; });
   }
   const stop = () => { if (flight) { flight = null; goal = { ...goal, x: pose.x, y: pose.y, z: pose.z, yaw: pose.yaw, pitch: pose.pitch, dist: pose.dist }; if (focus && view.kind !== 'sea') goal.track = { x: pose.x - focus.group.position.x, z: pose.z - focus.group.position.z }; } };
-  const zoom = d => (view.kind === 'sea' ? clamp(d, 34, 300) : view.kind === 'life' ? clamp(d, 2, 12) : clamp(d, 5, 70));
+  const zoom = d => (view.kind === 'sea' ? clamp(d, 34, 300) : view.kind === 'life' ? clamp(d, 2, 12) : (view.kind === 'isle' && d > 78 && handlers.out && setTimeout(handlers.out), clamp(d, 5, 80)));
   const under = (x, y) => { const v = new T.Vector3((x / W) * 2 - 1, 1 - (y / H) * 2, 0.5).unproject(cam).sub(cam.position), t = -cam.position.y / v.y; return t > 0 ? v.multiplyScalar(t).add(cam.position) : null; };
   const isleAt = (x, y) => { const p = under(x, y); if (!p) return null; let best = null, d0 = 12; for (const n of nodes.values()) { const d = Math.hypot(n.group.position.x - p.x, n.group.position.z - p.z + 1); if (d < d0) { d0 = d; best = n; } } return best; };
   let over = null; function hover(e) { const n = isleAt(e.clientX, e.clientY); if (n === over) return; over = n; canvas.style.cursor = n ? 'pointer' : 'grab'; labels.forEach((l, i) => l.cls === 'name' && l.e.classList.toggle('on', !!n && view.list[i]?.id === n.id)); }
@@ -266,11 +284,11 @@
   }
 
   // ---------------------------------------------------------------- the loop
-  let last = 0, rest = 0, slow = 0, frames = 0, handle = 0, tick = 0; const TIMES = [];
+  let hushed = 0, last = 0, rest = 0, slow = 0, frames = 0, handle = 0, tick = 0; const TIMES = [];
   function frame(now) {
-    handle = requestAnimationFrame(frame); if (document.hidden || dead) { last = now; return; } const raw = (now - last) / 1000, dt = clamp(raw, 0.001, 0.05); if (view.kind === 'idle' && coarse && tick > 30 && ++rest % 4) return; last = now; U.time.value += dt; tick++; update(dt); draw(); if (tick === 3) canvas.classList.add('lit'); // mostly covered by the page: draw less often, to spare the battery
+    handle = requestAnimationFrame(frame); if (document.hidden || dead) { last = now; return; } const raw = (now - last) / 1000, dt = clamp(raw, 0.001, 0.05); if (view.kind === 'idle' && coarse && tick > 30 && ++rest % 4) return; if (coarse && now < hushed && ++rest % 6) return; last = now; U.time.value += dt; tick++; update(dt); draw(); if (tick === 3) canvas.classList.add('lit'); // mostly covered by the page: draw less often, to spare the battery
     // Keep it smooth: if frames are slow for a while, draw fewer pixels. If they stay very slow, fall back to the flat drawings.
-    if (!queue.length && raw < 1) { TIMES.push(raw); if (TIMES.length >= 60) { const m = TIMES.sort((a, b) => a - b)[30]; TIMES.length = 0; if (view.kind === 'idle') slow = 0; else if (m > 0.026 && ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.8); size(); } else if (m > 0.04 && sunLight.castShadow) sunLight.castShadow = false; else if (m > 0.12 && !World.stubborn) { if (++slow > 2) World.off('slow'); } else slow = 0; } }
+    if (!queue.length && raw < 1 && now > hushed + 400) { TIMES.push(raw); if (TIMES.length >= 60) { const m = TIMES.sort((a, b) => a - b)[30]; TIMES.length = 0; if (view.kind === 'idle') slow = 0; else if (m > 0.026 && ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.8); size(); } else if (m > 0.04 && sunLight.castShadow) sunLight.castShadow = false; else if (m > 0.12 && !World.stubborn) { if (++slow > 2) World.off('slow'); } else slow = 0; } }
   }
   const queue = []; // islands still to be built, nearest first, one per frame so the page never freezes
   function update(dt) {
@@ -278,6 +296,8 @@
     daylight(dt); let moving = false;
     for (const q of nodes.values()) { const d = q.goal.distanceTo(q.pos); if (d > 0.02) { moving = true; q.pos.lerp(q.goal, 1 - Math.exp(-dt * (calm.matches ? 99 : 2.1))); } q.group.position.set(q.pos.x, 0, q.pos.z); if (q.growing) { q.grow.value += dt; if (q.grow.value > 2.6) { q.growing = false; q.grow.value = 9; } }
       if (q.boats && q.isle) for (const b of q.boats) { const s = q.isle, t = U.time.value * 0.045 + b.i * 2.1, a = 1.15 + (b.i ? 0.45 : 0.2) + (s.travel === 0 && b.i ? t : 0), k = s.coast(a) * S * (b.i ? 1.3 + b.i * 0.1 : 1.13); if (!(sail && q === focus && b.i === 0)) { b.m.position.set(Math.cos(a) * k, 0.02 + Math.sin(U.time.value * 1.4 + b.i) * 0.03, Math.sin(a) * k); b.m.rotation.set(Math.sin(U.time.value * 1.1 + b.i) * 0.05, -a - Math.PI / 2, Math.sin(U.time.value * 0.9 + b.i) * 0.04); } } }
+    for (const q of nodes.values()) if (q.drones?.length) q.drones.forEach((m, i) => { // back and forth between the hub and people's homes
+      const s = q.isle, a = s.anchors.tech, h = s.houses[(i * 5) % s.houses.length] || [0, 0], p = (U.time.value * 0.05 + i * 0.41) % 2, k = smooth(0.06, 0.94, p < 1 ? p : 2 - p), x = a.x + (h[0] * S - a.x) * k, z = a.z + (h[1] * S - a.z) * k; m.position.set(x, 1.35 + Math.sin(k * Math.PI) * 1.1 + Math.sin(U.time.value * 2 + i) * 0.04, z); m.rotation.y = Math.atan2(h[0] * S - a.x, h[1] * S - a.z); });
     if (sail && hero) { sail.t += dt; const p = sail.from.clone().addScaledVector(sail.dir, Math.pow(Math.max(0, sail.t - 0.8), 1.4) * 0.55), b = focus.boats[0].m; b.position.copy(p).setY(0.03 + Math.sin(U.time.value * 1.5) * 0.04); b.rotation.set(0, Math.atan2(sail.dir.x, sail.dir.z) - Math.PI / 2, Math.sin(U.time.value) * 0.05); hero.at = p.clone().setY(0.34); hero.turn = Math.atan2(sail.dir.x, sail.dir.z); }
     if (focus?.isle) { const g = focus.group.position; lamp.position.set(g.x, 2.6, g.z + 0.4); lamp.intensity = U.night.value * 26; } else lamp.intensity = 0;
     step(dt); camera(dt);
@@ -288,8 +308,10 @@
     skyMesh.position.copy(cam.position); seaMesh.position.set(Math.round(cam.position.x), 0, Math.round(cam.position.z)); place(); if (tick % 12 === 0) { hear(); handlers.clock?.(clock(), focus?.isle ? { home: 'People are at home', work: 'People are at work', free: 'People are free' }[busy(hour, focus.isle.hours)] : '', U.night.value > 0.5); }
   }
   let skyMesh, seaMesh;
+  // The side from which no house stands between the camera and the person.
+  const openView = () => { const s = focus.isle, far = portrait() ? 6 : 5; let best = 0.5, d0 = -1; for (let i = 0; i < 16; i++) { const a = 0.5 + i * 0.3927; let d = 9; for (const h of s.houses) for (const k of [0.45, 0.75, 1]) d = Math.min(d, Math.hypot(h[0] * S - hero.x * S - Math.sin(a) * far * k, h[1] * S - hero.y * S - Math.cos(a) * far * k)); if (d > 1.3) return a; if (d > d0) { d0 = d; best = a; } } return best; };
   // What still has to happen once the island in focus exists.
-  function after() { people(focus); chimneys(focus); if (view.kind === 'life') { live(view); fly({ dist: portrait() ? 6.4 : 5.2, pitch: 0.3, yaw: 0.5, track: null }, 2.6); } else if (view.kind === 'isle' || view.kind === 'build') { if (view.fresh) fly(isleView(focus)); } relabel(); if (view.slot && view.kind !== 'life') look(view.slot); }
+  function after() { people(focus); chimneys(focus); if (view.kind === 'life') { live(view); fly({ dist: portrait() ? 6.4 : 5.2, pitch: 0.34, yaw: openView(), track: null }, 2.6); } else if (view.kind === 'isle' || view.kind === 'build') { if (view.fresh) fly(isleView(focus)); } relabel(); if (view.slot && view.kind !== 'life') look(view.slot); }
 
   // ---------------------------------------------------------------- what the pages can ask for
   const World = (window.World = {
@@ -302,7 +324,7 @@
       gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.NoToneMapping; scene = new T.Scene(); scene.fog = new T.FogExp2('#c9e8f6', U.fog.value); cam = new T.PerspectiveCamera(FOV, 1, 0.5, 900);
       sunLight = new T.DirectionalLight('#fff', 3); sunLight.castShadow = true; sunLight.shadow.mapSize.setScalar(coarse ? 1536 : 2048); sunLight.shadow.camera.far = 240; sunLight.shadow.bias = -0.0004; hemi = new T.HemisphereLight('#bcd', '#997', 1.4); lamp = new T.PointLight('#ffae55', 0, 11, 1.4); scene.add(sunLight, sunLight.target, hemi, lamp);
       U.waves.value = ripples(); skyMesh = sky(); skyMesh.renderOrder = -2; seaMesh = water(); seaMesh.frustumCulled = skyMesh.frustumCulled = false; scene.add(skyMesh, seaMesh); plainMat = thingMat(still);
-      const b = new K.Builder(); K.boat(b); boatGeo = b.geometry(); const p = new K.Builder(); p.add('taper', 0, 0, 0, 0.15, 0.21, 0.12, '#ffffff', { shade: 0.35 }); bodyGeo = p.geometry(); const q = new K.Builder(); q.add('ball', 0, 0.265, 0, 0.105, 0.12, 0.105, '#ffffff', { soft: true, shade: 0.15 }); headGeo = q.geometry();
+      const b = new K.Builder(); K.boat(b); boatGeo = b.geometry(); const f = new K.Builder(); K.drone(f); droneGeo = f.geometry(); const p = new K.Builder(); p.add('taper', 0, 0, 0, 0.15, 0.21, 0.12, '#ffffff', { shade: 0.35 }); bodyGeo = p.geometry(); const q = new K.Builder(); q.add('ball', 0, 0.265, 0, 0.105, 0.12, 0.105, '#ffffff', { soft: true, shade: 0.15 }); headGeo = q.geometry();
       air(); lens(); size(); input(); addEventListener('resize', () => { if (dead) return; const was = portrait(); size(); if (view.kind === 'sea' && was !== portrait()) World.show(view); else if (view.kind === 'sea') fly(seaView(), 0.5); });
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); World.off('lost'); }); daylight(0); World.ready = true; last = performance.now(); handle = requestAnimationFrame(frame); return true;
     },
@@ -318,7 +340,7 @@
       if (view.fresh && !n.isle) fly({ x: n.goal.x, y: 0.6, z: n.goal.z, yaw: 0.32, pitch: 0.56, dist: 40, track: { x: 0, z: 0 } });
     },
     run(s) { while (queue.length) update(0.02); for (let t = 0; t < s; t += 0.05) update(0.05); draw(); }, // jump ahead; the tests use it
-    look, leave, stay, sound, note, clock,
+    hush() { hushed = performance.now() + 180; }, look, leave, stay, sound, note, clock,
     dusk() { skipTo = U.night.value > 0.5 ? 8 : 21.2; }, back() { if (focus) { labels.forEach(l => l.e.classList.remove('on')); fly(isleView(focus), 1.2); } },
     pad(p) { pad = { l: 0, r: 0, t: 0, b: 0, ...p }; }, at(h) { hour = h; skipTo = null; },
     highlight(id) { const i = view.list ? view.list.findIndex(x => x.id === id) : -1, n = nodes.get(id); labels.forEach((l, k) => l.cls === 'name' && l.e.classList.toggle('on', k === i)); if (n && view.kind === 'sea') fly({ x: n.goal.x, z: n.goal.z + 6 }, 0.8); },
