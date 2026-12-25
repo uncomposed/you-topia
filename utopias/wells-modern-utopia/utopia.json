@@ -397,7 +397,7 @@
         {
           "id": "wel-work",
           "question": "Must people work?",
-          "answer": "No law makes an adult work, and someone with money may be idle. Without money a person gets food and shelter only by giving up their freedom, so most must earn.",
+          "answer": "No law makes an adult work, and someone with money may be idle. Those without money who will work are lent money and found a job. Otherwise food and shelter come only at the price of freedom, so most must earn.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 5, Sections 3 and 4"
@@ -925,7 +925,7 @@
       "costs": [
         "No vote unless they join the samurai, which takes an examination",
         "May not have a child while on the minimum wage or in debt",
-        "Losing all money means food and shelter only at the price of freedom",
+        "Losing all money means food and shelter only at the price of freedom, unless they take the work and loans the state offers",
         "The book says that people it calls dull count neither for work nor for direction of the state"
       ],
       "addressed": "yes"

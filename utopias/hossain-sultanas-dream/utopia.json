@@ -365,7 +365,7 @@
           "visible_as": "Kitchens with pipes of light and no chimneys.",
           "source": {
             "ref": "hossain1905",
-            "where": "The talk in the kitchen"
+            "where": "The talk in the kitchen; and The talk after the war, about crime and farming"
           },
           "confidence": "high"
         },
@@ -479,7 +479,7 @@
       "name": "A former magistrate",
       "situation": "Held a public post before the war. Asked the Queen to let him return, since it was the army that failed.",
       "gains": [
-        "Spared the prison he said the army officers deserved"
+        "The country has not been attacked since the war"
       ],
       "costs": [
         "His post is gone",
