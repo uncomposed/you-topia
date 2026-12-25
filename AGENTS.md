@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-You are working in the YOU-topia repo. It holds utopias as structured JSON. Read `README.md` and `docs/decisions.md` before changing anything.
+You are working in the You-topia repo. It holds utopias as structured JSON. Read `README.md` and `docs/decisions.md` before changing anything.
 
 ## Which job are you doing?
 

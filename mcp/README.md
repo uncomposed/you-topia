@@ -1,4 +1,4 @@
-# YOU-topia for AI agents
+# You-topia for AI agents
 
 An MCP server that lets someone's own AI agent read the collection, interview them, check the result and hand back a link that opens it on the site.
 

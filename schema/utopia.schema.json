@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://you-topia.dev/schema/utopia.schema.json",
-  "title": "YOU-topia utopia document",
+  "title": "You-topia utopia document",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "id", "name", "kind", "summary", "authors", "forked_from", "sources", "constraints", "slots", "roles", "open_questions"],

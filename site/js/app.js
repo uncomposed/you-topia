@@ -118,7 +118,7 @@
         <p>Each island is one answer, drawn from a book or by a visitor. Open one to see how it works, be given a random life there, and decide if you would stay.</p>
         <p class="row"><a class="btn" href="#/build">Build your own</a> <a class="btn quiet" href="#/role">Give me a random life</a></p>
       <div class="sorter"><label for="group">Group the islands by</label>
-        <select id="group"><option value="">nothing</option><optgroup label="Big ideas">${IDEAS.map(q => `<option value="idea-${q.id}"${'idea-' + q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup><optgroup label="Rules">${M.shared.map(q => `<option value="${q.id}"${q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup></select></div></div><div id="warn"${/^idea-/.test(by || '') ? '' : ' hidden'}>${UNCHECKED}<p class="hint">Each island is sorted once, by what we read as its main answer. Many would fit more than one group.</p></div>
+        <select id="group"><option value="">nothing</option><optgroup label="Big ideas">${IDEAS.map(q => `<option value="idea-${q.id}"${'idea-' + q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup><optgroup label="Rules">${M.shared.map(q => `<option value="${q.id}"${q.id === by ? ' selected' : ''}>${esc(q.question)}</option>`).join('')}</optgroup></select></div><div id="warn"${/^idea-/.test(by || '') ? '' : ' hidden'}>${UNCHECKED}<p class="hint">Each island is sorted once, by what we read as its main answer. Many would fit more than one group.</p></div></div>
       <div id="sea">${groups()}</div></div>${mine.length ? '' : '<p class="note">Utopias you build show up here too.</p>'}`);
     $('#group').onchange = e => { set('group', e.target.value); $('#sea').innerHTML = groups(); $('#warn').hidden = !/^idea-/.test(e.target.value); $('.shore').classList.toggle('grouped', !!e.target.value); sea(); };
     $('.shore').classList.toggle('grouped', !!by); sea();
@@ -654,7 +654,7 @@
   let first = true;
   function page(title, html) {
     main.classList.remove('touring');
-    main.innerHTML = html; root.classList.remove('folded'); if (live() && !/^#\/(u|s|role|build|fork|edit|yours|compare)?(\/|$)/.test(location.hash || '#/')) stage({ kind: 'idle' }); if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'YOU-topia' : title + ' | YOU-topia';
+    main.innerHTML = html; root.classList.remove('folded'); if (live() && !/^#\/(u|s|role|build|fork|edit|yours|compare)?(\/|$)/.test(location.hash || '#/')) stage({ kind: 'idle' }); if (Date.now() - (say.at || 0) > 150) $('#say').classList.remove('on'); document.title = title === 'Explore' ? 'You-topia' : title + ' | You-topia';
     if (!first) { window.scrollTo(0, 0); main.scrollTop = 0; const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } first = false;
   }
   function route() {

@@ -1,4 +1,4 @@
-# YOU-topia
+# You-topia
 
 A collection of people's ideas of utopia, written as structured data so they can be explored, compared, forked and merged.
 

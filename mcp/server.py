@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YOU-topia MCP server: lets a visitor's own AI agent read, draft, check and open utopias.
+"""You-topia MCP server: lets a visitor's own AI agent read, draft, check and open utopias.
 
     python mcp/server.py                     for an agent on the same computer (stdio)
     python mcp/server.py --http --port 8000  for agents elsewhere (streamable HTTP at /mcp)
