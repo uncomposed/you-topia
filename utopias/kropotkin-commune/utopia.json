@@ -29,7 +29,7 @@
   "slots": {
     "membership_scale": {
       "status": "stated",
-      "stance": "A commune is a great city with its region, millions strong, joined to others by free agreement.",
+      "stance": "The main example is a great city with its region, millions strong. Smaller towns may form communes too, and communes join by free agreement.",
       "decisions": [
         {"id": "kro-size", "question": "How large is one community?", "answer": "About 3.6 million: Paris with the two departments of Seine and Seine-et-Oise, on about 1.5 million acres. Other passages round this to 3.5 million.", "parameter": {"value": "hundreds of thousands or more", "domain": {"options": ["a few dozen people", "a few hundred people", "a few thousand people", "tens of thousands of people", "hundreds of thousands or more", "a whole nation or more"]}}, "source": {"ref": "kropotkin1892", "where": "Chapter XVII, Agriculture, section II"}, "confidence": "high"},
         {"id": "kro-federation", "question": "How do communes join up?", "answer": "They federate freely, in some cases into nations, and need not follow present national frontiers. Large labour associations run railways and docks between communes.", "source": {"ref": "kropotkin1892", "where": "Preface (dated January 1913)"}, "confidence": "high"},

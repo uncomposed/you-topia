@@ -310,7 +310,7 @@
    ]
   },
   "shared-care": {
-   "note": "The text names doctors for the sick and nurses for guardians' babies. No rule covering everyone was found.",
+   "note": "The text names doctors for the sick and nurses for guardians' babies. One medical rule covers the whole city: quick cures are given, and the incurably sick are left to die. No rule on other care covering everyone was found.",
    "rules": [
     "plato-incurable"
    ]
@@ -327,7 +327,7 @@
    ]
   },
   "shared-settlement": {
-   "note": "The book wants land peopled evenly and no capital, but never says whether most people live in towns, villages or farms.",
+   "note": "The book prefers one small city, and advises no capital and land peopled evenly only for a larger state. It never says whether most people live in towns, villages or farms.",
    "rules": [
     "rou-capital"
    ]

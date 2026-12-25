@@ -37,7 +37,7 @@
     },
     "settlement": {
       "status": "stated",
-      "stance": "No ruling capital, and people spread evenly over the land.",
+      "stance": "One small city is best. If several towns must be joined, no ruling capital, and people spread evenly over the land.",
       "decisions": [
         {"id": "rou-capital", "question": "What happens if the state contains several towns?", "answer": "Joining several towns into one state is called bad in itself. Where it cannot be avoided, no town is the capital: the seat of government moves from town to town, the country's estates meet in each by turn, and the land is peopled evenly with the same rights everywhere.", "visible_as": "Several towns of similar standing, each with an assembly place, and no palace in any of them.", "source": {"ref": "rousseau1762", "where": "Book III, chapter XIII"}, "confidence": "high"}
       ]
@@ -143,7 +143,7 @@
   "open_questions": [
     "This is a treatise on legitimate government, not a picture of an existing or imagined country. It allows for many forms of state and says the right one depends on size, climate and people. This page follows its preferred case.",
     "The question on community size is left out. The book wants a very small city but gives no number. Ten thousand citizens appears only as an arithmetic example.",
-    "The question on kind of place is left out. The book wants land peopled evenly and no capital, but never says whether most people live in towns, villages or farms.",
+    "The question on kind of place is left out. The book prefers one small city. Only for a state too large for that does it advise no capital and land peopled evenly. It never says whether most people live in towns, villages or farms.",
     "The question on how goods reach people is left out. Private property and some exchange are assumed and commerce is distrusted, but no system of distribution is described.",
     "The question on public finance is left out. No option fits, because the ideal is personal service in place of taxes. Book III, chapter VIII still assumes the government lives on contributions from what citizens produce beyond their needs.",
     "The question on whether people must work is left out, and so are working hours. The duty stated is public service on demand, not a general duty to work.",

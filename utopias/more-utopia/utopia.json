@@ -17,7 +17,7 @@
     ],
     "stress_events": [
       {"id": "more-s1", "event": "A city grows past its limit", "response": "People move between households, and from fast-growing cities to thin ones. Only when the whole island has too many are citizens sent to found a colony, on land the mainland people leave uncultivated. If a plague empties towns and the others cannot spare enough people, colonists are called back, even if the colony is given up.", "source": {"ref": "more1516", "where": "Of Their Traffic"}},
-      {"id": "more-s2", "event": "War", "response": "They say they detest war. They fight to defend themselves or friends, to free an oppressed nation, to back friends in an attack they judged fair, and when someone who killed or wounded a Utopian is not handed over. The gold reserve hires foreign troops, chiefly the Zapolets.", "source": {"ref": "more1516", "where": "Of Their Military Discipline"}},
+      {"id": "more-s2", "event": "War", "response": "They say they detest war. They fight to defend themselves or friends, to free an oppressed nation, to back friends in an attack they judged fair, and when someone who killed or wounded a Utopian is not handed over. They also call it just to fight those who keep others off land they leave idle. The gold reserve hires foreign troops, chiefly the Zapolets.", "source": {"ref": "more1516", "where": "Of Their Military Discipline; Of Their Traffic"}},
       {"id": "more-s3", "event": "A bad harvest", "response": "The yearly council at Amaurot has towns with plenty supply towns that are short, for nothing in return. Two years' stores are laid up before anything is sold abroad.", "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}}
     ]
   },
@@ -125,7 +125,7 @@
     },
     "mobility_outside": {
       "status": "stated",
-      "stance": "Travel beyond a city's own district needs a passport; war is outsourced.",
+      "stance": "Travel beyond a city's own district needs a passport; hired troops are preferred for war, but the island itself is defended only by its own people.",
       "decisions": [
         {"id": "more-shared-travel", "question": "May people travel or leave?", "answer": "Leave is easy to get, but anyone caught outside their city's district without a passport is sent home in disgrace, and made a slave the second time. Inside the district a man needs only his father's permission and his wife's consent.", "parameter": {"value": "with permission", "domain": {"options": ["freely", "with permission", "not normally"]}}, "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"},
         {"id": "more-passport", "question": "May people travel freely?", "answer": "Only within their own city's district, where a man needs just his father's permission and his wife's consent. To go further, travellers need leave from their Syphogrant and Tranibors and a passport from the Prince that fixes their return. A first offence is punished as flight; a second means slavery.", "parameter": {"value": "passport required", "domain": {"options": ["free travel", "passport required", "no travel"]}}, "visible_as": "Checkpoints at city gates.", "source": {"ref": "more1516", "where": "Of the Travelling of the Utopians"}, "confidence": "high"},

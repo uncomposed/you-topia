@@ -337,7 +337,7 @@
           "answer": "Priests and governors are made eunuchs to keep them from marriage, on the view that wives and children disturb church and state.",
           "source": {
             "ref": "cav1668",
-            "where": "The Empress questions the statesmen"
+            "where": "The Empress questions the priests"
           },
           "confidence": "high"
         },
@@ -361,7 +361,7 @@
         {
           "id": "cav-shared-speech",
           "question": "What may be taught or said?",
-          "answer": "Study and dispute are funded and encouraged, on condition that they cause no faction in state or religion. The telescopes are spared on that condition, and the logicians are confined to their schools.",
+          "answer": "Study is encouraged. Dispute is allowed, on condition that it causes no faction in state or religion. The telescopes are spared on condition that quarrels stay in the schools, and the logicians, whose profession the Empress dislikes, are confined to theirs.",
           "visible_as": "Arguments behind school walls.",
           "parameter": {
             "value": "anything, with some limits",
@@ -561,7 +561,7 @@
       "costs": [
         "May not wear gold or jewels",
         "No part in making rules",
-        "The book says nothing about who is poor, who serves, or who cannot work"
+        "Some serve the court: giants stand guard, and fish-men lie in the water for nobles to dance on. The book does not say who is poor or who cannot work"
       ],
       "addressed": "partly"
     },

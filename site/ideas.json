@@ -1942,7 +1942,7 @@
    }
   },
   "cavendish-blazing-world": {
-   "key": "One absolute Empress and one religion keep the peace, while each kind of animal-person runs its own branch of science.",
+   "key": "One absolute Empress and one religion keep the peace, while each kind of animal-person follows the work that suits it, many of them in the sciences.",
    "problem": {
     "option": null,
     "text": "Many rulers, many religions and many laws split a people into factions and war.",
@@ -2797,7 +2797,7 @@
    },
    "tech": {
     "option": "it hardly comes up",
-    "text": "The plan rests on land, arms and voting procedure, with balls and boxes as its only equipment.",
+    "text": "The plan rests on land, arms and voting procedure. Its equipment is balls and boxes for the ballot, printed laws, and muskets and cannon for the musters.",
     "rests": [
      "tech"
     ]

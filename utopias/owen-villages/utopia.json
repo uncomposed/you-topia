@@ -604,7 +604,7 @@
         {
           "id": "owe-girls",
           "question": "Are girls taught the same as boys?",
-          "answer": "Partly. At New Lanark both learn reading, writing and arithmetic. Girls also sew, cook and keep house, and every boy is taught the use of arms.",
+          "answer": "Partly. At New Lanark both learn reading, writing and arithmetic. Owen also plans for girls to learn to sew, cook and keep house, and for every boy to be taught the use of arms.",
           "source": {
             "ref": "owen-newview",
             "where": "Essay Third"
@@ -723,7 +723,7 @@
         {
           "id": "owe-recreation",
           "question": "What happens after work?",
-          "answer": "Harmless amusement is provided on purpose. At New Lanark that meant gardens, walks, and winter evenings of lectures alternating with dancing.",
+          "answer": "Harmless amusement is provided on purpose. At New Lanark that meant gardens and walks. Winter evenings of lectures alternating with dancing were planned.",
           "visible_as": "Walks, gardens and a room for dancing.",
           "source": {
             "ref": "owen-newview",
@@ -783,7 +783,7 @@
       "costs": [
         "Not said whether she sits on the governing committee",
         "Her children sleep in shared quarters while at school",
-        "Girls, unlike boys, are trained in sewing, cooking and housekeeping at New Lanark"
+        "At New Lanark girls, unlike boys, are to be trained in sewing, cooking and housekeeping"
       ],
       "addressed": "partly"
     },
@@ -798,7 +798,7 @@
       "costs": [
         "Habits and beliefs are deliberately formed by others",
         "Sleeps apart from the parents while at school",
-        "Boys are drilled for defence"
+        "Children's exercises include group movements meant partly for war"
       ],
       "addressed": "yes"
     },
