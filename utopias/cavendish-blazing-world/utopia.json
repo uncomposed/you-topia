@@ -1,0 +1,600 @@
+{
+  "schema_version": "0.1.0",
+  "id": "cavendish-blazing-world",
+  "name": "Cavendish's Blazing World",
+  "kind": "seed",
+  "summary": "Margaret Cavendish's The Blazing World (1666; read in the 1668 printing): a world past the North Pole, peopled by talking animal-people, where one absolute Empress sponsors science, keeps one religion, and then goes to war for her old country.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "cav1668",
+      "title": "The Description of a New World, Called the Blazing-World (1668 printing; Project Gutenberg eBook 51783)",
+      "author": "Margaret Cavendish, Duchess of Newcastle",
+      "year": 1666,
+      "url": "https://www.gutenberg.org/cache/epub/51783/pg51783.txt",
+      "access": "read_in_full",
+      "note": "First published 1666. Both parts, the preface and the epilogue were read. Cavendish calls the work fancy joined to a book of natural philosophy, not a plan for government."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "unlimited",
+      "value": "marvels",
+      "note": "Wind engines, microscopes, submarines, stones that burn when wet, a gum that restores youth."
+    },
+    "assumptions": [
+      {
+        "id": "cav-a1",
+        "statement": "A state, like a body, should have one head; a state with many governors is a monster.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The Empress questions the statesmen"
+        }
+      },
+      {
+        "id": "cav-a2",
+        "statement": "Many laws and many opinions breed factions, and factions end in war.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The Empress questions the statesmen; end of the first part"
+        }
+      },
+      {
+        "id": "cav-a3",
+        "statement": "Learning brings quarrels, because people want to seem wiser than one another and will not give up their opinions.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The Duchess's advice, end of the first part"
+        }
+      },
+      {
+        "id": "cav-a4",
+        "statement": "Belief cannot be forced, and love holds people to their duties longer than fear does.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The Empress's chapels"
+        }
+      },
+      {
+        "id": "cav-a5",
+        "statement": "Each kind of creature has work that suits its nature.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The founding of the societies"
+        }
+      },
+      {
+        "id": "cav-a6",
+        "statement": "Human greed has no limit, so more gold would only make people fight harder for it.",
+        "source": {
+          "ref": "cav1668",
+          "where": "Second part, the voyage home"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "cav-s1",
+        "event": "The scholars' telescopes set them quarrelling",
+        "response": "The Empress orders the glasses broken. The bear-men plead, and she spares them if the quarrels stay in the schools.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The bear-men's telescopes"
+        }
+      },
+      {
+        "id": "cav-s2",
+        "event": "The ruler fears people will tire of her religion",
+        "response": "She builds chapels of fire and of light and preaches in them, without force.",
+        "source": {
+          "ref": "cav1668",
+          "where": "The Empress's chapels"
+        }
+      },
+      {
+        "id": "cav-s3",
+        "event": "Societies split into factions and rebellion looks near",
+        "response": "The Duchess advises restoring the old single order and closing the societies. The Empress is persuaded to go back; the book does not say what was closed.",
+        "source": {
+          "ref": "cav1668",
+          "where": "End of the first part"
+        }
+      },
+      {
+        "id": "cav-s4",
+        "event": "War threatens the ruler's native country in another world",
+        "response": "She goes with submarines and fire-stones, destroys fleets and towns, and forces the other nations to pay tribute to its king.",
+        "source": {
+          "ref": "cav1668",
+          "where": "Second part"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "One world of many islands and many kinds of people, under one emperor and one language.",
+      "decisions": [
+        {
+          "id": "cav-shared-scale",
+          "question": "How large is one community?",
+          "answer": "The whole world is one state, with one emperor and one language. The book calls it populous but gives no number for it or for any city.",
+          "parameter": {
+            "value": "a whole nation or more",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "cav1668",
+            "where": "The arrival at the Emperor's seat"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-kinds",
+          "question": "Who are the people?",
+          "answer": "People of many sorts: bear-, fox-, bird-, fish-, worm-, fly-, ant-, ape-, spider-, lice-, parrot-men and others, satyrs, giants, and men of green, purple, scarlet and other colours. They share one language.",
+          "visible_as": "Crowds of different creatures walking upright.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The arrival at the Emperor's seat"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-join",
+          "question": "Can a stranger join?",
+          "answer": "The one stranger in the story is received kindly, taught by use of the language, carried to the Emperor as a present, and married to him. The book records no rule for anyone else.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The opening voyage"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Cities of precious stone line the one river in; the capital is built of gold on many islands.",
+      "decisions": [
+        {
+          "id": "cav-cities",
+          "question": "Where do people live?",
+          "answer": "Cities of marble, amber, coral and other materials stand along the narrow river that leads in. The Bear-men's city is made of caves. The book does not say where most people live.",
+          "visible_as": "Cities of coloured stone along a winding river.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The opening voyage and the approach to Paradise"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-low",
+          "question": "How are buildings made?",
+          "answer": "No more than two storeys, with thick walls, arches and many pillars, for coolness, warmth, strength and splendour.",
+          "visible_as": "Broad, low, arcaded buildings.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress and her architects"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Gold and jewels are plentiful, but only the imperial family may wear them.",
+      "decisions": [
+        {
+          "id": "cav-gold",
+          "question": "Who may wear gold and jewels?",
+          "answer": "Only the imperial race, who are the only nobles, may use or wear gold. Only the Emperor, Empress and eldest son may wear jewels, although both are everywhere.",
+          "visible_as": "One family glittering; everyone else without gold.",
+          "source": {
+            "ref": "cav1668",
+            "where": "After the Empress is crowned"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "No coin; goods change hands by barter.",
+      "decisions": [
+        {
+          "id": "cav-shared-goods",
+          "question": "How do most goods reach people?",
+          "answer": "By trading one kind of goods for another. There is no coin. The book does not describe markets or how anyone gets what they cannot trade for.",
+          "source": {
+            "ref": "cav1668",
+            "where": "After the Empress is crowned"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "silent",
+      "note": "The whole book was read. No tax, due or levy on the Blazing World's own people is described. The tribute in the second part is taken from nations of another world."
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Each kind of creature takes up the work thought to suit its nature.",
+      "decisions": [
+        {
+          "id": "cav-species-work",
+          "question": "How is work divided?",
+          "answer": "Each sort of creature follows the profession most proper to its kind, and the Empress encourages this: bear-men experiment, bird-men study the sky, ape-men do chemistry, lice-men measure, giants build.",
+          "visible_as": "One kind of creature at each kind of workshop.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The founding of the societies"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-societies",
+          "question": "Who organises study?",
+          "answer": "The Empress founds schools and societies, sets each a field, questions them, and can rebuke or dissolve them. She dissolves the lice-men's society when their weighings disagree.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The founding of the societies; the lice-men's audience"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "One absolute ruler, few laws, and officials drawn from the imperial blood.",
+      "decisions": [
+        {
+          "id": "cav-shared-rules",
+          "question": "Who makes the rules?",
+          "answer": "One sovereign. The Emperor marries the stranger and gives her absolute power to rule the world as she pleases.",
+          "visible_as": "A single throne.",
+          "parameter": {
+            "value": "one ruler",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves",
+                "people picked by lottery"
+              ]
+            }
+          },
+          "source": {
+            "ref": "cav1668",
+            "where": "The Emperor receives the Lady"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-few-laws",
+          "question": "How much law is there?",
+          "answer": "Few laws, because many laws are said to make divisions, then factions, then war.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress questions the statesmen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-officials",
+          "question": "Who holds office?",
+          "answer": "Priests and governors are princes of the imperial blood, made eunuchs so that they will not marry. Women hold no public employment.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The arrival; the Empress questions the statesmen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-undo",
+          "question": "Can the ruler's changes be undone?",
+          "answer": "The Empress finds that her own changes have brought factions. The Duchess advises going back to one sovereign, one religion, one law and one language, and closing the societies. The Empress is willing, fears the disgrace of reversing herself, and is answered that it would be an honour. The second part opens with the government settled, without saying which societies closed.",
+          "source": {
+            "ref": "cav1668",
+            "where": "End of the first part"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-secrecy",
+          "question": "Does the ruler act in secret?",
+          "answer": "The Empress keeps her fire-stone secret, and travels to another world with a spirit standing in for her soul so that neither the Emperor nor any subject will know.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The chapels; the journey of the two souls"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Men pray apart from women; officials may not marry; a rare gum renews the old.",
+      "decisions": [
+        {
+          "id": "cav-marriage",
+          "question": "Who may marry?",
+          "answer": "Priests and governors are made eunuchs to keep them from marriage, on the view that wives and children disturb church and state.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress questions the statesmen"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-elixir",
+          "question": "Who gets to live long?",
+          "answer": "A gum from a hollow rock, taken over nine months, makes an old man look twenty. It is how the book explains imperial family members who have lived for centuries. It does not say whether anyone else may have it.",
+          "visible_as": "A hollow rock in golden sand.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The chemists' account of the imperial race"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Learning is sponsored and lively, but quarrels must stay inside the schools.",
+      "decisions": [
+        {
+          "id": "cav-shared-speech",
+          "question": "What may be taught or said?",
+          "answer": "Study and dispute are funded and encouraged, on condition that they cause no faction in state or religion. The telescopes are spared on that condition, and the logicians are confined to their schools.",
+          "visible_as": "Arguments behind school walls.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "cav1668",
+            "where": "The bear-men's telescopes; the logicians' dispute"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-useful",
+          "question": "What should researchers work on?",
+          "answer": "The Empress tells the chemists to stop hunting for the first ingredients of nature and do experiments that benefit the public.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress and the chemists"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "A rich, mild country whose nobles hunt; its rare stones are put to use.",
+      "decisions": [
+        {
+          "id": "cav-hunting",
+          "question": "Is hunting allowed?",
+          "answer": "Hunting is the chief recreation of the imperial race, whose only meat is fowl. The book gives no rule about hunting for others.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The chemists' account of the imperial race"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-firestone",
+          "question": "What powers its wonders?",
+          "answer": "Natural stones: one bursts into flame when wet, another gives light without heat. Ships are driven by engines that draw in air and blow it out as wind.",
+          "visible_as": "A stone that burns in the rain.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The voyage; the chapels"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "One tiny, sometimes frozen way in; no enemies at home, and overwhelming force used abroad.",
+      "decisions": [
+        {
+          "id": "cav-one-way",
+          "question": "How does one get in?",
+          "answer": "By one passage from the world at the pole, too small for anything larger than a packet-boat and sometimes frozen shut. Inside, a winding river lets only small boats reach the capital. So there are no invasions.",
+          "visible_as": "A single narrow channel between tall rocks.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The approach to Paradise; the second part, the search for a passage"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-war",
+          "question": "How does it deal with other societies?",
+          "answer": "When her native country in another world is attacked, the Empress takes submarines and fire-stones there, burns the enemy fleets, then burns the towns of nations that refuse to pay tribute to its king, until that king rules the whole world.",
+          "visible_as": "Gold ships painted black, surfacing at night.",
+          "source": {
+            "ref": "cav1668",
+            "where": "Second part"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "One religion for all, spread by preaching and spectacle without force.",
+      "decisions": [
+        {
+          "id": "cav-shared-belief",
+          "question": "What may people believe?",
+          "answer": "One faith. The priests say there is no difference of opinion, and the Empress then converts everyone to her own religion by persuasion.",
+          "parameter": {
+            "value": "one shared faith or creed",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress questions the priests; the Empress's chapels"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-women-worship",
+          "question": "May women worship with others?",
+          "answer": "At first no: women pray alone at home so as not to distract men. The Empress then forms a congregation of women with herself at its head.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress questions the priests; the Empress converts the women"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-chapels",
+          "question": "How is belief kept up?",
+          "answer": "With two turning chapels: one seems to burn while she preaches on punishment, the other glows while she preaches comfort. She keeps the burning stone secret. The book praises this as belief without force or bloodshed.",
+          "visible_as": "Two chapels, one in flames and one glowing.",
+          "source": {
+            "ref": "cav1668",
+            "where": "The Empress's chapels"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "cav-leisure",
+          "question": "What do people do for pleasure?",
+          "answer": "The imperial family and nobles hold races, water dances and concerts by fish-men and bird-men. The Emperor asks the Duchess to set up a theatre.",
+          "visible_as": "Dancing on the backs of fish-men.",
+          "source": {
+            "ref": "cav1668",
+            "where": "End of the second part"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "cav-resisting-nation",
+      "name": "Townsperson in a nation that refuses tribute",
+      "situation": "Someone in the other world whose rulers will not pay the Empress's native king. This is who the book treats worst.",
+      "gains": [
+        "Warned before the first towns are burned"
+      ],
+      "costs": [
+        "Ships destroyed and houses set on fire by stones that water only feeds",
+        "In one tide-watered country, a year of barren land",
+        "No say: the only terms offered are to submit and pay"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "cav-woman",
+      "name": "Woman of the Blazing World",
+      "situation": "An ordinary woman, not the Empress.",
+      "gains": [
+        "Gets a congregation of her own once the Empress founds one",
+        "The book praises women's wit and judgement as converts"
+      ],
+      "costs": [
+        "No public employment",
+        "Barred from men's worship, and said to disturb church and state",
+        "Nothing says the Empress opened any office to women"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "cav-scholar",
+      "name": "Bear-man or lice-man in a society",
+      "situation": "A creature whose kind has been given one field of study.",
+      "gains": [
+        "Paid attention by the ruler and encouraged in the work",
+        "Allowed to dispute inside the schools"
+      ],
+      "costs": [
+        "The field follows from what kind of creature you are",
+        "The ruler can order your instruments broken or your society dissolved",
+        "Advised against at the end as a source of faction"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "cav-subject",
+      "name": "Subject outside the imperial family",
+      "situation": "One of the many-coloured or animal-people who are not nobles.",
+      "gains": [
+        "No wars, rebels or civil quarrels at home, the book says",
+        "Few laws"
+      ],
+      "costs": [
+        "May not wear gold or jewels",
+        "No part in making rules",
+        "The book says nothing about who is poor, who serves, or who cannot work"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "cav-eunuch",
+      "name": "Priest or governor",
+      "situation": "A prince of the imperial blood put into office.",
+      "gains": [
+        "Office, rank and the right to wear gold"
+      ],
+      "costs": [
+        "Made a eunuch so as not to marry"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "cav-stranger",
+      "name": "Stranger who arrives by sea",
+      "situation": "The young lady carried off by a merchant and driven through the pole.",
+      "gains": [
+        "Rescued and treated with courtesy",
+        "Becomes Empress"
+      ],
+      "costs": [
+        "Carried on as a present for the Emperor",
+        "The book records no one asking before she is made his wife"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "Left out because the book gives no clear answer: where most people live, who owns the land, how homes are got, whether work is required and for how long, who raises children, who cares for the sick and old, how wild land is treated, and whether subjects may leave.",
+    "No famine, flood, plague response or crime and punishment is described for the Blazing World.",
+    "The book is a fantasy with the author in it as a character. This page records what the story describes, not what Cavendish would have legislated."
+  ]
+}
