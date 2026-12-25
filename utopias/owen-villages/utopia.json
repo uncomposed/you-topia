@@ -1,0 +1,841 @@
+{
+  "schema_version": "0.1.0",
+  "id": "owen-villages",
+  "name": "Owen's New Villages",
+  "kind": "seed",
+  "summary": "Villages of about 1,200 people around a great square, farming with spades and running workshops, eating together and schooling every child from two. Character comes from surroundings, so good ones are meant to replace punishment. Who runs a village depends on who paid for it.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "owen-lanark",
+      "title": "Report to the County of Lanark of a Plan for Relieving Public Distress and Removing Discontent (scan at the Marxists Internet Archive)",
+      "author": "Robert Owen",
+      "year": 1821,
+      "url": "https://www.marxists.org/reference/subject/economics/owen/lanark.pdf",
+      "access": "read_in_full",
+      "note": "Presented in 1820, this printing dated 1821. Read in full, with its appendix, from machine text recognised from the page scans, so small wording errors are possible. The appendix's letter on spade farming and the land proposal by A. J. Hamilton are not by Owen. The engraved plan of the village was not examined."
+    },
+    {
+      "id": "owen-newview",
+      "title": "A New View of Society; or, Essays on the Principle of the Formation of the Human Character (four essays and dedications, 1816 text at the Marxists Internet Archive)",
+      "author": "Robert Owen",
+      "year": 1816,
+      "url": "https://www.marxists.org/reference/subject/economics/owen/society/index.htm",
+      "access": "read_in_full",
+      "note": "Essays written 1813 to 1816. They describe Owen's reforms at the New Lanark mills and propose laws for Britain. The new villages come from the later report."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1820",
+      "note": "Steam engines and spinning machinery, with spade farming chosen on purpose over the horse plough."
+    },
+    "assumptions": [
+      {
+        "id": "owe-a1",
+        "statement": "People's characters are formed for them by their surroundings and upbringing, not by themselves, so any community can be given any general character.",
+        "source": {
+          "ref": "owen-newview",
+          "where": "Essays First and Third"
+        }
+      },
+      {
+        "id": "owe-a2",
+        "statement": "Once needs are easily met and children are trained well, the wish to pile up wealth, seek rank or cheat will fade.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Part III, fourth and fifth heads"
+        }
+      },
+      {
+        "id": "owe-a3",
+        "statement": "Digging by spade yields enough more than ploughing to repay the extra labour and the capital.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Part II"
+        }
+      },
+      {
+        "id": "owe-a4",
+        "statement": "Machinery has raised what people can produce so far that everyone can be kept in comfort by short and easy work.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Part I, and Part III, third head"
+        }
+      },
+      {
+        "id": "owe-a5",
+        "statement": "Once one village can be seen working, others will take up the plan of their own accord, without force or loss to anyone.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Closing summary"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "owe-s1",
+        "event": "A harvest far worse than usual",
+        "response": "Granaries and storehouses hold enough to carry the villagers through it.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Part III, fifth head"
+        }
+      },
+      {
+        "id": "owe-s2",
+        "event": "The first village is badly arranged and things go wrong",
+        "response": "Mistakes and partial failures are expected at first and are to be corrected by experience.",
+        "source": {
+          "ref": "owen-lanark",
+          "where": "Part III, fourth head"
+        }
+      },
+      {
+        "id": "owe-s3",
+        "event": "Trade collapses and people outside the villages lose their work",
+        "response": "Government offers useful public work to all who apply, at a little under the private rate.",
+        "source": {
+          "ref": "owen-newview",
+          "where": "Essay Fourth"
+        }
+      },
+      {
+        "id": "owe-s4",
+        "event": "A population resists the manager, steals and quarrels (this happened at New Lanark, which is not one of the new villages)",
+        "response": "No one is prosecuted for theft. Checks make it harder, honest earning is taught, quarrels go to the manager, and kindness is kept up for years until trust comes.",
+        "source": {
+          "ref": "owen-newview",
+          "where": "Essay Second"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "Villages of 300 to 2,000 people, ideally 800 to 1,200. Success is meant to lead to more villages.",
+      "decisions": [
+        {
+          "id": "owe-scale",
+          "question": "How large is one community?",
+          "answer": "Between 300 and 2,000 men, women and children, with 800 to 1,200 thought best.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, first head (number of persons)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-population",
+          "question": "How many people live in one village?",
+          "answer": "About 1,200 is the size used to work out the land. 300 is the least and 2,000 the most.",
+          "parameter": {
+            "value": 1200,
+            "domain": {
+              "min": 100,
+              "max": 10000
+            },
+            "unit": "people"
+          },
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, first and second heads"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-spread",
+          "question": "What happens as the idea catches on?",
+          "answer": "More villages are founded and trade with one another. People in the old society join only when what they see persuades them.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fifth head, and the closing summary"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Farming villages built as a large square, set in the middle of their own land, with workshops behind a belt of trees.",
+      "decisions": [
+        {
+          "id": "owe-settlement",
+          "question": "What kind of place do most people live in?",
+          "answer": "Agricultural villages with manufacturing added, meant to give the advantages of both town and country.",
+          "parameter": {
+            "value": "villages",
+            "domain": {
+              "options": [
+                "scattered homes",
+                "villages",
+                "towns with countryside around them",
+                "large cities",
+                "always on the move"
+              ]
+            }
+          },
+          "visible_as": "A large square of buildings in the middle of its fields.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, first head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-square",
+          "question": "How is a village laid out?",
+          "answer": "A large parallelogram with no courts, alleys or streets. Homes line the sides. Kitchen, eating rooms, schools and places of worship stand in a line across the middle. Gardens lie just outside, then roads, then workshops screened by a plantation.",
+          "visible_as": "A hollow square with a row of public buildings across it, gardens around it and workshops beyond the trees.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "Whoever founds a village supplies land and capital. Inside, members are fed from a common store and are expected to stop wanting to pile up wealth.",
+      "decisions": [
+        {
+          "id": "owe-land",
+          "question": "Who owns the land?",
+          "answer": "It depends on who founds the village: landowners, capitalists, companies, parishes, counties, or an association of the members themselves. No single owner is laid down.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fourth head (formation and superintendence)"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-homes",
+          "question": "How do people get a home?",
+          "answer": "Each adult has private sleeping and sitting rooms in the sides of the square, with no kitchen. No rent or price for them is mentioned.",
+          "visible_as": "Matching apartments looking into the square on one side and over gardens on the other.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "owe-repay",
+          "question": "What do the villagers owe the people who paid for the village?",
+          "answer": "Those taken on because they had no work are to support themselves and also pay the interest on the capital that set them working.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Closing summary, after the parable of the vine"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-accumulate",
+          "question": "May people build up private wealth?",
+          "answer": "No rule forbids it. Owen expects the wish to disappear once everyone's needs are easily met.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fifth head"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Members take what they need from the village store. Villages swap surpluses at cost, counted in labour, using paper notes.",
+      "decisions": [
+        {
+          "id": "owe-allocation",
+          "question": "How do most goods reach people?",
+          "answer": "Each member may freely take whatever they need from the general store of the community.",
+          "parameter": {
+            "value": "taken freely as needed",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "visible_as": "A storehouse and granary that people draw from without paying.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fifth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-labour-money",
+          "question": "What is value measured in?",
+          "answer": "Human labour replaces gold and silver. Goods are exchanged according to the labour in them, through paper notes issued only for goods received into store.",
+          "parameter": {
+            "value": "labour",
+            "domain": {
+              "options": [
+                "labour",
+                "gold and silver",
+                "bank paper",
+                "no measure"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part I, and Part III, fifth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-meals",
+          "question": "Where do people eat?",
+          "answer": "Food is cooked in one place and eaten together, as one family.",
+          "parameter": {
+            "value": "together",
+            "domain": {
+              "options": [
+                "together",
+                "at home",
+                "either"
+              ]
+            }
+          },
+          "visible_as": "One long dining hall with its kitchen.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "A village pays the same taxes as anyone else, by selling surplus to the outside world. It is meant to cost government almost nothing.",
+      "decisions": [
+        {
+          "id": "owe-finance",
+          "question": "What mainly pays for shared things?",
+          "answer": "Inside the village, shared things come from the members' common work. The village also pays the state the usual taxes on its land, capital and labour, raising coin by selling surplus outside.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fifth and sixth heads"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "owe-capital",
+          "question": "Who puts up the money to start a village?",
+          "answer": "Landowners or large capitalists, companies with benevolent funds, parishes and counties wanting to cut poor rates, or farmers, mechanics and tradespeople joining together.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fourth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-public-works",
+          "question": "What happens to people outside the villages who cannot find work?",
+          "answer": "Government should always offer useful public work, such as road building, paid somewhat below the local private rate but never below what a modest living needs.",
+          "parameter": {
+            "value": "public work below the private rate",
+            "domain": {
+              "options": [
+                "public work below the private rate",
+                "poor relief",
+                "nothing"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Fourth"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Everyone does a share of light farm and workshop work, with spades rather than ploughs. Each child is trained for all the main jobs.",
+      "decisions": [
+        {
+          "id": "owe-spade",
+          "question": "How is the land worked?",
+          "answer": "By spade in place of the plough, which Owen holds gives bigger crops and work for many more people.",
+          "parameter": {
+            "value": "by spade",
+            "domain": {
+              "options": [
+                "by spade",
+                "by horse plough",
+                "by machine"
+              ]
+            }
+          },
+          "visible_as": "Rows of people digging, and no plough horses.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part II"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-rotation",
+          "question": "Is each person tied to one trade?",
+          "answer": "No. Members take turns in the workshops and alternate that with farming and gardening. The fine division of labour is rejected.",
+          "parameter": {
+            "value": "jobs rotate",
+            "domain": {
+              "options": [
+                "jobs rotate",
+                "one trade for life",
+                "free choice"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-machines",
+          "question": "What are machines for?",
+          "answer": "To do the fine manual work that harms health, and to make so much that providing necessities feels like little more than healthy recreation.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, second head, and third head on training"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Villages founded by others are run by whoever the founders appoint. Self-founded ones are run by every member in a set age band, with no elections.",
+      "decisions": [
+        {
+          "id": "owe-governance",
+          "question": "Who makes the rules?",
+          "answer": "It depends on who paid. A village founded by landowners, capitalists, companies, parishes or counties is run by their appointees under the founders' rules. One formed by the middle and working classes governs itself through a committee of all members of a certain age.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fourth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-age-committee",
+          "question": "Who sits on the committee of a self-governing village?",
+          "answer": "Every member between certain ages, for instance 35 to 45. Each later returns to being governed, and there are no elections. The text does not say whether women are included.",
+          "visible_as": "A council chamber where the middle-aged take their turn.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fourth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-punishment",
+          "question": "What happens to people who break the rules?",
+          "answer": "Owen expects upbringing and surroundings to prevent wrongdoing, so villages need no courts, prisons or punishments.",
+          "parameter": {
+            "value": "prevention, no punishment",
+            "domain": {
+              "options": [
+                "prevention, no punishment",
+                "fines and shame",
+                "courts and prisons",
+                "expulsion"
+              ]
+            }
+          },
+          "visible_as": "No gaol and no courthouse.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, sixth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-rank",
+          "question": "Are there ranks?",
+          "answer": "Inside a village the only distinction is age or experience. Outside, the existing higher orders keep their honours and privileges, and villagers are expected not to want them.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, fourth head"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Parents and children stay close, but the children of a village are brought up together and sleep in shared quarters while at school.",
+      "decisions": [
+        {
+          "id": "owe-children",
+          "question": "Who raises children?",
+          "answer": "Children are trained together as though one family, under their parents' eye. They have general sleeping apartments while under tuition.",
+          "parameter": {
+            "value": "the community together",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "Children sleeping and learning in their own wing of the square.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-care",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "The workers raise enough for the young, the old and those unable to work, and the square has an infirmary. Lighter work comes with age.",
+          "parameter": {
+            "value": "the whole community together",
+            "domain": {
+              "options": [
+                "their family",
+                "a public service",
+                "the whole community together",
+                "whoever they can pay"
+              ]
+            }
+          },
+          "visible_as": "An infirmary in the side of the square.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part I, and Part III, third and fourth heads"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "owe-dress",
+          "question": "What do people wear?",
+          "answer": "A plain dress designed for health. Boys wear something like Roman or Highland dress that leaves the limbs free, and girls have their own well-chosen dress. Changing fashion is expected to die out.",
+          "parameter": {
+            "value": "a common healthy dress",
+            "domain": {
+              "options": [
+                "a common healthy dress",
+                "free choice"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head, on dress"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Schooling from age two to twelve, learning from things more than books, with no rewards, punishments or competition.",
+      "decisions": [
+        {
+          "id": "owe-schools",
+          "question": "What schooling do children get?",
+          "answer": "One school for ages 2 to 6 and another for 6 to 12, teaching from things the children can see, with an outline of all knowledge by 12.",
+          "parameter": {
+            "value": 12,
+            "domain": {
+              "min": 5,
+              "max": 25
+            },
+            "unit": "age schooling ends"
+          },
+          "visible_as": "Two schools with a wide playground inside the square.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-no-prizes",
+          "question": "How are children motivated?",
+          "answer": "Without rewards, punishments or rivalry. If a child turns out badly, the fault lies with teachers and surroundings.",
+          "parameter": {
+            "value": "no rewards or punishments",
+            "domain": {
+              "options": [
+                "no rewards or punishments",
+                "prizes and penalties"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-national",
+          "question": "What should the state do about schooling?",
+          "answer": "Set up a uniform national system for all the poor and labouring classes, excluding no child, with trained teachers.",
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Fourth"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-girls",
+          "question": "Are girls taught the same as boys?",
+          "answer": "Partly. At New Lanark both learn reading, writing and arithmetic. Girls also sew, cook and keep house, and every boy is taught the use of arms.",
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Third"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Land is worked intensively like a garden, about half an acre to an acre and a half for each person.",
+      "decisions": [
+        {
+          "id": "owe-land-use",
+          "question": "How much land does a village farm?",
+          "answer": "From half an acre to an acre and a half a person, so 600 to 1,800 acres for 1,200 people, depending on how much it manufactures.",
+          "parameter": {
+            "value": 1,
+            "domain": {
+              "min": 0.1,
+              "max": 10
+            },
+            "unit": "acres per person"
+          },
+          "visible_as": "Closely dug fields and gardens, with a plantation screening the workshops.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, second head"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Villages take in strangers at an inn, trade with each other and the world, and can defend the country. Nothing is said about leaving.",
+      "decisions": [
+        {
+          "id": "owe-strangers",
+          "question": "How are visitors received?",
+          "answer": "The square includes an inn or house for strangers.",
+          "parameter": {
+            "value": "lodged at an inn",
+            "domain": {
+              "options": [
+                "lodged at an inn",
+                "kept out",
+                "taken into homes"
+              ]
+            }
+          },
+          "visible_as": "An inn in one side of the square.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, third head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-war",
+          "question": "How is the country defended?",
+          "answer": "Children's drill makes villagers able defenders. For the militia, villages would probably pay money in place of sending members.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Part III, sixth head"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-joining",
+          "question": "Who comes first, and who joins later?",
+          "answer": "The first villagers are people who are a burden to the country for want of work. Others in the old society may join once they can see that life is better inside.",
+          "source": {
+            "ref": "owen-lanark",
+            "where": "Closing summary, after the parable of the vine"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "The aim is happiness, each person's bound up with everyone's. There are places of worship, and Owen's mill village let each sect keep its conscience.",
+      "decisions": [
+        {
+          "id": "owe-belief",
+          "question": "What may people believe?",
+          "answer": "At New Lanark no sect was favoured and each kept full liberty of conscience. The village plan provides a church and places for worship.",
+          "parameter": {
+            "value": "anything",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "visible_as": "More than one place of worship in the middle row.",
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Second; village buildings from the County of Lanark report, Part III, third head"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "owe-purpose",
+          "question": "What is life for?",
+          "answer": "Happiness, which a person can only increase by adding to the happiness of others.",
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essays First and Third"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-recreation",
+          "question": "What happens after work?",
+          "answer": "Harmless amusement is provided on purpose. At New Lanark that meant gardens, walks, and winter evenings of lectures alternating with dancing.",
+          "visible_as": "Walks, gardens and a room for dancing.",
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Third"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "owe-drink",
+          "question": "What about drink?",
+          "answer": "For Britain at large: raise the tax on spirits until most people cannot afford them, withdraw gin-shop licences and make beer cheaper.",
+          "parameter": {
+            "value": "price spirits out of reach",
+            "domain": {
+              "options": [
+                "price spirits out of reach",
+                "ban all drink",
+                "leave it alone"
+              ]
+            }
+          },
+          "source": {
+            "ref": "owen-newview",
+            "where": "Essay Fourth"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "pauper",
+      "name": "A person out of work, moved into a village founded by the parish or county",
+      "situation": "The plan starts with people like this. The founders appoint who runs the village and make its rules.",
+      "gains": [
+        "Steady work, food, lodging and an infirmary",
+        "Children schooled from the age of two",
+        "A promise of life without courts or punishment"
+      ],
+      "costs": [
+        "No say in the rules or in who runs the village",
+        "Expected to earn the interest on the money that set the village up",
+        "The report says nothing about how to leave",
+        "Meals, dress and the raising of children follow the common plan"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "woman",
+      "name": "A woman in a village",
+      "situation": "The report counts men, women and children together and rarely speaks of women alone.",
+      "gains": [
+        "No separate household kitchen to run",
+        "Food and lodging for all members, and school for her children"
+      ],
+      "costs": [
+        "Not said whether she sits on the governing committee",
+        "Her children sleep in shared quarters while at school",
+        "Girls, unlike boys, are trained in sewing, cooking and housekeeping at New Lanark"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "child",
+      "name": "A child born in a village",
+      "situation": "The whole plan depends on how this child is brought up.",
+      "gains": [
+        "Schooling to age twelve with no punishments, prizes or rivalry",
+        "Healthy exercise and training for many kinds of work"
+      ],
+      "costs": [
+        "Habits and beliefs are deliberately formed by others",
+        "Sleeps apart from the parents while at school",
+        "Boys are drilled for defence"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "old-member",
+      "name": "A member past the age of governing",
+      "situation": "Power passes to each age group in turn.",
+      "gains": [
+        "Lighter work as age advances",
+        "Natural respect for age, and care from the community"
+      ],
+      "costs": [
+        "Back to being governed, with no vote for those outside the age band"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "outsider",
+      "name": "Someone still in the old society, such as a labourer who has a job",
+      "situation": "Not part of any village yet.",
+      "gains": [
+        "May join once persuaded",
+        "Might be offered public work if jobs run out"
+      ],
+      "costs": [
+        "Gets none of the village life until a place exists for them",
+        "The old ranks and privileges stay as they are"
+      ],
+      "addressed": "partly"
+    }
+  ],
+  "open_questions": [
+    "May a villager leave, and with what? Neither text says.",
+    "Are women members of the governing committee? The report says all members of certain ages and does not mention sex.",
+    "Who does the cooking, cleaning and care in a village, and do men take turns at it?",
+    "What happens to someone who will not work, or who breaks rules that prevention failed to stop?",
+    "In a village run for a parish or county, can the members ever take it over? A proposal by A. J. Hamilton printed with the report offers that, but it is not Owen's own text.",
+    "Hamilton also proposed taking in people who would otherwise be jailed. Owen answered that this would need changes and that the first village had better be for the industrious unemployed."
+  ]
+}

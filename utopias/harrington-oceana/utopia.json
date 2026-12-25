@@ -1,0 +1,831 @@
+{
+ "schema_version": "0.1.0",
+ "id": "harrington-oceana",
+ "name": "Harrington's Oceana",
+ "kind": "seed",
+ "summary": "England remade as a commonwealth in James Harrington's Oceana (1656): private land with a ceiling on each estate, secret ballots, officials who take turns, a Senate that proposes and a people's assembly that decides.",
+ "authors": [
+  "uncomposed (drafted with Claude)"
+ ],
+ "forked_from": null,
+ "sources": [
+  {
+   "id": "har1656",
+   "title": "The Commonwealth of Oceana (Project Gutenberg eBook 2801)",
+   "author": "James Harrington",
+   "year": 1656,
+   "url": "https://www.gutenberg.org/cache/epub/2801/pg2801.txt",
+   "access": "read_in_full",
+   "note": "Read once through by an AI in this plain-text edition, which lacks the diagrams the book refers to. The introduction is signed H. M.; the base text is not named."
+  }
+ ],
+ "constraints": {
+  "tech": {
+   "mode": "era",
+   "value": "1656",
+   "note": "Seventeenth-century farming, trade and arms."
+  },
+  "assumptions": [
+   {
+    "id": "oce-a1",
+    "statement": "In a country that lives off its land, whoever owns most of it will sooner or later hold the power, so government is stable only if it matches who owns what.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part I, the Preliminaries"
+    }
+   },
+   {
+    "id": "oce-a2",
+    "statement": "A few thousand owners will not agree to break the land limit or bring back a king, since they would gain nothing by it. Good arrangements can do what good intentions cannot.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part III, the debate under the thirteenth order"
+    }
+   },
+   {
+    "id": "oce-a4",
+    "statement": "Some people are wiser than the rest, and with education and leisure should propose; the many judge well what is put before them but should not be left to frame it.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part I, the Preliminaries, and Part III, the debate after the twentieth order"
+    }
+   },
+   {
+    "id": "oce-a3",
+    "statement": "A commonwealth whose orders never work against each other can last for ever.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part II, the Council of Legislators"
+    }
+   }
+  ],
+  "stress_events": [
+   {
+    "id": "oce-s1",
+    "event": "Invasion",
+    "response": "The older men are called out alongside the youth, at their own cost if they can bear it; the parish lends to those who cannot.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part III, twenty-seventh order"
+    }
+   },
+   {
+    "id": "oce-s2",
+    "event": "A sudden danger the ordinary procedure is too slow for",
+    "response": "The Senate makes the enlarged Council of War Dictator for three months.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part III, after the nineteenth order"
+    }
+   },
+   {
+    "id": "oce-s3",
+    "event": "The people grow by about a third",
+    "response": "The government draws up plans and costs for a war abroad.",
+    "source": {
+     "ref": "har1656",
+     "where": "Part IV"
+    }
+   }
+  ]
+ },
+ "slots": {
+  "membership_scale": {
+   "status": "stated",
+   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens vote; servants do not; the Senate is filled from the better off.",
+   "decisions": [
+    {
+     "id": "oce-shared-scale",
+     "question": "How large is one community?",
+     "answer": "The unit is the whole commonwealth, England under another name. It is divided into about 10,000 parishes, 1,000 hundreds and 50 tribes, and each level elects the next.",
+     "parameter": {
+      "value": "a whole nation or more",
+      "domain": {
+       "options": [
+        "a few dozen people",
+        "a few hundred people",
+        "a few thousand people",
+        "tens of thousands of people",
+        "hundreds of thousands or more",
+        "a whole nation or more"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the surveyors' institution"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-tribes",
+     "question": "How is the nation divided?",
+     "answer": "Into parishes, then hundreds of about a hundred deputies, then fifty tribes. A speaker in the legislators' debate reckons a million men in all, not counting women and children.",
+     "visible_as": "Fifty pavilions, each open on one side onto a mustering field.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, fourth order; the surveyors' account"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-servants",
+     "question": "Who counts as a citizen?",
+     "answer": "People are split into citizens and servants. A servant takes no part in government while a servant, and becomes a citizen on coming to live on his own means.",
+     "visible_as": "Servants standing outside while their masters vote.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, first order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-classes",
+     "question": "How are citizens ranked?",
+     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
+     "visible_as": "Riders on the right of the field, walkers on the left.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, second order and third order"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "settlement": {
+   "status": "stated",
+   "stance": "A country of farmers gathered by parish. No rule says where homes should stand.",
+   "decisions": [
+    {
+     "id": "oce-parishes",
+     "question": "How are people placed?",
+     "answer": "By where they live: parish, hundred and tribe. The book calls it a commonwealth of husbandmen, meaning farmers, but has a great capital too.",
+     "visible_as": "Parish churches whose bells call people to vote.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, fourth order; Part IV"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-city",
+     "question": "Do the cities have their own rules?",
+     "answer": "The capital has its own Senate of aldermen, who must be worth £10,000, and a common council that accepts or rejects what the aldermen propose.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the government of the city"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "property": {
+   "status": "stated",
+   "stance": "Private land, with a ceiling: nobody may build up an estate worth more than £2,000 a year.",
+   "decisions": [
+    {
+     "id": "oce-shared-land",
+     "question": "Who owns the land?",
+     "answer": "Land belongs to private owners. A limit on each estate is meant to keep it spread among many.",
+     "parameter": {
+      "value": "individuals",
+      "domain": {
+       "options": [
+        "individuals",
+        "the state",
+        "everyone in common",
+        "a company or trust",
+        "nobody",
+        "the town or local community"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, thirteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-agrarian",
+     "question": "Is there a limit on land?",
+     "answer": "An owner of more than £2,000 a year in land with more than one son must divide it among them, and nobody may buy past that figure. Land held above the legal proportion goes to the state.",
+     "parameter": {
+      "value": 2000,
+      "domain": {
+       "min": 100,
+       "max": 100000
+      },
+      "unit": "pounds of yearly land income"
+     },
+     "visible_as": "Boundary stones, and no estate much larger than its neighbours.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, thirteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-portions",
+     "question": "What may a daughter be given?",
+     "answer": "Unless she is an heiress, no more than £1,500 in lands, goods and money, from parents or anyone else.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, thirteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-orphans",
+     "question": "Can money be kept safe for an orphan?",
+     "answer": "In a later year, an unmarried orphan woman could pay £1,400 to the Treasury and draw £200 a year for life. A husband could not take it without her consent, checked by an official.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part IV"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "allocation": {
+   "status": "stated",
+   "stance": "Trade and money carry on. The land limit is the main check on riches.",
+   "decisions": [
+    {
+     "id": "oce-shared-goods",
+     "question": "How do most goods reach people?",
+     "answer": "Money, farming, manufacture, trade and paid labour carry on. The Archon argues that sharing the land out equally would leave nobody to hire a labourer, and that industry earns far more than rent.",
+     "parameter": {
+      "value": "bought in a market",
+      "domain": {
+       "options": [
+        "bought in a market",
+        "equal shares or equal credit",
+        "taken freely as needed",
+        "handed out by officials",
+        "basics shared out, the rest bought"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the Archon's answer to Lord Epimonus after the twenty-fifth order"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "public_finance": {
+   "status": "stated",
+   "stance": "Taxes and an excise pay officials and build up public lands, which later yield an income.",
+   "decisions": [
+    {
+     "id": "oce-shared-money",
+     "question": "What mainly pays for shared things?",
+     "answer": "An excise, a tax on goods, pays the officials and builds a public fund for eleven years, after which it is meant to end. In a later year it is voted back for ten years. Other levies are passed down from tribes to hundreds to parishes.",
+     "parameter": {
+      "value": "taxes on income or trade",
+      "domain": {
+       "options": [
+        "taxes on income or trade",
+        "a charge on land",
+        "everyone's work, with no taxes",
+        "voluntary dues or fees"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-fifth order; eleventh order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-children-tax",
+     "question": "Does family size change what you pay?",
+     "answer": "A man with ten living children pays no taxes and one with five pays half. One married three years, or over 25, with no child born in marriage pays double.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, eleventh order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-salaries",
+     "question": "Are officials paid?",
+     "answer": "Yes. Senators get £500 a year, and members of the people's assembly get weekly pay, more for horse than for foot.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-fifth order"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "work": {
+   "status": "stated",
+   "stance": "No rule makes adults work. Young men owe military service, and sons must be set to something at fifteen.",
+   "decisions": [
+    {
+     "id": "oce-schooling-end",
+     "question": "What happens to boys at fifteen?",
+     "answer": "Their parents, watched by the censors, set them to a trade or to further study. Most go to farming, manufacture or trade.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order and the discussion after it"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-service",
+     "question": "Who must serve in arms?",
+     "answer": "Young men from 18 to 30 are drawn by ballot into the army. An only son needs his parents' consent to be drawn. Lawyers, clergy, doctors and servants are outside it.",
+     "visible_as": "Games on the muster field with suits of armour as prizes.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-refusers",
+     "question": "What if a man refuses to serve?",
+     "answer": "Without an accepted excuse he counts as a public servant, pays a fifth of his yearly income for his protection and may hold no office except in the law.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the order on the youth's service"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "governance": {
+   "status": "stated",
+   "stance": "A Senate of better-off men debates and proposes, the people's deputies vote without debating, and offices rotate by secret ballot.",
+   "decisions": [
+    {
+     "id": "oce-shared-rules",
+     "question": "Who makes the rules?",
+     "answer": "A Senate of elected knights drafts and debates laws. An assembly of elected deputies, standing for the people, accepts or rejects them.",
+     "parameter": {
+      "value": "elected representatives",
+      "domain": {
+       "options": [
+        "everyone directly",
+        "elected representatives",
+        "trained experts or guardians",
+        "one ruler",
+        "nobody: people agree among themselves",
+        "people picked by lottery"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-third order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-two-houses",
+     "question": "Who may debate a law?",
+     "answer": "Only the Senate and its councils. A law is printed six weeks ahead, with no canvassing allowed meanwhile. The people's assembly then votes without debate, yes, no, or not clear, which sends it back to the Senate.",
+     "visible_as": "One hall full of speeches, and a field where people vote in silence.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twentieth order and twenty-third order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-senators",
+     "question": "Who can sit in the Senate?",
+     "answer": "The two senators each tribe sends every year are chosen from the horse, so they need at least £100 a year. Four of the seven deputies sent with them come from the foot.",
+     "visible_as": "Senators arriving on horseback.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twelfth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-professions",
+     "question": "Who else is kept out of office?",
+     "answer": "Lawyers, clergy and doctors skip the youth's service, and so cannot hold the elected offices. Judges advise the Senate without a vote.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order and the discussion after it"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-rotation",
+     "question": "How long may someone hold office?",
+     "answer": "National members serve three years, a third leaving each year, and then must stay out as long as they served.",
+     "parameter": {
+      "value": 3,
+      "domain": {
+       "min": 1,
+       "max": 10
+      },
+      "unit": "years"
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twelfth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-ballot",
+     "question": "How do people vote?",
+     "answer": "By secret ballot, dropping a linen pellet into a box so that others see one go in but not which side.",
+     "visible_as": "Boys carrying two-sided ballot boxes along the ranks.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, fifth order, on the parish ballot"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-marriage-office",
+     "question": "Who may hold the higher offices?",
+     "answer": "Nobody may be chosen as a knight or deputy until married.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twelfth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-dictator",
+     "question": "What happens in an emergency?",
+     "answer": "The Senate may add nine members to the Council of War, which then rules as Dictator for three months. It may make war and laws; its laws last a year unless confirmed.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, after the nineteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-founding",
+     "question": "Who writes the rules?",
+     "answer": "One man. The army deposes the Parliament and makes the Lord Archon sole lawgiver, with fifty councillors to help him, and the whole model is set up at once.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part I, the end of the Preliminaries"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-appeals",
+     "question": "Where can a person appeal?",
+     "answer": "To the people's assembly, which is the highest court. An appellant from another court first puts down £100, lost if the appeal fails. Martial law and the Council of War allow no appeal.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-third order"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "kinship_care": {
+   "status": "stated",
+   "stance": "Parents raise children. The state rewards large families and limits dowries.",
+   "decisions": [
+    {
+     "id": "oce-shared-children",
+     "question": "Who raises children?",
+     "answer": "Parents raise their children. A parent of several sons must send them to school, free if they cannot pay, or be punished by the censors.",
+     "parameter": {
+      "value": "parents with public help",
+      "domain": {
+       "options": [
+        "their parents",
+        "parents with public help",
+        "the community together",
+        "the state"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-marriage",
+     "question": "How is a marriage made legal?",
+     "answer": "By being announced before the parish congregation, the muster of the hundred or the tribe's officers.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, eleventh order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-morals",
+     "question": "Are women's lives policed?",
+     "answer": "In a later year, a woman of ill fame who could not show she lived on her own means or work, or a wasteful woman of property, could be warned, then barred from public gatherings and held until she paid £5.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part IV"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "education_knowledge": {
+   "status": "stated",
+   "stance": "Free schools for sons who cannot pay, two universities, open letters to government, and no debate in popular assemblies.",
+   "decisions": [
+    {
+     "id": "oce-shared-speech",
+     "question": "What may be taught or said?",
+     "answer": "Anyone may bring or send proposals to a public Academy, even unsigned. But starting a debate in a popular assembly is a crime, preachers who meddle in government can be removed, and stage poets are whipped for profanity.",
+     "parameter": {
+      "value": "anything, with some limits",
+      "domain": {
+       "options": [
+        "anything",
+        "anything, with some limits",
+        "only what is approved"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, eleventh order, nineteenth and twenty-second orders; Part IV"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-schools",
+     "question": "Who goes to school?",
+     "answer": "A parent of more than one son must send each to a school between about nine and fifteen, free if they cannot pay. An only son's education is left to the parent. The speech on the order leaves the building of further free schools to charity. Neither says anything about daughters.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-letters",
+     "question": "Can people advise the government?",
+     "answer": "Yes. Anyone may speak at the provosts' Academy or leave a letter there, and may not be seized for it even if it is a libel.",
+     "visible_as": "A lit room open each evening, with a doorkeeper taking letters.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, nineteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-debate-ban",
+     "question": "What happens to someone who stirs up debate among voters?",
+     "answer": "Anyone who tries to bring debate into a popular assembly, or to change the government at its root, can be tried and executed by the Council of War with no appeal.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, nineteenth order"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "nature": {
+   "status": "silent",
+   "note": "The thirty orders, which the book says hold the whole model, give no rule about wild land, animals or energy. One speech regrets that woods near the capital were cut and sold, and would keep walled parks for officials to hunt in."
+  },
+  "mobility_outside": {
+   "status": "stated",
+   "stance": "Travel needs a pass. An armed people, two ruled provinces, and a plan to lead the world by freeing other nations.",
+   "decisions": [
+    {
+     "id": "oce-shared-travel",
+     "question": "May people travel or leave?",
+     "answer": "A youth or other person may travel abroad with a pass from the censors, for a set time, under the ambassadors' authority.",
+     "parameter": {
+      "value": "with permission",
+      "domain": {
+       "options": [
+        "freely",
+        "with permission",
+        "not normally"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-sixth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-provinces",
+     "question": "What happens to the neighbouring lands?",
+     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, may send members to the Senate and assembly, and may appeal to the English people.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, twenty-fourth order, twenty-eighth and twenty-ninth orders"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-increase",
+     "question": "Is the country meant to stay as it is?",
+     "answer": "No. It is designed to grow: to free other peoples, stay at the head of them and draw men and money from them. A nation that cannot take an equal land law is not to be left free in this way.",
+     "visible_as": "Ships in the harbour and soldiers boarding.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the Archon's speech on the provinces and empire"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-war",
+     "question": "May the government go to war?",
+     "answer": "Not without the consent of the Senate and the people, except under the Dictator. War is paid for partly from spoils.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, nineteenth order and thirtieth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-objectors",
+     "question": "What if someone will not accept the new government?",
+     "answer": "At its founding the Archon is given a standing army of 12,000. For three years anyone who refuses the oath or declares for a rival party may leave with all property. If such parties remain after that, they pay for the army.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, the proposals voted after the model"
+     },
+     "confidence": "high"
+    }
+   ]
+  },
+  "meaning_culture": {
+   "status": "stated",
+   "stance": "A national church with liberty of conscience beside it, though not for Catholics, Jews or idolaters. Theatres are built and supervised.",
+   "decisions": [
+    {
+     "id": "oce-shared-belief",
+     "question": "What may people believe?",
+     "answer": "There is a national religion, and other congregations may worship freely. The protection leaves out Jewish and idolatrous worship, and the parish rule also leaves out Catholic ('popish') worship.",
+     "parameter": {
+      "value": "anything, with public limits",
+      "domain": {
+       "options": [
+        "anything",
+        "anything, with public limits",
+        "one shared faith or creed"
+       ]
+      }
+     },
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, sixth order and nineteenth order"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-pastors",
+     "question": "Who picks the parish minister?",
+     "answer": "The parish's elders, after a year's trial, by a two-thirds vote. Members of separate congregations need take no part. The clergy are paid decently, may hold no other public post and may not meet in synods.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part III, sixth order and the discussion after the twenty-sixth"
+     },
+     "confidence": "high"
+    },
+    {
+     "id": "oce-theatre",
+     "question": "Is there public entertainment?",
+     "answer": "Two theatres are built in a later year, inspected by officials, with poets paid from the takings.",
+     "visible_as": "Two theatres facing the voting ground.",
+     "source": {
+      "ref": "har1656",
+      "where": "Part IV"
+     },
+     "confidence": "high"
+    }
+   ]
+  }
+ },
+ "roles": [
+  {
+   "id": "oce-irish",
+   "name": "A person of Panopea (Ireland)",
+   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens short of land to move there. Of the roles here, this one has it hardest.",
+   "gains": [
+    "The same land limit as in England",
+    "The province may send members to the Senate and assembly"
+   ],
+   "costs": [
+    "An army is stationed over the province, at the province's cost",
+    "It is governed by a council sent from England, and the commonwealth takes revenue from lands there",
+    "The near loss of the earlier people is told without regret",
+    "The narrator says the land would have been better leased to another people for money"
+   ],
+   "addressed": "partly"
+  },
+  {
+   "id": "oce-servant",
+   "name": "Servant",
+   "situation": "A man who works in another's household and does not live on his own means.",
+   "gains": [
+    "Becomes a citizen if he comes to live on his own means"
+   ],
+   "costs": [
+    "No vote and no office while a servant",
+    "Outside the citizen army",
+    "The Archon likens letting servants govern to letting one's household servants run the family"
+   ],
+   "addressed": "partly"
+  },
+  {
+   "id": "oce-woman",
+   "name": "Wife or daughter",
+   "situation": "A woman in a citizen family. She has no vote or office; the orders speak of men throughout.",
+   "gains": [
+    "Smaller dowries are meant to make marriage less about money",
+    "An orphan can lodge money where a husband cannot take it without her consent"
+   ],
+   "costs": [
+    "No part in choosing anyone or passing any law",
+    "Her share of an inheritance is capped unless she is an heiress",
+    "The free-school rule speaks only of sons",
+    "In a later year, women judged ill-behaved could be barred from public places"
+   ],
+   "addressed": "partly"
+  },
+  {
+   "id": "oce-jew",
+   "name": "Jew",
+   "situation": "The narrator proposes leasing Panopea to Jews with their own laws, and says taking them in any other way would harm the commonwealth, in words that repeat a hostile stereotype.",
+   "gains": [
+    "In the narrator's proposal, own rites and laws in a separate province"
+   ],
+   "costs": [
+    "Worship is left out of the protection of conscience",
+    "Described as people who never join a nation and drain it"
+   ],
+   "addressed": "partly"
+  },
+  {
+   "id": "oce-royalist",
+   "name": "Royalist who will not accept the change",
+   "situation": "Someone from the losing side of the civil wars.",
+   "gains": [
+    "Equal right to office after taking the oath",
+    "Three years to leave with all property"
+   ],
+   "costs": [
+    "A standing army watches rival parties",
+    "If they hold out, they pay for that army"
+   ],
+   "addressed": "yes"
+  },
+  {
+   "id": "oce-heir",
+   "name": "Eldest son of a great estate",
+   "situation": "Like Lord Philautus, heir to £10,000 a year, who argues against the land law.",
+   "gains": [
+    "Keeps what the family now holds during his father's life",
+    "Can still hold office and be admired"
+   ],
+   "costs": [
+    "The estate is divided among the brothers",
+    "He cannot buy more land past the limit"
+   ],
+   "addressed": "yes"
+  },
+  {
+   "id": "oce-footman",
+   "name": "Small farmer in the foot",
+   "situation": "A citizen with less than £100 a year who turns out to vote and drill.",
+   "gains": [
+    "A secret vote and a turn at many local offices and as a deputy",
+    "Free schooling for sons if he cannot pay",
+    "No estate can grow past the limit and swallow the rest"
+   ],
+   "costs": [
+    "Cannot be chosen as a senator",
+    "Laws are voted on only by elected deputies, who may not debate them",
+    "Muster days and, for his sons, service in arms"
+   ],
+   "addressed": "yes"
+  }
+ ],
+ "open_questions": [
+  "The book is a proposal dressed as fiction. Much of it is speeches and procedure, and the narrator's voice and the Archon's are not always the same as a rule.",
+  "No rule says in words that women may not vote. Every order speaks of men, and women appear as making up the ballot pellets for them.",
+  "Panopea: the text says the plan of leasing it to Jews was not thought of in time, so it is a regret and not a rule.",
+  "Question left out, type of place most people live in: no rule states it.",
+  "Question left out, whether people must work: no rule for adults.",
+  "Question left out, length of the working day, how homes are got, and care for the sick or old: not found in the orders.",
+  "The market answer rests on money and trade carrying on. No order states how goods are to be shared.",
+  "The reasons come from speeches, mostly the Archon's. They are read here as the author's case, which the fiction does not strictly require.",
+  "Readings by historians and political theorists were not consulted."
+ ]
+}

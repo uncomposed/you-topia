@@ -1,0 +1,885 @@
+{
+  "schema_version": "0.1.0",
+  "id": "andreae-christianopolis",
+  "name": "Andreae's Christianopolis",
+  "kind": "seed",
+  "summary": "A small walled city of scholar-craftsmen on an island, told by a shipwrecked visitor in 1619. No money or private houses, food shared from public stores, short work by all, schooling for girls and boys, and one Christian faith. Women have no voice in church or council.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "and1619",
+      "title": "Christianopolis: An Ideal State of the Seventeenth Century, translated from the Latin by Felix Emil Held (Oxford University Press, New York, 1916)",
+      "author": "Johann Valentin Andreae",
+      "year": 1619,
+      "url": "https://archive.org/details/christianopolis00andr",
+      "access": "read_in_full",
+      "note": "The preface and all hundred chapters of the translation were read in a machine-scanned copy with some garbled words. The Latin was not read, and the translator's introduction was not used. 1619 is the date of the dedication."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1619",
+      "note": "Early seventeenth century, with printing, firearms, clocks, the new telescope, piped water and chemical furnaces."
+    },
+    "assumptions": [
+      {
+        "id": "and-a1",
+        "statement": "People are not untamable. A rightly built government on Christian lines can remove most of the vices others put up with.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter LXXIV"
+        }
+      },
+      {
+        "id": "and-a2",
+        "statement": "Taking away the chances to sin takes away most sins.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter LXXXVIII"
+        }
+      },
+      {
+        "id": "and-a3",
+        "statement": "When everyone works, short hours are enough and there is still leisure.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter XVI"
+        }
+      },
+      {
+        "id": "and-a4",
+        "statement": "A city stays safe only while God is pleased with it, so private sins are a public danger.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter XXXIII"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "and-s1",
+        "event": "The year's harvest is small or large",
+        "response": "Food is divided in proportion to the number of people and the year's produce, so all shares move together.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter XXXV; Chapter XV"
+        }
+      },
+      {
+        "id": "and-s2",
+        "event": "A plague strikes",
+        "response": "People make little effort to flee and await God's will, while medicine and care are given to all. Sick pupils are kept apart.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter XCVIII; Chapter LIII"
+        }
+      },
+      {
+        "id": "and-s3",
+        "event": "Someone keeps breaking the rules after warnings",
+        "response": "The church bans them, they are given the hardest labour or blows, and if still stubborn they are expelled.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter LXXXVII"
+        }
+      },
+      {
+        "id": "and-s4",
+        "event": "Fire breaks out",
+        "response": "Fireproof walls between the brick buildings keep it from doing much damage or spreading.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter VII; Chapter XXIII"
+        }
+      },
+      {
+        "id": "and-s5",
+        "event": "A sudden armed emergency",
+        "response": "Households already hold weapons and each takes their post.",
+        "source": {
+          "ref": "and1619",
+          "where": "Chapter XL"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "A small city of about four hundred people on an island, open to strangers who pass an examination of their morals, self and learning.",
+      "decisions": [
+        {
+          "id": "and-scale",
+          "question": "How large is one community?",
+          "answer": "About four hundred citizens live in the city. The homes and buildings described would seem to hold more, and the book does not explain the gap.",
+          "parameter": {
+            "value": "a few hundred people",
+            "domain": {
+              "options": [
+                "a few dozen people",
+                "a few hundred people",
+                "a few thousand people",
+                "tens of thousands of people",
+                "hundreds of thousands or more",
+                "a whole nation or more"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter VII; Chapter XII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-entry",
+          "question": "How does a stranger get in?",
+          "answer": "A guard asks what they want, and they are examined three times: on morals, on their person and on their learning. Beggars, quacks, idle stage players, fanatics and others are sent back.",
+          "visible_as": "A gatehouse where newcomers are questioned before they see the city.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapters IV to VI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-expel",
+          "question": "Can someone be put out?",
+          "answer": "Yes. A person who stays stubborn after warnings, the ban of the church, hard labour and even blows is expelled.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LXXXVII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "One walled square city, about 700 feet a side, with farms and workshops around it and a round temple at the centre.",
+      "decisions": [
+        {
+          "id": "and-place",
+          "question": "What kind of place do most people live in?",
+          "answer": "A compact planned city in farmed country. It has rows of three-storey buildings, towers, a moat and a central college and temple.",
+          "parameter": {
+            "value": "towns with countryside around them",
+            "domain": {
+              "options": [
+                "scattered homes",
+                "villages",
+                "towns with countryside around them",
+                "large cities",
+                "always on the move"
+              ]
+            }
+          },
+          "visible_as": "A square walled town with corner towers, straight rows of houses and a round temple in the middle.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter VII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-zones",
+          "question": "How is the city divided up?",
+          "answer": "Farm buildings lie on one side, mills and bakeries on another, meat and stores on a third, and forges and furnaces on the fourth. Homes stand inside them, and the college at the centre.",
+          "visible_as": "Smoke from forges on one side and mills on another, with gardens ringing the college.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapters VIII to XII and XXVI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-lamps",
+          "question": "Is the city lit at night?",
+          "answer": "Yes. Lanterns burn through the night for safety, to stop aimless wandering and to leave less cover for vice.",
+          "visible_as": "Lanterns along every street after dark.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXV"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "No one owns a house or uses money. Homes, furniture and tools come from the city, which may move people.",
+      "decisions": [
+        {
+          "id": "and-land",
+          "question": "Who owns the land?",
+          "answer": "The city farms it and keeps the grain and animals in public buildings. The book speaks of the state's produce but never says in law who owns the soil.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter VIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-homes",
+          "question": "How do people get a home?",
+          "answer": "Homes are granted to people for their use and nobody owns one. If the state wishes, they move. Furniture comes with the house from the public store.",
+          "parameter": {
+            "value": "homes are shared out, with nothing to pay",
+            "domain": {
+              "options": [
+                "they buy it or build it",
+                "they rent it",
+                "homes are shared out, with nothing to pay"
+              ]
+            }
+          },
+          "visible_as": "Three-room houses all built to one model, each with a garden behind.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXIII; Chapter LXXXVIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-money",
+          "question": "Can people have money?",
+          "answer": "No citizen has money or any use for it. The republic keeps a treasury of gold and silver for tribute, hired soldiers, foreign trade and gifts to strangers.",
+          "visible_as": "A locked treasury that nobody bothers to guard closely.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XVI; Chapter XLIII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "Food is handed out each week from public stores, in equal proportion, and families cook and eat at home.",
+      "decisions": [
+        {
+          "id": "and-share",
+          "question": "How do most goods reach people?",
+          "answer": "Stores give out food by the number in each family and by age, and materials and tools as needed. Nobody gets less than a just share or may claim more.",
+          "parameter": {
+            "value": "equal shares or equal credit",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "visible_as": "A weekly queue at the storehouse, with no prices.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XV; Chapter XXXV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-meals",
+          "question": "Where do people eat?",
+          "answer": "At home, because large shared meals are thought unpleasant and confused. Women cook, and guests may be invited.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-clothes",
+          "question": "What do people wear?",
+          "answer": "Each has two suits, one for work and one for holidays, white or grey and alike for all classes. The cut shows sex and age.",
+          "visible_as": "Everyone in plain white or grey.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXIV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-trade",
+          "question": "Who trades with other places?",
+          "answer": "Only people chosen for the job. They trade to get the variety of other lands more than for gain.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter X"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "Shared things come from everyone's work. Gold is held for dealings with outsiders, including a yearly tribute.",
+      "decisions": [
+        {
+          "id": "and-finance",
+          "question": "What mainly pays for shared things?",
+          "answer": "Citizens owe guard duty, harvest, road work, building and turns in the workshops, and houses are kept up by the state. Citizens have no money to tax.",
+          "parameter": {
+            "value": "everyone's work, with no taxes",
+            "domain": {
+              "options": [
+                "taxes on income or trade",
+                "a charge on land",
+                "everyone's work, with no taxes",
+                "voluntary dues or fees"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXII; Chapter XXIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-tribute",
+          "question": "Does the city owe anything to anyone outside?",
+          "answer": "Yes. It lives by its own laws and owes nothing under anyone else's but a yearly tribute.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LXXX; Chapter XLIII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Everyone able works, mostly at trades, in short hours. Craftsmen are educated, and nobody is above public duties.",
+      "decisions": [
+        {
+          "id": "and-must",
+          "question": "Must people work?",
+          "answer": "Public duties bind all citizens, and no one physically strong is allowed to withhold their efforts from the republic.",
+          "parameter": {
+            "value": "yes, by law",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXII; Chapter XCVII"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "and-hours",
+          "question": "How much do people work?",
+          "answer": "Very few hours, because everyone works. No number is given, and taking more rest than allowed is thought disgraceful.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XVI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-crafts",
+          "question": "Who does the skilled and the heavy work?",
+          "answer": "Craftsmen are nearly all educated people. The more skilled trades sit in the inner square and the easier ones in the outer. Work that others find irksome is shared out so no one refuses.",
+          "visible_as": "Scholars at anvils and looms.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XIII; Chapter XXII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-women-work",
+          "question": "Is work divided by sex?",
+          "answer": "Yes. Women sew, spin, weave, embroider, wash, cook and keep house. They are not to do servants' work unless illness or accident requires it.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XIII; Chapter LXXXIX"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-science",
+          "question": "What is science for?",
+          "answer": "Workers study nature by experiment in forges, laboratories and a dissecting room, and prize what can be shown in practice over argument.",
+          "visible_as": "Furnaces, glassware, skeletons and painted walls of plants and stars.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XI; Chapters XLIV to XLVII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Three leaders, for faith, justice and learning, rule with councils. Rule by the best is preferred to a single monarch.",
+      "decisions": [
+        {
+          "id": "and-rule",
+          "question": "Who makes the rules?",
+          "answer": "A triumvirate of a minister, a judge and a director of learning, each with a senate, who meet together on great matters. A king is rejected so that only Christ holds that place.",
+          "parameter": {
+            "value": "trained experts or guardians",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves",
+                "people picked by lottery"
+              ]
+            }
+          },
+          "visible_as": "Three leaders' towers around the college, and a council hall above the temple.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXVII; Chapters XXX to XXXVI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-council",
+          "question": "Who sits on the council?",
+          "answer": "Twenty-four citizens known for piety, honesty and hard work, eight from each of three orders. The book does not say who picks them or the three leaders.",
+          "parameter": {
+            "value": 24,
+            "domain": {
+              "min": 3,
+              "max": 100
+            },
+            "unit": "councillors"
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XCII; Chapter XCIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-law",
+          "question": "How are disputes settled?",
+          "answer": "By arbitration. There is no body of civil law to argue over and no one goes to court, so lawyers are honorary.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXVII; Chapter LXXX"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-punish",
+          "question": "How are wrongs punished?",
+          "answer": "Offences against God are punished hardest, those against people less and those against property least. Warnings come first, then hunger, work or blows. The judges are slow to choose death.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XIX; Chapter LXXXVII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-rank",
+          "question": "Does birth give rank?",
+          "answer": "No. Honour goes to virtue, with medals for the deserving, and their children get no advantage beyond being reminded of the example.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XX"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Families live in their own small homes until a child is six. Then the state brings the child up.",
+      "decisions": [
+        {
+          "id": "and-children",
+          "question": "Who raises children?",
+          "answer": "Parents until the sixth birthday, then they hand the child to the state, which houses, feeds and teaches them. Parents may visit when free.",
+          "parameter": {
+            "value": "the state",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "visible_as": "Children sleeping and eating in the college at the centre.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LIII; Chapter XCI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-marry",
+          "question": "Who may marry, and when?",
+          "answer": "A man of twenty-four may marry a woman of at least eighteen, with parents' consent, family advice and the law's approval. There is no dowry.",
+          "parameter": {
+            "value": 18,
+            "domain": {
+              "min": 14,
+              "max": 30
+            },
+            "unit": "youngest age for a woman"
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LXXXVIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-women-voice",
+          "question": "Do women have a say in public?",
+          "answer": "No. They have no voice in the church or the council hall, and no authority except over household matters. Husbands are expected to decide.",
+          "visible_as": "A council of men.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LXXXIX; Chapter XXXIV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-widows",
+          "question": "What happens when a spouse dies?",
+          "answer": "A widow leaves the house for the widows' home and serves the state. A widower eats with neighbours or at the public house. Either may remarry after a year.",
+          "parameter": {
+            "value": 1,
+            "domain": {
+              "min": 0,
+              "max": 5
+            },
+            "unit": "years before remarrying"
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XCI"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-care",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "Everyone is ready to help, hospitals exist, the state entrusts the sick to married women and widows, and the old are given people to nurse and honour them.",
+          "parameter": {
+            "value": "the whole community together",
+            "domain": {
+              "options": [
+                "their family",
+                "a public service",
+                "the whole community together",
+                "whoever they can pay"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XCVIII; Chapter XCVI"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "All children, girls and boys, are schooled in eight departments ending in theology. Printing that casts doubt on God is banned.",
+      "decisions": [
+        {
+          "id": "and-school",
+          "question": "Who is educated?",
+          "answer": "All citizens' children of both sexes. Boys study in the morning and girls in the afternoon, taught by learned men and matrons.",
+          "visible_as": "A bright school hall with pictures on every wall.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter LIII; Chapter LIV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-subjects",
+          "question": "What is taught?",
+          "answer": "Languages and oratory, logic, arithmetic and geometry, music, astronomy, natural science and history, ethics and government, and theology, with manual trades alongside.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapters LV to LXXVII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-speech",
+          "question": "What may be taught or said?",
+          "answer": "Little is printed beyond scripture and school and prayer books. Writing that doubts God, corrupts morals or misleads is not allowed, though the library holds works in every language.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XLII; Chapter XXXIX"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "Every bit of the island is put to use, with wild animals kept for practical ends and gardens laid out as living lessons.",
+      "decisions": [
+        {
+          "id": "and-land-use",
+          "question": "How is wild land treated?",
+          "answer": "No ground is left that is not farmed or used in some way, and animals in the open spaces are kept for use and not for show.",
+          "parameter": {
+            "value": "turned to human use",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter II; Chapter VII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-water",
+          "question": "How are water and waste handled?",
+          "answer": "Clean water is piped to the houses, an underground stream carries waste away, and farm waste goes back on the fields.",
+          "visible_as": "Channels running under the alleys and water at every house.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XCV; Chapter VIII"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Kind to strangers and exiles, trading through chosen agents, unwillingly armed.",
+      "decisions": [
+        {
+          "id": "and-strangers",
+          "question": "How are strangers in need treated?",
+          "answer": "A guest is kept for a day or two, an exile for a long time and the sick with care, and the poor get help before they leave. Each is closely examined first.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XCVII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-defence",
+          "question": "How is it defended?",
+          "answer": "With walls and towers. They dislike weapons but keep them, and hand them to households for emergencies. Money is held to hire soldiers if needed.",
+          "visible_as": "Towers and walls, and an armoury shown to visitors with disapproval.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XL; Chapter XLIII"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-leaving",
+          "question": "May a visitor leave?",
+          "answer": "The narrator is told to go wherever he likes, and is invited to come back with friends. Nothing says whether citizens may travel or leave.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter C"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "Life is for knowing and serving God. One creed, prayers three times a day, and leisure spent in devotion, study and music.",
+      "decisions": [
+        {
+          "id": "and-faith",
+          "question": "What may people believe?",
+          "answer": "The city has a written creed in twelve articles and a shared rule of life. It says it persuades and does not compel, but it punishes offences against God hardest.",
+          "parameter": {
+            "value": "one shared faith or creed",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XXVIII; Chapter XXIX; Chapter XIX"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-prayer",
+          "question": "Must people attend worship?",
+          "answer": "Yes. No one may miss the prayers held morning, noon and evening without a very urgent reason.",
+          "parameter": {
+            "value": 3,
+            "domain": {
+              "min": 0,
+              "max": 7
+            },
+            "unit": "times a day"
+          },
+          "visible_as": "The whole city kneeling in the tower halls at noon.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XIV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-leisure",
+          "question": "What is free time for?",
+          "answer": "Rest for the mind: serving God, comforting a neighbour, talking about Christian conduct. Dancing and light songs have been driven out.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XVII; Chapter LXIV"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "and-art",
+          "question": "What place do art and music have?",
+          "answer": "A large one. The city is covered in teaching pictures, nearly everyone plays an instrument, a choir walks the streets each week and sacred plays are staged.",
+          "visible_as": "Painted walls everywhere and a singing procession under the arches.",
+          "source": {
+            "ref": "and1619",
+            "where": "Chapter XLVIII; Chapters LXV and LXVI; Chapter LXXXII"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "and-craftsman",
+      "name": "A craftsman",
+      "situation": "An educated worker in one of the trades around the city.",
+      "gains": [
+        "Schooling and skilled work together",
+        "Short hours and time for study",
+        "A house, food and tools from the city"
+      ],
+      "costs": [
+        "Prayers three times a day",
+        "May be moved to another home",
+        "Told what to make and how much"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "and-wife",
+      "name": "A married woman",
+      "situation": "Schooled as a girl, now runs a home.",
+      "gains": [
+        "Was educated alongside the city's boys and may teach",
+        "No servant's work unless illness demands it",
+        "Husbands who beat wives are thought unmanly"
+      ],
+      "costs": [
+        "No voice in church or council",
+        "No authority beyond the household",
+        "Does the sewing, washing and cooking",
+        "Wife-beating is called rare, not forbidden, and the beaten wife is the one said to be shamed"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "and-child",
+      "name": "A child over six",
+      "situation": "Lives at the college, away from home.",
+      "gains": [
+        "Full schooling, clean beds and wholesome food",
+        "Teachers chosen from the best citizens"
+      ],
+      "costs": [
+        "Handed over to the state",
+        "Can be punished by fasting, work, whipping or, rarely, prison"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "and-doubter",
+      "name": "A doubter or stubborn offender",
+      "situation": "Does not share the faith or will not mend their ways.",
+      "gains": [
+        "Is warned and offered help back before anything worse"
+      ],
+      "costs": [
+        "Cannot print doubts",
+        "May be banned, set to the hardest labour, beaten and expelled"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "and-stranger",
+      "name": "A shipwrecked stranger",
+      "situation": "Arrives with nothing.",
+      "gains": [
+        "Food, clothes and shelter",
+        "May be admitted and invite friends"
+      ],
+      "costs": [
+        "Is examined on morals and learning",
+        "May be sent back"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "and-old",
+      "name": "An old or sick citizen",
+      "situation": "Can no longer work as before.",
+      "gains": [
+        "Honoured, consulted and nursed",
+        "Hospitals and medicine whatever their standing"
+      ],
+      "costs": [
+        "The book does not say how much choice they have about their care"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "Who chooses the three leaders and the twenty-four councillors, and can they be removed by the people?",
+    "Who owns the land, and on what terms is the yearly tribute owed, and to whom?",
+    "May a citizen leave the island?",
+    "What happens to someone born in the city who does not believe?",
+    "Girls are schooled and women are praised, yet they have no public voice. What is their schooling for, beyond teaching and the home?",
+    "The city has about four hundred people but hundreds of homes. Which figure did the author mean?"
+  ]
+}

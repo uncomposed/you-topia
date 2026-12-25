@@ -1,0 +1,893 @@
+{
+  "schema_version": "0.1.0",
+  "id": "winstanley-law-of-freedom",
+  "name": "Winstanley's Law of Freedom",
+  "kind": "seed",
+  "summary": "Gerrard Winstanley's plan of 1652 for England: land held in common, goods fetched free from storehouses, no buying, selling or hired work, officers chosen yearly, and loss of freedom or death for breaking the laws.",
+  "authors": [
+    "uncomposed (drafted with Claude)"
+  ],
+  "forked_from": null,
+  "sources": [
+    {
+      "id": "winstanley1652",
+      "title": "The Law of Freedom in a Platform (1652; EEBO-TCP A66685, spelling-standardised copy)",
+      "author": "Gerrard Winstanley",
+      "year": 1652,
+      "url": "https://raw.githubusercontent.com/uwgraphics/VEP2_TCP_SimpleText/7f17f7ab87560c8ea24a82d35789a11fd7e03e53/A6/A66685.txt",
+      "access": "read_in_full",
+      "note": "Read in full in the EEBO-TCP transcription (CC0), original spelling. The linked copy standardises spelling; passage links point there."
+    }
+  ],
+  "constraints": {
+    "tech": {
+      "mode": "era",
+      "value": "1652",
+      "note": "Ploughs, carts, hand trades, sailing ships and printing."
+    },
+    "assumptions": [
+      {
+        "id": "win-a1",
+        "statement": "Poverty, quarrels and war come from buying and selling the earth and shutting people out of it.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Dedication; Chapter II"
+        }
+      },
+      {
+        "id": "win-a2",
+        "statement": "With the land free and everyone working until forty, there will be plenty with less labour, and the storehouses will stay full.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Dedication, objections; Chapter IV, overseers to preserve peace"
+        }
+      },
+      {
+        "id": "win-a3",
+        "statement": "Some people will still be idle, greedy or violent, so officers and punishments are needed.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter II, the lawgiver; Chapter VI, law in general"
+        }
+      },
+      {
+        "id": "win-a4",
+        "statement": "Short laws known by everyone can be applied to the letter without anyone interpreting them.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter VI, short and pithy laws"
+        }
+      },
+      {
+        "id": "win-a5",
+        "statement": "People freed from fear of want and rent will search out new inventions.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter V, what trades mankind should be brought up in"
+        }
+      }
+    ],
+    "stress_events": [
+      {
+        "id": "win-s1",
+        "event": "Famine or plague in one part of the land",
+        "response": "Postmasters report it and other parts send relief.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter IV, office of the post-master"
+        }
+      },
+      {
+        "id": "win-s2",
+        "event": "Invasion or rising",
+        "response": "Parliament explains the cause, calls on people to serve, picks commanders and sends or receives ambassadors.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter IV, work of a Parliament"
+        }
+      },
+      {
+        "id": "win-s3",
+        "event": "Officers or army leaders keep the old powers for themselves",
+        "response": "An army of the people may rise, secretly if need be, to set the land free again.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter IV, the army"
+        }
+      },
+      {
+        "id": "win-s4",
+        "event": "Someone refuses to work",
+        "response": "Two warnings, a whipping, then forced work under the taskmaster.",
+        "source": {
+          "ref": "winstanley1652",
+          "where": "Chapter VI, law 17"
+        }
+      }
+    ]
+  },
+  "slots": {
+    "membership_scale": {
+      "status": "stated",
+      "stance": "The whole land is one commonwealth built up from family, parish and county. People come in by agreeing to its laws.",
+      "decisions": [
+        {
+          "id": "win-join",
+          "question": "Who belongs to the commonwealth?",
+          "answer": "The dedication asks that the common and newly won lands be opened to everyone who helped win the civil war, in person or by paying for it, and to all who will take up this government and obey its laws. Those who are unwilling may stay with buying and selling until they are willing.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Dedication to Oliver Cromwell"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-levels",
+          "question": "How is the society put together?",
+          "answer": "The family, then the town or parish, then the county or shire, then the whole land with a Parliament. No size is set for any of them.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter III, origin of government; Chapter IV, officers' names"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "settlement": {
+      "status": "stated",
+      "stance": "Country parishes and towns, each supplied from common storehouses.",
+      "decisions": [
+        {
+          "id": "win-storehouse-places",
+          "question": "Where are the storehouses?",
+          "answer": "In all places, both in the country and in cities. Towns keep general storehouses, and ordinary shops serve as particular ones.",
+          "visible_as": "Barns in the fields and open shops in the streets, with no tills.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, on storehouses; Chapter VI, law 18"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "property": {
+      "status": "stated",
+      "stance": "The land and its fruits are a common stock. A family's house, furnishings and what it has fetched home are its own.",
+      "decisions": [
+        {
+          "id": "win-shared-land",
+          "question": "Who owns the land?",
+          "answer": "The earth is a common treasury. No one may call land their own as against others, and lords of manors and landlords lose their power over it.",
+          "visible_as": "Common fields with no enclosing fences.",
+          "parameter": {
+            "value": "everyone in common",
+            "domain": {
+              "options": [
+                "individuals",
+                "the state",
+                "everyone in common",
+                "a company or trust",
+                "nobody",
+                "the town or local community"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter I, on prejudice; Chapter VI, law 29"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-house",
+          "question": "What can a family call its own?",
+          "answer": "Its house, its furniture and whatever it has fetched from the storehouses. Anyone who tries to take these by claiming that all is common is punished.",
+          "visible_as": "Separate family houses, not dormitories.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter I, on prejudice; Chapter IV, overseers to preserve peace"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-homes",
+          "question": "How do people get a home?",
+          "answer": "Every family lives apart in its own house, and every free person has a right to use the land to plant or build. Nothing is bought or rented. The book does not say how an existing house passes to a new family.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, What is Freedom"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "win-no-sale",
+          "question": "May land or its produce be bought and sold?",
+          "answer": "No. Both parties to a sale of land or its fruits inside the commonwealth are put to death.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 28"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-claim",
+          "question": "What happens to someone who claims land as their own?",
+          "answer": "They are set on a stool before the congregation with the words written on their forehead, then serve a year under the taskmaster. Pressing the claim by secret persuasion or armed rising means death.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 29"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "allocation": {
+      "status": "stated",
+      "stance": "No money at home. People fetch what they need from storehouses, shops, herds and stables.",
+      "decisions": [
+        {
+          "id": "win-shared-goods",
+          "question": "How do most goods reach people?",
+          "answer": "Families take what they need from storehouses and shops without money. They may also take animals from the common herds for meat.",
+          "visible_as": "Open storehouses with no prices.",
+          "parameter": {
+            "value": "taken freely as needed",
+            "domain": {
+              "options": [
+                "bought in a market",
+                "equal shares or equal credit",
+                "taken freely as needed",
+                "handed out by officials",
+                "basics shared out, the rest bought"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, how the earth must be planted"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-money",
+          "question": "Is money used?",
+          "answer": "Not at home. Gold and silver are made into dishes and ornaments. Coins may be stamped only for trade with nations that insist on money, and that trade is for the common stock.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 32 and 33"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-first-hands",
+          "question": "Who gets a thing two people want?",
+          "answer": "It belongs to whoever took hold of it first. If they quarrel, an overseer gives it to that person, or takes it from both and sends them to the storehouses for more. The book assumes the storehouses are full.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, overseers to preserve peace"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-waste",
+          "question": "Is there any limit on what a household takes?",
+          "answer": "No quota is set, but a head of household who lets food spoil is reproved privately, then publicly, and the third time serves a year under the taskmaster.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 61"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "public_finance": {
+      "status": "stated",
+      "stance": "No taxes, tithes or rent. Everyone's labour fills the common stock, which pays for all.",
+      "decisions": [
+        {
+          "id": "win-shared-finance",
+          "question": "What mainly pays for shared things?",
+          "answer": "The work of every family fills the common stock, and shared services draw on it. Tithes, rents and manor dues are abolished. Poor officers may get a yearly allowance from it while the commonwealth is being set up.",
+          "parameter": {
+            "value": "everyone's work, with no taxes",
+            "domain": {
+              "options": [
+                "taxes on income or trade",
+                "a charge on land",
+                "everyone's work, with no taxes",
+                "voluntary dues or fees"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Dedication; Chapter V, how the earth must be planted"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "work": {
+      "status": "stated",
+      "stance": "Everyone works until forty, by law. After that they may stop. The worst work goes to people who have lost their freedom.",
+      "decisions": [
+        {
+          "id": "win-shared-work",
+          "question": "Must people work?",
+          "answer": "Refusing to learn a trade, to help at seed time and harvest, or to serve in a storehouse, while living on others' work, is punished.",
+          "parameter": {
+            "value": "yes, by law",
+            "domain": {
+              "options": [
+                "yes, by law",
+                "expected, but not forced",
+                "no, it is a choice",
+                "only some classes work"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 16 and 17"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-retire",
+          "question": "When may people stop working?",
+          "answer": "At forty. From then on nobody need labour unless they wish, and officers are drawn from this age group.",
+          "parameter": {
+            "value": 40,
+            "unit": "years of age",
+            "domain": {
+              "min": 20,
+              "max": 80
+            }
+          },
+          "visible_as": "Older people overseeing while younger people dig.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, education and trades"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-idle",
+          "question": "What happens to someone who will not work?",
+          "answer": "A private warning, then a public one, then a month later a whipping, and a month after that up to twelve months, or until they give in, set to work by the taskmaster.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 17"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-hire",
+          "question": "May one person work for another for pay?",
+          "answer": "No. Both the one who pays and the one who takes pay lose their freedom for twelve months. A free person who needs help is given young people or bond servants by the overseers.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 31"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-hard",
+          "question": "Who does the hardest work?",
+          "answer": "People who have lost their freedom. They do any work a free person asks for, and mostly carry goods between storehouses, towns and country.",
+          "visible_as": "Carriers dressed in white wool.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 43 to 45 and 48"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-apprentice",
+          "question": "When may someone head a household?",
+          "answer": "After seven years learning a trade under a master. Until then they live in someone else's household under command.",
+          "parameter": {
+            "value": 7,
+            "unit": "years served",
+            "domain": {
+              "min": 0,
+              "max": 14
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 55 and 62"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "governance": {
+      "status": "stated",
+      "stance": "Officers and Parliament are chosen new every year by men. Short laws are applied to the letter, with harsh punishments.",
+      "decisions": [
+        {
+          "id": "win-shared-rules",
+          "question": "Who makes the rules?",
+          "answer": "A Parliament chosen every year makes the laws. Before passing one that relieves a burden, it publishes the draft, and a month without objection counts as consent.",
+          "parameter": {
+            "value": "elected representatives",
+            "domain": {
+              "options": [
+                "everyone directly",
+                "elected representatives",
+                "trained experts or guardians",
+                "one ruler",
+                "nobody: people agree among themselves",
+                "people picked by lottery"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, work of a Parliament"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-term",
+          "question": "How long does an officer serve?",
+          "answer": "One year. Old officers may not choose the new ones of their trade beyond casting one vote each.",
+          "parameter": {
+            "value": 1,
+            "unit": "years",
+            "domain": {
+              "min": 1,
+              "max": 20
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter III, officers chosen new every year; Chapter VI, law 34"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-vote",
+          "question": "Who may vote?",
+          "answer": "The laws say all men aged twenty and over who are not under sentence. For now, those who fought for or lent to the King, and those who rushed to buy or sell the commonwealth's land, may not vote or hold office. Women are given no vote and no office.",
+          "parameter": {
+            "value": 20,
+            "unit": "years of age",
+            "domain": {
+              "min": 12,
+              "max": 40
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 36; Chapter III, who is fit to choose"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-stand",
+          "question": "Who may hold office?",
+          "answer": "Men of forty and over, chosen for steady conduct and knowledge of the law, though a younger one may be picked for merit. Anyone who asks to be chosen is barred that time.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 37 to 39"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-elders",
+          "question": "Who watches the officers?",
+          "answer": "Every man over sixty is a general overseer who may call any officer to account. Peace-makers and the county court also check officers, who can be dismissed for good.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, ancient men above sixty"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-letter",
+          "question": "Who interprets the law?",
+          "answer": "Nobody. The laws are few and are read aloud every quarter. The judge pronounces their bare words, there are no lawyers, and taking money to administer the law means death.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 1 to 4; Chapter IV, work of a judge"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-steps",
+          "question": "How is a quarrel settled?",
+          "answer": "An overseer, then a peace-maker, tries to reconcile the parties. Only if that fails does the case go to the county court, and the accused is usually not jailed while waiting.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, peace-makers, overseers and soldiers"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-punish",
+          "question": "How are lawbreakers punished?",
+          "answer": "By public reproof, whipping and loss of freedom. Injuries are paid back in kind, up to life for life. Raising arms against the laws, running from the court or from servitude, rape, and selling land are all capital.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 10 and 47 to 49; Chapter IV, soldier and task-master"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-free-again",
+          "question": "Can lost freedom be won back?",
+          "answer": "Yes, after at least twelve months of service and signs of obedience, if the judge's sentence has run. Those who keep resisting serve another term.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 50 to 52"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "kinship_care": {
+      "status": "stated",
+      "stance": "Separate families under a father. People choose their own spouses. Doctors are free.",
+      "decisions": [
+        {
+          "id": "win-shared-children",
+          "question": "Who raises children?",
+          "answer": "Mothers nurse and parents teach manners at home. Children then go to school and into a trade, and overseers place those whose fathers have died or cannot teach them.",
+          "parameter": {
+            "value": "parents with public help",
+            "domain": {
+              "options": [
+                "their parents",
+                "parents with public help",
+                "the community together",
+                "the state"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, education; Chapter IV, overseers for trades"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "win-father",
+          "question": "Who rules the household?",
+          "answer": "The father or master. He sets the children's work and may reprove or whip them.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, work of a father or master"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-marry",
+          "question": "Who may marry whom?",
+          "answer": "Anyone may marry the person they love if that person agrees. Birth and money are no bar. Both say so aloud before the overseers and neighbours.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 56 and 60"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-child",
+          "question": "What if an unmarried woman has a man's child?",
+          "answer": "The man must marry her. The law does not mention her wishes.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 57"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-force",
+          "question": "What happens to a man who rapes a woman?",
+          "answer": "He is put to death if two witnesses or his own confession prove it. The law asks that she cried out and did not consent. It also covers forcing another man's wife.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 58 and 59"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-care",
+          "question": "Who looks after people who are sick or old?",
+          "answer": "Surgeons trained in herbs and medicines come when sent for and take no fee, and the sick are excused from field work. The book does not say who nurses the sick or old at home.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 53; law 16"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "education_knowledge": {
+      "status": "stated",
+      "stance": "Every child gets schooling and a trade. Knowledge from practice is prized over book study, and news travels monthly.",
+      "decisions": [
+        {
+          "id": "win-school",
+          "question": "What do children learn?",
+          "answer": "To read the laws, then arts and languages, and every one of them a trade. There is no separate class of scholars.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, education"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-girls",
+          "question": "What do girls learn?",
+          "answer": "Reading, sewing, knitting, spinning, music and other work the book calls easy and neat.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, what trades mankind should be brought up in"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-shared-speech",
+          "question": "What may be taught or said?",
+          "answer": "Anyone who knows an art or science from experience may give a talk on the rest day. The limits are that the law is read without comment, speakers should report only what they have tested, and insults and tale-bearing are punished.",
+          "parameter": {
+            "value": "anything, with some limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with some limits",
+                "only what is approved"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, the commonwealth's ministry"
+          },
+          "confidence": "medium"
+        },
+        {
+          "id": "win-news",
+          "question": "How does news travel?",
+          "answer": "Two postmasters in each parish report every month to the chief city, which prints one book of the whole land's affairs for every parish.",
+          "visible_as": "A post house in each parish.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, office of the post-master"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-invent",
+          "question": "What happens to inventors?",
+          "answer": "Overseers must not hinder a new attempt in any trade or science, and whoever finds something out is given a title of honour.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter V, what trades mankind should be brought up in"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "nature": {
+      "status": "stated",
+      "stance": "The earth is there to be planted and studied. Waste land, parks and forests are opened to cultivation.",
+      "decisions": [
+        {
+          "id": "win-shared-wild",
+          "question": "How is wild land treated?",
+          "answer": "Commons, waste land, parks and forests are to be planted and worked. Trees are to be made more plentiful so that they are useful.",
+          "visible_as": "Former parks and waste ground under the plough.",
+          "parameter": {
+            "value": "turned to human use",
+            "domain": {
+              "options": [
+                "left alone",
+                "kept alongside farms and parks",
+                "turned to human use"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, work of a Parliament; Chapter V, trades"
+          },
+          "confidence": "medium"
+        }
+      ]
+    },
+    "mobility_outside": {
+      "status": "stated",
+      "stance": "Trade with other nations runs through the common stock. A citizen army guards against invaders and against its own officers.",
+      "decisions": [
+        {
+          "id": "win-trade",
+          "question": "How does it trade with other nations?",
+          "answer": "Ships carry common goods abroad and follow the other country's customs of buying and selling. Everything gained goes into the storehouses.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 32"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-army",
+          "question": "When does the army fight?",
+          "answer": "Against a foreign invader, and against officers or others at home who try to bring back rule by lords. The army is the people rising to protect their laws.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, the army"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-relief",
+          "question": "What if one part of the land has a famine or plague?",
+          "answer": "The postmasters' reports let other parts learn of it quickly and send relief.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, office of the post-master"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    "meaning_culture": {
+      "status": "stated",
+      "stance": "A weekly day of rest and talk in place of sermons. People keep their own religious judgment but may not make a living from preaching.",
+      "decisions": [
+        {
+          "id": "win-shared-belief",
+          "question": "What may people believe?",
+          "answer": "Nobody is troubled for what they judge or practise in matters of God so long as they live quietly. A preacher who uses religion to get hold of land is put to death.",
+          "parameter": {
+            "value": "anything, with public limits",
+            "domain": {
+              "options": [
+                "anything",
+                "anything, with public limits",
+                "one shared faith or creed"
+              ]
+            }
+          },
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, laws 6 and 40"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-rest-day",
+          "question": "Is there a day of rest?",
+          "answer": "One day in seven, to meet neighbours, rest people and cattle, and hear the news, the laws and talks. A minister chosen for one year reads.",
+          "parameter": {
+            "value": 7,
+            "unit": "days per rest day",
+            "domain": {
+              "min": 5,
+              "max": 10
+            }
+          },
+          "visible_as": "A parish meeting house used for readings and lectures.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter IV, the commonwealth's ministry"
+          },
+          "confidence": "high"
+        },
+        {
+          "id": "win-burial",
+          "question": "How are the dead buried?",
+          "answer": "Officers and neighbours go to the grave. No minister or anyone else reads or preaches there.",
+          "source": {
+            "ref": "winstanley1652",
+            "where": "Chapter VI, law 54"
+          },
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "win-young",
+      "name": "Young free man",
+      "situation": "Under forty, working at a trade or in the fields, or waiting in a storehouse.",
+      "gains": [
+        "What he needs from the storehouses, free",
+        "A vote from twenty",
+        "No rent, tithes or wage labour"
+      ],
+      "costs": [
+        "Must work until forty, by law",
+        "Seven years under a master before heading a house",
+        "May be placed as a servant in another family"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "win-elder",
+      "name": "Man over forty",
+      "situation": "Past the working age and eligible for office.",
+      "gains": [
+        "No labour unless he wants it",
+        "May hold office, and after sixty may oversee any officer",
+        "The respect the law gives age"
+      ],
+      "costs": [
+        "One-year terms, watched by others",
+        "Loses office for good for bending the law"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "win-woman",
+      "name": "Woman",
+      "situation": "A daughter or wife in a household headed by a man.",
+      "gains": [
+        "Food and goods from the common stock",
+        "Chooses whom to marry and says so herself",
+        "Rape is a capital crime"
+      ],
+      "costs": [
+        "No vote and no office anywhere in the laws",
+        "Schooled only in reading and the lighter work",
+        "Lives under a father or master of the family",
+        "If she has a man's child unmarried, he must marry her; the law does not ask what she wants"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "win-royalist",
+      "name": "Former royalist or land buyer",
+      "situation": "Fought or lent money for the King, or hurried to buy the commonwealth's land.",
+      "gains": [
+        "Is not made a servant for it",
+        "Shares the common land and stock if willing to obey"
+      ],
+      "costs": [
+        "No vote and no office for the time being"
+      ],
+      "addressed": "yes"
+    },
+    {
+      "id": "win-unwilling",
+      "name": "Holdout",
+      "situation": "Someone who prefers to go on buying and selling.",
+      "gains": [
+        "Not forced to join at first"
+      ],
+      "costs": [
+        "Gets no share of the freed common land while staying out",
+        "Selling land or its fruits inside the commonwealth is punished by death"
+      ],
+      "addressed": "partly"
+    },
+    {
+      "id": "win-bond",
+      "name": "Bond servant",
+      "situation": "Has lost freedom for breaking the law. The lowest rank, and the hardest off.",
+      "gains": [
+        "Enough food and clothing if they obey",
+        "Can be restored after at least a year",
+        "Wife and children stay free"
+      ],
+      "costs": [
+        "Marked out by white woollen clothes",
+        "Does the hardest work for any free person who asks",
+        "Whipped and put on short food for refusing",
+        "Put to death for running away"
+      ],
+      "addressed": "yes"
+    }
+  ],
+  "open_questions": [
+    "Whether women can vote or hold office is never argued. The voting and office laws speak of men and no law or officer mentions a woman in any public role.",
+    "The dedication lets the unwilling stay with buying and selling, but law 28 puts to death anyone who buys or sells land or its fruits. The book does not say where the two meet.",
+    "Nothing says what happens if the storehouses run short at home, beyond relief sent between parts of the land.",
+    "No size is given for a parish or town, no usual working day, and nothing on whether ordinary people may move or go abroad.",
+    "Winstanley calls the book rough and offered it to Cromwell. It differs from what the Diggers did in 1649, which this page does not cover."
+  ]
+}
