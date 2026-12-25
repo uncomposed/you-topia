@@ -15,8 +15,8 @@ A person wants to add their own utopia, or to fork an existing one. They may not
 
 ### Adding a personal utopia
 
-1. Read `schema/slots.json`. These are the twelve slots.
-2. Interview your person one slot at a time, using the slot's `question`. Ask follow-ups until you can write at least one decision, or until they say they have no view.
+1. Read `schema/slots.json`. These are the twelve slots, or areas.
+2. Interview your person one slot at a time. Ask the slot's questions from `schema/shared-questions.json` first, and offer their options. Ask follow-ups until you can write at least one decision, or until they say they have no view.
 3. Ask the three cross-cutting questions:
    - What technology is available? (`era` with a year, `demonstrated` as of a year, or `unlimited`)
    - What are you assuming about people for this to work?
@@ -35,6 +35,9 @@ Copy the folder, give it a new `id`, set `forked_from` to the original's `id`, a
 - **Their words, not yours.** In a personal utopia, write what the person decided. If you suggested an option and they picked it, that counts. Do not fill a slot with your own ideas to make it look complete.
 - **Empty is allowed.** If they have no view on a slot, use `"status": "silent"` with a short `note`. Do not invent a stance.
 - **Seeds need citations.** A `"kind": "seed"` utopia represents a published work. Every decision needs a `source` with a location, and `confidence` must be honest: `high` only if you checked the source text itself, `medium` for a secondary source, `low` for memory or inference. Use `unreviewed` for slots you did not check.
+- **Shared questions.** To answer one, copy its `question` text exactly and give the `parameter` its exact `domain`. If no option fits, keep the question, leave `parameter` out and answer in words. Never force an option. If a source gives no clear answer, leave the question out and say why in `site/gaps.json`.
+- **Passages.** For a seed whose text is online, add the opening words of each rule's passage to `passages.json`, then run `python scripts/check_passages.py` (it downloads the books).
+- **New seeds** also need a line in `site/captions.json`. It must be true of the book as a whole, so do not build it from a low-confidence answer. Then list in `site/links.json`, for each rule, the other lines that would be wrong if it changed, with the words in them that would be. `tests/test_all.py` checks the ids and the words.
 - **No copied text.** Describe a source in your own words. Do not paste passages from books, even public-domain ones, beyond a few words.
 - **Parameters.** When an answer is a number or one of a few options, add a `parameter` with a `domain`. The domain is the range a survey may move it within. It is your person's choice, not the source's.
 - **`visible_as` is a design suggestion.** It says what a visitor might see in a rendered world because of this decision. Leave it out if nothing comes to mind.
@@ -43,4 +46,10 @@ Copy the folder, give it a new `id`, set `forked_from` to the original's `id`, a
 
 ## Not built yet
 
-There is no website and no MCP server. Do not write code for either unless the repo owner asks. `docs/decisions.md` lists what is decided and what is open, and `docs/handoff.md` lists the next steps.
+Lenses, modules, merging two utopias, recorded pitches and submitting through the server. Do not start one unless the repo owner asks. `docs/decisions.md` lists what is decided and what is open, and `docs/handoff.md` lists the next steps.
+
+## Changing the site or the server
+
+- Run `python scripts/validate.py`, `python tests/test_all.py` and, after building, `node tests/flow.js` before and after.
+- `scripts/validate.py` and `site/js/validate.js` must agree. `tests/test_all.py` checks that they do.
+- Never fill a gap for the visitor, never lose their words, and never show a guess as a fact.

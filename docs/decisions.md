@@ -1,6 +1,6 @@
 # Decisions and open questions
 
-Last updated 2026-12-24.
+Last updated 2026-12-25.
 
 ## Decided
 
@@ -14,6 +14,19 @@ Last updated 2026-12-24.
 8. **Creator pitch.** A utopia can carry a recording of about sixty seconds. The creator's own voice is preferred; a synthesised voice is allowed. Recordings are transcribed for moderation.
 9. **Utopias change.** Public critique is expected, and a utopia keeps its revision history.
 10. **Hosting.** The repo is the source of truth. A static site can be served from GitHub Pages. An MCP server needs a live host and would run on a VPS. Submissions through the server become pull requests.
+11. **Building comes before the owner's own utopia.** On 2026-12-25 the owner asked for the whole plan to be built, including the site, and for well-known utopias from philosophers and politicians to be added.
+12. **With or without an AI.** A stranger must be able to explore and build with their own AI, and ideally without one.
+
+## Choices made while building
+
+The owner has not ruled on these. They can be changed.
+
+1. **Shared questions.** Fifteen questions are asked the same way of every utopia (`schema/shared-questions.json`), because rules worded freely cannot be compared or drawn. No option is forced: an answer can be in words.
+2. **No overall match.** The site shows who agrees with each answer and gives no "closest book". Three rounds of review found every single score misleading, because most rules cannot be matched.
+3. **Only what was read in the book is counted** when comparing. Readings and guesses are labelled and shown for the visitor to judge.
+4. **Leftovers.** After a change to a collected utopia, the site lists the lines that rest on the old rule. They come from a list an AI made by reading every line (`site/links.json`), because matching words gave too many false alarms and missed real ones. For a utopia a visitor wrote, there is no such list, so it still matches words. After any change the site asks whether the description is still right.
+5. **A link holds the whole utopia.** Nothing is stored on a server. Links are long, and a sent link keeps showing the version it was made from.
+6. **The server only reads.** It can hand out the interview, check a draft and make a link. It cannot submit one.
 
 ## Open
 
@@ -21,10 +34,10 @@ Last updated 2026-12-24.
 2. **Modules.** Reusable mechanisms for a slot, such as a market or a land tax, are not in the schema yet. Decisions are free text plus optional parameters.
 3. **Frameworks.** Nozick's framework contains many communities. The schema assumes one society, and most of its slots come out as "whatever members agree to".
 4. **Merging.** How conflicts between two utopias are detected and shown.
-5. **Visual channels.** Which slots get a primary visual cue. Ownership is the first candidate.
+5. **Visual channels.** Nine areas have fixed drawings now, with ownership shown by boundaries. A rule with no fitting drawing gets a signpost. Whether people read the drawings as meant has only been tested with AI readers.
 6. **Which thinkers are lenses, not utopias.** Rawls, utilitarianism, Nozick's voluntariness test and the capabilities approach judge societies and may fit better as lenses.
-7. **First version scope.** A proposed cut: schema, seeds, survey remix, validation, and the role walk as text.
-8. **License.**
+7. **Moderation.** Who reviews what people send in, and by what rule.
+8. **License.** Until one is chosen, nobody may reuse the contents, and the site tells contributors that the terms are undecided.
 9. **Name.** Other products use similar names. Whether you-topia.dev is available has not been checked.
 
 ## What the first three seeds showed

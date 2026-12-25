@@ -82,5 +82,12 @@ if "--mcp" in sys.argv:
         print("mcp server ok")
     asyncio.run(go())
 
+# Every recorded dependency points at a real rule and a real line, and quotes words that are in that line.
+js3 = """const M=(require(process.argv[1]+'/site/js/model.js'),globalThis.Model),fs=require('fs'),R=process.argv[1],J=f=>JSON.parse(fs.readFileSync(R+'/'+f));
+const L=J('site/links.json');M.init({slots:J('schema/slots.json').slots,shared:J('schema/shared-questions.json'),utopias:[],links:L});const bad=[];
+for(const id in L)if(id!=='_note'){const ls=M.lines(J(`utopias/${id}/utopia.json`)),by=new Map(ls.map(l=>[l.id,l]));if(by.size!==ls.length)bad.push(id+': two lines share an id');
+for(const r in L[id]){if(by.get(r)?.kind!=='rule')bad.push(id+': no rule '+r);for(const [k,p] of Object.entries(L[id][r])){const l=by.get(k);if(!l||!(l.head+' '+l.text).toLowerCase().includes(p.toLowerCase()))bad.push(`${id}: ${r} > ${k}: ${p}`)}}}console.log(bad.join('\\n'))"""
+bad += [x for x in subprocess.run(["node", "-e", js3, str(ROOT)], capture_output=True, text=True, check=True).stdout.split("\n") if x]
+
 print("\n".join(bad) or f"ok: {len(cases)} documents judged the same by both validators; {len(docs)} seeds draw, link and fork")
 sys.exit(1 if bad else 0)

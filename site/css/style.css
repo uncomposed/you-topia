@@ -130,3 +130,7 @@ main:has(form.edit) > .nav { position: static; }
 #how .opt { max-width: 30rem; } .step .opt { min-height: 2.5rem; padding-block: .3rem; }
 .sent { row-gap: .5rem; }
 @media (max-width: 40rem) { .agree div { grid-template-columns: 1fr; } .builder .map { max-width: 7.5rem; } .step .opt small { display: inline; margin-left: .35rem; } .step .opt { min-height: 2.75rem; } .builder #seen { min-height: 0; } }
+
+.step .week input { width: 4.5em; display: inline-block; margin: 0 .25rem; } .gaps .link + a { margin-left: 1rem; }
+.agree details { margin-top: .25rem; font-size: .92em; }
+.agree details p { margin: .35rem 0; }

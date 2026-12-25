@@ -27,7 +27,7 @@
   const SEEN = {
     membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'houses by the hundred', 'an island filled to its shores'],
     settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail'],
-    property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'open grassland with no fences'],
+    property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'open grassland with no fences', 'plots with the town\u2019s notice on each, and no fence'],
     allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue', 'an open hall beside a market stall'],
     governance: ['a ring of seats in the open', 'an assembly hall with a flag', 'a tall tower', 'a palace', null, 'a few seats around a ballot urn'],
     kinship_care: [null, 'a small school', 'a children\u2019s house', 'a large children\u2019s house'],

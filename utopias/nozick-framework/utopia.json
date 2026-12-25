@@ -43,7 +43,7 @@
       "status": "stated",
       "stance": "Holdings are just if acquired and transferred justly, whatever pattern results.",
       "decisions": [
-        {"id": "noz-shared-land", "question": "Who owns the land?", "answer": "Whoever acquired it justly, which at the level of the framework means individuals and the groups they freely form. A community inside it may choose to share its land.", "parameter": {"value": "individuals", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "source": {"ref": "sep-mack", "where": "Sections 4 and 5"}, "confidence": "medium"},
+        {"id": "noz-shared-land", "question": "Who owns the land?", "answer": "Whoever acquired it justly, which at the level of the framework means individuals and the groups they freely form. A community inside it may choose to share its land.", "parameter": {"value": "individuals", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody", "the town or local community"]}}, "source": {"ref": "sep-mack", "where": "Sections 4 and 5"}, "confidence": "medium"},
         {"id": "noz-entitlement", "question": "What makes a holding just?", "answer": "Just initial acquisition, just transfer, or rectification of an unjust taking. Nozick does not formulate the three principles in detail.", "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 150"}, "confidence": "medium"},
         {"id": "noz-proviso", "question": "Is there a limit on acquisition?", "answer": "A Lockean proviso: acquisition must not leave others worse off. He holds that free-market economies readily meet it.", "source": {"ref": "sep-mack", "where": "Section 4, citing ASU 174-182"}, "confidence": "medium"}
       ]

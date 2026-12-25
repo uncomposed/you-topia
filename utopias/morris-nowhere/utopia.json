@@ -48,7 +48,7 @@
       "status": "stated",
       "stance": "Private property is abolished and its laws went with it. Homes follow use and need.",
       "decisions": [
-        {"id": "mor-land", "question": "Who owns the land?", "answer": "Private property has been abolished, and the narrator calls the system complete Communism. He makes the point at Port Meadow, a common pasture at Oxford still used as one.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody"]}}, "visible_as": "Fields without owners' signs, and a common meadow full of geese.", "source": {"ref": "morris1890", "where": "Chapter XXVII; see also Chapter XII"}, "confidence": "high"},
+        {"id": "mor-land", "question": "Who owns the land?", "answer": "Private property has been abolished, and the narrator calls the system complete Communism. He makes the point at Port Meadow, a common pasture at Oxford still used as one.", "parameter": {"value": "everyone in common", "domain": {"options": ["individuals", "the state", "everyone in common", "a company or trust", "nobody", "the town or local community"]}}, "visible_as": "Fields without owners' signs, and a common meadow full of geese.", "source": {"ref": "morris1890", "where": "Chapter XXVII; see also Chapter XII"}, "confidence": "high"},
         {"id": "mor-house-use", "question": "What if someone else needs an occupied house?", "answer": "In the one case shown, the occupant moves. When neighbours want a lonely house on the downs for a man in distress, they take it for granted that the occupant will leave once told.", "source": {"ref": "morris1890", "where": "Chapter XXV"}, "confidence": "high"}
       ]
     },

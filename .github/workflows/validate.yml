@@ -13,5 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r mcp/requirements.txt
       - run: python scripts/validate.py
+      - run: python tests/test_all.py --mcp
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/build_site.py
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8123 -d dist >/dev/null 2>&1 &
+          sleep 2
+          node tests/flow.js http://localhost:8123/

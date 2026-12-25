@@ -1,0 +1,1436 @@
+{
+ "_note": "For each rule of a collected utopia: the other lines that would be wrong if it were changed, and the words in them that would be. Written by an AI reading every line.",
+ "bellamy-looking-backward": {
+  "bel-scale": {
+   "bel-land": "The nation is the only landowner and the only capitalist",
+   "bel-rules": "a national Congress",
+   "bel-council": "a loose federal union with the United States",
+   "bel-refuser": "the nation is the only employer",
+   "bel-a3": "plan a whole nation's output"
+  },
+  "bel-land": {
+   "bel-homes": "People rent a house from the nation",
+   "bel-scale": "run as a single business that absorbed every other",
+   "bel-taxes": "The nation holds the whole product",
+   "bel-belief": "rent a building from the nation",
+   "bel-refuser": "the nation is the only employer"
+  },
+  "bel-homes": {
+   "bel-land": "People rent houses from it"
+  },
+  "bel-inherit": {
+   "bel-credit": "The credit cannot be passed to anyone else"
+  },
+  "bel-credit": {
+   "bel-inherit": "Unspent credit ends at death",
+   "bel-homes": "out of their yearly credit",
+   "bel-half": "half the usual credit",
+   "bel-invalid": "They get the same income as everyone else",
+   "bel-care": "the fee on the credit card",
+   "bel-women": "They get the same credit as men",
+   "bel-publish": "out of personal credit",
+   "bel-leave": "swap their credit card for a local one",
+   "bel-recruit": "The same credit as every other citizen",
+   "bel-private": "The same income as the best worker or an officer",
+   "bel-refuser": "Leaving on half credit",
+   "bel-woman": "equal to a man's",
+   "bel-invalid-member": "Full equal income as a right",
+   "bel-bachelor": "The same credit and care as anyone else",
+   "bel-retired": "full credit for life",
+   "bel-a1": "as hard as money did",
+   "bel-a2": "when incomes are equal"
+  },
+  "bel-petition": {
+   "bel-a3": "A small group of officials of ordinary ability can plan"
+  },
+  "bel-taxes": {
+   "bel-local": "In labour, not money"
+  },
+  "bel-local": {
+   "bel-taxes": "There are no taxes and no tax collectors"
+  },
+  "bel-mustwork": {
+   "bel-term": "Twenty-four years, from twenty-one to forty-five",
+   "bel-laborers": "Nobody is exempt",
+   "bel-refusal": "until he agrees to work",
+   "bel-local": "the work its citizens owe the nation",
+   "bel-half": "with half his service done",
+   "bel-recruit": "Three years of strict discipline that nobody can skip",
+   "bel-refuser": "Solitary imprisonment on bread and water until he agrees",
+   "bel-retired": "Could be called back to work until fifty-five",
+   "bel-s2": "draft workers from anywhere"
+  },
+  "bel-term": {
+   "bel-half": "In his thirty-third year, with half his service done",
+   "bel-president": "mainly those retired at forty-five",
+   "bel-private": "Full freedom at forty-five",
+   "bel-refuser": "from the thirty-third year",
+   "bel-retired": "A man past forty-five, discharged",
+   "bel-s2": "recall retired people up to fifty-five"
+  },
+  "bel-laborers": {
+   "bel-recruit": "in the first three years of service, sent to any task",
+   "bel-s2": "Common laborers are usually sent to fill the gap"
+  },
+  "bel-refusal": {
+   "bel-refuser": "Solitary imprisonment on bread and water until he agrees",
+   "bel-mustwork": "Anyone who escaped service would have no way to live"
+  },
+  "bel-half": {
+   "bel-refuser": "Leaving on half credit is possible"
+  },
+  "bel-invalid": {
+   "bel-invalid-member": "Kept in a separate corps",
+   "bel-care": "Everyone keeps a full income for life, able to work or not"
+  },
+  "bel-rules": {
+   "bel-president": "The President must have risen through every rank",
+   "bel-women": "Their general sits in the President's cabinet",
+   "bel-recruit": "No vote for President until discharge",
+   "bel-private": "No vote for guild officers or President while serving",
+   "bel-woman": "a general in the cabinet",
+   "bel-retired": "A vote for President"
+  },
+  "bel-president": {
+   "bel-recruit": "No vote for President until discharge",
+   "bel-private": "No vote for guild officers or President while serving",
+   "bel-retired": "A vote for President"
+  },
+  "bel-care": {
+   "bel-invalid": "They get the same income as everyone else",
+   "bel-invalid-member": "Full equal income as a right",
+   "bel-bachelor": "The same credit and care as anyone else",
+   "bel-retired": "full credit for life"
+  },
+  "bel-women": {
+   "bel-woman": "A woman in the women's army",
+   "bel-mustwork": "Women serve too, usually for less time"
+  },
+  "bel-celibates": {
+   "bel-bachelor": "whom women avoid",
+   "bel-woman": "Pressure to choose a husband",
+   "bel-a1": "the hope of winning a partner"
+  },
+  "bel-school": {
+   "bel-children": "schools them from six to twenty-one",
+   "bel-recruit": "Fifteen years of schooling already finished"
+  },
+  "bel-council": {
+   "bel-leave": "the two nations settle the cost"
+  }
+ },
+ "campanella-city-of-the-sun": {
+  "cam-joining": {
+   "cam-captive": "No trial period or way to citizenship is described"
+  },
+  "cam-absorbed": {
+   "cam-neighbour": "A foreign garrison and foreign magistrates"
+  },
+  "cam-rings": {
+   "cam-bedrooms": "assign new rings and rooms"
+  },
+  "cam-bedrooms": {
+   "cam-common": "nobody can keep anything as their own",
+   "cam-worker": "A change of sleeping place every six months",
+   "cam-a1": "Take those away and only love for the State remains"
+  },
+  "cam-common": {
+   "cam-absorbed": "They must hold all things in common at once",
+   "cam-bedrooms": "Nobody has one of their own",
+   "cam-handout": "gifts between people are not possible",
+   "cam-finance": "people own nothing that could be taxed",
+   "cam-worker": "No home, property",
+   "cam-neighbour": "Private property ends at once",
+   "cam-a1": "Take those away and only love for the State remains"
+  },
+  "cam-handout": {
+   "cam-common": "shared out by magistrates",
+   "cam-finance": "The community supplies everyone from common work",
+   "cam-money": "the citizens refuse money for it and take goods they need in exchange",
+   "cam-worker": "Food, clothes and shelter always supplied"
+  },
+  "cam-tables": {
+   "cam-courts": "loss of the common table",
+   "cam-guests": "a seat at the Council and the common table"
+  },
+  "cam-finance": {
+   "cam-common": "the people possess nothing"
+  },
+  "cam-money": {
+   "cam-handout": "Everyone receives what is needed from the community"
+  },
+  "cam-hours": {
+   "cam-worker": "About four hours of work a day"
+  },
+  "cam-must-work": {
+   "cam-hours": "work is shared among everybody",
+   "cam-disabled-person": "Set to work with whatever sense or ability is left"
+  },
+  "cam-women-work": {
+   "cam-woman": "Barred from woodwork and weapon-making"
+  },
+  "cam-captives": {
+   "cam-captive": "Sold at the gates, or kept to dig ditches"
+  },
+  "cam-rulers": {
+   "cam-hoh-person": "Final authority in every matter",
+   "cam-council": "but not the top four",
+   "cam-breeding": "Magistrates under Love",
+   "cam-worker": "No say in removing the four top rulers",
+   "cam-s1": "Power directs it like a Roman dictator",
+   "cam-s3": "through the magistrates to Hoh",
+   "cam-hoh": "The office is for life"
+  },
+  "cam-hoh": {
+   "cam-a2": "A ruler who has mastered every science",
+   "cam-hoh-person": "for life"
+  },
+  "cam-council": {
+   "cam-guests": "a seat at the Council",
+   "cam-worker": "A chance twice a month to say which magistrates do badly",
+   "cam-s1": "The Council prays and debates"
+  },
+  "cam-death-penalty": {
+   "cam-cosmetics": "is condemned to death",
+   "cam-faith": "punished by death without pity",
+   "cam-woman": "Death for painting her face",
+   "cam-s2": "The first to flee deserve death"
+  },
+  "cam-children": {
+   "cam-worker": "wife or children of his own",
+   "cam-woman": "Her child is handed to State teachers after weaning",
+   "cam-a1": "Take those away and only love for the State remains"
+  },
+  "cam-breeding": {
+   "cam-worker": "wife or children of his own",
+   "cam-woman": "Officials choose with whom she has children",
+   "cam-lovers": "No union if officials think it endangers the race",
+   "cam-a1": "Take those away and only love for the State remains"
+  },
+  "cam-cosmetics": {
+   "cam-woman": "Death for painting her face or wearing high heels"
+  },
+  "cam-disabled": {
+   "cam-must-work": "Work is assigned to all",
+   "cam-disabled-person": "Some are used as spies"
+  },
+  "cam-faith": {
+   "cam-hoh-person": "heads both State and religion",
+   "cam-rulers": "supreme in worldly and spiritual matters",
+   "cam-death-penalty": "crimes against the republic, God",
+   "cam-s3": "Confession passes up through the magistrates"
+  },
+  "cam-sacrifice": {
+   "cam-s3": "A volunteer then fasts and prays in the temple dome"
+  }
+ },
+ "george-single-tax": {
+  "geo-birthright": {
+   "geo-land": "every member of the community shares the benefit of ownership",
+   "geo-two-shares": "goes to the community and comes back equally",
+   "geo-children": "children have an equal share in the public benefits",
+   "geo-ground-rent": "Buying the land honestly, even at a high price, gives no claim"
+  },
+  "geo-spread": {
+   "geo-farmer": "Closer neighbours"
+  },
+  "geo-land": {
+   "geo-birthright": "as much right to the Duke of Westminster's estates",
+   "geo-scale": "Its people as a whole hold its land",
+   "geo-titles": "Only the rent is confiscated",
+   "geo-compensation": "paid for what they lose",
+   "geo-two-shares": "the rent of land, goes to the community",
+   "geo-rent-share": "owners keep only a small percentage",
+   "geo-ground-rent": "Loses nearly all income from the land"
+  },
+  "geo-titles": {
+   "geo-land": "Names stay on the deeds",
+   "geo-rent-share": "owners keep only a small percentage",
+   "geo-ground-rent": "Keeps the title",
+   "geo-farmer": "The selling price of the farm's bare land",
+   "geo-a3": "Landowners cannot pass a tax on land values on",
+   "geo-s2": "keep old forms and titles"
+  },
+  "geo-compensation": {
+   "geo-ground-rent": "with no compensation"
+  },
+  "geo-improvements": {
+   "geo-homes": "Buildings belong to whoever built or bought them",
+   "geo-goods": "without paying tax on any of it",
+   "geo-tax": "not counting what has been built or planted on it",
+   "geo-compensation": "They keep their buildings and personal property",
+   "geo-labourer": "No tax on food, clothes, tools or a home",
+   "geo-farmer": "No tax on house, barns, fences, crops or stock",
+   "geo-ground-rent": "any buildings and any personal property"
+  },
+  "geo-homes": {
+   "geo-improvements": "Whoever made or bought them",
+   "geo-disabled": "no mention of cash, housing or nursing"
+  },
+  "geo-monopolies": {
+   "geo-machinery": "running common property takes its place"
+  },
+  "geo-goods": {
+   "geo-must-work": "A living beyond the public benefits still has to be earned",
+   "geo-disabled": "How food and rent would be paid for"
+  },
+  "geo-two-shares": {
+   "geo-land": "every member of the community shares the benefit of ownership",
+   "geo-must-work": "A living beyond the public benefits still has to be earned",
+   "geo-dependents": "An equal share of the public benefits",
+   "geo-children": "children have an equal share in the public benefits",
+   "geo-labourer": "No promised income",
+   "geo-ground-rent": "Shares the public benefits like everyone else",
+   "geo-disabled": "An equal share in public benefits"
+  },
+  "geo-tax": {
+   "geo-land": "the state takes the rent",
+   "geo-titles": "Only the rent is confiscated",
+   "geo-improvements": "free of tax",
+   "geo-homes": "are no longer taxed",
+   "geo-goods": "without paying tax on any of it",
+   "geo-two-shares": "the rent of land, goes to the community",
+   "geo-rent-share": "move existing taxes onto land",
+   "geo-wages": "land that the tax has opened up",
+   "geo-machinery": "That work goes",
+   "geo-children": "That labour goes untaxed",
+   "geo-science": "out of land revenue",
+   "geo-wild": "the tax would bring private parks",
+   "geo-free-trade": "Customs duties go along with every other tax",
+   "geo-armies": "Debts are paid off from the tax",
+   "geo-labourer": "No tax on food, clothes, tools or a home",
+   "geo-farmer": "No tax on house, barns, fences, crops or stock",
+   "geo-ground-rent": "Loses nearly all income from the land",
+   "geo-s1": "A tax near the full rental value",
+   "geo-s2": "moving existing taxes onto land"
+  },
+  "geo-rent-share": {
+   "geo-land": "the state takes the rent",
+   "geo-titles": "Only the rent is confiscated",
+   "geo-two-shares": "the rent of land, goes to the community",
+   "geo-farmer": "falls towards nothing",
+   "geo-ground-rent": "Loses nearly all income from the land",
+   "geo-s1": "A tax near the full rental value"
+  },
+  "geo-surplus": {
+   "geo-two-shares": "comes back equally as public benefits",
+   "geo-children": "children have an equal share in the public benefits",
+   "geo-dependents": "An equal share of the public benefits",
+   "geo-ground-rent": "Shares the public benefits like everyone else",
+   "geo-disabled": "things like libraries, baths and gardens"
+  },
+  "geo-wages": {
+   "geo-two-shares": "according to each person's part in production",
+   "geo-drudgery": "High wages are expected to end hard routine toil",
+   "geo-labourer": "Higher wages, with employers competing for workers",
+   "geo-woman": "Higher family earnings"
+  },
+  "geo-rules": {
+   "geo-belief": "the American republic whose institutions the reform keeps",
+   "geo-woman": "The equal voice in public affairs",
+   "geo-s2": "win over enough of the public to carry it politically",
+   "geo-s3": "Voting rights alone do not save the republic"
+  },
+  "geo-courts": {
+   "geo-labourer": "might no longer be enforced by law"
+  },
+  "geo-dependents": {
+   "geo-children": "children have an equal share in the public benefits",
+   "geo-disabled": "An equal share in public benefits, as a right"
+  },
+  "geo-wild": {
+   "geo-wages": "land that the tax has opened up",
+   "geo-labourer": "self-employment on newly opened land",
+   "geo-native": "Opening idle land is discussed for settlers"
+  },
+  "geo-free-trade": {
+   "geo-tax": "Every tax is abolished except one"
+  },
+  "geo-status": {
+   "geo-a1": "people stop grabbing"
+  }
+ },
+ "gilman-herland": {
+  "gil-scale": {
+   "gil-land": "plan its use as one unit",
+   "gil-councils": "one plan for the whole country",
+   "gil-raise": "the whole nation counts them as its own",
+   "gil-belief": "one faith held by the whole country"
+  },
+  "gil-population": {
+   "gil-descent": "bearing daughters without a father",
+   "gil-alima": "a national hope for fathers",
+   "gil-outsider": "as a possible father"
+  },
+  "gil-cap": {
+   "gil-children": "For most women, one",
+   "gil-citizen": "One child only",
+   "gil-s2": "settle on about one child each"
+  },
+  "gil-descent": {
+   "gil-scale": "one family",
+   "gil-population": "all female",
+   "gil-alima": "a national hope for fathers",
+   "gil-a1": "Women can bear daughters without fathers",
+   "gil-s1": "until one bears a child without a father"
+  },
+  "gil-rooms": {
+   "gil-citizen": "Two rooms of her own"
+  },
+  "gil-land": {
+   "gil-rooms": "homes are shared out, with nothing to pay",
+   "gil-child": "The whole country open to explore"
+  },
+  "gil-poverty": {
+   "gil-citizen": "good food and near-perfect health",
+   "gil-unfit-person": "Shares in the country's plenty"
+  },
+  "gil-work": {
+   "gil-citizen": "Work she chose",
+   "gil-a2": "a strong enough motive to run a whole economy"
+  },
+  "gil-councils": {
+   "gil-cap": "the women met in council",
+   "gil-contact": "A council, told of disease, ignorance and fighting elsewhere"
+  },
+  "gil-punishment": {
+   "gil-unfit-person": "Faults are treated as errors to be helped",
+   "gil-child": "No talk of sin or punishment",
+   "gil-s3": "with no added penalty"
+  },
+  "gil-raise": {
+   "gil-rearing": "is not in charge",
+   "gil-citizen": "Trained women take over the child's care",
+   "gil-unfit-person": "she may not raise it",
+   "gil-overmother": "Trained women still take over the care of her children",
+   "gil-child": "Mostly raised by trained women"
+  },
+  "gil-children": {
+   "gil-cap": "decided to bear no more than that",
+   "gil-citizen": "One child only",
+   "gil-overmother": "encouraged to bear more than one child",
+   "gil-s2": "settle on about one child each"
+  },
+  "gil-unfit": {
+   "gil-desire": "were often denied motherhood because of it",
+   "gil-a3": "choosing who bears children",
+   "gil-unfit-person": "Kept from bearing a child"
+  },
+  "gil-desire": {
+   "gil-unfit-person": "sexual feeling is seen as a fault"
+  },
+  "gil-rearing": {
+   "gil-raise": "Trained co-mothers raise the children",
+   "gil-citizen": "unless she is judged fit",
+   "gil-unfit-person": "she may not raise it",
+   "gil-overmother": "unless she is judged fit",
+   "gil-child": "Mostly raised by trained women"
+  },
+  "gil-wild": {
+   "gil-s2": "replant the forests for food"
+  },
+  "gil-animals": {
+   "gil-s2": "They give up grazing animals"
+  },
+  "gil-outsiders": {
+   "gil-outsider": "Months shut in a fortress",
+   "gil-s3": "carries them indoors and drugs them"
+  },
+  "gil-expulsion": {
+   "gil-alima": "sends him away"
+  },
+  "gil-contact": {
+   "gil-outsiders": "They are caught and held",
+   "gil-citizen": "No country to move to",
+   "gil-outsider": "if he will not keep the country secret",
+   "gil-below": "No contact, trade or help"
+  },
+  "gil-belief": {
+   "gil-temples": "Every village has one",
+   "gil-afterlife": "Their religion teaches nothing about living for ever"
+  }
+ },
+ "howard-garden-city": {
+  "how-scale": {
+   "how-population": "About 30,000 in the town",
+   "how-lots": "There are 5,500 building lots",
+   "how-growth": "A new town is founded beyond the belt",
+   "how-budget": "£64,000 in all",
+   "how-schools": "Schools for 6,400 children, a fifth of the population",
+   "how-cluster": "joins the outer towns",
+   "how-farmer": "30,000 customers close by",
+   "how-s1": "A new town is started beyond the farm belt"
+  },
+  "how-population": {
+   "how-scale": "complete at 32,000 people",
+   "how-lots": "There are 5,500 building lots",
+   "how-budget": "£64,000 in all",
+   "how-schools": "Schools for 6,400 children, a fifth of the population",
+   "how-farmer": "30,000 customers close by"
+  },
+  "how-joining": {
+   "how-a3": "tenants will then freely offer enough rent"
+  },
+  "how-settlement": {
+   "how-population": "about 2,000 on the farm estate around it",
+   "how-growth": "It does not build on its farm belt",
+   "how-nature": "Fields, hedgerows and woodland lie a few minutes away",
+   "how-waste": "go back to the estate's farms",
+   "how-purpose": "end the split between town and country",
+   "how-farmer": "A farmer on the 5,000 acres round the town",
+   "how-displaced": "the 1,000 acres where the town is built",
+   "how-s1": "beyond the farm belt"
+  },
+  "how-rings": {
+   "how-allocation": "the glass arcade round the park",
+   "how-schools": "stand in the wide green avenue",
+   "how-worker": "the town's outer ring",
+   "how-shopkeeper": "a ward's stretch of the arcade"
+  },
+  "how-lots": {
+   "how-houses": "They build on plots leased from the town",
+   "how-worker": "A plot for a cottage and a small garden"
+  },
+  "how-growth": {
+   "how-scale": "Several such towns may later form a linked group",
+   "how-cluster": "joins the outer towns",
+   "how-s1": "A new town is started beyond the farm belt"
+  },
+  "how-property": {
+   "how-joining": "A would-be tenant applies",
+   "how-growth": "as owners of the land",
+   "how-farm-tenure": "the sitting tenant has an edge",
+   "how-houses": "plots leased from the town",
+   "how-shops": "the town will let space to a rival",
+   "how-drink": "The landlord town could ban it",
+   "how-finance": "whole income comes from site and farm rents",
+   "how-budget": "average for ground rent and local services together",
+   "how-land-debt": "A fund set aside from rents",
+   "how-shop-staff": "the town may then let in a competitor",
+   "how-governance": "Rent-payers elect men or women",
+   "how-charities": "sites on the estate at a token rent",
+   "how-worker": "The plot is leased, never owned",
+   "how-farmer": "Rent rises as the land becomes more valuable",
+   "how-dependent": "a tenant who cannot pay the rent",
+   "how-a3": "tenants will then freely offer enough rent",
+   "how-s2": "ask the town to let space to a rival"
+  },
+  "how-farm-tenure": {
+   "how-farmer": "The farm can be lost to someone who bids enough more"
+  },
+  "how-houses": {
+   "how-worker": "The house must be paid for, probably with a loan"
+  },
+  "how-allocation": {
+   "how-rings": "a glass shopping arcade",
+   "how-shops": "promise a trader the only site for that trade",
+   "how-shop-staff": "A trader who underpays or mistreats staff",
+   "how-farmer": "30,000 customers close by",
+   "how-shopkeeper": "A trader with the only shop of its kind",
+   "how-s2": "A protected shopkeeper overcharges"
+  },
+  "how-shops": {
+   "how-shop-staff": "the town may then let in a competitor",
+   "how-shopkeeper": "Protection from sudden competition",
+   "how-s2": "A protected shopkeeper"
+  },
+  "how-finance": {
+   "how-joining": "sets the combined rent and rates",
+   "how-budget": "average for ground rent and local services together",
+   "how-land-debt": "A fund set aside from rents",
+   "how-governance": "Rent-payers elect men or women",
+   "how-farmer": "Rent and rates estimated at half as much again",
+   "how-dependent": "a tenant who cannot pay the rent",
+   "how-a3": "enough rent to repay the loan and run the town"
+  },
+  "how-budget": {
+   "how-finance": "Tenants pay one sum",
+   "how-a3": "enough rent to repay the loan and run the town"
+  },
+  "how-land-debt": {
+   "how-property": "security for the lenders who paid for it",
+   "how-budget": "£9,600 is interest on the land",
+   "how-pensions": "once the estate is fully paid for",
+   "how-dependent": "Pensions may wait until the land is paid off",
+   "how-a3": "enough rent to repay the loan"
+  },
+  "how-employers": {
+   "how-allocation": "private and co-operative traders",
+   "how-shop-staff": "The employer can still hire and dismiss freely",
+   "how-s3": "private or co-operative groups do more"
+  },
+  "how-shop-staff": {
+   "how-shopkeeper": "treatment of staff are all judged by the public"
+  },
+  "how-pensions": {
+   "how-dependent": "A promised pension for needy old citizens"
+  },
+  "how-charities": {
+   "how-dependent": "Care depends on charities the town does not control"
+  },
+  "how-nature": {
+   "how-rings": "a 145-acre park",
+   "how-purpose": "enjoy society and natural beauty together",
+   "how-worker": "A park or green avenue a few minutes away"
+  },
+  "how-mobility": {
+   "how-employers": "would have to leave",
+   "how-worker": "Someone who left a crowded city",
+   "how-londoner": "while others leave for the new towns",
+   "how-a1": "will leave of their own accord"
+  },
+  "how-cluster": {
+   "how-scale": "may later form a linked group",
+   "how-s1": "linked to the first by fast transport"
+  },
+  "how-purpose": {
+   "how-settlement": "towns with countryside around them"
+  }
+ },
+ "kropotkin-commune": {
+  "kro-size": {
+   "kro-place": "a city of two million",
+   "kro-city-farms": "494,000 acres under grain",
+   "kro-wild-land": "494,000 acres, about a third",
+   "kro-a3": "food and housing for a great city"
+  },
+  "kro-federation": {
+   "kro-rules": "free federations of groups",
+   "kro-delegates": "They send delegates who know the subject"
+  },
+  "kro-entry": {
+   "kro-refusers": "whom no group will take",
+   "kro-unwanted": "turned away by every group"
+  },
+  "kro-place": {
+   "kro-size": "Paris with the two departments",
+   "kro-worker": "An adult in the great city",
+   "kro-a3": "food and housing for a great city",
+   "kro-s1": "the city must be fed",
+   "kro-s2": "cut the city off"
+  },
+  "kro-city-farms": {
+   "kro-place": "go out to farm the parks and estates",
+   "kro-worker": "farm work take its place",
+   "kro-peasant": "The city plans to manage without farmers",
+   "kro-s2": "farm the surrounding land"
+  },
+  "kro-homes": {
+   "kro-houses": "An owner whose house just fits the family stays put",
+   "kro-housework": "families may still eat at their own table",
+   "kro-landlord": "Keeps a home that fits the family"
+  },
+  "kro-land": {
+   "kro-entry": "gets the use of houses, stores, streets",
+   "kro-houses": "Rent ends and landlords get no compensation",
+   "kro-taking": "Food, clothing and lodging are free",
+   "kro-funding": "free use of all the groups produce",
+   "kro-rich-incomer": "Nobody is poor enough to work for him",
+   "kro-worker": "A decent home with no rent",
+   "kro-landlord": "Loses rents and spare rooms without compensation",
+   "kro-s1": "take over the food stores"
+  },
+  "kro-houses": {
+   "kro-entry": "gets the use of houses",
+   "kro-land": "Land, houses, factories, roads",
+   "kro-taking": "lodging are free",
+   "kro-worker": "A decent home with no rent",
+   "kro-landlord": "Loses rents and spare rooms without compensation"
+  },
+  "kro-taking": {
+   "kro-entry": "gets the use of houses, stores",
+   "kro-funding": "free use of all the groups produce",
+   "kro-duty": "hunger is not used as a threat",
+   "kro-rich-incomer": "his gold is only metal",
+   "kro-worker": "Free food, clothing",
+   "kro-sick": "Necessary clothing guaranteed like everyone else's",
+   "kro-landlord": "Shares in the common food like everyone else"
+  },
+  "kro-scarcity": {
+   "kro-worker": "In a severe shortage the strong are fed last",
+   "kro-mother": "Milk kept for children when it is scarce",
+   "kro-sick": "First claim on scarce food and delicacies"
+  },
+  "kro-money": {
+   "kro-taking": "Food, clothing and lodging are free",
+   "kro-funding": "It asks for no money",
+   "kro-rich-incomer": "his gold is only metal",
+   "kro-worker": "Free food, clothing",
+   "kro-a1": "will work without wages"
+  },
+  "kro-luxury": {
+   "kro-worker": "Extra comforts cost part of your free hours"
+  },
+  "kro-funding": {
+   "kro-money": "Wages end altogether"
+  },
+  "kro-duty": {
+   "kro-refusers": "The commune gladly gives necessaries",
+   "kro-unwanted": "No prison, fine or forced labour",
+   "kro-a1": "without wages or force"
+  },
+  "kro-hours": {
+   "kro-luxury": "the free half of the day",
+   "kro-funding": "1,200 to 1,500 hours a year",
+   "kro-dirty-work": "a scientist put to five hours in the sewers",
+   "kro-children": "excused the five-hour duty",
+   "kro-worker": "About five hours of necessary work a day",
+   "kro-mother": "Excused the five-hour duty",
+   "kro-a1": "chosen, short and healthy"
+  },
+  "kro-refusers": {
+   "kro-duty": "hunger is not used as a threat",
+   "kro-unwanted": "Necessaries come only if the commune is rich enough"
+  },
+  "kro-rules": {
+   "kro-delegates": "a draft agreement, not a law",
+   "kro-exclusion": "It sets no fines, president or code of penalties",
+   "kro-countryside": "not inspectors or armed collectors",
+   "kro-unwanted": "No court or office to appeal to",
+   "kro-a3": "more fairly than officials can"
+  },
+  "kro-delegates": {
+   "kro-rules": "settle matters by agreement among the people concerned"
+  },
+  "kro-exclusion": {
+   "kro-unwanted": "No prison, fine or forced labour",
+   "kro-s3": "Groups may also part with members"
+  },
+  "kro-children": {
+   "kro-mother": "Raising children is still treated as women's work"
+  },
+  "kro-housework": {
+   "kro-children": "housework is organised to leave them time",
+   "kro-mother": "done by machines and shared services"
+  },
+  "kro-leaving": {
+   "kro-exclusion": "leave and find other comrades",
+   "kro-unwanted": "Free to leave or to start another group"
+  },
+  "kro-countryside": {
+   "kro-peasant": "No forced collection of the harvest"
+  },
+  "kro-purpose": {
+   "kro-hours": "left for science, art or hobbies"
+  }
+ },
+ "marx-engels-manifesto": {
+  "mar-town-country": {
+   "mar-peasant": "Industry and more people come to the countryside"
+  },
+  "mar-land-owner": {
+   "mar-land-rent": "once property in land is abolished",
+   "mar-peasant": "Property in land is abolished"
+  },
+  "mar-private-property": {
+   "mar-land-owner": "Capital in general is to become the property of all",
+   "mar-personal-goods": "use such products to control the labour of others",
+   "mar-state-production": "takes all capital from its owners",
+   "mar-despotic-inroads": "requires despotic inroads on them",
+   "mar-family": "vanishes along with capital",
+   "mar-worker": "instead of adding to someone else's capital",
+   "mar-owner": "Loses capital by degrees",
+   "mar-peasant": "this older kind of property need not be abolished",
+   "mar-a3": "when private property is abolished",
+   "mar-s1": "takes capital by degrees",
+   "mar-s3": "bourgeois property, which it would abolish"
+  },
+  "mar-personal-goods": {
+   "mar-private-property": "not the abolition of property in general",
+   "mar-owner": "May still have products for personal use"
+  },
+  "mar-state-production": {
+   "mar-despotic-inroads": "requires despotic inroads on them",
+   "mar-owner": "Loses capital by degrees",
+   "mar-s1": "takes capital by degrees"
+  },
+  "mar-inheritance": {
+   "mar-owner": "any right to pass on or receive an inheritance"
+  },
+  "mar-income-tax": {
+   "mar-owner": "Pays a heavy graduated income tax"
+  },
+  "mar-duty-to-work": {
+   "mar-worker": "Equal liability to labour",
+   "mar-owner": "Becomes liable to labour like everyone else",
+   "mar-unable": "Liability to labour is equal for all"
+  },
+  "mar-industrial-armies": {
+   "mar-worker": "May be organised into an industrial army",
+   "mar-peasant": "the first target for industrial armies"
+  },
+  "mar-revolution": {
+   "mar-worker": "Must first go through a violent revolution",
+   "mar-s1": "sweeps away the old conditions of production by force"
+  },
+  "mar-ruling-class": {
+   "mar-state-production": "the working class organised as the ruling class",
+   "mar-politics-ends": "The working class also ends its own supremacy",
+   "mar-worker": "Belongs to the class that rules during the transition",
+   "mar-owner": "Is ruled by a class whose stated aim",
+   "mar-s1": "The working class, as ruling class"
+  },
+  "mar-despotic-inroads": {
+   "mar-land-owner": "The first measure abolishes property in land",
+   "mar-state-production": "takes all capital from its owners",
+   "mar-inheritance": "abolishes every right of inheritance",
+   "mar-emigrants-rebels": "Their property is confiscated",
+   "mar-owner": "Loses capital by degrees",
+   "mar-rebel": "All property confiscated",
+   "mar-s1": "takes capital by degrees",
+   "mar-s2": "Their property is confiscated"
+  },
+  "mar-politics-ends": {
+   "mar-a2": "it ends when classes end"
+  },
+  "mar-women": {
+   "mar-woman": "no longer counts as a mere instrument of production"
+  },
+  "mar-schools": {
+   "mar-worker": "Free public schooling for any children",
+   "mar-woman": "Children schooled free"
+  },
+  "mar-waste-land": {
+   "mar-peasant": "Soil improved under a common plan"
+  },
+  "mar-emigrants-rebels": {
+   "mar-rebel": "All property confiscated",
+   "mar-s2": "Their property is confiscated"
+  },
+  "mar-nations": {
+   "mar-periphery": "Exploitation of one nation by another is expected to end"
+  },
+  "mar-united-action": {
+   "mar-periphery": "The first move is left to"
+  },
+  "mar-stored-labour": {
+   "mar-worker": "Work is meant to enrich life"
+  },
+  "mar-old-ideas": {
+   "mar-a1": "habits formed under private property need not last"
+  }
+ },
+ "more-utopia": {
+  "more-shared-scale": {
+   "more-cities": "all large and well built",
+   "more-city-size": "six thousand families",
+   "more-syphogrant": "about two hundred in a city"
+  },
+  "more-cities": {
+   "more-shared-scale": "Fifty-four such cities make up the island"
+  },
+  "more-city-size": {
+   "more-shared-scale": "A city holds up to six thousand families",
+   "more-syphogrant": "about two hundred in a city",
+   "more-colonies": "surplus population",
+   "more-s1": "A city grows past its limit"
+  },
+  "more-family-size": {
+   "more-shared-scale": "families of ten to sixteen people",
+   "more-citizen": "household of ten to sixteen people"
+  },
+  "more-colonies": {
+   "more-native": "where the Utopians decide to plant a colony",
+   "more-s1": "sent to found colonies on the neighbouring continent"
+  },
+  "more-shared-place": {
+   "more-shared-scale": "Fifty-four such cities make up the island",
+   "more-cities": "all large and well built",
+   "more-city-size": "No city may hold more than six thousand families",
+   "more-spacing": "at least twenty-four miles apart",
+   "more-farms": "Farm households of at least forty men and women",
+   "more-rotation": "twenty from town replace them",
+   "more-citizen": "Two years of farm work when your turn comes"
+  },
+  "more-spacing": {
+   "more-shared-place": "at least twenty miles of country around it"
+  },
+  "more-farms": {
+   "more-shared-place": "worked from large farmhouses",
+   "more-rotation": "twenty people from every farm household"
+  },
+  "more-rotation": {
+   "more-shared-place": "People take turns living in both",
+   "more-shared-work": "Everyone farms",
+   "more-citizen": "Two years of farm work when your turn comes"
+  },
+  "more-shared-land": {
+   "more-houses": "Nobody. Anyone may enter any house",
+   "more-homes": "There is no property",
+   "more-shared-goods": "without paying or leaving anything in exchange",
+   "more-citizen": "No home of your own for more than ten years",
+   "more-a1": "nobody can accumulate"
+  },
+  "more-houses": {
+   "more-homes": "shared out by lot every ten years",
+   "more-shared-land": "No one has any property",
+   "more-citizen": "No home of your own for more than ten years"
+  },
+  "more-homes": {
+   "more-houses": "houses are reassigned by lot every ten years",
+   "more-shared-land": "No one has any property",
+   "more-money": "Not internally",
+   "more-citizen": "Food, housing and hospital care without payment"
+  },
+  "more-shared-goods": {
+   "more-money": "Not internally",
+   "more-citizen": "Food, housing and hospital care without payment",
+   "more-a1": "without pay or private gain"
+  },
+  "more-money": {
+   "more-shared-goods": "without paying or leaving anything in exchange",
+   "more-homes": "nothing is paid",
+   "more-reserve": "Gold and silver earned in foreign trade",
+   "more-citizen": "Food, housing and hospital care without payment",
+   "more-slave": "A gold earring that marks you as infamous",
+   "more-a1": "without pay or private gain"
+  },
+  "more-reserve": {
+   "more-s2": "The gold reserve hires foreign troops"
+  },
+  "more-shared-work": {
+   "more-exempt": "excused by law",
+   "more-scholar": "Someone freed from labour to study",
+   "more-citizen": "Two years of farm work when your turn comes",
+   "more-a1": "when everyone works"
+  },
+  "more-hours": {
+   "more-citizen": "Six-hour working day"
+  },
+  "more-exempt": {
+   "more-shared-work": "A few are freed for study",
+   "more-scholar": "Someone freed from labour to study"
+  },
+  "more-slaves": {
+   "more-farms": "plus two slaves",
+   "more-money": "chains for slaves",
+   "more-adultery": "condemned to slavery",
+   "more-butchery": "Slaves, outside the towns",
+   "more-hunting": "the butchers, who are all slaves",
+   "more-shared-travel": "made a slave the second time",
+   "more-passport": "a second means slavery",
+   "more-toleration": "on pain of banishment or slavery",
+   "more-slave": "A convict, a prisoner of war, or a poor foreigner"
+  },
+  "more-shared-rules": {
+   "more-syphogrant": "Every thirty families elect a Syphogrant each year",
+   "more-tranibor": "chosen yearly but usually kept on",
+   "more-prince": "chosen by the Syphogrants by secret ballot",
+   "more-shared-work": "main business of the Syphogrants",
+   "more-exempt": "a secret vote of the Syphogrants",
+   "more-divorce": "only with the Senate's leave",
+   "more-passport": "leave from their Syphogrant and Tranibors",
+   "more-citizen": "A vote for the local magistrate"
+  },
+  "more-syphogrant": {
+   "more-shared-rules": "Magistrates elected by families each year",
+   "more-tranibor": "over every ten Syphogrants",
+   "more-prince": "chosen by the Syphogrants by secret ballot",
+   "more-shared-work": "main business of the Syphogrants",
+   "more-exempt": "Syphogrants are excused by law",
+   "more-passport": "leave from their Syphogrant and Tranibors",
+   "more-citizen": "A vote for the local magistrate"
+  },
+  "more-tranibor": {
+   "more-passport": "leave from their Syphogrant and Tranibors"
+  },
+  "more-prince": {
+   "more-shared-rules": "They in turn choose the Prince",
+   "more-passport": "a passport from the Prince"
+  },
+  "more-hospitals": {
+   "more-care": "large hospitals that each town keeps outside its walls",
+   "more-citizen": "hospital care without payment"
+  },
+  "more-care": {
+   "more-hospitals": "Each town has four hospitals",
+   "more-citizen": "hospital care without payment"
+  },
+  "more-butchery": {
+   "more-hunting": "the butchers, who are all slaves"
+  },
+  "more-shared-travel": {
+   "more-passport": "Travellers need leave from their Syphogrant and Tranibors and a passport",
+   "more-citizen": "A passport needed to leave town"
+  },
+  "more-passport": {
+   "more-shared-travel": "caught outside their city without a passport",
+   "more-citizen": "A passport needed to leave town"
+  },
+  "more-war": {
+   "more-s2": "fought only in defence, for friends",
+   "more-reserve": "spent on war, including hiring foreign troops",
+   "more-slaves": "prisoners of war taken in battle",
+   "more-slave": "a prisoner of war",
+   "more-colonies": "by force if they resist",
+   "more-native": "Driven out, by force if necessary"
+  },
+  "more-shared-belief": {
+   "more-toleration": "People may persuade by argument",
+   "more-unbelief": "hold no honours or offices",
+   "more-unbeliever": "Barred from every office and honour",
+   "more-a2": "needed for people to be trusted with public office"
+  },
+  "more-toleration": {
+   "more-shared-belief": "People may hold any religion",
+   "more-unbelief": "They are not punished for the belief",
+   "more-unbeliever": "Not punished for the belief itself"
+  },
+  "more-unbelief": {
+   "more-shared-belief": "barred from office and may not argue it in public",
+   "more-unbeliever": "Barred from every office and honour",
+   "more-a2": "needed for people to be trusted with public office"
+  },
+  "more-priests": {
+   "more-education": "The priests, who attend more to forming minds",
+   "more-exempt": "People recommended by the priests",
+   "more-death": "Priests and magistrates may urge it",
+   "more-unbelief": "only privately with priests and grave men",
+   "more-scholar": "Priests are chosen from the learned"
+  }
+ },
+ "morris-nowhere": {
+  "mor-population": {
+   "mor-dwellings": "scattered through the whole country"
+  },
+  "mor-commune": {
+   "mor-rules": "Neighbours meet locally in an assembly"
+  },
+  "mor-dwellings": {
+   "mor-population": "spread across the land",
+   "mor-cities": "so has most of built-up London"
+  },
+  "mor-cities": {
+   "mor-population": "spread across the land",
+   "mor-dwellings": "scattered through the whole country"
+  },
+  "mor-households": {
+   "mor-grumbler": "he will not live in a big shared house"
+  },
+  "mor-land": {
+   "mor-house-use": "they take it for granted that the occupant will leave",
+   "mor-goods": "leave with what they want, without paying",
+   "mor-craftsman": "Food, clothes and lodging without payment",
+   "mor-a2": "it nearly disappears with them"
+  },
+  "mor-goods": {
+   "mor-money": "The boatman does not understand an offer of pay",
+   "mor-craftsman": "Food, clothes and lodging without payment",
+   "mor-housekeeper": "No money worries about children's futures"
+  },
+  "mor-money": {
+   "mor-goods": "without paying",
+   "mor-common-works": "Labour, not money",
+   "mor-craftsman": "Food, clothes and lodging without payment",
+   "mor-housekeeper": "No money worries about children's futures"
+  },
+  "mor-common-works": {
+   "mor-money": "The boatman does not understand an offer of pay"
+  },
+  "mor-duty": {
+   "mor-craftsman": "Work chosen and changed at will",
+   "mor-grumbler": "No hard work for years",
+   "mor-ellen": "Works hard when she likes",
+   "mor-a1": "freely chosen"
+  },
+  "mor-machines": {
+   "mor-craftsman": "Praise for skilled hands",
+   "mor-s2": "Work can always be made finer and slower"
+  },
+  "mor-housework": {
+   "mor-housekeeper": "Waiting on men at table still falls to women"
+  },
+  "mor-rules": {
+   "mor-mote": "the next meeting, where hands are counted",
+   "mor-common-works": "A district that agrees on a new bridge builds it",
+   "mor-craftsman": "A lost vote in the Mote must be accepted"
+  },
+  "mor-mote": {
+   "mor-rules": "vote on common matters by majority",
+   "mor-craftsman": "A lost vote in the Mote must be accepted"
+  },
+  "mor-prisons": {
+   "mor-violence": "No punishment",
+   "mor-marriage": "no court is involved",
+   "mor-craftsman": "No court or contract to turn to",
+   "mor-slayer": "No arrest, trial or prison",
+   "mor-s1": "Nobody is arrested or tried"
+  },
+  "mor-violence": {
+   "mor-prisons": "There are no criminal or civil courts either",
+   "mor-slayer": "No arrest, trial or prison",
+   "mor-s1": "Nobody is arrested or tried"
+  },
+  "mor-marriage": {
+   "mor-prisons": "There are no criminal or civil courts either",
+   "mor-children": "While Dick and Clara were apart",
+   "mor-craftsman": "when a partner leaves",
+   "mor-housekeeper": "Free to leave a partner"
+  },
+  "mor-speech": {
+   "mor-grumbler": "Says what he thinks without penalty",
+   "mor-ellen": "Speaks her mind"
+  },
+  "mor-wild": {
+   "mor-dwellings": "outside the wastes and forests"
+  },
+  "mor-travel": {
+   "mor-population": "Some have gone to settle other countries",
+   "mor-craftsman": "goes up the river for the hay harvest",
+   "mor-ellen": "She changed her home"
+  },
+  "mor-art": {
+   "mor-s3": "decorate what they make"
+  }
+ },
+ "nozick-framework": {
+  "noz-voluntary": {
+   "noz-shared-land": "the groups they freely form",
+   "noz-shared-goods": "among its own volunteers",
+   "noz-socialism-inside": "Yes, among volunteers",
+   "noz-inside-rules": "voluntarily give up rights within a community they join",
+   "noz-discovery": "communities compete for members",
+   "noz-founder": "May not compel anyone to join or stay",
+   "noz-imperialist": "Excluded from imposing",
+   "noz-s1": "protects the other communities against them"
+  },
+  "noz-exit": {
+   "noz-shared-leave": "Anyone may leave any community",
+   "noz-discovery": "people try communities",
+   "noz-founder": "May not compel anyone to join or stay",
+   "noz-leaver": "The framework protects the right to exit"
+  },
+  "noz-no-guarantee": {
+   "noz-shared-leave": "Entry depends on a community being willing",
+   "noz-plural": "guaranteed to fulfil everyone, cannot be designed",
+   "noz-leaver": "No guarantee that another community suits or accepts you",
+   "noz-unwanted": "The framework guarantees no particular community to anyone",
+   "noz-imperialist": "not everyone can be satisfied"
+  },
+  "noz-shared-land": {
+   "noz-entitlement": "Just initial acquisition",
+   "noz-proviso": "acquisition must not leave others worse off",
+   "noz-minimal": "protects rights of person, property and contract"
+  },
+  "noz-entitlement": {
+   "noz-shared-land": "Whoever acquired it justly",
+   "noz-shared-goods": "whatever pattern results"
+  },
+  "noz-shared-goods": {
+   "noz-patterns": "Voluntary transfers upset any pattern"
+  },
+  "noz-patterns": {
+   "noz-entitlement": "Just initial acquisition, just transfer",
+   "noz-shared-goods": "whatever pattern results",
+   "noz-tax": "treated as equivalent to seizing hours from them",
+   "noz-minimal": "equivalent to the minimal state"
+  },
+  "noz-socialism-inside": {
+   "noz-no-guarantee": "compatible with every particular utopian vision",
+   "noz-shared-land": "may choose to share its land",
+   "noz-shared-goods": "may share everything among its own volunteers"
+  },
+  "noz-tax": {
+   "noz-shared-goods": "whatever pattern results",
+   "noz-patterns": "would need continuous interference",
+   "noz-minimal": "equivalent to the minimal state"
+  },
+  "noz-minimal": {
+   "noz-voluntary": "The framework protects each community's independence",
+   "noz-exit": "The framework protects each individual's liberty",
+   "noz-work": "no reason to oppose the minimal state",
+   "noz-founder": "Protected from other communities",
+   "noz-leaver": "The framework protects the right to exit",
+   "noz-s1": "protects the other communities against them"
+  },
+  "noz-inside-rules": {
+   "noz-founder": "set internal rules"
+  },
+  "noz-shared-leave": {
+   "noz-exit": "liberty to enter and to exit communities",
+   "noz-discovery": "people try communities",
+   "noz-founder": "May not compel anyone to join or stay",
+   "noz-leaver": "The framework protects the right to exit",
+   "noz-unwanted": "Someone no community wants as a member"
+  },
+  "noz-discovery": {
+   "noz-a2": "it has to be discovered by trying"
+  },
+  "noz-plural": {
+   "noz-no-guarantee": "compatible with every particular utopian vision",
+   "noz-imperialist": "not everyone can be satisfied",
+   "noz-a1": "no single community could be best for everyone",
+   "noz-a2": "Nobody knows enough to design the best society"
+  }
+ },
+ "plato-republic": {
+  "plato-three-classes": {
+   "plato-cowards": "is sent down to be a farmer or craftsman",
+   "plato-producer": "A gifted child can be raised to guardian",
+   "plato-soldier": "Sent down a class for cowardice",
+   "plato-s2": "stop telling the metals apart"
+  },
+  "plato-camp": {
+   "plato-guardian-property": "No guardian has a private house",
+   "plato-soldier": "No property, money, private home"
+  },
+  "plato-land": {
+   "plato-producer": "May have money and property"
+  },
+  "plato-guardian-property": {
+   "plato-land": "Guardians may own no land",
+   "plato-market": "Guardians stay outside this",
+   "plato-upkeep": "not as wages on top of food",
+   "plato-producer": "which guardians may not",
+   "plato-soldier": "No property, money, private home",
+   "plato-philosopher": "No property and no family of your own",
+   "plato-a2": "Rulers who share property"
+  },
+  "plato-wealth-limits": {
+   "plato-s1": "The city has no treasure"
+  },
+  "plato-market": {
+   "plato-wealth-limits": "a poor one cannot buy tools",
+   "plato-few-laws": "Contracts, insults, juries, markets",
+   "plato-producer": "May have money and property"
+  },
+  "plato-upkeep": {
+   "plato-market": "are fed at a common mess",
+   "plato-producer": "You feed the guardians every year",
+   "plato-soldier": "Food and housing at public cost"
+  },
+  "plato-one-job": {
+   "plato-producer": "One trade for life",
+   "plato-philosopher": "Compelled to leave study and govern",
+   "plato-a1": "each does best at one thing only"
+  },
+  "plato-women": {
+   "plato-philosopher-rulers": "women as well as men",
+   "plato-children-at-war": "help their fathers and mothers",
+   "plato-guardian-woman": "May hold office, fight and rule"
+  },
+  "plato-philosopher-rulers": {
+   "plato-size": "the rulers are the smallest class of all",
+   "plato-founding": "Philosophers who come to power",
+   "plato-ruling-age": "after passing every test",
+   "plato-ruler-training": "future rulers trained",
+   "plato-producer": "No part in ruling",
+   "plato-philosopher": "has passed every test"
+  },
+  "plato-ruling-age": {
+   "plato-ruler-training": "Then come fifteen years of military and other offices",
+   "plato-philosopher": "A person over fifty"
+  },
+  "plato-lying": {
+   "plato-rigged-lots": "The lots are secretly rigged",
+   "plato-founding-myth": "The founders know it is a lie",
+   "plato-producer": "Rulers may lie to you for the city's good",
+   "plato-guardian-woman": "Rulers secretly decide your partners"
+  },
+  "plato-common-families": {
+   "plato-rigged-lots": "Couples are joined at festivals",
+   "plato-breeding-ages": "After that they may choose partners freely",
+   "plato-nurseries": "none knows her own baby",
+   "plato-guardian-woman": "You are not told which child is yours",
+   "plato-soldier": "more partners, for bravery",
+   "plato-philosopher": "no family of your own",
+   "plato-a2": "share property, partners and children",
+   "plato-s2": "The rulers mistime the breeding festivals"
+  },
+  "plato-rigged-lots": {
+   "plato-breeding-ages": "After that they may choose partners freely",
+   "plato-guardian-woman": "Rulers secretly decide your partners",
+   "plato-soldier": "more partners, for bravery",
+   "plato-s2": "The rulers mistime the breeding festivals"
+  },
+  "plato-breeding-ages": {
+   "plato-guardian-woman": "Childbearing for the State from twenty to forty"
+  },
+  "plato-nurseries": {
+   "plato-common-families": "No parent may know their own child",
+   "plato-breeding-ages": "none will be maintained",
+   "plato-guardian-woman": "Nurses take over night waking and other care",
+   "plato-philosopher": "no family of your own",
+   "plato-infant": "Put away in a secret, unknown place",
+   "plato-a2": "share property, partners and children"
+  },
+  "plato-incurable": {
+   "plato-producer": "no treatment beyond a quick cure",
+   "plato-sick": "Left to die if the body is judged incurable"
+  },
+  "plato-censorship": {
+   "plato-gods": "may say, sing or hear that a god causes evil",
+   "plato-poets": "then sent to another city",
+   "plato-poet": "Refused a chorus for wrong words about the gods"
+  },
+  "plato-ruler-training": {
+   "plato-philosopher-rulers": "chosen by testing and long training",
+   "plato-ruling-age": "after passing every test",
+   "plato-philosopher": "has passed every test"
+  },
+  "plato-greek-enemies": {
+   "plato-slave": "The ban on enslaving covers Greeks only"
+  },
+  "plato-cowards": {
+   "plato-soldier": "Sent down a class for cowardice"
+  },
+  "plato-gods": {
+   "plato-censorship": "Only approved tales may be told",
+   "plato-poet": "Refused a chorus for wrong words about the gods"
+  },
+  "plato-founding-myth": {
+   "plato-three-classes": "Rulers are said to be made with gold",
+   "plato-s2": "stop telling the metals apart"
+  },
+  "plato-poets": {
+   "plato-censorship": "most of Homer and Hesiod is struck out",
+   "plato-poet": "Sent away to another city"
+  }
+ },
+ "rousseau-republic": {
+  "rou-size": {
+   "rou-capital": "Joining several towns into one state is called bad in itself"
+  },
+  "rou-consent": {
+   "rou-majority": "Only the founding compact needs everyone",
+   "rou-objector": "Cannot be made a subject without consent at the founding"
+  },
+  "rou-land-owner": {
+   "rou-first-claim": "the claimant takes only what is needed to live on"
+  },
+  "rou-wealth-gap": {
+   "rou-purpose": "equality because liberty cannot last without it"
+  },
+  "rou-service-not-money": {
+   "rou-service": "Every service he can render",
+   "rou-citizen": "Frequent personal service, including fighting"
+  },
+  "rou-service": {
+   "rou-citizen": "Frequent personal service, including fighting",
+   "rou-service-not-money": "citizens do everything with their own arms",
+   "rou-leave": "service in the country's hour of need"
+  },
+  "rou-lawmaking": {
+   "rou-citizen": "A direct vote on every law",
+   "rou-assemblies": "While the assembly sits, the government's authority lapses",
+   "rou-lawgiver": "The people must approve the laws by free vote",
+   "rou-service-not-money": "deputies are signs of a state near its fall",
+   "rou-magistrate": "Loses all authority while the assembly sits",
+   "rou-s1": "The government takes over the power to make law"
+  },
+  "rou-assemblies": {
+   "rou-magistrate": "Loses all authority while the assembly sits",
+   "rou-s1": "fixed assemblies only prevent or postpone it",
+   "rou-executive": "The people may change the form or the officials",
+   "rou-lawmaking": "The assembled citizens make every law",
+   "rou-citizen": "A full member with a vote in the assembly"
+  },
+  "rou-majority": {
+   "rou-citizen": "Must obey laws he voted against",
+   "rou-consent": "the one law that needs unanimous consent"
+  },
+  "rou-executive": {
+   "rou-magistrate": "Can be removed whenever the people chooses",
+   "rou-assemblies": "whether to keep the present form of government"
+  },
+  "rou-offices": {
+   "rou-executive": "A few people chosen by election"
+  },
+  "rou-parties": {
+   "rou-organiser": "Partial societies should not exist in the state"
+  },
+  "rou-forced-free": {
+   "rou-citizen": "Must obey laws he voted against",
+   "rou-majority": "the majority binds the rest"
+  },
+  "rou-death-penalty": {
+   "rou-belief": "is put to death",
+   "rou-civil-creed": "is put to death",
+   "rou-unbeliever": "Put to death if he publicly accepts the creed",
+   "rou-citizen": "give up his life when the state requires it"
+  },
+  "rou-children": {
+   "rou-woman": "The family is described through the father alone"
+  },
+  "rou-speech": {
+   "rou-unbeliever": "Other opinions are not the state's business",
+   "rou-civil-creed": "It bans intolerance"
+  },
+  "rou-leave": {
+   "rou-objector": "May leave",
+   "rou-consent": "living in its territory counts as consent"
+  },
+  "rou-belief": {
+   "rou-civil-creed": "unbelievers can be banished",
+   "rou-unbeliever": "Can be banished as an anti-social being",
+   "rou-speech": "no salvation outside the Church should be driven out"
+  },
+  "rou-civil-creed": {
+   "rou-belief": "everyone must also profess a short civil creed",
+   "rou-unbeliever": "another article of the civil creed"
+  }
+ },
+ "summer-camp-forever": {
+  "scf-lilypad-size": {
+   "scf-resident": "One of up to twelve people"
+  },
+  "scf-scaling": {
+   "scf-city": "embedded by district"
+  },
+  "scf-shared-place": {
+   "scf-nomadic": "The design case is people who are nomadic",
+   "scf-migration": "before people and lily pads move",
+   "scf-place": "temporary or seasonally best",
+   "scf-sea": "part of the hardest case the design targets"
+  },
+  "scf-layers": {
+   "scf-lilypad-size": "A lily pad stays with one to twelve people",
+   "scf-scaling": "By adding satellites",
+   "scf-fractionation": "split at the satellite",
+   "scf-waste": "satellites process it",
+   "scf-satellite-buffer": "How long can a satellite last",
+   "scf-resident": "living at a lily pad within reach of a satellite",
+   "scf-cutoff": "separated from its satellite",
+   "scf-city": "The same layers"
+  },
+  "scf-nomadic": {
+   "scf-shared-place": "always on the move",
+   "scf-migration": "before people and lily pads move",
+   "scf-place": "temporary or seasonally best",
+   "scf-sea": "Someone living on a boat far from any road"
+  },
+  "scf-channels": {
+   "scf-s2": "Drones are grounded"
+  },
+  "scf-automation": {
+   "scf-a2": "Automation can let service infrastructure stay concentrated",
+   "scf-a3": "Robotic food preparation is achievable"
+  },
+  "scf-medical": {
+   "scf-experience": "nearby medical capability",
+   "scf-patient": "Remote expertise arrives immediately"
+  },
+  "scf-place": {
+   "scf-experience": "in an extraordinary place",
+   "scf-resident": "Near-city services in a remote place"
+  },
+  "scf-sovereignty": {
+   "scf-satellite-buffer": "without upstream supply",
+   "scf-s1": "Upstream freight is lost"
+  },
+  "scf-lilypad-buffer": {
+   "scf-resident": "About 72 hours of buffer if cut off",
+   "scf-cutoff": "Local buffers",
+   "scf-s5": "rely on local buffers"
+  },
+  "scf-satellite-buffer": {
+   "scf-sovereignty": "run critical services alone for a while",
+   "scf-cutoff": "The satellite's seven days of stock",
+   "scf-s1": "Consume critical inventory"
+  },
+  "scf-experience": {
+   "scf-place": "without a large drop in ordinary convenience",
+   "scf-resident": "Near-city services in a remote place"
+  }
+ }
+}

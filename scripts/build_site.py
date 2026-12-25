@@ -15,7 +15,7 @@ def load(p): return json.loads((ROOT / p).read_text())
 def data_js():
     utopias = [json.loads(p.read_text()) for p in sorted((ROOT / "utopias").glob("*/utopia.json"))]
     data = {"slots": load("schema/slots.json")["slots"], "shared": load("schema/shared-questions.json"),
-            "schema": load("schema/utopia.schema.json"), "utopias": utopias, "captions": load("site/captions.json"), "gaps": load("site/gaps.json"),
+            "schema": load("schema/utopia.schema.json"), "utopias": utopias, "captions": load("site/captions.json"), "gaps": load("site/gaps.json"), "links": load("site/links.json"),
             "passages": {p.parent.name: json.loads(p.read_text()) for p in (ROOT / "utopias").glob("*/passages.json")}}
     # "<" is escaped so that no text in a utopia can close the script tag it sits in.
     return "window.YT_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
@@ -38,6 +38,7 @@ def main():
         def js(m):
             t = data_js() if m[1] == "js/data.js" else (SITE / m[1]).read_text()
             return "<script>" + t + "</script>"
+        html = html.replace("</title>", '</title><meta name="claude:search" content="A map of imagined perfect societies. Thirteen utopias from books are drawn as islands; visitors read how each works, are dealt a random life there, compare two, and build their own by answering fifteen questions.">', 1)
         html = html.replace("<!--config-->", "<script>window.YT_PREVIEW = true;</script>")
         html = re.sub(r'<script src="([^"]+)"></script>', js, html)
         (DIST / "single.html").write_text(html)

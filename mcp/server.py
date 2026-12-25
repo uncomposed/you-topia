@@ -42,7 +42,7 @@ def _answers(doc):
         for d in doc.get("slots", {}).get(q["slot"], {}).get("decisions", []):
             v = d.get("parameter", {}).get("value")
             if d.get("question") == q["question"]:
-                out[q["id"]] = {"value": v, "answer": d["answer"]}
+                out[q["id"]] = {"value": v, "answer": d["answer"], "guess": doc["kind"] == "seed" and d.get("confidence") != "high"}
     return out
 
 @mcp.tool()
@@ -99,14 +99,14 @@ def validate_utopia(utopia: dict) -> dict:
 
 @mcp.tool()
 def compare_utopias(a: str, b: str) -> dict:
-    """Compare two utopias in the collection on the questions asked of all of them. Working hours within an hour of each other count as the same."""
+    """Compare two utopias in the collection on the questions asked of all of them. Working hours within an hour of each other are 'close'. Only answers read in the book are counted, not readings or guesses. Most rules cannot be matched, so do not present the count as how alike the two are."""
     x, y = _answers(_get(a)), _answers(_get(b))
     def result(p, q):
-        if not p or not q or p["value"] is None or q["value"] is None: return "cannot tell"
-        if isinstance(p["value"], (int, float)): return "same" if abs(p["value"] - q["value"]) <= 1 else "different"
+        if not p or not q or p["value"] is None or q["value"] is None or p["guess"] or q["guess"]: return "cannot tell"
+        if isinstance(p["value"], (int, float)) and 0 < abs(p["value"] - q["value"]) <= 1: return "close"
         return "same" if p["value"] == q["value"] else "different"
     rows = [{"question": q["question"], a: x.get(q["id"]), b: y.get(q["id"]), "result": result(x.get(q["id"]), y.get(q["id"]))} for q in SHARED]
-    return {"same": sum(r["result"] == "same" for r in rows), "both_answer": sum(r["result"] != "cannot tell" for r in rows), "rows": rows}
+    return {"note": "Read the rows; the counts cover only what can be matched.", "same": sum(r["result"] == "same" for r in rows), "both_answer": sum(r["result"] != "cannot tell" for r in rows), "rows": rows}
 
 @mcp.tool()
 def open_link(utopia: dict) -> dict:

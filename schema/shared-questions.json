@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "about": "Closed questions asked the same way of every utopia: one main question per slot ('questions'), a few extra ones ('more'), and one with a number ('numbers'). A utopia answers one by including a decision whose question matches the text exactly and whose parameter domain lists the same options in the same order (or, for a number, the same min and max). If no option fits, keep the question text, leave the parameter out and answer in words. Leaving a question out is allowed and shows as 'does not say'. These answers drive comparison, matching, the survey and the drawn map.",
   "questions": [
     {
@@ -36,7 +36,8 @@
         "the state",
         "everyone in common",
         "a company or trust",
-        "nobody"
+        "nobody",
+        "the town or local community"
       ]
     },
     {

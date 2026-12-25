@@ -29,11 +29,12 @@
     return d;
   }
 
-  // An answer to a shared question: {decision, value, guess}. value is undefined when it was answered in words only. A guess is shown as one, and never scored.
+  // An answer to a shared question: {decision, value, guess, soft}. value is undefined when it was answered in words only.
+  // A guess (low confidence) is shown as one and never used. A soft answer (our reading, not the book's own words) is shown, but never counted as the same or different.
   function answer(doc, q) {
     const d = (doc.slots[q.slot]?.decisions || []).find(x => x.question === q.question); if (!d) return null;
     const v = d.parameter?.value, ok = q.options ? q.options.includes(v) : typeof v === 'number';
-    return { decision: d, value: ok ? v : undefined, guess: ok && d.confidence === 'low' && d.source?.ref !== 'me' };
+    return { decision: d, value: ok ? v : undefined, guess: ok && d.confidence === 'low' && d.source?.ref !== 'me', soft: ok && d.confidence !== 'high' && d.source?.ref !== 'me' };
   }
   const show = (q, v) => (q.options ? cap(v) : `${v} hours`);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -98,7 +99,7 @@
   // Words that often go together, so a search for one can suggest the others. A help, not a dictionary: the page says it can miss things.
   const KIN = [['slave', 'bond', 'enslav', 'captive', 'chain'], ['soldier', 'war', 'army', 'auxiliar', 'defend', 'guard', 'fight', 'weapon'], ['poet', 'poem', 'censor', 'stories', 'story', 'music', 'myth', 'fable'], ['money', 'coin', 'gold', 'wage', 'pay', 'price', 'credit'], ['tax', 'rent', 'dues', 'revenue'], ['king', 'prince', 'ruler', 'monarch', 'magistrate', 'official'], ['god', 'priest', 'temple', 'worship', 'religio', 'creed', 'pray'], ['child', 'children', 'mother', 'father', 'parent', 'baby', 'infant', 'birth'], ['marriage', 'marry', 'wife', 'wives', 'husband', 'mating', 'divorce'], ['prison', 'punish', 'crime', 'death', 'execut', 'exile', 'banish'], ['women', 'woman', 'wife', 'girl', 'female'], ['school', 'teach', 'taught', 'learn', 'education', 'study'], ['sick', 'ill', 'doctor', 'nurse', 'hospital', 'old age', 'elder'], ['travel', 'leave', 'visitor', 'foreign', 'stranger', 'border'], ['hours', 'working day', 'overtime', 'leisure'], ['home', 'house', 'housing', 'rent', 'lodging'], ['class', 'caste', 'rank', 'worker', 'craftsm', 'farmer']];
   const kin = (word, doc) => { const w = word.toLowerCase().replace(/s$/, ''); const text = doc && lines(doc).map(l => l.head + ' ' + l.text).join(' ').toLowerCase(); return [...new Set(KIN.filter(k => k.some(x => x.startsWith(w) || w.startsWith(x))).flat())].filter(x => !x.startsWith(w) && !w.startsWith(x) && (!text || new RegExp('\\b' + x).test(text))); };
-  const hasWord = (l, words) => words.some(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(l.head + ' ' + l.text));
+  const hasWord = (l, words) => words.some(w => new RegExp('\\b' + w.replace(/([a-z]{4})s$/i, '$1').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(l.head + ' ' + l.text));
   // Lines a change may have left behind. was: the rule before the change ({question, answer, pick}); now: its new text, or '' if it was removed.
   // Looks for the subject of the rule, and for words the old answer had and the new one does not.
   function leftovers(doc, was, now, id) {
@@ -110,11 +111,22 @@
     // too many hits means the words were ordinary ones: keep the lines that share the most
     const score = l => find.filter(w => hasWord(l, [w])).length; return { words: find, lines: out.sort((a, b) => score(b) - score(a)).slice(0, 12) };
   }
+  // For a version of a collected utopia, the lines that depend on each rule were listed by hand (site/links.json), each with the phrase that would be wrong.
+  // A line stops being listed once that phrase is gone from it. Returns [{l, why, gone, phrase}].
+  function clashes(doc, parent) {
+    const L = D.links[parent.id]; if (!L) return null;
+    const x = diff(doc, parent), changed = new Set(x.changed.map(c => c.was.id)), out = new Map(), now = new Map(lines(doc).map(l => [l.id, l]));
+    for (const c of [...x.changed, ...x.removed]) if (c.was.kind === 'rule') for (const [id, phrase] of Object.entries(L[c.was.id] || {})) {
+      const l = now.get(id); if (!l || changed.has(id) || !(l.head + ' ' + l.text).toLowerCase().includes(phrase.toLowerCase())) continue;
+      const old = out.get(id); if (old) { if (!old.why.includes(c.was.head)) old.why.push(c.was.head); } else out.set(id, { l, why: [c.was.head], gone: !c.now, phrase });
+    }
+    return [...out.values()];
+  }
   // What a fork changed: by rule, person, assumption and event.
   function diff(doc, parent) {
     const ls = d => lines(d).filter(l => l.kind !== 'about'), a = new Map(ls(parent).map(l => [l.kind + l.id, l])), b = new Map(ls(doc).map(l => [l.kind + l.id, l])), out = { changed: [], removed: [], added: [] };
     const byQ = q => [...a.values()].find(l => l.kind === 'rule' && l.head === q), used = new Set();
-    for (const [k, l] of b) { const was = a.get(k) || (l.kind === 'rule' && byQ(l.head)); if (!was) out.added.push({ now: l }); else { used.add(was.kind + was.id); if (was.text !== l.text || was.head !== l.head) out.changed.push({ was, now: l }); } }
+    for (const [k, l] of b) { const was = a.get(k) || (l.kind === 'rule' && byQ(l.head)); if (!was || used.has(was.kind + was.id)) out.added.push({ now: l }); else { used.add(was.kind + was.id); if (was.text !== l.text || was.head !== l.head) out.changed.push({ was, now: l }); } }
     for (const [k, l] of a) if (!used.has(k)) out.removed.push({ was: l });
     return out;
   }
@@ -142,7 +154,7 @@
   const strip = s => JSON.stringify((s?.decisions || []).map(d => [d.question, d.answer, d.parameter?.value]));
   function compare(a, b) {
     return ALL.map(q => {
-      const x = answer(a, q), y = answer(b, q), known = !!(x && y && x.value !== undefined && y.value !== undefined && !x.guess && !y.guess);
+      const x = answer(a, q), y = answer(b, q), known = !!(x && y && x.value !== undefined && y.value !== undefined && !x.soft && !y.soft);
       const alike = x && y ? says(x.decision) === says(y.decision) : !x && !y && a.slots[q.slot]?.status === 'stated' && strip(a.slots[q.slot]) === strip(b.slots[q.slot]);
       const close = known && !q.options && x.value !== y.value && Math.abs(x.value - y.value) <= 1;
       return { q, a: x, b: y, result: known ? (x.value === y.value ? 'same' : close ? 'close' : 'different') : alike ? 'alike' : x && y ? 'words' : x || y ? 'one' : 'unknown' };
@@ -184,7 +196,7 @@
     }
     if (!s.includes('{')) fail('There is no utopia in that text yet. Tell your AI: \u201cNow write it all up as one JSON code block.\u201d Then paste what it writes.', 'none');
     let deep = 0, str = false; for (let i = s.indexOf('{'); i < s.length; i++) { const c = s[i]; if (str) { if (c === '\\') i++; else if (c === '"') str = false; } else if (c === '"') str = true; else if (c === '{' || c === '[') deep++; else if (c === '}' || c === ']') deep--; }
-    if (deep > 0 || str) fail('The end is missing. Your AI probably stopped halfway. Tell it: \u201cSend the whole JSON block again from the start.\u201d Then paste the new one here.', 'cut');
+    if (deep > 0 || str) fail('The end is missing. Your AI probably stopped halfway. If its next message carries on, paste that part here on its own and we join the two. Otherwise tell it: \u201cSend the whole JSON block again from the start.\u201d', 'cut');
     fail('There is a slip somewhere in the block of code. Tell your AI: \u201cThat JSON is not valid. Check it and send the whole block again.\u201d', 'broken');
   }
 
@@ -192,7 +204,7 @@
   function mend(doc) {
     const notes = [], shape = blank(), c = (doc.constraints && typeof doc.constraints === 'object' && doc.constraints) || {};
     for (const k of ['schema_version', 'id', 'kind', 'name', 'summary', 'authors', 'forked_from', 'sources', 'slots', 'roles', 'open_questions']) if (doc[k] == null) doc[k] = shape[k];
-    doc.constraints = { ...shape.constraints, ...c }; if (doc.slots && typeof doc.slots === 'object') for (const s of D.slots) if (!doc.slots[s.id]) { doc.slots[s.id] = { status: 'silent', note: 'The author gave no view.' }; notes.push({ missing: s.id }); }
+    doc.constraints = { ...shape.constraints, ...c }; if (doc.slots && typeof doc.slots === 'object') for (const s of D.slots) if (!doc.slots[s.id]) { doc.slots[s.id] = { status: 'silent', note: 'The author gave no view.' }; notes.push({ missing: s.id }); } if (Array.isArray(doc.roles) && !doc.roles.length) notes.push({ missing: 'roles' });
     for (const s of Object.values(doc?.slots || {})) for (const d of Array.isArray(s?.decisions) ? s.decisions : []) if (d && typeof d === 'object') { if (!d.source) d.source = { ...ME }; if (!d.confidence) d.confidence = 'high'; } for (const s of Object.values(doc?.slots || {})) for (const d of Array.isArray(s?.decisions) ? s.decisions : []) {
       const q = ALL.find(x => x.question === d?.question), p = d?.parameter; if (!q || !p || typeof p !== 'object') continue;
       const m = q.options && typeof p.value === 'string' && q.options.find(o => bare(o) === bare(p.value));
@@ -213,16 +225,19 @@
     eg.roles = [{ id: 'role-1', name: 'Baker', situation: 'Who this is and how they live.', gains: ['What is good about it'], costs: ['What it costs them'], addressed: 'yes' }];
     const intro = mode === 'talked' ? 'We have already talked about my idea of a very good society in this chat. Write down what I decided in the format below, so I can open it on the YOU-topia website. First ask me, one at a time, only about the areas we did not cover.'
       : mode === 'new' ? 'Help me design my own utopia: my idea of a very good society. Interview me, then write it down in the format below so I can open it on the YOU-topia website.'
-      : 'Here is a utopia I want to change. Ask me what I would do differently, then write my version in the format below so I can open it on the YOU-topia website.';
+      : 'Here is a utopia I want to change. First ask me only what I would do differently, and change nothing else. Then write my version in the format below so I can open it on the YOU-topia website.';
     return `${intro}
 
 HOW TO INTERVIEW ME
 - Ask one short question at a time and wait for my answer. Use plain words. No lectures.
-- Go through the twelve areas below${mode === 'talked' ? ', skipping whatever we have already settled' : ''}. For each area${mode === 'talked' ? ' still open' : ''}, ask its main questions, offer the listed options, and ask a follow-up if my answer is vague. If I have no view, move on.
+${mode === 'change' ? `- Do not go through the areas one by one. Ask what I want to change. The areas below only show you where each answer belongs.
+- After each change, tell me which other rules, people or sentences now contradict it, and ask me what to do about each one.
+- When I say that is all, ask for a name, a description of one or two sentences, and what I want to be called.
+- Write what I decide, not what you would choose.` : `- Go through the twelve areas below${mode === 'talked' ? ', skipping whatever we have already settled' : ''}. For each area${mode === 'talked' ? ' still open' : ''}, ask its main questions, offer the listed options, and ask a follow-up if my answer is vague. If I have no view, move on.
 - Then ask: What technology may it use? What are you assuming about people? What could go wrong, and what happens then?
 - Then ask who lives there. I need at least three people, and one must be whoever has it hardest. If I say nobody has it hard, push back once.
 - Write what I decide, not what you would choose. If I pick an option you suggested, that counts. Never fill a gap to make it look complete.
-- Point out when two of my answers pull against each other, and let me decide.
+- Point out when two of my answers pull against each other, and let me decide.`}
 
 THE TWELVE AREAS
 ${D.slots.map((s, i) => `${i + 1}. ${s.id}: ${s.question}\n${inSlot(s.id).map(x => `   Main question: "${x.question}" ${x.options ? `Options: ${x.options.map(o => `"${o}"`).join(', ')}` : `Answer with a number from ${x.min} to ${x.max}, unit "${x.unit}".`}`).join('\n')}`).join('\n')}
@@ -248,5 +263,5 @@ ${JSON.stringify(start)}`}
 ${mode === 'talked' ? 'Start now: list in a few lines what you understood me to have decided, then ask your first question about what is missing.' : 'Start now with your first question.'}`;
   }
 
-  root.Model = { init, blank, fork, shared: ALL, inSlot, answer, show, setAnswer, lines, diff, editDecision, removeDecision, restore, addDecision, finish, compare, agree, startWith, restate, extras, says, picked, leftovers, kin, hasWord, mend, canWait, tailOf, pack, unpack, readJSON, prompt, slug, seedOf, clone, cap, question: s => bySlot[s] };
+  root.Model = { init, blank, fork, shared: ALL, inSlot, answer, show, setAnswer, lines, diff, editDecision, removeDecision, restore, addDecision, finish, compare, agree, startWith, restate, extras, says, picked, leftovers, clashes, kin, hasWord, mend, canWait, tailOf, pack, unpack, readJSON, prompt, slug, seedOf, clone, cap, question: s => bySlot[s] };
 })(typeof window !== 'undefined' ? window : globalThis);
