@@ -16,6 +16,7 @@ People think different things are important, so their utopias emphasise differen
 - Start from an existing one and change it. The site shows what changed and lists lines that may still describe the old rule.
 - Do the same by talking to their own AI (ChatGPT, Claude or another), and paste back what it writes.
 - Send the result as a link that holds the whole utopia. Nothing is uploaded.
+- Copy any utopia as plain text, for notes or to talk over with an AI.
 
 ## What is here
 

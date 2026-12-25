@@ -52,7 +52,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; } legend { pad
 .isle:hover b { text-decoration: underline; } .isle .island { transition: transform .2s; } .isle:hover .island { transform: translateY(-4px); }
 .isle small { display: block; color: var(--soft); font-size: .95rem; margin-top: .15rem; }
 .isle span { color: var(--ink) !important; }
-.group { border-top: 2px solid var(--line); margin-top: 1.75rem; } .group h2 { margin: .75rem 0 0; } .sea li > p { text-align: center; margin: .25rem auto; display: flex; gap: 1rem; justify-content: center; }
+.group { border-top: 2px solid var(--line); margin-top: 1.75rem; } .group h2 { margin: .75rem 0 0; } .sea li > p { text-align: center; margin: .25rem auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; justify-content: center; } .sea li > p > * { white-space: nowrap; }
 .near { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; } .mini b { font-size: 1.05rem; }
 
 @media (min-width: 60rem) {
