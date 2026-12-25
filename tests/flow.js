@@ -1,0 +1,59 @@
+// Walks the built site in a real browser, on a laptop and a phone. Needs Playwright for Node and a server on dist/.
+//   python scripts/build_site.py && python -m http.server 8123 -d dist &
+//   node tests/flow.js http://localhost:8123/ [folder for screenshots]
+const { chromium } = require('playwright');
+const U = process.argv[2] || 'http://localhost:8123/', SHOTS = process.argv[3];
+let failed = 0;
+async function run(browser, tag, viewport) {
+  const ctx = await browser.newContext({ viewport, permissions: ['clipboard-read', 'clipboard-write'], hasTouch: tag === 'phone' }), p = await ctx.newPage(); p.setDefaultTimeout(6000);
+  const ok = (name, v) => { if (!v) failed++; console.log(`${v ? 'ok  ' : 'FAIL'} ${tag} ${name}`); };
+  const watch = q => { q.on('pageerror', e => ok('no page error: ' + e.message, false)); q.on('console', m => m.type() === 'error' && ok('no console error: ' + m.text(), false)); };
+  const shot = async (n, q = p) => { const w = await q.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(`${n} fits the width`, w <= 0); if (SHOTS) await q.screenshot({ path: `${SHOTS}/${tag}-${n}.png` }); };
+  const go = async h => { await p.goto(U + h); await p.waitForTimeout(80); }, text = async (s = 'main') => p.textContent(s), mine = () => p.evaluate(() => JSON.parse(localStorage['yt-mine'] || '[]'));
+  const pick = t => p.click(`.opt:has(b:text-is("${t}"))`), next = async () => { await p.click('button[type=submit]'); await p.waitForTimeout(40); };
+  watch(p);
+
+  await go(''); await shot('home'); ok('captions are written, not guessed', (await text()).includes('poets are censored') && !(await text()).includes('Private land, markets, rule by experts'));
+  // --- no AI: fifteen questions, own words, changing one's mind
+  await go('#/build'); await p.click('#fresh'); await p.waitForSelector('.ask'); await shot('question');
+  await pick('A few thousand people'); await next(); await pick('Towns with countryside around them'); await next();
+  await pick('Nobody'); await next(); await pick('Homes are shared out, with nothing to pay'); await p.fill('.words textarea', 'Nobody may own a second home.'); await shot('words'); await next();
+  await next(); await next(); await pick('Expected, but not forced'); await next();
+  await p.fill('input[type=range]', '8'); await p.fill('.words textarea', 'Eight hours, four days a week.'); await p.click('.more summary'); await p.fill('#nq', 'Who rides the bus?'); await p.fill('#na', 'Everyone, free.'); await next();
+  await pick('People picked by lottery'); await p.fill('.words textarea', 'Names are drawn every year.'); await shot('lottery');
+  await pick('Elected representatives'); ok('old words leave the answer', !(await p.inputValue('.words textarea'))); ok('old words are offered back', (await text('.aside')).includes('Names are drawn')); await shot('aside');
+  await pick('People picked by lottery'); ok('going back brings the words back', (await p.inputValue('.words textarea')).includes('Names are drawn')); await next();
+  ok('question 10 of 15', (await text('.progress')).includes('10 of 15')); await pick('Their parents'); await next(); await pick('The whole community together'); await p.fill('.words textarea', 'Neighbours are paid for it.');
+  await go('#/build/name'); await p.fill('#nm', 'Bus Town'); await p.fill('#su', 'Free homes and free buses.'); await p.fill('#au', 'Marlon'); await next(); await p.waitForSelector('[data-share=link]'); await shot('done');
+  let t = await text(); ok('skipped questions are named', /no view on:.*goods/.test(t)); ok('closest names what is alike and unlike', t.includes('Like yours on:') && t.includes('Unlike:')); ok('what is not counted is said', t.includes('1 rule you added')); ok('thin books are named', t.includes('Nozick'));
+  const order = () => p.$$eval('.close b:first-child, .close .isle b', x => x.map(e => e.textContent).join()); const o1 = await order(); await p.click('.star summary'); await p.check('[data-star=shared-homes]'); await p.check('[data-star=shared-property]'); await shot('stars'); ok('starring keeps the page', (await text()).includes('Closest to yours')); console.log('     order', o1.slice(0, 160), '|', (await order()).slice(0, 160));
+  // --- the link, opened by a friend
+  await p.click('[data-share=link]'); await p.waitForTimeout(150); const link = await p.evaluate(() => navigator.clipboard.readText()), friend = await (await browser.newContext({ viewport })).newPage(); watch(friend); await friend.goto(link); await friend.waitForSelector('#keep'); await friend.reload(); await friend.waitForSelector('#keep'); await shot('friend', friend);
+  t = await friend.textContent('main'); ok('friend sees choice and words', /Homes are shared out, with nothing to pay\.\s*Nobody may own a second home/.test(t)); ok('answered areas are not called blank', !/no view on:[^.]*family/.test(t) && t.includes('Answered, but not drawn')); ok('no empty life button', !t.includes('Give me a random life here'));
+  // --- next day: change one answer, leave at once
+  await go('#/mine'); await p.click('text=Change'); await p.waitForSelector('#lines'); await shot('list'); await p.locator('.line', { hasText: 'Who makes the rules?' }).locator('[data-do=edit]').click(); await shot('inline'); await pick('Elected representatives'); await go('#/mine');
+  let u = (await mine())[0]; ok('a change is saved without finishing', u.slots.governance.decisions[0].parameter.value === 'elected representatives' && !JSON.stringify(u.slots.governance).includes('drawn every year')); ok('the area line follows', u.slots.governance.stance.startsWith('Elected'));
+  await go('#/edit/' + u.id + '/all'); await p.click('#revert'); ok('an edit can be put back', (await mine())[0].slots.governance.decisions[0].parameter.value === 'people picked by lottery');
+  // --- change a famous one
+  await go('#/fork/plato-republic'); await p.waitForSelector('#lines'); await p.fill('#q', 'soldier'); await shot('search'); ok('search suggests related words', (await text('#kin')).includes('war')); await p.click('[data-kin=war]'); ok('suggestion widens the search', (await p.inputValue('#q')) === 'soldier, war');
+  const n = await p.locator('.line').count(); await p.locator('[data-do=drop]').first().click(); ok('removing shortens the list', (await p.locator('.line').count()) === n - 1); await p.click('#say button'); ok('undo puts it back', (await p.locator('.line').count()) === n);
+  await p.fill('#q', 'musical modes'); await p.locator('[data-do=edit]').first().click(); const words = await p.inputValue('.rule textarea'); await p.locator('.rule input[type=range]').evaluate(e => { e.value = 5; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }); const w2 = await p.inputValue('.rule textarea'); ok('a slider keeps the sentence', w2.length > words.length * 0.8 && w2 !== words); console.log('     ', w2.slice(0, 120)); await shot('slider');
+  await p.fill('#q', 'taught or said'); await p.locator('[data-do=edit]').first().click(); await pick('Anything'); ok('related lines are shown', (await text('.echo')).toLowerCase().includes('poet')); ok('the original\u2019s words are set aside', (await text('.aside')).includes('Plato')); await p.click('.echo summary'); await shot('echo');
+  await go('#/build/name'); await p.fill('#nm', 'Open Kallipolis'); await p.fill('#su', 'Plato, with free poets.'); await p.fill('#au', 'Kenji'); await next(); await p.waitForSelector('[data-share=link]'); await p.click('[data-share=link]'); await p.waitForTimeout(200); ok('a long link comes with a warning', (await text('#manual')).includes('characters')); await p.click('#holds'); await p.waitForTimeout(80); ok('message for the AI', (await p.evaluate(() => navigator.clipboard.readText())).includes('WHAT I CHANGED'));
+  u = (await mine())[1]; await go('#/u/' + u.id); await shot('version'); t = await text(); ok('jump to changes', await p.locator('#jump').count() === 1); ok('notice stays on a version', t.includes('no scholar has checked them')); ok('doubts belong to the original', t.includes('Doubts about the original')); ok('sentences are whole', !/\b(treate|are l)\b/.test(t));
+  // --- compare
+  await go('#/compare/' + u.id + '/plato-republic'); await shot('compare-version'); await p.check('#only'); ok('unchanged rows hide', (await p.locator('.cmp:visible').count()) < 6);
+  await go('#/compare/plato-republic/marx-engels-manifesto'); await shot('compare'); t = await text(); ok('compare admits thin evidence', t.includes('too few')); ok('nearby rules shown', t.includes('Closest rule:')); ok('other rules listed', await p.locator('#more-rules .dec').count() > 20);
+  // --- with an AI
+  await go('#/ai'); await shot('ai'); await p.selectOption('#from', '*talked'); ok('already-talked instructions', (await text('#pv')).includes('already talked') && (await text('#which')).includes('same')); await p.selectOption('#from', '');
+  const good = (await mine())[0]; good.id = 'ai-town-zz99'; good.name = 'AI Town'; good.constraints.tech = { mode: 'demonstrated', value: '2026' }; good.roles = ['a', 'b', 'c'].map(x => ({ id: 'role-' + x, name: 'Person ' + x, situation: 'Lives here.', gains: ['Quiet'], costs: ['Early mornings'], addressed: 'yes' })); const J = JSON.stringify(good, null, 1), half = J.slice(0, 2500), paste = async x => { await p.fill('#back', x); await p.click('#open'); await p.waitForTimeout(120); }; await paste('Sure!\n```json\n' + half); ok('cut-off is explained', (await text('#res')).includes('end is missing')); await shot('cut');
+  await p.focus('#back'); ok('old paste is selected', await p.evaluate(() => { const b = document.querySelector('#back'); return b.selectionStart === 0 && b.selectionEnd === b.value.length; }));
+  await paste('Sure!\n```json\n' + half + '\n```json\n' + J + '\n```\nEnjoy'); ok('a good reply after a cut one opens' + (p.url().includes('build/all') ? '' : ': ' + await text('#res')), p.url().includes('build/all')); ok('check page', (await text()).includes('Is this what you meant?')); await shot('check');
+  await go('#/ai'); await paste('```json\n' + half + '\n```\nHere is the rest:\n```json\n' + J.slice(2500) + '\n```'); ok('two halves are joined', p.url().includes('build/all'));
+  const odd = JSON.parse(J), g = odd.slots.governance.decisions[0]; g.parameter.value = 'an elected abbot'; g.parameter.domain.options.push('an elected abbot'); await go('#/ai'); await paste(JSON.stringify(odd)); ok('invented option is kept as words', p.url().includes('build/all') && (await text('#notes')).includes('an elected abbot')); await shot('mended'); await p.waitForTimeout(150); ok('replacing offers both', (await text('#say')).includes('Keep both')); await p.click('#say button'); await p.waitForTimeout(150); ok('both are kept', (await mine()).filter(x => x.name === 'AI Town').length === 2);
+  // --- lives
+  await go('#/role/more-utopia'); await shot('life'); const names = new Set(); for (let i = 0; i < 3; i++) { names.add(await text('h1')); await p.click('[data-stay="0"]'); if (await p.locator('#again').count()) await p.click('#again'); } ok('lives do not repeat', names.size === 3);
+  // --- every collected page opens
+  for (const id of await p.evaluate(() => window.YT_DATA.utopias.map(x => x.id))) { await go('#/u/' + id); ok(id + ' opens', (await p.locator('.area').count()) === 12); } await go('#/u/marx-engels-manifesto'); await shot('marx');
+}
+(async () => { const b = await chromium.launch(); await Promise.all([run(b, 'laptop', { width: 1366, height: 768 }), run(b, 'phone', { width: 390, height: 844 })].map(x => x.catch(e => { failed++; console.log('FAIL stopped:', e.message.split('\n').slice(0, 4).join(' ')); console.log(e.stack.split('\n').filter(l => l.includes('flow.js')).slice(0, 2).join('\n')); }))); await b.close(); console.log(failed ? `${failed} failed` : 'all ok'); process.exit(failed ? 1 : 0); })();

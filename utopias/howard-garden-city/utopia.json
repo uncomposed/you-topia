@@ -85,7 +85,7 @@
       "status": "stated",
       "stance": "Tenants elect department boards. The town draws its power from being the landlord.",
       "decisions": [
-        {"id": "how-governance", "question": "Who makes the rules?", "answer": "Rent-payers elect men or women to run departments such as roads, finance or education. The departments' chairs and vice-chairs form the Central Council, which controls the town plan and the budget.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "howard1902", "where": "Chapter VI, Administration, Election of Members of Board of Management"}, "confidence": "high"},
+        {"id": "how-governance", "question": "Who makes the rules?", "answer": "Rent-payers elect men or women to run departments such as roads, finance or education. The departments' chairs and vice-chairs form the Central Council, which controls the town plan and the budget.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "source": {"ref": "howard1902", "where": "Chapter VI, Administration, Election of Members of Board of Management"}, "confidence": "high"},
         {"id": "how-building-rules", "question": "What does the town control about private houses?", "answer": "Sanitary rules are strictly enforced. Beyond that, the town mainly checks that houses keep to the street line or depart from it harmoniously, and leaves style to individual taste.", "parameter": {"value": "health rules and street line only", "domain": {"options": ["no control", "health rules and street line only", "approved designs only"]}}, "visible_as": "No two groups of houses alike, but an orderly line along each street.", "source": {"ref": "howard1902", "where": "Chapter I, The Town-Country Magnet"}, "confidence": "high"}
       ]
     },
@@ -140,12 +140,12 @@
   ],
   "open_questions": [
     "This is a practical proposal, not a story about a finished society. Howard says that the town plan is only suggestive and will probably be much changed, and that the finance may change in form. Some of the text is argument about what he expects to happen, not a rule.",
-    "Who owns the land could also be answered 'everyone in common': Howard calls it common ownership and says the land is in the hands of the people. This seed picks 'a company or trust' because legal title sits with four trustees. How trustees are replaced or held to account is not explained.",
+    "Who owns the land could also be answered 'everyone in common': Howard calls it common ownership and says the land is in the hands of the people. This page picks 'a company or trust' because legal title sits with four trustees. How trustees are replaced or held to account is not explained.",
     "Voting is unclear. Members are elected by the rent-payers, but Chapter II says a farmer has a share equal to that of every adult. Whether lodgers, or wives who do not hold the lease, can vote is not stated.",
     "Left out, 'Must people work?': the text promises plenty of work for those willing but states no duty to work. It also gives no length for the working day, though it condemns excessive hours.",
     "Left out, 'Who raises children?': the text assumes family homes and public schools but never discusses child-rearing.",
     "Left out, 'What may be taught or said?': the text covers school sites and costs, not what is taught or any limits on speech.",
-    "The answers on leaving and on belief are inferences, marked low confidence. The first rests on a remark about towns in general, the second on the offer of church sites.",
+    "The answers on leaving and on belief are inferences, marked as guesses. The first rests on a remark about towns in general, the second on the offer of church sites.",
     "Crime, courts, defence, inheritance, marriage and who does unpleasant work are not settled. Policing stays with outside authorities, and national law still applies.",
     "Some figures do not match. The circular railway is 4 and a quarter miles in Chapter III but 5 and a half in the Chapter V cost table, and a fifth of 32,000 is 6,400 school places while other sums use 30,000 people.",
     "Not checked: the diagrams, the 1898 first edition, later scholarship, or how the towns actually built on these ideas turned out."

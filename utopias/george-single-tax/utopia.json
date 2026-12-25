@@ -84,7 +84,7 @@
       "status": "stated",
       "stance": "An elected republic that keeps its form but sheds most of its tax, court and prison business.",
       "decisions": [
-        {"id": "geo-rules", "question": "Who makes the rules?", "answer": "The reform works through existing republican government, where every man has an equal voice and officials depend on a popular vote. Democracy is held to work well only where wealth is fairly even.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "george1879", "where": "Book X, Chapter IV"}, "confidence": "high"},
+        {"id": "geo-rules", "question": "Who makes the rules?", "answer": "The reform works through existing republican government, where every man has an equal voice and officials depend on a popular vote. Democracy is held to work well only where wealth is fairly even.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "source": {"ref": "george1879", "where": "Book X, Chapter IV"}, "confidence": "high"},
         {"id": "geo-machinery", "question": "How much government is left?", "answer": "Tax collecting and tax policing are put at three-quarters, perhaps seven-eighths, of government business outside order, the military and the courts. That work goes, and running common property takes its place.", "parameter": {"value": 75, "unit": "percent of other government business ended", "domain": {"min": 0, "max": 100}}, "visible_as": "Closed customs houses.", "source": {"ref": "george1879", "where": "Book IX, Chapter IV"}, "confidence": "high"},
         {"id": "geo-courts", "question": "What happens to courts, debts and prisons?", "answer": "Land-title suits end. Laws that collect debts and enforce private contracts could be abolished too, an idea taken from Bentham. Theft fades as want fades, and many judges, lawyers and jailers are no longer needed.", "visible_as": "Half-empty prisons and few law offices.", "source": {"ref": "george1879", "where": "Book IX, Chapter IV"}, "confidence": "high"}
       ]
@@ -142,12 +142,12 @@
   "open_questions": [
     "This is a reform argument, not a story about an imagined country. The society is pieced together from predicted effects, mostly in Book IX, and many of the public services are offered as things that could be done, not as a fixed plan.",
     "The book says it leaves details open, including how land revenue is split between local and national government.",
-    "The land question has two honest answers. Legal title stays with individuals, but the book insists that the land would really be common property. This seed follows the second.",
-    "The shared question on work is a judgement call. Nobody is forced, but the book also calls an idle person abnormal and expects nearly everyone to want to work.",
+    "The land question has two honest answers. Legal title stays with individuals, but the book insists that the land would really be common property. This page follows the second.",
+    "The question on work is a judgement call. Nobody is forced, but the book also calls an idle person abnormal and expects nearly everyone to want to work.",
     "The answers on elections and belief come from a description of the United States in 1879, whose institutions the reform leaves in place. The answer on speech is an inference from a passage about progress.",
-    "The shared question on what kind of place people live in is left out. The book wants cities thinned and farms drawn into villages, but it also expects people to go on gathering in cities, and names no main type of place.",
-    "The shared question on travel is left out. Freedom to move about is treated as already won, and no rule for the new society is stated.",
-    "The shared question on the length of the working day is left out. The book promises short hours but gives no number.",
+    "The question on what kind of place people live in is left out. The book wants cities thinned and farms drawn into villages, but it also expects people to go on gathering in cities, and names no main type of place.",
+    "The question on travel is left out. Freedom to move about is treated as already won, and no rule for the new society is stated.",
+    "The question on the length of the working day is left out. The book promises short hours but gives no number.",
     "Books I to V, which hold the economic theory, were not read in full. Later criticism by economists and historians was not checked."
   ]
 }

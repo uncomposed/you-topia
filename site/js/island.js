@@ -27,9 +27,9 @@
   const SEEN = {
     membership_scale: ['a few houses', 'a small settlement', 'a good-sized settlement', 'many houses', 'houses by the hundred', 'an island filled to its shores'],
     settlement: ['houses scattered across the island', 'separate villages', 'one town with country around it', 'a dense, tall city', 'tents and wagons on a trail'],
-    property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'rough ground with no fields'],
+    property: ['hedged plots, every one different', 'one regular grid of identical plots, with flags', 'one open field with no boundaries', 'one fence and gate around the whole estate, with marker posts', 'open grassland with no fences'],
     allocation: ['striped market stalls', 'one large depot', 'an open hall with goods laid out', 'a storehouse with a queue'],
-    governance: ['a ring of seats in the open', 'an assembly hall with a flag', 'a tall tower', 'a palace', null],
+    governance: ['a ring of seats in the open', 'an assembly hall with a flag', 'a tall tower', 'a palace', null, 'a few seats around a ballot urn'],
     kinship_care: [null, 'a small school', 'a children\u2019s house', 'a large children\u2019s house'],
     nature: ['deep forest', 'groves beside the fields', 'orchards in rows and no wild land'],
     mobility_outside: ['a harbour with boats leaving', 'a harbour behind a gatehouse', 'a high wall with towers along the coast'],
@@ -43,7 +43,8 @@
   }
 
   function island(doc, opts = {}) {
-    const a = answers(doc), R = rng(opts.seed || doc.id || 'x');
+    const a = answers(doc), seed = opts.seed || doc.id || 'x'; let R = rng(seed);
+    const layer = name => { R = rng(seed + name); }; // each layer has its own dice, so changing one answer does not move the rest
     const ix = s => (a[s] ? a[s].index : -1);
     const own = ix('property'), place = ix('settlement'), size = ix('membership_scale'), wild = ix('nature');
     const W = 400, H = 300, P = (x, y) => [200 + x * 196, 150 + y * 128];
@@ -60,6 +61,7 @@
     const put = (slot, x, y, svg) => { const p = P(x, y); things.push({ y: p[1], slot, svg: `<g transform="translate(${f(p[0])} ${f(p[1])})">${svg}</g>` }); };
 
     // ---- where people live
+    layer('homes');
     let houses = []; const n = [6, 14, 26, 40, 52, 62][size] || 26;
     const far = (x, y, d) => houses.every(h => Math.hypot(h[0] - x, h[1] - y) > d);
     const tryPut = (fn, count, d, k = 0.9) => { for (let i = 0; i < count * 40 && houses.length < count; i++) { const [x, y] = fn(); if (inside(x, y, k) && Math.hypot(x, y) > core && !inWood(x, y) && far(x, y, d)) houses.push([x, y]); } };
@@ -80,6 +82,7 @@
     }
 
     // ---- land: ownership is shown only by boundaries and repetition
+    layer('land');
     const clear = (x, y) => Math.hypot(x, y) > Math.max(built, core) - 0.02 && villages.every(v => Math.hypot(v[0] - x, v[1] - y) > 0.14);
     const c = 0.2, fieldOK = (x, y) => inside(x, y, 0.93) && Math.hypot(x, y) > Math.max(built, core) + 0.07 && !inWood(x, y) && villages.every(v => Math.hypot(v[0] - x, v[1] - y) > 0.2);
     if (own === 2) {
@@ -121,6 +124,7 @@
     }
 
     // ---- cleared ground where people live, then paths
+    layer('paths');
     const blob = (x, y, r, k) => { const p = P(x, y); ground.push(`<ellipse class="${k}" clip-path="url(#${cid})" cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r * 196)}" ry="${f(r * 128)}"/>`); };
     if (own >= 0) { if (built) blob(0, 0, built + 0.02, 'cleared'); villages.forEach(v => blob(v[0], v[1], 0.2, 'cleared')); }
     const road = (x1, y1, x2, y2, cls = 'road') => { const m = [(x1 + x2) / 2 + (R() - 0.5) * 0.14, (y1 + y2) / 2 + (R() - 0.5) * 0.14]; ground.push(`<path class="${cls}" d="M${pt(x1, y1)}Q${pt(...m)} ${pt(x2, y2)}"/>`); };
@@ -129,11 +133,12 @@
     ground.push(`<ellipse class="square" cx="200" cy="154" rx="${f(core * 196)}" ry="${f(core * 128)}"/>`);
 
     // ---- houses
+    layer('houses');
     const uniform = own === 1 || own === 3, s0 = place === 3 ? 0.82 : 1;
     for (const [x, y] of houses) {
       if (place === 4) { put('settlement', x, y, '<path class="tent" d="M0 -15L9 0H-9z"/><path class="ink" d="M0 -15L0 0M-2 -18L0 -15L2 -18"/>'); continue; }
-      const w = (uniform ? 9 : 7 + R() * 5) * s0, tall = place === 3 ? 12 + (uniform ? 4 : R() * 11) : uniform ? 7 : 5 + R() * 4, r = (uniform ? 5 : 4 + R() * 3) * s0;
-      const roof = own === 0 || own === 4 || own === -1 ? Math.floor(R() * 3) : 0;
+      const v = [R(), R(), R(), R()], w = (uniform ? 9 : 7 + v[0] * 5) * s0, tall = place === 3 ? 12 + (uniform ? 4 : v[1] * 11) : uniform ? 7 : 5 + v[1] * 4, r = (uniform ? 5 : 4 + v[2] * 3) * s0;
+      const roof = own === 0 || own === 4 || own === -1 ? Math.floor(v[3] * 3) : 0;
       put('settlement', x, y, `<path class="wall" d="M${f(-w / 2)} 0v${f(-tall)}h${f(w)}v${f(tall)}z"/><path class="roof roof-${roof}" d="M${f(-w / 2 - 1.5)} ${f(-tall)}L0 ${f(-tall - r)}L${f(w / 2 + 1.5)} ${f(-tall)}z"/>${place === 3 ? `<path class="ink thin" d="M${f(-w / 4)} ${f(-tall + 4)}h${f(w / 2)}M${f(-w / 4)} ${f(-tall + 8)}h${f(w / 2)}"/>` : ''}`);
     }
     if (place === 4) put('settlement', 0.3 * base, 0.32 * base, '<path class="wall" d="M-10 -11q10 -8 20 0v6h-20z"/><circle class="paper" cx="-6" cy="-3" r="3.500"/><circle class="paper" cx="6" cy="-3" r="3.500"/>');
@@ -149,6 +154,7 @@
     if (V === 1) put('governance', 0, -0.1, '<path class="wall" d="M-14 0v-11h28v11z"/><path class="roof roof-0" d="M-9 -11a9 9 0 0 1 18 0z"/><path class="ink" d="M-9 0v-11M-3 0v-11M3 0v-11M9 0v-11M0 -20v-11"/><path class="accent" d="M0 -31h9v5h-9z"/>');
     if (V === 2) put('governance', 0, -0.1, '<path class="wall" d="M-5 0l1.500 -34h7l1.500 34z"/><path class="roof roof-0" d="M-6 -34h12l-2 -5h-8z"/><circle class="accent" cx="0" cy="-42" r="3"/><path class="ink-fill" d="M-1.500 -26h3v5h-3zM-1.500 -15h3v5h-3z"/>');
     if (V === 3) put('governance', 0, -0.1, '<path class="wall" d="M-16 0v-17h6v5h20v-5h6v17zM-6 -12v-12h12v12z"/><path class="roof roof-0" d="M-18 -17l5 -9 5 9zM8 -17l5 -9 5 9zM-8 -24l8 -11 8 11z"/><path class="ink-fill" d="M-3 0v-6a3 3 0 0 1 6 0v6z"/>');
+    if (V === 5) put('governance', 0, -0.1, Array.from({ length: 6 }, (_, i) => { const t = (i / 6) * 6.283; return `<circle class="paper" cx="${f(15 * Math.cos(t))}" cy="${f(-3 + 8 * Math.sin(t))}" r="2.600"/>`; }).join('') + '<path class="accent" d="M-6 -14q-3 9 2 14h8q5 -5 2 -14z"/><path class="ink" d="M-8 -14h16"/><path class="paper" d="M-2 -21h6v6h-6z"/>');
     const B = ix('meaning_culture');
     const shrine = [x => `<path class="wall" d="M${x - 4} 0v-7h8v7z"/><path class="roof roof-1" d="M${x - 4} -7a4 5 0 0 1 8 0z"/>`, x => `<path class="wall" d="M${x - 2.5} 0v-9h5v9z"/><path class="roof roof-0" d="M${x - 3.5} -9l3.500 -9 3.500 9z"/>`, x => `<path class="roof roof-2" d="M${x - 5} 0l5 -11 5 11z"/>`];
     if (B === 0) put('meaning_culture', 0.15, 0.09, shrine[0](-10) + shrine[1](0) + shrine[2](10));
@@ -161,6 +167,7 @@
     describe(doc).filter(x => x.sign).forEach((x, i) => { const t = 0.5 + i * 0.8, q = core + 0.045; put(x.slot, q * Math.cos(t), q * Math.sin(t), '<path class="ink" d="M0 0v-19"/><path class="accent" d="M-9 -19h15l4 4-4 4h-15z"/>'); });
 
     // ---- wild land
+    layer('wild');
     const tree = (x, y, s, k) => put('nature', x, y, k ? `<path class="tree" d="M0 ${f(-17 * s)}L${f(6 * s)} ${f(-3 * s)}H${f(-6 * s)}z"/><path class="ink" d="M0 0V${f(-3 * s)}"/>` : `<path class="ink" d="M0 0V${f(-5 * s)}"/><circle class="tree" cx="0" cy="${f(-9 * s)}" r="${f(5.5 * s)}"/>`);
     if (wild === 0 || wild === 1) { const T = [], want = wild === 0 ? 90 : 26, gap = wild === 0 ? 0.075 : 0.085; for (let i = 0; i < 4000 && T.length < want; i++) { const x = R() * 2 - 1, y = R() * 2 - 1; if (inside(x, y, 0.92) && inWood(x, y) && T.every(t => Math.hypot(t[0] - x, t[1] - y) > gap)) { T.push([x, y]); tree(x, y, 0.8 + R() * 0.45, R() < 0.6); } } }
     if (wild === 2) for (let j = 0; j < 3; j++) for (let i = -4; i <= 4; i++) { const x = i * 0.085, y = -0.52 * base - j * 0.09; if (inside(x, y, 0.9) && Math.hypot(x, y) > built + 0.03) tree(x, y, 0.55, false); }

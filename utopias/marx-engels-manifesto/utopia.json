@@ -85,7 +85,7 @@
     "governance": {
       "status": "stated",
       "stance": "First the working class rules and uses force on property rights; then political power itself fades.",
-      "note": "The text names no offices, courts or lawmaking process for either stage. Its one stated penalty for opponents, confiscation, is under Mobility and outside relations.",
+      "note": "The text names no offices, courts or lawmaking process for either stage. Its one stated penalty for opponents, confiscation, is under Travel and outsiders.",
       "decisions": [
         {"id": "mar-revolution", "question": "How does the new society begin?", "answer": "By the forcible overthrow of all existing social conditions. The authors say openly that their ends cannot be reached any other way.", "parameter": {"value": "by force", "domain": {"options": ["by force", "by reform", "by example"]}}, "source": {"ref": "manifesto1848", "where": "Section IV, closing paragraphs"}, "confidence": "high"},
         {"id": "mar-ruling-class", "question": "Who rules during the transition?", "answer": "The working class, raised to the position of ruling class. The text calls this winning the battle of democracy, but names no assembly, office or voting rule.", "source": {"ref": "manifesto1848", "where": "Section II, before the ten measures"}, "confidence": "high"},
@@ -151,16 +151,16 @@
   "open_questions": [
     "The authors rejected utopian blueprints. Section III criticises Saint-Simon, Fourier, Owen and their followers for inventing plans of a future society, while crediting them with useful criticism. Treating the Manifesto as a utopia goes against its own argument.",
     "Two stages are mixed here. The ten measures belong to a transition, and the text says they will differ between countries. The classless association that follows gets only a few sentences. Decisions say which stage they belong to where it matters.",
-    "Later states and parties that claimed this text are not represented here. Nothing in this seed describes what they did.",
+    "Later states and parties that claimed this text are not represented here. Nothing on this page describes what they did.",
     "The Manifesto is a party polemic, written to persuade and to answer opponents. Some positions here are replies to accusations, not plans.",
-    "No slot is wholly silent, but many rest on one line of the ten measures. Slot notes list what the text leaves out, including health care, old age, courts, offices and working hours.",
-    "Shared question on land: the text abolishes property in land but names no new owner. 'Everyone in common' is an inference from what it says about capital. 'The state' would also be defensible for the transition.",
-    "Shared question on settlement left out: population is to be spread more evenly, but no kind of place is named.",
-    "Shared question on goods left out: buying and selling end, but no replacement is described.",
-    "Shared question on public finance left out: land rent and income tax are both listed for the transition, with no word on which is larger or what comes later.",
-    "Shared question on who makes the rules left out: the working class rules, but the text does not say whether directly or through representatives.",
-    "Shared question on raising children left out: the text covers schooling and exploitation, not who brings children up.",
-    "Shared questions on teaching, belief and travel left out: the text sets no rule on any of them. The confiscation of emigrants' property is a penalty for leaving, but the text does not say whether leaving is allowed.",
+    "No area is wholly blank, but many rest on one line of the ten measures. The notes list what the text leaves out, including health care, old age, courts, offices and working hours.",
+    "Question on land: the text abolishes property in land but names no new owner. 'Everyone in common' is an inference from what it says about capital. 'The state' would also be defensible for the transition.",
+    "Question on settlement left out: population is to be spread more evenly, but no kind of place is named.",
+    "Question on goods left out: buying and selling end, but no replacement is described.",
+    "Question on public finance left out: land rent and income tax are both listed for the transition, with no word on which is larger or what comes later.",
+    "Question on who makes the rules left out: the working class rules, but the text does not say whether directly or through representatives.",
+    "Question on raising children left out: the text covers schooling and exploitation, not who brings children up.",
+    "Questions on teaching, belief and travel left out: the text sets no rule on any of them. The confiscation of emigrants' property is a penalty for leaving, but the text does not say whether leaving is allowed.",
     "Working hours left out: the only figure is the English ten-hours bill, cited in Section I as a past victory and not as a goal.",
     "Not checked: the German original, the authors' later prefaces, their other writings, and scholarly commentary."
   ]

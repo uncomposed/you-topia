@@ -110,10 +110,10 @@
     {"id": "noz-imperialist", "name": "Imperialist utopian", "situation": "Someone who believes one pattern is right for all and would impose it.", "gains": ["May still persuade"], "costs": ["Excluded from imposing; the reply is that not everyone can be satisfied"], "addressed": "yes"}
   ],
   "open_questions": [
-    "Everything here is from a secondary source; each decision should be re-checked against the book.",
+    "Everything here is from a secondary source; each rule should be checked again against the book.",
     "Children and people who cannot practically leave are not addressed in what was read.",
     "The secondary source asks whether excluding imperialists needs a moral argument, which would weaken the claim that Part III is an independent route to the minimal state.",
-    "A framework of many communities strains a schema built for one society: most slots are answered 'whatever members agree to'.",
-    "Most shared questions are left out because each community inside the framework would answer them for itself."
+    "A framework of many communities is hard to describe as one society: most areas are answered 'whatever members agree to'.",
+    "Most questions are left out because each community inside the framework would answer them for itself."
   ]
 }

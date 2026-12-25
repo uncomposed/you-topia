@@ -78,7 +78,7 @@
       "status": "stated",
       "stance": "Philosophers rule because they know the good and would rather not rule. They may deceive the citizens for the city's benefit.",
       "decisions": [
-        {"id": "plato-philosopher-rulers", "question": "Who makes the rules?", "answer": "Philosophers, chosen by testing and long training. There may be one or several, women as well as men. The other classes are expected to agree that they should rule.", "parameter": {"value": "trained experts or guardians", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book V, the third wave; Book IV, on temperance and closing page; Book VII, on the governesses"}, "confidence": "high"},
+        {"id": "plato-philosopher-rulers", "question": "Who makes the rules?", "answer": "Philosophers, chosen by testing and long training. There may be one or several, women as well as men. The other classes are expected to agree that they should rule.", "parameter": {"value": "trained experts or guardians", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book V, the third wave; Book IV, on temperance and closing page; Book VII, on the governesses"}, "confidence": "high"},
         {"id": "plato-ruling-age", "question": "When does someone begin to rule?", "answer": "At fifty, after passing every test. Rulers then spend most of their time on philosophy and take turns at government as a duty, not a prize.", "parameter": {"value": 50, "unit": "years old", "domain": {"min": 18, "max": 80}}, "visible_as": "Grey-haired rulers who leave their studies when their turn comes.", "source": {"ref": "plato-republic-jowett", "where": "Book VII, on the ages of study and office"}, "confidence": "high"},
         {"id": "plato-lying", "question": "Who may lie?", "answer": "Only the rulers, to enemies or to citizens, for the public good. A private person who lies to the rulers commits a worse fault than a patient who lies to the doctor, and is punished.", "parameter": {"value": "rulers only", "domain": {"options": ["nobody", "rulers only", "anyone"]}}, "source": {"ref": "plato-republic-jowett", "where": "Book III, on truthfulness"}, "confidence": "high"},
         {"id": "plato-few-laws", "question": "How much detailed law is there?", "answer": "Little. Contracts, insults, juries, markets, police and harbour dues are left without set laws, because well-educated people will work out the rules they need.", "source": {"ref": "plato-republic-jowett", "where": "Book IV, on education and legislation"}, "confidence": "high"}
@@ -142,14 +142,14 @@
   "open_questions": [
     "The city is built in conversation to find out what justice is in a single person. Socrates calls it an ideal, says he need not prove it could exist, and later says it may be a pattern laid up in heaven. He also says it is difficult but not impossible. Scholars disagree about how far Plato meant it as a programme.",
     "Most of the detail binds only the guardians. The text says little about how farmers and craftsmen marry, are schooled or hold land.",
-    "Shared question on community size is left out: a thousand defenders is the only figure, and the total population is not given.",
-    "Shared question on what pays for shared things is left out: citizens feed the guardians, but the text does not say how the charge is shared out, so no option fits.",
-    "Shared question on who raises children is left out: the State does so for guardians, but the text sets no such rule for the farmers and craftsmen, who are most of the people.",
-    "Shared question on travel is left out: guardians have no money for journeys of pleasure, and merchants go abroad, but there is no general rule on leaving.",
-    "Shared question on wild land is left out: a keyword search found nothing on wild land, energy or waste.",
+    "Question on community size is left out: a thousand defenders is the only figure, and the total population is not given.",
+    "Question on what pays for shared things is left out: citizens feed the guardians, but the text does not say how the charge is shared out, so no option fits.",
+    "Question on who raises children is left out: the State does so for guardians, but the text sets no such rule for the farmers and craftsmen, who are most of the people.",
+    "Question on travel is left out: guardians have no money for journeys of pleasure, and merchants go abroad, but there is no general rule on leaving.",
+    "Question on wild land is left out: a keyword search found nothing on wild land, energy or waste.",
     "No length of working day was found.",
-    "The shared answers on land and on kind of place are inferences. The answer that people must work by law rests on a passage saying all classes must be compelled or induced to do their work.",
-    "Putting unfit infants away in an unknown place is often read as leaving them to die. The translation does not say so outright, and this seed keeps its wording.",
+    "The answers on land and on kind of place are inferences. The answer that people must work by law rests on a passage saying all classes must be compelled or induced to do their work.",
+    "Putting unfit infants away in an unknown place is often read as leaving them to die. The translation does not say so outright, and this page keeps its wording.",
     "The Jowett translation was not compared with the Greek or with other translations. The name Kallipolis stands for what Jowett renders as 'your fair city' in Book VII; the name itself is not in his text."
   ]
 }

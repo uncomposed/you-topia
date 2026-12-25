@@ -81,7 +81,7 @@
       "status": "stated",
       "stance": "Annual elections from the household up; a prince for life; few laws and no lawyers.",
       "decisions": [
-        {"id": "more-shared-rules", "question": "Who makes the rules?", "answer": "Magistrates elected by families each year. They in turn choose the Prince, and each city sends three senators a year to the capital.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves"]}}, "source": {"ref": "more1516", "where": "Of Their Magistrates; Book II, opening description of the island"}, "confidence": "high"},
+        {"id": "more-shared-rules", "question": "Who makes the rules?", "answer": "Magistrates elected by families each year. They in turn choose the Prince, and each city sends three senators a year to the capital.", "parameter": {"value": "elected representatives", "domain": {"options": ["everyone directly", "elected representatives", "trained experts or guardians", "one ruler", "nobody: people agree among themselves", "people picked by lottery"]}}, "source": {"ref": "more1516", "where": "Of Their Magistrates; Book II, opening description of the island"}, "confidence": "high"},
         {"id": "more-syphogrant", "question": "Who represents households?", "answer": "Every thirty families elect a Syphogrant each year. There are about two hundred in a city.", "parameter": {"value": 30, "unit": "families per magistrate", "domain": {"min": 5, "max": 500}}, "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
         {"id": "more-tranibor", "question": "Who sits above them?", "answer": "A Tranibor over every ten Syphogrants, chosen yearly but usually kept on.", "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
         {"id": "more-prince", "question": "Who leads the city?", "answer": "A Prince chosen by the Syphogrants by secret ballot from four candidates named by the city's four divisions. He serves for life unless suspected of planning to enslave the people.", "parameter": {"value": "life", "domain": {"options": ["one year", "fixed term", "life"]}}, "source": {"ref": "more1516", "where": "Of Their Magistrates"}, "confidence": "high"},
@@ -143,7 +143,7 @@
     {"id": "more-native", "name": "Mainland native", "situation": "Someone living where the Utopians decide to plant a colony.", "gains": ["May stay by accepting Utopian laws"], "costs": ["Driven out, by force if necessary, on refusing"], "addressed": "partly"}
   ],
   "open_questions": [
-    "Three shared questions are left out. Public finance: the text describes a war reserve but never says how ordinary shared costs are met. Raising children: mothers nurse and children eat in the common halls, but no option clearly fits. Teaching: priests teach, and no general rule was found.",
-    "More frames Book II as a traveller's report, and scholars disagree about how far he endorsed it. This seed records what the text describes, not what More believed."
+    "Three questions are left out. Public finance: the text describes a war reserve but never says how ordinary shared costs are met. Raising children: mothers nurse and children eat in the common halls, but no option clearly fits. Teaching: priests teach, and no general rule was found.",
+    "More frames Book II as a traveller's report, and scholars disagree about how far he endorsed it. This page records what the text describes, not what More believed."
   ]
 }
