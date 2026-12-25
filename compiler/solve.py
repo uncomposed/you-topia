@@ -8,6 +8,7 @@ from .language import WORLD
 
 RULES = (Path(__file__).parent / "rules.lp").read_text()
 MATTERS = WORLD["matters"]
+BOTH = " and also "
 CAVEAT = ("The solver is certain only about this encoding. If a rule was translated wrongly, the answer is wrong. "
           "A hole is a gap relative to the people and situations in this model, and there are others it cannot see.")
 
@@ -63,7 +64,17 @@ def facts(u, world):
               if all(p.get(k) == v for k, v in c["who"].items())]
     for c in WORLD["clashes"]:
         f.append(f"clash({q(c['a'][0])},{q(c['a'][1])},{q(c['b'][0])},{q(c['b'][1])}).")
+        if c.get("strict"):
+            f.append(f"strict({q(c['a'][0])},{q(c['a'][1])},{q(c['b'][0])},{q(c['b'][1])}).")
+        f += [f"only_for({q(c['a'][0])},{q(c['b'][0])},{q(v)})." for v in c.get("standing", [])]
+    f += [f"needs({q(n['matter'])},{q(n['answer'])},{q(n['assumption'])},{n['value']})." for n in WORLD["needs"]]
+    hidden = sorted({b.only for b in u.rules if b.only})
     f.append('scenario("none").')
+    # every combination of hidden conditions, or up to three at once when there are many
+    for size in range(1, (len(hidden) if len(hidden) <= 6 else 3) + 1):
+        for on in combinations(hidden, size):
+            f.append(f"scenario({q(BOTH.join(on))}).")
+            f += [f"active({q(BOTH.join(on))},{q(x)})." for x in on]
     for b in u.blocks:
         i = q(b.id)
         for k, vs in b.who.items():
@@ -73,7 +84,7 @@ def facts(u, world):
             f.append(f"rule({i},{q(b.matter)},{b.mode},{q(b.answer)}).")
             f += [f"overrides({i},{q(o)})." for o in b.overrides]
             if b.only:
-                f.append(f"only({i},{q(b.only)}). scenario({q(b.only)}).")
+                f.append(f"only({i},{q(b.only)}).")
             if b.by:
                 f.append(f"by({i}).")
             for n, r in enumerate(b.reasons):
@@ -192,6 +203,7 @@ KINDS = {
     "no_choice": "The choice is handed to someone else, and rules forbid all but one answer.",
     "nothing_left": "Together these rules forbid every possible answer.",
     "broken": "The rule cannot be carried out for this person.",
+    "undercut": "The answer needs something the utopia itself assumes is false.",
     "torn": "The utopia assumes this is true and also that it is false.",
 }
 
@@ -208,7 +220,9 @@ def tensions(u, facts_out=None):
         why = ""
         if kind == "clash":
             x, y = blocks[a], blocks[b]
-            why = next(c["why"] for c in WORLD["clashes"] if c["a"] == [x.matter, x.answer] and c["b"] == [y.matter, y.answer])
+            # a "never" rule fixes some other answer, so only orders and permissions must match the table
+            fit = lambda side, z: side[0] == z.matter and (z.mode == "never" or side[1] == z.answer)
+            why = next(c["why"] for c in WORLD["clashes"] if fit(c["a"], x) and fit(c["b"], y))
             why = why[0].upper() + why[1:] + "."
         add(kind, (a, b), p, s, why)
     for m, p, s in r.get("nothing_left", []):
@@ -218,6 +232,8 @@ def tensions(u, facts_out=None):
             if b.id in live and b.matter == m and b.mode == "never":
                 first.setdefault(b.answer, b.id)
         add("nothing_left", first.values(), p, s)
+    for i, x, p, s in r.get("undercut", []):
+        add("undercut", [i] + [b.id for b in u.of("assume") if b.matter == x], p, s)
     for i, p, s in r.get("no_choice", []):
         live = {x[0] for x in r["live"] if x[1] == p and x[2] == s}
         add("no_choice", [i] + [b.id for b in u.rules if b.id in live and b.matter == blocks[i].matter and b.mode == "never"], p, s)
@@ -226,13 +242,19 @@ def tensions(u, facts_out=None):
         add("broken", (i,), p, s, KINDS["broken"] + f" In this case {why}.")
     out = []
     for g in groups.values():
-        matter = blocks[g["rules"][0]].matter
+        matter = next(blocks[i].matter for i in g["rules"] if blocks[i].kind != "assume")
         people_ = [p for p in g["people"] if "outage" not in p] or g["people"]
         g["matter"] = matter
-        g["severity"] = max(MATTERS[blocks[i].matter]["severity"] for i in g["rules"])
-        g["example"] = concrete(people_[0]) if MATTERS[matter]["about"] != "place" or MATTERS[matter].get("uses") or len(people_[0]) > 1 else "the whole place"
+        g["severity"] = max(MATTERS[blocks[i].matter]["severity"] for i in g["rules"] if blocks[i].kind != "assume")
+        g["example"] = concrete(people_[0]) if len(people_[0]) > 1 or MATTERS[matter].get("uses") else "the whole place"
         g["count"] = len({name(p) for p in people_})
-        g["only"] = sorted(g["only"] - {"none"}) if "none" not in g["only"] else []
+        if "none" in g["only"]:
+            g["only"] = []
+        else:  # keep only the smallest combination of hidden conditions that triggers it
+            least = min(x.count(BOTH) for x in g["only"])
+            g["only"] = sorted(x for x in g["only"] if x.count(BOTH) == least)
+            if least:
+                g["why"] += " This assumes one person can be both, which the solver cannot know."
         del g["people"]
         out.append(g)
     for (x,) in r.get("torn", []):
@@ -312,7 +334,7 @@ def warnings(u, facts_out=None):
     if r.get("trapped"):
         ps = [r["who"][x[0]] for x in r["trapped"]]
         out.append({"kind": "trapped", "who": [say(c, "everyone") for c in describe(ps, cases_of("leave", bool(u.lower_group)))],
-                    "text": "If the people running their community mistreat them, nobody must step in, and no rule says they may leave."})
+                    "text": "If the people running their community mistreat them, no rule makes anyone outside it step in, and no rule says they may simply leave."})
     if "unmanned" in r:
         out.append({"kind": "unmanned", "who": ["the whole place"], "text": "It assumes some human work is needed, and no rule says who does it."})
     return out
@@ -371,8 +393,10 @@ def compare(a, b):
         dom = [p for p in cases_of(g["matter"], bool(a.lower_group and b.lower_group))]
         g["who"] = [say(c, "everyone") for c in describe(g.pop("people"), dom)]
         out.append(g)
-    return {"different_assumptions": split, "differences": sorted(out, key=lambda g: (g["why"], g["matter"])),
-            "agree_on": sorted(agree - {g["matter"] for g in out}), "only_one_answers": sorted(oneside - agree - {g["matter"] for g in out})}
+    # exceptions the model cannot place on a person: shown apart, so "agree" never hides them
+    extra = sorted({x.matter for u in (a, b) for x in u.rules if x.only})
+    return {"agree_except_in_special_cases": sorted(set(extra) & (agree - {g["matter"] for g in out})), "different_assumptions": split, "differences": sorted(out, key=lambda g: (g["why"], g["matter"])),
+            "agree_on": sorted(agree - {g["matter"] for g in out} - set(extra)), "only_one_answers": sorted(oneside - agree - {g["matter"] for g in out})}
 
 
 def compare_readings(a, b):
@@ -458,27 +482,44 @@ def worse(u, c, lower):
 # ---- lenses: a set of rules for judging a utopia (docs/decisions.md, decision 6)
 
 def run_lens(u, lens):
-    """For each requirement: broken, met, or not said, and for whom."""
-    r = run(u)
-    c, out = conclusions(r), []
+    """For each requirement: broken, met, contradictory or not said, and for whom. Hidden exceptions count."""
+    r, out = run(u), []
+    said, opened, banned, fighting = {}, set(), {}, set()
+    for m, p, a, s in r.get("says_if", []):
+        said.setdefault((m, p), {}).setdefault(s, set()).add(a)
+    for m, p, a, s in r.get("ruledout", []):
+        if s == "none":
+            banned.setdefault((m, p), set()).add(a)
+    matter = {b.id: b.matter for b in u.blocks}
+    for b, p in r.get("handed", []):
+        opened.add((matter[b], p))
+    for _, x, y, p, s in r.get("conflict", []):
+        if s == "none":
+            fighting |= {(matter[x], p), (matter[y], p)}
     for q_ in lens.rules:
         groups = {}
-        dom = [p for p in cases_of(q_.matter, bool(u.lower_group)) if all(p.get(k) in v for k, v in q_.who.items())]
-        for p in dom:
-            got = c.get((q_.matter, name(p)))
-            if not got:
-                verdict = "does not say"
-            elif got == {"open"}:
+        everybody = cases_of(q_.matter, bool(u.lower_group))
+        for p in [p for p in everybody if all(p.get(k) in v for k, v in q_.who.items())]:
+            k = (q_.matter, name(p))
+            by_case, no = said.get(k, {}), banned.get(k, set())
+            wrong = lambda got: q_.answer in got if q_.mode == "never" else (got != {q_.answer} if q_.mode == "must" else q_.answer not in got)
+            if k in fighting:
+                verdict = "contradicts itself"
+            elif any(wrong(got) for s, got in by_case.items() if s == "none"):
+                verdict = "breaks it"
+            elif any(wrong(got) for got in by_case.values()):
+                verdict = "breaks it in special cases"
+            elif "none" in by_case or (q_.mode == "never" and q_.answer in no):
+                verdict = "meets it"
+            elif k in opened:
                 verdict = "left open"
-            elif q_.mode == "never":
-                verdict = "breaks it" if q_.answer in got else "meets it"
-            elif q_.mode == "must":
-                verdict = "meets it" if got == {q_.answer} else "breaks it"
+            elif q_.mode != "never" and q_.answer in no:
+                verdict = "breaks it"
             else:
-                verdict = "meets it" if q_.answer in got else "breaks it"
+                verdict = "does not say"
             groups.setdefault(verdict, []).append(p)
         for verdict, ps in groups.items():
             names = {name(p) for p in ps}
-            rules = sorted({x[0] for x in r.get("live", []) if x[1] in names and x[2] == "none"} & {b.id for b in u.rules if b.matter == q_.matter and b.mode != "never"}) if verdict == "breaks it" else []
-            out.append({"requirement": q_.id, "verdict": verdict, "who": [say(x, "everyone") for x in describe(ps, cases_of(q_.matter, bool(u.lower_group)))], "rules": rules})
+            rules = sorted({x[0] for x in r.get("live", []) if x[1] in names} & {b.id for b in u.rules if b.matter == q_.matter}) if "breaks" in verdict or "contradicts" in verdict else []
+            out.append({"requirement": q_.id, "verdict": verdict, "who": [say(x, "everyone") for x in describe(ps, everybody)], "rules": rules})
     return out

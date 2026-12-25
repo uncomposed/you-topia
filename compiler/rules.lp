@@ -1,8 +1,8 @@
 % The meaning of a utopia. Facts come from solve.py; everything here is exact.
-% S is a scenario: "none", or one hidden condition ("only") being true.
+% S is a scenario: which hidden conditions ("only" lines) are true. "none" means none are.
 
 applies(R,P,S) :- rule(R,M,_,_), relevant(M,P), scenario(S), not blocked(R,P), not hidden(R,S).
-hidden(R,S)    :- only(R,L), scenario(S), S != L.
+hidden(R,S)    :- only(R,L), scenario(S), not active(S,L).
 blocked(R,P)   :- cond(R,A), person(P), not has(P,A).
 blocked(R,P)   :- cond(R,A), attr(P,A,V), not allows(R,A,V).
 has(P,A)       :- attr(P,A,_).
@@ -19,7 +19,18 @@ conflict(ordered_and_banned,R,Q,P,S) :- live(R,P,S), live(Q,P,S), rule(R,M,must,
 conflict(allowed_and_banned,R,Q,P,S) :- live(R,P,S), live(Q,P,S), rule(R,M,may,A), rule(Q,M,never,A).
 conflict(fixed_but_allowed_otherwise,R,Q,P,S) :- live(R,P,S), live(Q,P,S), rule(R,M,must,A), rule(Q,M,may,B), A != B, not many(M).
 conflict(handed_over_but_fixed,R,B,P,S) :- live(R,P,S), handed(B,P), rule(R,M,must,_), open(B,M), not many(M).
-conflict(clash,R,Q,P,S) :- live(R,P,S), live(Q,PP,S), rule(R,M,must,A), rule(Q,N,must,B), clash(M,A,N,B), together(P,PP).
+% across two matters. An answer is fixed by an order, or because every other answer is ruled out.
+% (A clash marked strict needs an order on both sides.) If one side is fixed and the other only allowed, the permission can never be used, so that counts too.
+leftover(M,P,A,S) :- relevant(M,P), scenario(S), answer(M,A), not ruledout(M,P,A,S), ruledout(M,P,_,S), ruledout(M,P,B,S) : answer(M,B), B != A.
+fixes(R,M,A,P,S)  :- live(R,P,S), rule(R,M,must,A).
+fixes(R,M,A,P,S)  :- leftover(M,P,A,S), live(R,P,S), rule(R,M,never,_).
+allows_(R,M,A,P,S) :- live(R,P,S), rule(R,M,may,A).
+conflict(clash,R,Q,P,S) :- fixes(R,M,A,P,S), fixes(Q,N,B,PP,S), clash(M,A,N,B), together(P,PP), fits(M,N,P,PP).
+conflict(clash,R,Q,P,S) :- fixes(R,M,A,P,S), allows_(Q,N,B,PP,S), clash(M,A,N,B), not strict(M,A,N,B), together(P,PP), fits(M,N,P,PP).
+conflict(clash,R,Q,P,S) :- allows_(R,M,A,P,S), fixes(Q,N,B,PP,S), clash(M,A,N,B), not strict(M,A,N,B), together(P,PP), fits(M,N,P,PP).
+fits(M,N,P,PP) :- clash(M,_,N,_), together(P,PP), not only_for(M,N,_).
+fits(M,N,P,PP) :- only_for(M,N,V), together(P,PP), attr(P,"standing",V).
+fits(M,N,P,PP) :- only_for(M,N,V), together(P,PP), attr(PP,"standing",V).
 together(P,P) :- person(P).
 together(P,place(O)) :- person(P), person(place(O)).
 together(place(O),P) :- person(P), person(place(O)).
@@ -33,9 +44,13 @@ no_choice(B,P,S) :- handed(B,P), open(B,M), scenario(S), #count { A : answer(M,A
 % an order that cannot be carried out for this person
 broken(R,P,S) :- live(R,P,S), rule(R,M,must,A), impossible(M,P,A).
 
+% an answer that needs something the utopia itself says is false
+undercut(R,X,P,S) :- live(R,P,S), rule(R,M,must,A), needs(M,A,X,V), assumed(X,W), W != V.
+
 % --- what is settled when no hidden condition is in play
 says(M,P,A)   :- live(R,P,"none"), rule(R,M,must,A), not impossible(M,P,A).
 says(M,P,A)   :- live(R,P,"none"), rule(R,M,may,A), not impossible(M,P,A).
+says_if(M,P,A,S) :- live(R,P,S), rule(R,M,D,A), D != never, not impossible(M,P,A).
 bound(M,P)    :- live(R,P,"none"), rule(R,M,must,A), not impossible(M,P,A).
 covered(M,P)  :- says(M,P,_).
 covered(M,P)  :- handed(B,P), open(B,M).
@@ -45,8 +60,8 @@ noted(M,P)    :- lookedat(B,P), silent(B,M).
 % a promise with nobody named to keep it
 unkept(R)     :- live(R,_,_), rule(R,M,must,_), promise(M), not by(R).
 
-% nobody must step in for this person, and no rule lets them walk away
-trapped(P)    :- hole("abuse",P), relevant("leave",P), not walks(P).
+% nobody outside must step in for this person, and no rule lets them walk away
+trapped(P)    :- relevant("abuse",P), not says("abuse",P,"higher_authority"), relevant("leave",P), not walks(P).
 walks(P)      :- says("leave",P,"goes_with_a_share").
 walks(P)      :- says("leave",P,"goes_with_nothing").
 % the utopia says work is needed, and nothing says who does it

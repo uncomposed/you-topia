@@ -9,6 +9,9 @@ HERE = Path(__file__).parent
 WORLD = json.loads((HERE / "world.json").read_text())
 MODES = ("must", "may", "never")
 MAX_QUOTE_WORDS = 25
+# which lines may stand in which block; anything else is an error, never ignored
+LINES = {"who": ("rule", "open", "silent"), "when": ("rule", "open", "silent"), "on": ("rule", "open", "silent"), "only": ("rule",),
+         "because": ("rule",), "overrides": ("rule",), "by": ("rule",), "to": ("open",), "nearby": ("silent",), "source": ("rule", "open", "assume")}
 
 
 @dataclass
@@ -40,6 +43,7 @@ class Block:
     quote: str = None
     module: str = None
     only: str = None
+    more: list = field(default_factory=list)  # further passages: (source, at, quote)
 
 
 @dataclass
@@ -78,7 +82,7 @@ BECAUSE = re.compile(r'^"([^"]*)"(.*)$')
 
 
 def parse(text, name="", load_module=None):
-    u, problems, block, seen = Utopia(), [], None, {}
+    u, problems, block, seen, used = Utopia(), [], None, {}, set()
 
     def bad(n, msg):
         problems.append(Problem(n, msg))
@@ -164,6 +168,14 @@ def parse(text, name="", load_module=None):
             continue
         if block.kind == "ignored":
             continue
+        if word in LINES and block.kind not in LINES[word]:
+            bad(n, f"'{word}' does not belong in {block.kind} '{block.id}'.")
+            continue
+        if word in LINES and word not in ("because", "overrides", "source"):
+            if (block.id, word) in used:
+                bad(n, f"{block.kind} '{block.id}' already has a '{word}' line. Write a second {block.kind} instead.")
+                continue
+            used.add((block.id, word))
         if word == "who":
             for part in rest.split():
                 key, eq, vals = part.partition("=")
@@ -227,10 +239,12 @@ def parse(text, name="", load_module=None):
                 bad(n, f"'{rest}' cannot keep a promise here." + _near(rest, WORLD["keepers"]))
             block.by = rest
         elif word == "to":
+            if rest not in WORLD["deciders"]:
+                bad(n, f"'{rest}' cannot be handed a decision here." + _near(rest, WORLD["deciders"]))
             block.to = rest
         elif word == "only":
             m = re.match(r'^"([^"]+)"$', rest)
-            if not m or block.kind != "rule":
+            if not m:
                 bad(n, 'Inside a rule, write: only "chosen scholars"')
             else:
                 block.only = m[1]
@@ -241,7 +255,10 @@ def parse(text, name="", load_module=None):
             if not m:
                 bad(n, 'Write: source book at "chapter" quote "a few words". No double quotes inside the quote.')
                 continue
-            block.source, block.at, block.quote = m[1], m[2], m[3]
+            if block.source:
+                block.more.append((m[1], m[2], m[3]))
+            else:
+                block.source, block.at, block.quote = m[1], m[2], m[3]
             if m[3] and len(m[3].split()) > MAX_QUOTE_WORDS:
                 bad(n, f"The quote is {len(m[3].split())} words. Keep it to {MAX_QUOTE_WORDS}.")
         else:
@@ -289,8 +306,9 @@ def _types(u, bad):
         if u.kind == "utopia" and b.kind in ("rule", "open", "assume") and not b.module:
             if not b.source:
                 bad(b.line, f"'{b.id}' has no source. Add: source book at \"chapter\" quote \"a few words\"")
-            elif b.source not in u.sources:
-                bad(b.line, f"'{b.id}' cites '{b.source}', which is not declared at the top." + _near(b.source, u.sources or ["(none declared)"]))
+            for cited in [b.source] * bool(b.source) + [x[0] for x in b.more]:
+                if cited not in u.sources:
+                    bad(b.line, f"'{b.id}' cites '{cited}', which is not declared at the top." + _near(cited, u.sources or ["(none declared)"]))
     # an override loop would make "which rule wins" meaningless
     done = set()
     for rid in rules:
@@ -335,10 +353,12 @@ def check_quotes(u, texts):
     plain = {k: _plain(Path(p).read_text(errors="replace")) for k, p in texts.items()}
     checked, failures = 0, []
     for b in u.blocks:
-        if b.source in plain and not b.module:
+        for source, _, quote in [(b.source, b.at, b.quote), *b.more]:
+            if source not in plain or b.module:
+                continue
             checked += 1
-            if not b.quote:
+            if not quote:
                 failures.append(Problem(b.line, f"'{b.id}' gives no quote."))
-            elif _plain(b.quote).strip(" .,;:") not in plain[b.source]:
-                failures.append(Problem(b.line, f"'{b.id}': these words are not in {b.source}: \"{b.quote}\""))
+            elif _plain(quote).strip(" .,;:") not in plain[source]:
+                failures.append(Problem(b.line, f"'{b.id}': these words are not in {source}: \"{quote}\""))
     return checked, failures

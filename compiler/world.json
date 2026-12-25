@@ -571,7 +571,10 @@
     "change",
     "start_another"
    ],
-   "why": "the remedy is to start another place, and this person may not leave"
+   "why": "the remedy is to start another place, and this person may not leave",
+   "standing": [
+    "member"
+   ]
   },
   {
    "a": [
@@ -616,6 +619,47 @@
     "equal_share"
    ],
    "why": "everyone is due an equal share, and whoever controls it may refuse"
+  },
+  {
+   "a": [
+    "refuse",
+    "punished_or_forced"
+   ],
+   "b": [
+    "work_duty",
+    "excused"
+   ],
+   "why": "this person is excused from work, and is punished for not working",
+   "strict": true
+  }
+ ],
+ "deciders": [
+  "nation",
+  "community",
+  "officials",
+  "family",
+  "each_person",
+  "everyone",
+  "later_generations"
+ ],
+ "needs": [
+  {
+   "matter": "enough",
+   "answer": "machines",
+   "assumption": "machines",
+   "value": "yes"
+  },
+  {
+   "matter": "upkeep",
+   "answer": "machines",
+   "assumption": "machines",
+   "value": "yes"
+  },
+  {
+   "matter": "enough",
+   "answer": "god",
+   "assumption": "god",
+   "value": "yes"
   }
  ]
 }

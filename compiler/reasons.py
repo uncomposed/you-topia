@@ -50,8 +50,10 @@ def test_rows(rows, switch=(("work_needed", "no"),)):
     ctl.ground([("base", [])])
     got = {"lost": set(), "stands": set(), "unreasoned": set()}
     ctl.solve(on_model=lambda m: [got[s.name].add(s.arguments[0].string) for s in m.symbols(atoms=True) if s.name in got])
-    coder = {r["id"]: r.get("needs_work") for r in rows}
-    # the coder also judged this directly, so the two can be checked against each other
-    disagree = sorted(i for i in coder if (i in got["lost"]) != (coder[i] == "gone") and coder[i] in ("gone", "holds"))
-    return {"rules": len(rows), "lost": sorted(got["lost"]), "stands": len(got["stands"]), "no_reason_given": len(got["unreasoned"]),
-            "codes_not_modelled": sorted(unknown), "differs_from_coder": disagree}
+    # the solver finds every reason that rests on the switched assumption. The coder also judged how badly
+    # each one suffers, so "lost" keeps only those judged gone, and the rest are counted as weakened.
+    judged = {r["id"]: r.get("needs_work") for r in rows}
+    touched = got["lost"]
+    lost = {i for i in touched if judged[i] == "gone"}
+    return {"rules": len(rows), "lost": len(lost), "weakened": len(touched - lost), "stands": len(got["stands"]), "no_reason_given": len(got["unreasoned"]),
+            "coder_disagrees": sum(judged[i] == "holds" for i in touched) + sum(judged[i] == "gone" for i in got["stands"]), "codes_not_modelled": sorted(unknown)}

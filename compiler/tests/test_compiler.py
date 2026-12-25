@@ -42,7 +42,7 @@ class Compiles(unittest.TestCase):
         self.assertIn("circle", self.errors(HEAD + "rule a\n  on refuse must cut_off\n  overrides b\n" + S + "rule b\n  on refuse must shut_out\n  overrides a\n" + S))
 
     def test_same_name_missing_source_and_unknown_source(self):
-        text = self.errors(HEAD + "rule a\n  on leave may needs_permission\nrule a\n  on leave may needs_permission\n  source nook at \"1\" quote \"x\"\n")
+        text = self.errors(HEAD + "rule a\n  on leave may needs_permission\nrule a\n  on leave may needs_permission\n" + S + "rule c\n  on leave may needs_permission\n  source nook at \"1\" quote \"x\"\n")
         for part in ("already used", "has no source", "Did you mean 'book'"):
             self.assertIn(part, text)
 
@@ -97,6 +97,59 @@ class Broken(unittest.TestCase):
         self.assertEqual(len(solve.repair(u)), 2)
 
 
+class Attacks(unittest.TestCase):
+    """A fresh reader tried to get a false "no problems found". These are the ways that worked, now closed."""
+
+    def lens(self, body):
+        return {(x["requirement"], x["verdict"]) for x in solve.run_lens(make(body), language.load(HERE / "lenses/floor.utopia"))}
+
+    def test_abandonment_stated_outright(self):
+        for a in ("nobody", "own_community"):
+            self.assertEqual([w["kind"] for w in solve.warnings(make(f"a || abuse must {a}\nb || leave must not_allowed"))], ["trapped"])
+        self.assertEqual(solve.warnings(make("a || abuse must higher_authority\nb || leave must not_allowed")), [])
+
+    def test_second_line_is_never_dropped(self):
+        for bad in ("  on leave may needs_permission\n  on leave must not_allowed\n", "  on leave may needs_permission\n  by nation\n  by family\n", "  on leave may needs_permission\n  to nation\n"):
+            with self.assertRaises(language.CompileError):
+                language.parse(HEAD + "rule a\n" + bad + S)
+
+    def test_second_passage_is_checked_too(self):
+        u = make('a || leave may needs_permission | source book at "2" quote "nowhere to be found"')
+        with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+            f.write("x"); f.flush()
+            self.assertEqual((language.check_quotes(u, {"book": f.name})[0], len(language.check_quotes(u, {"book": f.name})[1])), (2, 1))
+
+    def test_misspelt_decider(self):
+        with self.assertRaises(language.CompileError):
+            language.parse(HEAD + "open a\n  on leave\n  to natoin\n" + S)
+
+    def test_two_hidden_conditions_at_once(self):
+        t = solve.tensions(make('a || leave must goes_with_a_share | only "red"\nb || leave must not_allowed | only "blue"'))
+        self.assertEqual(t[0]["only"], ["blue and also red"])
+        self.assertIn("cannot know", t[0]["why"])
+
+    def test_clashes_through_may_and_never(self):
+        for body in ("a || change may start_another\nb || leave must not_allowed", "a || lawmaker must everyone_votes\nb || say never yes",
+                     "a || refuse must punished_or_forced\nb || work_duty must excused"):
+            self.assertIn(("clash", ("a", "b")), kinds(make(body)), body)
+
+    def test_a_prisoner_who_cannot_leave_is_no_contradiction(self):
+        self.assertEqual(kinds(make("a || change may start_another\nb | standing=convict | leave must not_allowed")), set())
+
+    def test_answer_against_own_assumption(self):
+        u = language.parse(HEAD + "assume machines = no\n" + S + "rule a\n  on upkeep must machines\n" + S)
+        self.assertEqual(solve.tensions(u)[0]["kind"], "undercut")
+
+    def test_lens_verdicts(self):
+        self.assertIn(("anyone-may-leave", "meets it"), self.lens("a || leave never not_allowed"))
+        self.assertIn(("nobody-is-killed-as-punishment", "breaks it in special cases"), self.lens('a || harm must make_amends\nb || harm must killed | only "traitors" | overrides a'))
+        self.assertIn(("someone-steps-in", "contradicts itself"), self.lens("a || abuse must higher_authority\nb || abuse never higher_authority"))
+
+    def test_compare_shows_hidden_exceptions(self):
+        d = solve.compare(make("a || leave must goes_with_a_share"), make('a || leave must goes_with_a_share\nb || leave must not_allowed | only "red" | overrides a'))
+        self.assertEqual((d["agree_on"], d["agree_except_in_special_cases"]), ([], ["leave"]))
+
+
 class Valid(unittest.TestCase):
     """Sound utopias. None may be flagged."""
 
@@ -105,6 +158,7 @@ class Valid(unittest.TestCase):
                      'a || refuse must cut_off\nb || refuse must same_as_all | only "monks" | overrides a',
                      "a | sex=man | refuse must cut_off\nb | sex=woman | refuse must same_as_all",
                      "a || leave may goes_with_nothing\nb || leave may needs_permission",
+                     'a || refuse must punished_or_forced\nb || work_duty may excused | only "retired early"',
                      "a || enough must machines\nb || enough must wanting_less",
                      "a | family=parents | raising must parents_alone\nb | family=orphan | raising must community"):
             with self.subTest(body):
@@ -154,7 +208,7 @@ class Meaning(unittest.TestCase):
         with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
             f.write("\n".join(map(json.dumps, rows))); f.flush()
             r = reasons.test_rows(reasons.load_rows(f.name))
-        self.assertEqual((r["lost"], r["stands"], r["no_reason_given"], r["differs_from_coder"]), (["a"], 1, 1, []))
+        self.assertEqual((r["lost"], r["weakened"], r["stands"], r["no_reason_given"]), (1, 0, 1, 1))
 
 
 class AgainstASecondDefinition(unittest.TestCase):

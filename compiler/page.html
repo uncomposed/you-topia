@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Where utopias break</title>
+<meta name="claude:search" content="A page of findings from a solver that tests ideal societies: contradictions, gaps nobody covers, and rules that lose their reason when an assumption is switched off. Pick a utopia, tap a question to see who is left out, flip assumptions, compare two societies. Blue with orange, a map of tiles, works on a phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1022);--ink:light-dark(#10142b,#eef0fb);--soft:light-dark(#565c78,#aab0cf);--line:light-dark(#d5d9ea,#2b3254);--hero:light-dark(#1d2f9e,#16226f);--gap:light-dark(#ff8a1f,#ff9a3d);--wash:light-dark(#eef1fd,#151b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:0 16px}
+header{background:var(--hero);color:#fff;padding:20px 0 30px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:18px 0 10px;font-weight:800;font-stretch:112%;max-width:16ch}
+h2{font-size:clamp(24px,4.6vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800;font-stretch:108%}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+section{padding:40px 0;border-top:1px solid var(--line)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.pick{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.pick button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:22px}
+.pick button[aria-pressed=true]{background:#fff;color:#1d2f9e;font-weight:700;border-color:#fff}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px;margin-top:18px}
+.map button{position:relative;min-height:66px;text-align:left;padding:8px 10px;border-radius:4px;border:2px solid #fff;font-size:14px;line-height:1.2;color:#fff;background:none;display:flex;flex-direction:column;justify-content:space-between}
+.map .full{background:#fff;color:#10142b}
+.map .part{background:linear-gradient(135deg,#fff 50%,#ff8a1f 50%);color:#10142b}
+.map .open{border-style:dashed}
+.map .none{background:#ff8a1f;border-color:#ff8a1f;color:#10142b}
+.map .clash{border:4px double #10142b}
+.map small{font-size:13px;font-weight:700}
+.map button[aria-expanded=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gap)}
+.detail{background:#fff;color:#10142b;padding:16px;border-radius:4px;margin-top:12px}
+.detail p:last-child{margin:0}
+.card{background:var(--wash);padding:18px;border-radius:4px;margin:12px 0}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.vs>div{border:2px solid var(--ink);padding:14px;border-radius:4px;background:var(--bg)}
+q{quotes:"“" "”"}.src{color:var(--soft);font-size:14px}
+.sw{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0}
+.sw i{flex:none;width:52px;height:30px;border:2px solid var(--ink);border-radius:15px;position:relative;background:var(--ink)}
+.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--bg);top:3px;right:4px}
+.sw[aria-checked=false] i{background:none}.sw[aria-checked=false] i::after{right:auto;left:4px;background:var(--ink)}
+.sw b{display:block;font-weight:600}.sw span{color:var(--soft);font-size:14px}
+ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+.big{font-size:44px;font-weight:800;line-height:1;font-stretch:112%}
+.tag{display:inline-block;border:1.5px solid var(--ink);border-radius:3px;padding:0 7px;font-size:14px;font-weight:600}
+select{min-height:44px;font-size:16px;background:var(--bg);border:2px solid var(--ink);border-radius:4px;padding:0 10px;max-width:100%}
+.bar{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar div{display:flex;height:18px;background:var(--wash)}
+.bar i{background:var(--hero);border:1px solid var(--ink)}.bar i+i{background:repeating-linear-gradient(135deg,var(--gap) 0 4px,var(--bg) 4px 7px)}
+dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:0}
+</style></head><body>
+<header><div class="in"><div class="pick" id="pick" role="group" aria-label="Choose a utopia"></div>
+<h1 id="head"></h1><p id="lead"></p>
+<div class="map" id="map"></div><div id="detail" class="detail" aria-live="polite"></div>
+</div></header>
+<main class="in">
+<section><h2 id="ch"></h2><div id="clash"></div></section>
+<section><h2>Gaps you only see by reading two answers together</h2><div id="warn"></div></section>
+<section><h2>Switch an assumption off</h2><p>Each switch is something the source takes for granted and gives as a reason. Flip one and see which rules lose every reason stated for them. That does not refute a rule. It means the source would need a new reason for it.</p><div id="sw" role="group" aria-label="Assumptions"></div><div id="out" class="card" aria-live="polite"></div></section>
+<section><h2>Two societies: different worlds, or different choices?</h2><p>Some disagreements vanish once both sides are given the same assumptions. Others do not.</p><label for="other">Compare with </label><select id="other"></select><div id="cmp"></div></section>
+<section><h2>If nobody had to work, which books lose their reasons?</h2><p>This is a wider, rougher set: 3,063 rules from 21 books, coded separately by one AI. Each bar is the share of rules with a stated reason. Solid: the reason is gone if human work is not needed. Striped: it is weakened.</p><div id="bars"></div></section>
+<section><h2>The twelve quiz questions, worked out from the rules</h2><p>No AI answers these. The solver reads them off the rules, or says the rules do not settle it.</p><dl id="quiz"></dl></section>
+<section><h2>What to doubt</h2><div id="two"></div>
+<p><b>The solver is certain only about the translation it was given.</b> An AI turned each source into rules. If it did that wrongly, the answer is wrong too, however exact the logic. Every quotation was looked up by machine in its source, but that shows the words are there, not that they were understood.</p>
+<p><b>A gap is only a gap on this map.</b> The solver tests 24 questions and a fixed set of people: women and men, children, adults and the old, orphans, those too ill to work, people being punished, a lower group, strangers and dissenters. Things outside that list are invisible to it. How serious each question is was our judgement.</p>
+<p>“Says nothing” means the source was read and no passage settles it. That is not always a fault. A paper about infrastructure need not have a criminal code.</p></section>
+</main>
+<script>
+{const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const w=s=>esc(String(s).replace(/_/g,' ')),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const NAME={enough:'Why there is enough',ground:'Who owns the ground',essentials:'Food, clothes, a home',work_duty:'Having to work',refuse:'Refusing to work',upkeep:'The dirty work',lawmaker:'Making a new rule',say:'Having a say',outvoted:'Being outvoted',change:'Changing it all',different:'Living differently',harm:'Hurting someone',abuse:'Mistreated by your own',speak:'Speaking against it',religion:'Another religion',raising:'Raising a child',care:'Never able to work',top_job:'The top job',join:'A stranger arrives',leave:'Leaving for good',shortage:'Supplies stop',cut_off:'Being cut off',owners:'Who owns the equipment'};
+const DEC={nation:'each nation',community:'each community',each_person:'each person',later_generations:'later generations'};
+let U=D.utopias[0],sel=null,flip={};
+const say=b=>{const who=b.who?` (${esc(b.who)})`:'';if(b.kind=='open')return `<b>${NAME[b.matter]}:</b> left to ${esc(DEC[b.to]||b.to)}${who}`;if(b.kind=='assume')return `<b>Assumes:</b> ${esc(D.assumptions[b.matter])}: ${b.value}`;return `<b>${NAME[b.matter]}:</b> ${b.mode=='never'?'never ':b.mode=='may'?'can be ':''}${w(b.answer)}${who}${b.only?`, only for: ${esc(b.only)}`:''}`};
+const src=b=>`${b.quote?`<q>${esc(b.quote)}</q><br>`:''}<span class="src">${esc(b.source)}. ${esc(b.at)}</span>`;
+const kind=m=>{const s=U.status[m];return s.silent==1?'none':s.silent>0?'part':s.open==1?'open':'full'};
+const word={none:'Says nothing',part:'Answers for some',open:'Left open',full:'Answers'};
+function detail(){const m=sel,h=U.holes.find(x=>x.matter==m),bs=Object.values(U.blocks).filter(b=>b.matter==m&&(b.kind=='rule'||b.kind=='open'));
+$('detail').innerHTML=`<h3>${esc(D.matters[m].ask)}</h3>`+(h?`<p><b>Nothing said for:</b> ${esc(h.who.join('; '))}.</p>${h.nearby.length?`<p>Nearest thing in the source: ${esc(h.nearby.join('. '))}.</p>`:''}`:'')+(bs.length?`<ul>${bs.map(b=>`<li>${say(b)}<br>${src(b)}</li>`).join('')}</ul>`:'')}
+function draw(){
+$('pick').innerHTML=D.utopias.map((u,i)=>`<button aria-pressed="${u==U}" data-i="${i}">${esc(u.short)}</button>`).join('');
+const ms=Object.keys(D.matters),gone=ms.filter(m=>kind(m)=='none').length,part=ms.filter(m=>kind(m)=='part').length,n=U.tensions.length;
+$('head').textContent=`Where ${U.short} ${U.short.includes(' and ')?'break':'breaks'}`;
+$('lead').innerHTML=`Of ${ms.length} questions, <b>${gone} get no answer</b>, ${part} ${part==1?'is':'are'} answered only for some people, and <b>${n==0?'no two statements contradict':n==1?'one pair of statements contradicts itself':n+' sets of statements contradict'}</b>. Tap a question.`;
+const bad=new Set(U.tensions.map(t=>t.matter));
+ms.sort((a,b)=>D.matters[b].severity-D.matters[a].severity||U.status[b].silent-U.status[a].silent);
+if(!sel)sel=bad.size?[...bad][0]:ms[0];
+$('map').innerHTML=ms.map(m=>`<button class="${kind(m)}${bad.has(m)?' clash':''}" data-m="${m}" aria-expanded="${m==sel}" aria-controls="detail"><span>${NAME[m]}</span><small>${bad.has(m)?'Contradicts itself':word[kind(m)]}</small></button>`).join('');
+detail();
+$('ch').textContent=n?(n==1?'The contradiction':'The contradictions'):'No contradiction found';
+$('clash').innerHTML=n?U.tensions.map(t=>`<p>${esc(t.why)}${t.example!='the whole place'?` For example, ${esc(t.example)}.`:''}${t.only.length?` Only for: ${esc(t.only.join('; '))}.`:''}</p><div class="vs">${t.rules.map(r=>`<div><p>${say(U.blocks[r])}</p>${src(U.blocks[r])}</div>`).join('')}</div>`).join('')+(U.id=='summer-camp-forever'?`<p>If a nation picks one owner for everything, its communities have no second supplier with a different owner. Two ways out: nations may not choose a single owner, or the second supplier must come from another nation. The second way makes every such community depend on a neighbour.</p><p class="src">The wording of the two-supplier rule was suggested by an AI and agreed by the author. The question about ownership was added to the map after both readers found no place for these two statements.</p>`:'')
+:`<p>None of the rules, as translated, conflict for any person tested. That is weaker than “consistent”: ${esc(U.short)} says nothing on ${gone} questions, and silence cannot contradict anything.</p>`;
+$('warn').innerHTML=(U.warnings.map(x=>`<div class="card"><h3>${x.kind=='trapped'?'Nowhere to turn':'Work with nobody to do it'}</h3><p>For ${esc(x.who.join('; ').replace('anyone a member','every member').replace('the whole place','the whole society'))}: ${esc(x.text)}</p></div>`).join('')||'<p>None found among the pairs the solver knows how to check.</p>')+(U.worst?`<div class="card"><h3>The person most left out</h3><p>${esc(cap(U.worst.person))}. Nothing is said about: ${U.worst.matters.map(m=>NAME[m].toLowerCase()).join(', ')}.${U.worst.tied>1?` ${U.worst.tied-1} other kinds of person are left out just as badly.`:''}</p></div>`:'')+(U.unkept.length?`<div class="card"><h3>Promises that name nobody to keep them</h3><ul>${U.unkept.map(r=>`<li>${say(U.blocks[r])}</li>`).join('')}</ul></div>`:'');
+sw();
+const others=D.utopias.filter(u=>u!=U),old=$('other').value;$('other').innerHTML=others.map(u=>`<option value="${u.id}">${esc(u.short)}</option>`).join('');if(others.some(u=>u.id==old))$('other').value=old;cmp();
+$('quiz').innerHTML=U.quiz.map(q=>`<dt>${q.q}</dt><dd>${q.status=='answered'?cap(q.answers.map(w).join(', ')):q.status=='depends on who'?'Depends on who. '+q.answers.map(a=>`${esc(cap(a.who.join('; ')))}: ${a.answer.map(w).join(', ')}`).join('. '):`<span class="tag">${cap(q.status)}</span>`}</dd>`).join('');
+const r=U.readings,s=U.settled;
+$('two').innerHTML=`<p><b>Two readers translated ${esc(U.short)} separately.</b> The solver ran both and found ${r.matters_that_differ} of ${r.matters_compared} questions where they behaved differently. A third reader opened the passages for all ${s.differences} differences: the first reader was right in ${s.a_right}, the second in ${s.b_right}, both could be defended in ${s.both_defensible}, and both were wrong in ${s.both_wrong}.</p><ul>${s.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>All of them are the same AI, so two readers agreeing is not proof. In four of the five sources they agreed on something the passage does not say.</p>`}
+function sw(){const xs=Object.keys(U.assumptions),key=xs.map(x=>flip[x]?'1':'0').join(''),r=U.switches[key];
+$('sw').innerHTML=xs.map(x=>{const v=flip[x]?(U.assumptions[x]=='yes'?'no':'yes'):U.assumptions[x];return `<button class="sw" id="s-${x}" role="switch" aria-checked="${v=='yes'}" data-x="${x}"><i></i><div><b>${esc(D.assumptions[x])}</b><span>${v=='yes'?'True':'False'} here${flip[x]?', switched by you':''}</span></div></button>`}).join('')||'<p>No rule gives a reason that rests on an assumption.</p>';
+$('out').innerHTML=(r.lost.length?`<p><span class="big">${r.lost.length}</span> ${r.lost.length==1?'rule loses':'rules lose'} every stated reason:</p><ul>${r.lost.map(i=>{const b=U.blocks[i];return `<li>${say(b)}<br><span class="src">Its reason was: ${esc(b.because.map(x=>x.text).join('; '))}</span></li>`}).join('')}</ul>`:'<p><b>No rule has lost its reasons.</b> Flip a switch above.</p>')+(r.new_holes.length?`<p>If those rules were dropped, these questions would lose an answer they have now: ${r.new_holes.map(m=>NAME[m].toLowerCase()).join(', ')}.</p>`:'')+`<p class="src">${r.stands} ${r.stands==1?'rule keeps':'rules keep'} a stated reason. ${r.unstated} never had one stated, so no switch can touch them.${!xs.includes('work_needed')?' Nothing in this source rests a rule on human work being needed.':''}</p>`}
+function cmp(){const o=$('other').value,k=D.pairs[U.id+'|'+o]?U.id+'|'+o:o+'|'+U.id,p=D.pairs[k],me=k.startsWith(U.id+'|'),O=D.utopias.find(u=>u.id==o);
+const T={assumptions:['Different worlds','Given the same assumptions, at least one side loses its stated reason.'],choice:['Different choices','Both keep a stated reason even when given the same assumptions.'],cannot_tell:['Cannot tell','At least one side never says why.']};
+$('cmp').innerHTML=Object.keys(T).map(t=>{const ds=p.differences.filter(d=>d.why==t);return `<div class="card"><h3>${T[t][0]}: ${ds.length}</h3><p class="src">${T[t][1]}</p>${ds.length?`<ul>${ds.map(d=>`<li><b>${NAME[d.matter]}</b>${d.who[0]!='everyone'&&!['ground','lawmaker','owners','enough','upkeep','outvoted','change','different','cut_off'].includes(d.matter)?` (${esc(d.who.join('; '))})`:''}: ${esc(U.short)} says ${(me?d.a:d.b).map(w).join(', ')}. ${esc(O.short)} says ${(me?d.b:d.a).map(w).join(', ')}.</li>`).join('')}</ul>`:''}</div>`}).join('')+`<p>They give the same answer on: ${p.agree_on.map(m=>NAME[m].toLowerCase()).join(', ')||'nothing'}.${p.agree_except_in_special_cases.length?` Same apart from special cases: ${p.agree_except_in_special_cases.map(m=>NAME[m].toLowerCase()).join(', ')}.`:''} Only one of them answers ${p.only_one_answers.length} more.</p>`}
+const nm=s=>D.short[s]||cap(s.split('-')[0]);
+$('bars').innerHTML=Object.entries(D.imported).map(([s,x])=>{const n=x.rules-x.no_reason_given;return[s,x.lost/n*100,x.weakened/n*100]}).sort((a,b)=>b[1]+b[2]-a[1]-a[2]).map(([s,a,b])=>`<div class="bar"><span>${esc(nm(s))}</span><div role="img" aria-label="${Math.round(a)}% gone, ${Math.round(b)}% weakened"><i style="width:${a}%"></i><i style="width:${b}%"></i></div><span>${Math.round(a+b)}%</span></div>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){U=D.utopias[b.dataset.i];sel=null;flip={};draw();$('pick').querySelector('[aria-pressed=true]').focus()}};
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.m;$('map').querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded',x==b));detail();$('detail').scrollIntoView({block:'nearest'})};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;flip[x]=!flip[x];sw();$('s-'+x).focus()};
+$('other').onchange=cmp;draw()}
+</script></body></html>

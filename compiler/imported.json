@@ -1,0 +1,233 @@
+{
+ "andreae-christianopolis": {
+  "rules": 337,
+  "lost": 4,
+  "weakened": 5,
+  "stands": 206,
+  "no_reason_given": 122,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "bacon-new-atlantis": {
+  "rules": 83,
+  "lost": 0,
+  "weakened": 3,
+  "stands": 40,
+  "no_reason_given": 40,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "bellamy-looking-backward": {
+  "rules": 181,
+  "lost": 35,
+  "weakened": 23,
+  "stands": 80,
+  "no_reason_given": 43,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "campanella-city-of-the-sun": {
+  "rules": 245,
+  "lost": 2,
+  "weakened": 4,
+  "stands": 88,
+  "no_reason_given": 151,
+  "coder_disagrees": 2,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "cavendish-blazing-world": {
+  "rules": 54,
+  "lost": 0,
+  "weakened": 1,
+  "stands": 37,
+  "no_reason_given": 16,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "fourier-phalanx": {
+  "rules": 165,
+  "lost": 22,
+  "weakened": 28,
+  "stands": 102,
+  "no_reason_given": 13,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "george-single-tax": {
+  "rules": 35,
+  "lost": 3,
+  "weakened": 7,
+  "stands": 24,
+  "no_reason_given": 1,
+  "coder_disagrees": 1,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "gilman-herland": {
+  "rules": 104,
+  "lost": 3,
+  "weakened": 3,
+  "stands": 70,
+  "no_reason_given": 28,
+  "coder_disagrees": 1,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "harrington-oceana": {
+  "rules": 193,
+  "lost": 8,
+  "weakened": 6,
+  "stands": 127,
+  "no_reason_given": 52,
+  "coder_disagrees": 5,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "hossain-sultanas-dream": {
+  "rules": 35,
+  "lost": 1,
+  "weakened": 1,
+  "stands": 19,
+  "no_reason_given": 14,
+  "coder_disagrees": 1,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "howard-garden-city": {
+  "rules": 87,
+  "lost": 6,
+  "weakened": 7,
+  "stands": 57,
+  "no_reason_given": 17,
+  "coder_disagrees": 7,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "kropotkin-commune": {
+  "rules": 77,
+  "lost": 13,
+  "weakened": 22,
+  "stands": 37,
+  "no_reason_given": 5,
+  "coder_disagrees": 3,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "marx-engels-manifesto": {
+  "rules": 78,
+  "lost": 9,
+  "weakened": 5,
+  "stands": 33,
+  "no_reason_given": 31,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "mercier-year-2440": {
+  "rules": 261,
+  "lost": 7,
+  "weakened": 13,
+  "stands": 201,
+  "no_reason_given": 40,
+  "coder_disagrees": 6,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "more-utopia": {
+  "rules": 310,
+  "lost": 21,
+  "weakened": 16,
+  "stands": 174,
+  "no_reason_given": 99,
+  "coder_disagrees": 3,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "morris-nowhere": {
+  "rules": 100,
+  "lost": 3,
+  "weakened": 1,
+  "stands": 80,
+  "no_reason_given": 16,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "owen-villages": {
+  "rules": 122,
+  "lost": 17,
+  "weakened": 19,
+  "stands": 75,
+  "no_reason_given": 11,
+  "coder_disagrees": 1,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "plato-republic": {
+  "rules": 122,
+  "lost": 5,
+  "weakened": 4,
+  "stands": 105,
+  "no_reason_given": 8,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "rousseau-republic": {
+  "rules": 129,
+  "lost": 2,
+  "weakened": 3,
+  "stands": 122,
+  "no_reason_given": 2,
+  "coder_disagrees": 2,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "wells-modern-utopia": {
+  "rules": 198,
+  "lost": 11,
+  "weakened": 11,
+  "stands": 141,
+  "no_reason_given": 35,
+  "coder_disagrees": 1,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ },
+ "winstanley-law-of-freedom": {
+  "rules": 147,
+  "lost": 6,
+  "weakened": 17,
+  "stands": 76,
+  "no_reason_given": 48,
+  "coder_disagrees": 0,
+  "codes_not_modelled": [
+   "OTHER"
+  ]
+ }
+}
