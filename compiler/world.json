@@ -788,6 +788,20 @@
     "other_nations"
    ],
    "why": "nobody can overrule a nation, and someone outside it is supposed to put it right"
+  },
+  {
+   "a": [
+    "outvoted",
+    "can_stay_out"
+   ],
+   "b": [
+    "leave",
+    "not_allowed"
+   ],
+   "standing": [
+    "member"
+   ],
+   "why": "nobody is bound by the others, and this person can be kept from leaving"
   }
  ],
  "deciders": [
@@ -831,6 +845,20 @@
   "voiceless": "The people are the remedy and have no say",
   "hostage": "The second supplier may refuse",
   "unmanned": "Work is needed and nobody does it",
-  "breakable": "A sovereign nation can break a promise"
- }
+  "breakable": "A sovereign nation can break a promise",
+  "undone": "One answer settles something, and someone else may decide against it"
+ },
+ "implies": [
+  {
+   "if": [
+    "refuse",
+    "cut_off"
+   ],
+   "then": [
+    "essentials",
+    "nothing"
+   ],
+   "why": "everyone is sure of the essentials, and someone who refuses to work can be cut off from them"
+  }
+ ]
 }

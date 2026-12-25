@@ -1,6 +1,7 @@
 utopia summer-camp-forever "Summer Camp Forever"
 reading settled
 source paper "Summer Camp Forever white paper, October 2026"
+source quiz "The author's answers to the twelve-question quiz, 25 December 2026"
 source author "Said by the author on 25 December 2026, not in the paper"
 
 has nations "minimal, sovereign nations made of communities that run themselves"
@@ -9,9 +10,10 @@ assume machines = yes
   source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
 assume machines = yes
   source author at "Statement 5" quote "Factories are fully automated and pair well with metropolises"
-# Little work is not no work. The author's "fully automated" is about the factories, so this is not a contradiction.
-assume work_needed = yes
-  source paper at "12. Recursive Economics; 14. Service-Level Measurement" quote "high utilization, low recurring labor, long equipment life"
+# An earlier version read "low recurring labor" in the paper as "human work is needed". That was too much: the paper
+# counts some labor and does not say the plan needs it.
+assume work_needed = no
+  source quiz at "About my world" quote "Machines could do all of it"
 
 rule plenty-by-automation
   on enough must machines
@@ -59,7 +61,7 @@ rule necessary-work-is-automated
   source author at "Statement 13" quote "automation."
 rule paid-more-if-needed
   on upkeep may paid_workers
-  because "some job still needs a person" rests_on work_needed
+  only "a job still needs a person"
   source author at "Statement 13" quote "if it is human required then you just pay more"
 
 # Both readers found no place for these two statements. The matter 'owners' was added to the model for them.
@@ -104,33 +106,9 @@ open women-and-men-and-ranks
   to nation
   source author at "Statement 7" quote "nation dependent but I much prefer equal with protections"
 
-silent ground
-  on ground
-  nearby "Nations decide land use, but who owns the ground is not said"
-silent lawmaker
-  on lawmaker
-  nearby "Minimal nations decide pollution and land use, but not who decides inside a nation"
-silent say
-  on say
-  nearby "Communities near 150 run themselves. Who takes part is not said"
-silent outvoted
-  on outvoted
-  nearby "Communities run themselves, with no way of deciding given"
-silent change
-  on change
-  nearby "Nothing on replacing the whole set-up"
-silent harm
-  on harm
-  nearby "Safety here means food, equipment and weather, not one person hurting another"
 silent speak
   on speak
   nearby "Nothing on public dissent"
-silent religion
-  on religion
-  nearby "Nothing on religion"
-silent raising
-  on raising
-  nearby "A lily pad holds one to twelve people. Children are never mentioned"
 silent care
   on care
   nearby "Emergency medicine is described in detail, but not lifelong care"
@@ -161,20 +139,10 @@ silent convict-changing-community
   who standing=convict
   on leave_community
   nearby "Nothing on people being punished"
-rule nobody-is-made-to-work
-  who standing=member
-  on work_duty may own_choice
-  inferred "a job that needs a person is filled by paying more, not by ordering someone"
-  source author at "Statement 13" quote "you just pay more"
 silent convict-work
   who standing=convict
   on work_duty
   nearby "Nothing on people being punished"
-rule refusers-keep-the-minimum
-  on refuse may basic_minimum
-  inferred "the minimum is a standard for everyone, and work is drawn by pay"
-  source author at "Statement 13" quote "high quality minimum standard QoL"
-
 silent where-second-supplier
   on second_supplier
   nearby "Two suppliers with different owners are promised, but not where the second one is"
@@ -202,3 +170,61 @@ rule able-adults-can-move
 silent who-cannot-move-alone
   on moving
   nearby "Children, people too ill or disabled to manage alone and prisoners are not mentioned"
+
+# --- The quiz. "Each community decides for itself" was the only way there to say a matter is left open,
+# so "to community" below may mean "to the nation", which is what the author said before.
+rule quiz-enough
+  on enough must machines
+  source quiz at "Question 1" quote "Machines and science make more"
+rule quiz-ground
+  on ground must everyone
+  source quiz at "Question 2" quote "Everyone together"
+# The quiz takes one answer. "We still have money" stands beside it, so this is one way to get a coat, not the only way.
+rule quiz-coat
+  who standing=member
+  on essentials may equal_share
+  source quiz at "Question 3" quote "Use my share, the same as everyone's"
+# Two inferences were removed here: that refusers keep the minimum, and that nobody is made to work.
+open quiz-refuse
+  on refuse
+  to community
+  source quiz at "Question 4" quote "Each community decides for itself"
+silent member-work
+  who standing=member
+  on work_duty
+  nearby "Jobs are filled by paying more, but each community decides what happens to someone who never works"
+rule quiz-rule
+  on lawmaker must elected
+  source quiz at "Question 5" quote "People everyone elects"
+rule everyone-elects
+  who standing=member
+  on say must yes
+  inferred "everyone elects the people who make the rules"
+  source quiz at "Question 5" quote "People everyone elects"
+silent convict-say
+  who standing=convict
+  on say
+  nearby "Everyone elects, with no word on people being punished"
+rule quiz-outvoted
+  on outvoted must can_stay_out
+  source quiz at "Question 6" quote "Nobody is bound, I can stay out"
+rule quiz-harm
+  on harm must make_amends
+  source quiz at "Question 7" quote "Asked to make up for it"
+open quiz-religion
+  on religion
+  to community
+  source quiz at "Question 8" quote "Each community decides for itself"
+open quiz-baby
+  on raising
+  to community
+  source quiz at "Question 9" quote "Each community decides for itself"
+# Question 10, on fewer rights, was also "Each community decides for itself". It is not encoded: the author said earlier
+# that ranks, women and men are up to the nation, and the quiz had no way to answer "nation".
+open quiz-different
+  on different
+  to community
+  source quiz at "Question 11" quote "Each community decides for itself"
+rule quiz-change
+  on change must start_another
+  source quiz at "Question 12" quote "Go and start another"

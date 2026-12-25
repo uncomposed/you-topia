@@ -78,6 +78,8 @@ def facts(u, world):
         f += [f"only_for({q(c['a'][0])},{q(c['b'][0])},{q(v)})." for v in c.get("standing", [])]
     f += [f"needs({q(n['matter'])},{q(n['answer'])},{q(n['assumption'])},{n['value']})." for n in WORLD["needs"]]
     hidden = sorted({b.only for b in u.rules if b.only})
+    for c in WORLD["implies"]:
+        f.append(f"implies({q(c['if'][0])},{q(c['if'][1])},{q(c['then'][0])},{q(c['then'][1])}).")
     f.append('scenario("none").')
     # every combination of hidden conditions, or up to three at once when there are many
     for size in range(1, (len(hidden) if len(hidden) <= 6 else 3) + 1):
@@ -101,6 +103,8 @@ def facts(u, world):
                 f += [f"rests({i},{n},{q(x)},{v})." for x, v in r["rests"]]
         elif b.kind in ("open", "silent"):
             f.append(f"{b.kind}({i},{q(b.matter)}).")
+            if b.to:
+                f.append(f"to({i},{q(b.to)}).")
         elif b.kind == "assume":
             f.append(f"assumed({q(b.matter)},{b.value}).")
     f += [f"world({q(x)},{v})." for x, v in world.items()]
@@ -208,6 +212,7 @@ KINDS = {
     "allowed_and_banned": "One allows what the other rules out.",
     "fixed_but_allowed_otherwise": "One says it always goes one way, the other allows another way, and neither is marked as the exception.",
     "handed_over_but_fixed": "The choice is handed to someone else, and a rule has already made it.",
+    "two_deciders": "The same choice is handed to two different deciders.",
     "clash": "The two answers cannot both be true.",
     "no_choice": "The choice is handed to someone else, and rules forbid all but one answer.",
     "nothing_left": "Together these rules forbid every possible answer.",
@@ -231,7 +236,8 @@ def tensions(u, facts_out=None):
             x, y = blocks[a], blocks[b]
             # a "never" rule fixes some other answer, so only orders and permissions must match the table
             fit = lambda side, z: side[0] == z.matter and (z.mode == "never" or side[1] == z.answer)
-            why = next(c["why"] for c in WORLD["clashes"] if fit(c["a"], x) and fit(c["b"], y))
+            table = WORLD["clashes"] + [{"a": c["then"], "b": c["if"], "why": c["why"]} for c in WORLD["implies"]]
+            why = next(c["why"] for c in table if fit(c["a"], x) and fit(c["b"], y))
             why = why[0].upper() + why[1:] + "."
         add(kind, (a, b), p, s, why)
     for m, p, s in r.get("nothing_left", []):
@@ -361,6 +367,14 @@ def warnings(u, facts_out=None):
                     "text": "Its own people are the remedy when a nation fails, and no rule gives them a say in it."})
     if "hostage" in r:
         out.append({"kind": "hostage", "who": ["the whole place"], "text": "The second supplier is in another nation, and no rule stops whoever controls it from refusing."})
+    pairs, block = {}, {b.id: b for b in u.blocks}
+    for x, y, p in r.get("undone", []):
+        pairs.setdefault((x, y), []).append(r["who"][p])
+    for (x, y), ps in sorted(pairs.items()):
+        dom = cases_of(block[x].matter if "outage" not in ps[0] else block[y].matter, bool(u.lower_group))
+        whole = "outage" in ps[0]
+        out.append({"kind": "undone", "who": ["the whole place"] if whole else [say(c, "everyone") for c in describe(ps, [p for p in dom if "outage" not in p] or ps)], "rules": [x, y],
+                    "text": f"The first of these is settled, but the second lets each {block[y].to.replace('_', ' ')} decide something that would undo it."})
     if r.get("breakable"):
         out.append({"kind": "breakable", "who": ["the whole place"], "rules": sorted(x[0] for x in r["breakable"]),
                     "text": "Nations are sovereign, so nobody can make a nation keep these promises."})

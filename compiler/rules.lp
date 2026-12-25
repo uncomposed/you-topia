@@ -47,6 +47,17 @@ broken(R,P,S) :- live(R,P,S), rule(R,M,must,A), impossible(M,P,A).
 % an answer that needs something the utopia itself says is false
 undercut(R,X,P,S) :- live(R,P,S), rule(R,M,must,A), needs(M,A,X,V), assumed(X,W), W != V.
 
+conflict(clash,R,Q,P,S) :- fixes(Q,N,X,P,S), implies(N,X,M,A), live(R,P,S), rule(R,M,never,A).
+% one matter handed to two different deciders
+conflict(two_deciders,B,C,P,"none") :- handed(B,P), handed(C,P), open(B,M), open(C,M), to(B,D), to(C,E), D < E.
+% settled in one place, while whoever decides another matter may choose the opposite. Not a contradiction yet.
+free(B,N,X,PP)   :- handed(B,PP), open(B,N), answer(N,X), not ruledout(N,PP,X,"none").
+settles(R,M,A,P) :- fixes(R,M,A,P,"none").
+settles(R,M,A,P) :- allows_(R,M,A,P,"none").
+undone(R,B,P)    :- settles(R,M,A,P), free(B,N,X,PP), clash(M,A,N,X), not strict(M,A,N,X), together(P,PP), fits(M,N,P,PP).
+undone(R,B,P)    :- settles(R,N,X,PP), free(B,M,A,P), clash(M,A,N,X), not strict(M,A,N,X), together(P,PP), fits(M,N,P,PP).
+undone(R,B,P)    :- live(R,P,"none"), rule(R,M,never,A), free(B,N,X,P), implies(N,X,M,A).
+
 % --- what is settled when no hidden condition is in play
 says(M,P,A)   :- live(R,P,"none"), rule(R,M,must,A), not impossible(M,P,A).
 says(M,P,A)   :- live(R,P,"none"), rule(R,M,may,A), not impossible(M,P,A).

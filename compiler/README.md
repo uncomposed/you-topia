@@ -16,6 +16,7 @@ python -m compiler.export out.html                   # the findings page, under 
 - **Contradictions:** the statements that cannot both hold, with a person they fail for, and the fewest to reconsider.
 - **Holes:** who gets no answer to a question. "The source does not say", "left to someone else" and "nobody has looked" stay different.
 - **Gaps between answers:** for example, mistreated by your own community with nobody outside who must step in and no right to leave.
+- **Settled here, undone there:** one answer is fixed, and a choice left to someone else could go against it.
 - **Lost reasons:** rules whose every stated reason fails when an assumption is switched. A lost reason does not refute a rule.
 - **Differences between two utopias:** from different assumptions, from different choices, or impossible to tell because one side gives no reason.
 - **Unsettled questions, tried every way:** `try-options` answers each one as listed in `<id>.options.json` and reports what follows.
@@ -62,7 +63,9 @@ Two things were changed after the readings: `only` was added, because exceptions
 
 ### Later answers about Summer Camp Forever
 
-On 25 December 2026 the author answered five more questions: nations are sovereign, communities are not, necessary work is automated or paid more, some nations might admit people from others, and a sovereign nation may block people from leaving. That last cost is marked `accept`, so it is reported apart from unanswered questions. One reader encoded them; they were not read twice. Six rules are marked `inferred`, because the author did not say them outright. Seven questions about nations were added to the model for this. Whether the two-supplier promise binds a sovereign nation is unsettled. That, and a comparison in which leaving is protected, are in `summer-camp-forever.options.json`.
+On 25 December 2026 the author answered five more questions: nations are sovereign, communities are not, necessary work is automated or paid more, some nations might admit people from others, and a sovereign nation may block people from leaving. That last cost is marked `accept`, so it is reported apart from unanswered questions. One reader encoded them; they were not read twice. Five statements are marked `inferred`, because the author did not say them outright. Seven questions about nations were added to the model for this. Whether the two-supplier promise binds a sovereign nation is unsettled. That, and a comparison in which leaving is protected, are in `summer-camp-forever.options.json`.
+
+The author then took the twelve-question quiz. The answers were compared with the computed ones first, and then encoded from their own source, `quiz`. Two inferences and one assumption were removed as overreadings: that people who refuse work keep the minimum, that nobody is made to work, and that the paper assumes human work is needed. For Summer Camp Forever, `survey` now mostly repeats the author's answers, so it no longer checks them.
 
 ## Testing
 

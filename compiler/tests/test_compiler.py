@@ -259,6 +259,23 @@ class Nations(unittest.TestCase):
         self.assertNotIn("breakable", self.found(promise))
         self.assertNotIn("breakable", self.found(promise + " | by machines\nb || above_nation must no"))
 
+    def test_settled_here_and_undone_there(self):
+        leave = "open b\n  on leave\n  to nation\n" + S
+        text = lambda r: language.parse(self.HEAD + "rule a\n  " + r + "\n" + S + leave)
+        kinds_ = lambda u: {w["kind"] for w in solve.warnings(u)}
+        self.assertIn("undone", kinds_(text("on change must start_another")))
+        self.assertNotIn("undone", kinds_(text("on change must change_it")))
+        refuse = "open b\n  on refuse\n  to community\n" + S
+        promise = "rule a\n  on essentials never nothing\n" + S
+        self.assertIn("undone", kinds_(language.parse(HEAD + promise + refuse)))
+        self.assertNotIn("undone", kinds_(language.parse(HEAD + promise + refuse + "rule c\n  on refuse never cut_off\n" + S)))
+        self.assertIn(("clash", ("a", "b")), kinds(make("a || essentials never nothing\nb || refuse must cut_off")))
+
+    def test_two_deciders(self):
+        two = lambda x, y: language.parse(HEAD + f"open a\n  on leave\n  to {x}\n" + S + f"open b\n  on leave\n  to {y}\n" + S)
+        self.assertIn(("two_deciders", ("a", "b")), kinds(two("nation", "community")))
+        self.assertEqual(kinds(two("nation", "nation")), set())
+
     def test_supplier_abroad(self):
         self.assertIn("hostage", self.found("a || second_supplier must another_nation"))
         self.assertNotIn("hostage", self.found("a || second_supplier must another_nation\nb || cut_off must never"))
