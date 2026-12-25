@@ -107,6 +107,8 @@ other_home    :- live(R,_,"none"), rule(R,"taken_in",must,"always_one").
 % the world outside. Needing each other is only protection if it is stated; needing goods alone is a weakness.
 exposed       :- says("around",_,"any_kind"), not shielded.
 shielded      :- live(R,_,"none"), rule(R,"protected",M,_), M != never.
+% fear of one danger protects a nation only while nobody suspects that nation of being the danger
+pretext       :- sovereign, says("protected",_,"shared_danger").
 dependent     :- says("goods",_,"cannot_do_without"), not firm.
 % the utopia says work is needed, and nothing says who does it
 worker        :- live(R,_,_), rule(R,"upkeep",M,A), M != never, A != "machines".

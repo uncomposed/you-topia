@@ -308,6 +308,17 @@ class Nations(unittest.TestCase):
         with self.assertRaises(language.CompileError):
             language.parse(HEAD + r("a", "around must any_kind"))
 
+    def test_peace_by_plenty_or_by_shared_fear(self):
+        head = self.HEAD + 'has outside "others"\n'
+        r = lambda n, on: f"rule {n}\n  on {on}\n" + S
+        around, sovereign = r("a", "around must any_kind"), r("s", "above_nation must no")
+        found = lambda t: {w["kind"] for w in solve.warnings(language.parse(head + t))}
+        self.assertFalse(found(around + sovereign + r("p", "protected may nothing_worth_taking")) & {"exposed", "pretext"})
+        self.assertIn("pretext", found(around + sovereign + r("p", "protected may shared_danger")))
+        self.assertNotIn("pretext", found(around + r("p", "protected may shared_danger")))
+        short = "assume scarce = yes\n" + S + r("p", "protected must nothing_worth_taking")
+        self.assertEqual({k for k, _ in kinds(language.parse(head + short))}, {"undercut"})
+
     def test_neighbours(self):
         make_ = lambda i, *on: language.parse(HEAD.replace("utopia t ", f"utopia {i} ") + 'has outside "others"\n' + "".join(f"rule r{n}\n  on {o}\n" + S for n, o in enumerate(on)))
         grabber, meek = make_("grabber", "take_land may yes", "step_in may yes"), make_("meek", "take_land must no", "around must no_nations_left")

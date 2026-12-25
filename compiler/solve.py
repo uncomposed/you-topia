@@ -373,6 +373,8 @@ def warnings(u, facts_out=None):
                     "text": "Their community may cut them off for not working, and no other community must take them in. Moving abroad is not certain either: it needs their nation to let them go and another one to accept them."})
     if "exposed" in r:
         out.append({"kind": "exposed", "who": ["the whole place"], "text": "Other countries may be of any kind, and nothing says what stops one of them from taking this one over."})
+    if "pretext" in r:
+        out.append({"kind": "pretext", "who": ["the whole place"], "text": "A shared danger keeps nations careful, but it is also a reason to attack a nation suspected of causing it. Nations are sovereign, so nobody may inspect one to settle the doubt."})
     if "dependent" in r:
         out.append({"kind": "dependent", "who": ["the whole place"], "text": "It cannot do without goods from elsewhere, and no rule stops a supplier from refusing."})
     pairs, block = {}, {b.id: b for b in u.blocks}

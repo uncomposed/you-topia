@@ -17,6 +17,11 @@ assume machines = yes
 assume work_needed = no
   source quiz at "About my world" quote "Machines could do all of it"
 
+assume scarce = no
+  source author at "Statement 18" quote "I have wished away scarisity"
+assume ai_danger = yes
+  source author at "Statement 18" quote "the spector of mis-aligned ai keeps everyone cautions"
+
 rule plenty-by-automation
   on enough must machines
   because "automated logistics and production reinforce each other" rests_on machines
@@ -247,9 +252,16 @@ rule nations-of-any-kind
   on around must any_kind
   inferred "a sovereign nation may be a bad one, and the author accepts that"
   source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
-silent what-protects-a-nation
-  on protected
-  nearby "The author says a utopia has to enable an international environment that lets a sovereign nation exist (Statement 17), and has not said how"
+# The author said a utopia has to enable an international environment that lets a sovereign nation exist (Statement 17),
+# and then gave these two answers.
+rule plenty-removes-the-motive
+  on protected may nothing_worth_taking
+  because "there is more space and energy than anyone could use" rests_on scarce=no
+  source author at "Statement 18" quote "sit tight and wait till we have more space and energy than you could hope to productively use"
+rule shared-fear-of-ai
+  on protected may shared_danger
+  because "a misaligned AI would threaten every nation" rests_on ai_danger
+  source author at "Statement 18" quote "the spector of mis-aligned ai keeps everyone cautions"
 rule nobody-steps-in
   on step_in must no
   inferred "nations are sovereign, so another nation has no right to step in"

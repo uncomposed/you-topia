@@ -318,7 +318,7 @@ rule only-iron
   source book at "Of their traffic" quote "they scarce need anything but iron"
 rule colonies-on-idle-land
   on take_land may yes
-  because "everyone has a right by nature to waste land needed to live on" value fairness
+  because "everyone has a right by nature to waste land needed to live on" rests_on land_limited
   source book at "Of their traffic" quote "use force if they resist, for they account it a very just cause of war"
 rule free-the-oppressed
   on step_in may yes

@@ -173,62 +173,86 @@
   "note": "For comparison only. The author accepts that a sovereign nation may block people from leaving."
  },
  {
-  "question": "What keeps another nation from taking over one of these nations?",
-  "note": "The author said a utopia has to work this out. These are ways other people have tried, plus one built from the author's own ideas. None has been chosen.",
+  "question": "What if something else had to keep the peace between nations?",
+  "note": "The author's answer is plenty, plus shared fear of a misaligned AI. This tests taking part of that away, or using what other people have tried instead.",
   "options": [
    {
-    "label": "Its own defences, as in More",
+    "label": "Only plenty: the fear of AI has faded",
+    "drop": [
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Only fear: plenty has not arrived yet",
+    "drop": [
+     "plenty-removes-the-motive"
+    ]
+   },
+   {
+    "label": "Neither",
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: its own defences, as in More",
     "add": [
      "rule try-shield",
      "  on protected must own_defences",
      "  source author at \"option being tested, not said\""
     ],
     "drop": [
-     "what-protects-a-nation"
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
     ]
    },
    {
-    "label": "An authority above nations, as in Bellamy",
+    "label": "Instead: an authority above nations, as in Bellamy",
     "add": [
      "rule try-shield",
      "  on protected must common_authority",
      "  source author at \"option being tested, not said\""
     ],
     "drop": [
-     "what-protects-a-nation"
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
     ]
    },
    {
-    "label": "Promises between nations",
+    "label": "Instead: promises between nations",
     "add": [
      "rule try-shield",
      "  on protected must promise_between_nations",
      "  source author at \"option being tested, not said\""
     ],
     "drop": [
-     "what-protects-a-nation"
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
     ]
    },
    {
-    "label": "Every nation needs the others, so attacking one hurts the attacker",
+    "label": "Instead: every nation needs the others, so attacking one hurts the attacker",
     "add": [
      "rule try-shield",
      "  on protected must needing_each_other",
      "  source author at \"option being tested, not said\""
     ],
     "drop": [
-     "what-protects-a-nation"
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
     ]
    },
    {
-    "label": "No enemies are left, as in Morris",
+    "label": "Instead: no enemies are left, as in Morris",
     "add": [
      "rule try-shield",
      "  on protected must no_enemies_left",
      "  source author at \"option being tested, not said\""
     ],
     "drop": [
-     "what-protects-a-nation"
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
     ]
    }
   ]

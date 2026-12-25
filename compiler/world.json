@@ -79,6 +79,10 @@
   "land_limited": {
    "code": "LAND",
    "says": "Room to live in is limited, with no new land or habitats to be made"
+  },
+  "ai_danger": {
+   "code": "THREAT",
+   "says": "Everyone fears what a misaligned AI could do"
   }
  },
  "values": [
@@ -658,7 +662,9 @@
     "common_authority",
     "promise_between_nations",
     "needing_each_other",
-    "no_enemies_left"
+    "no_enemies_left",
+    "nothing_worth_taking",
+    "shared_danger"
    ]
   },
   "goods": {
@@ -929,6 +935,18 @@
    "answer": "god",
    "assumption": "god",
    "value": "yes"
+  },
+  {
+   "matter": "protected",
+   "answer": "nothing_worth_taking",
+   "assumption": "scarce",
+   "value": "no"
+  },
+  {
+   "matter": "protected",
+   "answer": "shared_danger",
+   "assumption": "ai_danger",
+   "value": "yes"
   }
  ],
  "has": {
@@ -948,7 +966,8 @@
   "undone": "One answer settles something, and someone else may decide against it",
   "exposed": "Other countries may be of any kind, and nothing protects it from them",
   "dependent": "It cannot do without goods from elsewhere, and a supplier may refuse",
-  "stranded": "Cut off by a community, with nowhere certain to go"
+  "stranded": "Cut off by a community, with nowhere certain to go",
+  "pretext": "The danger that keeps nations careful is also a reason to attack one"
  },
  "implies": [
   {

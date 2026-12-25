@@ -71,6 +71,8 @@ The author then took the twelve-question quiz. The answers were compared with th
 
 The author then said that many utopias fail to define their scope, and have to work out what international environment would let them exist. Five questions about the outside world are now asked of each source that says `has outside`: what it takes other countries to be like, what protects it, what it needs from them, whether it takes land by force, and whether it steps into their affairs. `beside a b` reads those answers together and says what goes wrong if the two are neighbours. All five sources were read once for this, by one AI, unlike the older questions, which were read twice.
 
+The author's own answer is encoded too: with plenty there is nothing worth taking, and shared fear of a misaligned AI keeps nations careful. Both rest on assumptions that can be switched off. The solver adds that a shared fear can also be a reason to attack a nation suspected of causing the danger.
+
 The checker does not know how strong a country is, who is near whom, or how alliances form. It can show that a plan names no protection. It cannot show that a named protection would work.
 
 ## Testing
