@@ -1,0 +1,203 @@
+utopia bellamy-looking-backward "Looking Backward"
+reading b
+source book "Edward Bellamy, Looking Backward 2000-1887, Project Gutenberg 624"
+
+assume work_needed = yes
+  source book at "Chapter 18" quote "the labor we have to render as our part in securing for the nation the means of a comfortable physical existence"
+
+assume scarce = no
+  source book at "Chapter 9" quote "The nation is rich, and does not wish the people to deprive themselves of any good thing."
+
+assume machines = yes
+  source book at "Chapter 5" quote "totally incompetent to the demands of an age of steam and telegraphs and the gigantic scale of its enterprises"
+
+assume people_shaped = yes
+  source book at "Chapter 26" quote "It finds its simple and obvious explanation in the reaction of a changed environment upon human nature."
+
+assume traits_fixed = yes
+  source book at "Chapter 25" quote "Women being inferior in strength to men, and further disqualified industrially in special ways"
+
+assume god = yes
+  source book at "Chapter 9" quote "The Creator sets men's tasks for them by the faculties he gives them; we simply exact their fulfillment."
+
+assume enemies = no
+  source book at "Chapter 6" quote "We have no wars now, and our governments no war powers"
+
+assume experts = yes
+  source book at "Chapter 11" quote "None but students who have passed the severe tests of the schools, and clearly proved their vocation, are permitted to practice."
+
+# enough
+rule enough-by-organisation
+  on enough must organised_differently
+  source book at "Chapter 22" quote "the organization of the industry of the nation under a single control, so that all its processes interlock, has multiplied the total product"
+
+rule enough-helped-by-machines
+  on enough must machines
+  source book at "Chapter 11" quote "This fact has given a prodigious impulse to labor-saving inventions in all sorts of industry"
+
+rule nation-owns-the-land
+  on ground must the_state
+  source book at "Chapter 11" quote "The fact that the nation is the sole capitalist and land-owner of course restricts"
+
+# essentials. "No exceptions" and the bread and water sentence are both in the book.
+rule same-maintenance
+  on essentials must equal_share
+  because "the title to support is being human" rests_on value fairness
+  by nation
+  source book at "Chapter 25" quote "The maintenance of all our people is the same. There are no exceptions to that rule"
+
+rule refuser-bread-and-water
+  who standing=convict
+  on essentials must minimum_only
+  source book at "Chapter 12" quote "is sentenced to solitary imprisonment on bread and water till he consents."
+
+rule all-serve
+  who age=adult
+  on work_duty must shared_duty
+  because "it is equally the law of nature made equal in its pressure" rests_on work_needed, value fairness
+  source book at "Chapter 11" quote "We require, indeed, by law that every man shall serve the nation for a fixed period"
+
+rule youth-for-school
+  who age=child
+  on work_duty may excused
+  source book at "Chapter 6" quote "we hold the period of youth sacred to education"
+
+rule retired-at-forty-five
+  who age=old
+  on work_duty may excused
+  source book at "Chapter 6" quote "After forty-five, while discharged from labor, the citizen still remains liable to special calls, in case of emergencies"
+
+rule feeblest-do-nothing
+  who health=ill
+  on work_duty may excused
+  overrides all-serve
+  source book at "Chapter 12" quote "The strongest often do nearly a man's work, the feeblest, of course, nothing"
+
+rule half-rate-discharge
+  who standing=member age=adult
+  on work_duty may excused
+  overrides all-serve
+  source book at "Chapter 15" quote "can obtain an honorable discharge from the army, provided he accepts for the rest of his life one half the rate of maintenance"
+
+silent convicts-and-work
+  who standing=convict
+  on work_duty
+  nearby "A refuser is held in solitary till he consents, and offenders are treated in hospitals; whether either works meanwhile is not said"
+
+rule refuser-imprisoned
+  who standing=member age=adult health=well
+  on refuse must punished_or_forced
+  source book at "Chapter 12" quote "A man able to do duty, and persistently refusing, is sentenced to solitary imprisonment on bread and water till he consents."
+
+rule unpleasant-work-in-turn
+  on upkeep must shared_duty
+  source book at "Chapter 11" quote "now that we all have to do in turn whatever work is done for society"
+
+rule hard-trades-by-volunteers
+  on upkeep must volunteers
+  source book at "Chapter 7" quote "a moderate reduction in the hours of labor, or addition of other privileges, suffices to secure all needed volunteers"
+
+rule congress-makes-laws
+  on lawmaker must chosen_few
+  source book at "Chapter 19" quote "It is rarely that Congress, even when it meets, considers any new laws of consequence"
+
+# Professionals under 45 also vote for President (Chapter 17); they cannot be picked out with who.
+rule army-does-not-vote
+  who standing=member age=adult
+  on say must no
+  source book at "Chapter 17" quote "Certainly not. That would be perilous to its discipline"
+
+rule retired-vote
+  who standing=member age=old
+  on say must yes
+  source book at "Chapter 17" quote "the President is elected by vote of all the men of the nation who are not connected with the industrial army."
+
+silent convict-say
+  who standing=convict
+  on say
+  nearby "Voting is described for retired guildsmen and professionals; nothing about offenders"
+
+silent outvoted-person
+  on outvoted
+  nearby "A majority may not tell a minority what to eat, drink or wear; other disagreements are not addressed"
+
+silent changing-it-all
+  on change
+  nearby "Congress may commend new laws to the next Congress and a Supreme Court guards the constitution; no way to replace the system is given"
+
+silent other-rules
+  on different
+  nearby "Liberty is said to be wide, but none are exempt from the first three years; no groups with their own rules are described"
+
+rule atavism-treated
+  on harm must treated
+  source book at "Chapter 19" quote "We have no jails nowadays. All cases of atavism are treated in the hospitals."
+
+rule judges-hear-complaints
+  who standing=member
+  on abuse must higher_authority
+  by officials
+  source book at "Chapter 19" quote "adjudicate all cases where a private of the industrial army makes a complaint of unfairness against an officer"
+
+rule free-press
+  who standing=member belief=dissents
+  on speak may nothing_much
+  source book at "Chapter 15" quote "The printing department has no censorial powers. It is bound to print all that is offered it"
+
+rule any-congregation
+  who standing=member
+  on religion may free
+  source book at "Chapter 26" quote "The nation supplies any person or number of persons with buildings on guarantee of the rent"
+
+rule parents-and-nation
+  who age=child family=parents
+  on raising must parents_with_public_help
+  by family
+  source book at "Chapter 25" quote "except, of course, that parents, to a certain extent, act for children as their guardians"
+
+rule nation-nurtures
+  who age=child family=parents
+  on raising must parents_with_public_help
+  by nation
+  source book at "Chapter 9" quote "the nation guarantees the nurture, education, and comfortable maintenance of every citizen from the cradle to the grave"
+
+silent orphans
+  who age=child family=orphan
+  on raising
+  nearby "The nation guarantees nurture to every citizen, but who brings up a child without parents is not said"
+
+rule maintenance-of-the-unable
+  who health=ill
+  on care must everyone_as_a_right
+  because "all inherit the knowledge and machinery of the race" rests_on value fairness
+  because "members of one human family owe each other support" rests_on value good_life
+  by nation
+  source book at "Chapter 12" quote "the title of every man, woman, and child to the means of existence rests on no basis less plain, broad, and simple"
+
+rule president-from-the-army
+  who standing=member age=adult
+  on top_job must only_some_like_them
+  source book at "Chapter 17" quote "they vote for the President, but are not eligible to his office."
+
+rule immigrants-by-arrangement
+  who standing=stranger age=adult
+  on join must joins_on_conditions
+  source book at "Chapter 13" quote "Subject to these regulations, the right of any man to emigrate at any time is unrestricted."
+
+rule free-to-emigrate
+  on leave never not_allowed
+  source book at "Chapter 13" quote "the right of any man to emigrate at any time is unrestricted."
+
+rule no-permission-to-leave
+  on leave never needs_permission
+  source book at "Chapter 13" quote "the right of any man to emigrate at any time is unrestricted."
+
+rule surplus-on-hand
+  on shortage must lives_on_stores
+  by nation
+  source book at "Chapter 17" quote "There is always a large surplus kept on hand from which any fluctuations of demand or supply can be corrected"
+
+rule guaranteed-to-all
+  on cut_off never yes
+  by nation
+  source book at "Chapter 9" quote "the nation guarantees the nurture, education, and comfortable maintenance of every citizen from the cradle to the grave"

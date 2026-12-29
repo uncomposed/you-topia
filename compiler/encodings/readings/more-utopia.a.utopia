@@ -1,0 +1,260 @@
+utopia more-utopia "Utopia"
+reading a
+source book "Thomas More, Utopia, Burnet translation, Gutenberg 2130"
+
+group lower "poor of neighbouring countries who come of their own accord to serve, a second sort of slaves; condemned slaves are encoded as convicts"
+
+assume work_needed = yes
+  source book at "Of the travelling of the Utopians" quote "in labours so necessary, that no commonwealth could hold out a year without them"
+
+assume scarce = no
+  source book at "Of their traffic" quote "there is such plenty of everything among them"
+
+assume people_shaped = yes
+  source book at "Of their religions" quote "infuse, very early, into the tender and flexible minds of children, such opinions"
+
+assume traits_fixed = yes
+  source book at "Of their trades" quote "Women, for the most part, deal in wool and flax, which suit best with their weakness"
+
+assume god = yes
+  source book at "Of their traffic" quote "without the former they reckon that all our inquiries after happiness must be but conjectural"
+
+assume enemies = yes
+  source book at "Of the travelling of the Utopians" quote "the envy of all their neighbouring princes, who have often, though in vain, attempted their ruin"
+
+assume experts = yes
+  source book at "Of their towns" quote "Every city sends three of their wisest senators once a year to Amaurot"
+
+rule enough-all-work
+  on enough must organised_differently
+  source book at "Of their trades" quote "since they are all employed in some useful labour, and since they content themselves with fewer things"
+
+rule enough-few-wants
+  on enough must wanting_less
+  source book at "Of their trades" quote "every man there is content with one, which very often serves him two years"
+
+rule no-private-ground
+  on ground must everyone
+  # also: "there being no property among them"; "nobody" is the other possible translation
+  source book at "Of the travelling of the Utopians" quote "where every man has a right to everything"
+
+rule take-from-stores
+  who standing=member
+  on essentials must take_freely
+  because "plenty, and nobody takes more when sure of being supplied" rests_on scarce
+  source book at "Of their traffic" quote "takes whatsoever he or his family stand in need of, without either paying for it"
+
+rule servants-used-as-countrymen
+  who standing=lower
+  on essentials must take_freely
+  source book at "Of their slaves and marriages" quote "use them in all other respects as well as their own countrymen"
+
+silent condemned-slaves-keep
+  who standing=convict
+  on essentials
+  nearby "Slaves are chained and kept at labour; their food, clothes and lodging are not described"
+
+rule all-work
+  who standing=member age=adult health=well
+  on work_duty must shared_duty
+  because "when all do useful work, few hours give plenty" rests_on work_needed
+  by officials
+  source book at "Of their trades" quote "take care that no man may live idle, but that every one may follow his trade"
+
+rule scholars-excused
+  who standing=member age=adult
+  on work_duty may excused
+  overrides all-work
+  because "some show extraordinary capacity for letters" rests_on experts
+  source book at "Of their trades" quote "privileged from labour, that they may apply themselves wholly to study"
+
+rule children-serve
+  who standing=member age=child
+  on work_duty must shared_duty
+  source book at "Of their traffic" quote "till they are fit for marriage, either serve those that sit at table"
+
+rule unable-kept
+  who standing=member health=ill
+  on work_duty may excused
+  source book at "Of the travelling of the Utopians" quote "of those who were once engaged in labour, but grow afterwards unable to follow it"
+
+silent old-work
+  who standing=member age=old health=well
+  on work_duty
+  nearby "Those capable by age and strength work; no age of retirement is given"
+
+rule slaves-labour
+  who standing=convict
+  on work_duty must forced_labour
+  because "their labour benefits the public more than their death" rests_on work_needed, value order
+  source book at "Of their slaves and marriages" quote "They are kept at perpetual labour, and are always chained"
+
+rule servants-labour-more
+  who standing=lower
+  on work_duty must shared_duty
+  source book at "Of their slaves and marriages" quote "except their imposing more labour upon them"
+
+silent idler
+  who standing=member age=adult health=well
+  on refuse
+  nearby "Magistrates see that no one lives idle and all are obliged to work; what happens to one who never does is not said"
+
+rule slaves-do-sordid
+  on upkeep must lower_group
+  source book at "Of their traffic" quote "All the uneasy and sordid services about these halls are performed by their slaves"
+
+rule criminals-do-labour
+  on upkeep must convicts
+  source book at "Of their slaves and marriages" quote "the slaves among them are only such as are condemned to that state of life"
+
+rule devout-volunteers
+  on upkeep may volunteers
+  source book at "Of their religions" quote "rough, hard, and sordid piece of work to be done"
+
+rule cooking-by-turns
+  on upkeep must shared_duty
+  source book at "Of their traffic" quote "belong only to the women, all those of every family taking it by turns"
+
+rule elected-magistrates
+  on lawmaker must elected
+  because "slow debate and referral stop rulers conspiring to enslave the people" rests_on value order
+  source book at "Of their magistrates" quote "The Tranibors meet every third day, and oftener if necessary, and consult with the Prince"
+
+rule families-choose
+  who standing=member
+  on say must yes
+  source book at "Of their magistrates" quote "Thirty families choose every year a magistrate"
+
+silent condemned-say
+  who standing=convict
+  on say
+  nearby "Nothing on whether slaves vote or are consulted"
+
+silent servant-say
+  who standing=lower
+  on say
+  nearby "Nothing on whether the voluntary servants vote or are consulted"
+
+silent outvoted
+  on outvoted
+  nearby "Matters are debated in council and referred to families; dissent from a decision is not treated"
+
+silent change-all
+  on change
+  nearby "They pray to be shown any better government; meeting on state affairs outside council or assembly is death"
+
+rule sects-own-rites
+  on different may within_limits
+  source book at "Of their religions" quote "every sect performs those rites that are peculiar to it in their private houses"
+
+rule crime-slavery
+  who standing=member age=adult|old
+  on harm must confined_or_forced
+  because "their labour serves the public more than their death" rests_on work_needed
+  because "the sight of their misery deters others" rests_on value order
+  source book at "Of their slaves and marriages" quote "For the most part slavery is the punishment even of the greatest crimes"
+
+silent child-harm
+  who standing=member age=child
+  on harm
+  nearby "Parents chastise children unless a public punishment is thought necessary; its limit is not said"
+
+silent servant-harm
+  who standing=lower
+  on harm
+  nearby "No punishment is given for the voluntary servants in particular"
+
+silent abuse-member
+  who standing=member
+  on abuse
+  nearby "Husbands correct wives and parents chastise children; magistrates are said not to be cruel; no one is named to step in"
+
+silent abuse-lower
+  who standing=lower
+  on abuse
+  nearby "No one is named to protect the voluntary servants"
+
+rule deniers-not-heard
+  who standing=member age=adult|old belief=dissents
+  on speak may loses_something
+  # they may argue in private with priests but are kept from public disputing
+  source book at "Of their religions" quote "They never raise any that hold these maxims, either to honours or offices"
+
+rule any-religion
+  who standing=member
+  on religion may free
+  source book at "Of their religions" quote "every man might be of what religion he pleased"
+
+rule deniers-limited
+  who standing=member belief=dissents
+  on religion may with_limits
+  overrides any-religion
+  because "a man who fears nothing after death will break the laws" rests_on god, value order
+  source book at "Of their religions" quote "only he made a solemn and severe law against such as should so far degenerate"
+
+rule mothers-and-common-life
+  who standing=member age=child family=parents
+  on raising must parents_with_public_help
+  # priests educate the young; meals are taken in common halls
+  source book at "Of their traffic" quote "Every child is nursed by its own mother if death or sickness does not intervene"
+
+rule moved-between-families
+  who standing=member age=child
+  on raising may relatives_or_new_family
+  because "keeps households between ten and sixteen persons" rests_on value order
+  source book at "Of their traffic" quote "removing some of the children of a more fruitful couple to any other family"
+
+silent orphans
+  who standing=member age=child family=orphan
+  on raising
+  nearby "Children of the fallen will be well looked after; by whom is not said"
+
+rule hospitals
+  who standing=member health=ill
+  on care must everyone_as_a_right
+  source book at "Of their slaves and marriages" quote "for those who are taken with fixed and incurable diseases, they use all possible ways to cherish them"
+
+rule servant-care
+  who standing=lower health=ill
+  on care must everyone_as_a_right
+  source book at "Of their slaves and marriages" quote "use them in all other respects as well as their own countrymen"
+
+silent slave-care
+  who standing=convict health=ill
+  on care
+  nearby "Nothing on a condemned slave who can no longer work"
+
+rule prince-from-learned
+  who standing=member age=adult
+  on top_job may only_some_like_them
+  because "these have extraordinary capacity" rests_on experts
+  source book at "Of their trades" quote "Out of these they choose their ambassadors, their priests, their Tranibors, and the Prince himself"
+
+rule come-to-serve
+  who standing=stranger age=adult
+  on join may stays_but_lower
+  source book at "Of their slaves and marriages" quote "the poor of the neighbouring countries, who offer of their own accord to come and serve them"
+
+rule leave-needs-passport
+  who standing=member age=adult|old
+  on leave must needs_permission
+  # said of travel; emigration for good is not separately treated
+  source book at "Of the travelling of the Utopians" quote "goes out of the city to which he belongs without leave"
+
+rule servant-goes
+  who standing=lower age=adult|old
+  on leave may goes_with_a_share
+  source book at "Of their slaves and marriages" quote "as they do not force them to stay, so they do not send them away empty-handed"
+
+silent slave-leave
+  who standing=convict age=adult|old
+  on leave
+  nearby "Slaves may be restored to liberty; leaving the island is not mentioned"
+
+rule two-years-stores
+  on shortage must lives_on_stores
+  source book at "Of the travelling of the Utopians" quote "laid up stores for two years (which they do to prevent the ill consequences"
+
+silent cut-off
+  on cut_off
+  nearby "Towns supply one another freely in scarcity; whether supply may be refused on purpose is not said"

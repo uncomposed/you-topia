@@ -1,0 +1,260 @@
+[
+ {
+  "question": "What is left for someone their community cuts off for refusing to work?",
+  "note": "The author's answer was “hopefully they can leave”. These are ways to turn the hope into a rule. None has been chosen.",
+  "options": [
+   {
+    "label": "They keep the minimum wherever they are",
+    "drop": [
+     "refusers-can-lose-the-minimum"
+    ],
+    "add": [
+     "rule option-no-cutting-off",
+     "  on refuse never cut_off",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Some other community must take them in",
+    "drop": [
+     "another-community"
+    ],
+    "add": [
+     "rule option-taken-in",
+     "  on taken_in must always_one",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Their nation must let them go",
+    "add": [
+     "rule option-may-go",
+     "  who standing=member",
+     "  on leave may goes_with_nothing",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "leaving"
+    ]
+   },
+   {
+    "label": "Their nation must let them go, and some nation must take them in",
+    "add": [
+     "rule option-may-go",
+     "  who standing=member",
+     "  on leave may goes_with_nothing",
+     "  source author at \"option being tested, not said\"",
+     "rule option-door",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "leaving",
+     "some-nation-may-be-open"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Does the two-supplier promise bind a sovereign nation?",
+  "options": [
+   {
+    "label": "Yes, every nation must keep it"
+   },
+   {
+    "label": "No, a nation may ignore it",
+    "drop": [
+     "two-suppliers"
+    ],
+    "add": [
+     "rule option-not-required",
+     "  on second_supplier must not_required",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "It is met by a supplier in another nation",
+    "drop": [
+     "two-suppliers"
+    ],
+    "add": [
+     "rule option-abroad",
+     "  on second_supplier must another_nation",
+     "  source author at \"option being tested, not said\""
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What would make moving away a remedy for everyone?",
+  "options": [
+   {
+    "label": "No nation may hold a member",
+    "drop": [
+     "leaving"
+    ],
+    "add": [
+     "rule option-free-to-go",
+     "  who standing=member",
+     "  on leave must goes_with_nothing",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "One nation always takes people in",
+    "drop": [
+     "some-nation-may-be-open"
+    ],
+    "add": [
+     "rule option-one-open",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Both: one nation always takes people in, and none may hold a member",
+    "drop": [
+     "leaving",
+     "some-nation-may-be-open"
+    ],
+    "add": [
+     "rule option-free-to-go",
+     "  who standing=member",
+     "  on leave must goes_with_nothing",
+     "  source author at \"option being tested, not said\"",
+     "rule option-one-open",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "Both, and someone helps people who cannot move alone",
+    "drop": [
+     "leaving",
+     "some-nation-may-be-open"
+    ],
+    "add": [
+     "rule option-free-to-go",
+     "  who standing=member",
+     "  on leave must goes_with_nothing",
+     "  source author at \"option being tested, not said\"",
+     "rule option-one-open",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\"",
+     "rule option-helped",
+     "  on moving may helped",
+     "  source author at \"option being tested, not said\""
+    ]
+   },
+   {
+    "label": "All of that, and prisoners may go too",
+    "drop": [
+     "leaving",
+     "some-nation-may-be-open"
+    ],
+    "add": [
+     "rule option-free-to-go",
+     "  who standing=member",
+     "  on leave must goes_with_nothing",
+     "  source author at \"option being tested, not said\"",
+     "rule option-one-open",
+     "  on open_door must always_one",
+     "  source author at \"option being tested, not said\"",
+     "rule option-helped",
+     "  on moving may helped",
+     "  source author at \"option being tested, not said\"",
+     "rule option-prisoners-too",
+     "  who standing=convict",
+     "  on leave must goes_with_nothing",
+     "  source author at \"option being tested, not said\""
+    ]
+   }
+  ],
+  "note": "For comparison only. The author accepts that a sovereign nation may block people from leaving."
+ },
+ {
+  "question": "What if something else had to keep the peace between nations?",
+  "note": "The author's answer is plenty, plus shared fear of a misaligned AI. This tests taking part of that away, or using what other people have tried instead.",
+  "options": [
+   {
+    "label": "Only plenty: the fear of AI has faded",
+    "drop": [
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Only fear: plenty has not arrived yet",
+    "drop": [
+     "plenty-removes-the-motive"
+    ]
+   },
+   {
+    "label": "Neither",
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: its own defences, as in More",
+    "add": [
+     "rule try-shield",
+     "  on protected must own_defences",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: an authority above nations, as in Bellamy",
+    "add": [
+     "rule try-shield",
+     "  on protected must common_authority",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: promises between nations",
+    "add": [
+     "rule try-shield",
+     "  on protected must promise_between_nations",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: every nation needs the others, so attacking one hurts the attacker",
+    "add": [
+     "rule try-shield",
+     "  on protected must needing_each_other",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   },
+   {
+    "label": "Instead: no enemies are left, as in Morris",
+    "add": [
+     "rule try-shield",
+     "  on protected must no_enemies_left",
+     "  source author at \"option being tested, not said\""
+    ],
+    "drop": [
+     "plenty-removes-the-motive",
+     "shared-fear-of-ai"
+    ]
+   }
+  ]
+ }
+]

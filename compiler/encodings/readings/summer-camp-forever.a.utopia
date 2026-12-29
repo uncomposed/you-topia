@@ -1,0 +1,119 @@
+utopia summer-camp-forever "Summer Camp Forever"
+reading a
+source paper "Summer Camp Forever white paper, October 2026"
+source author "Said by the author on 25 December 2026, not in the paper"
+
+assume machines = yes
+  source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries."
+
+assume machines = yes
+  source author at "Statement 5" quote "Factories are fully automated and pair well with metropolises"
+
+rule enough-by-automation-paper
+  on enough must machines
+  source paper at "12. Recursive Economics" quote "Its economics depend on high utilization, low recurring labor, long equipment life, rapid repair, and shared specialized capital."
+
+rule enough-by-automation-author
+  on enough must machines
+  source author at "Statement 5" quote "Factories are fully automated"
+
+rule upkeep-automated-paper
+  on upkeep must machines
+  source paper at "16. Conclusion" quote "inventory handling, repair, utilities, and selected diagnostics become increasingly automated, capital can remain concentrated"
+
+rule upkeep-automated-author
+  on upkeep must machines
+  source author at "Statement 5" quote "Factories are fully automated"
+
+rule communities-differ
+  on different may within_limits
+  source author at "Statement 3" quote "Not techno-primitivism, but some communities could practice it. Communities near that size run themselves."
+
+rule outage-3-days
+  when outage=3-days
+  on shortage must lives_on_stores
+  source paper at "11. Reliability and Graceful Degradation" quote "72 hours of ordinary lily-pad continuity"
+
+rule outage-7-days
+  when outage=7-days
+  on shortage must lives_on_stores
+  source paper at "11. Reliability and Graceful Degradation" quote "seven days of satellite critical-service autonomy"
+
+silent outage-longer
+  when outage=longer
+  on shortage
+  nearby "Buffers are sized at 72 hours and seven days; aims at critical operation for a meaningful period, nothing stated beyond that"
+
+open leaving-to-nation
+  on leave
+  to nation
+  source author at "Statement 6" quote "depends on the nation but I would hope so"
+
+open top-job-to-nation
+  on top_job
+  to nation
+  source author at "Statement 7" quote "nation dependent but I much prefer equal with protections"
+
+silent ground
+  on ground
+  nearby "Nations decide land use and shared equipment may be co-op or government owned; no owner of the ground is named"
+
+silent essentials
+  on essentials
+  nearby "Service guarantees and a minimum set of goods and services are aimed at; how a person gets them and who pays is not said"
+
+silent work-duty
+  on work_duty
+  nearby "Low recurring labor is assumed; nothing says who must work"
+
+silent refusing-work
+  on refuse
+  nearby "Nothing on a person who could work and never does"
+
+silent lawmaker
+  on lawmaker
+  nearby "Minimal nations decide pollution and land use; how they decide, and who sets daily rules, is not said"
+
+silent say
+  on say
+  nearby "Communities near 150 run themselves; how, and who takes part, is not said. Ranks and sexes are left to nations"
+
+silent outvoted
+  on outvoted
+  nearby "Communities run themselves; no decision procedure is given"
+
+silent change
+  on change
+  nearby "Nothing on replacing the whole set-up"
+
+silent harm
+  on harm
+  nearby "Safety is about equipment, food and accidents, not about a person hurting another"
+
+silent abuse
+  on abuse
+  nearby "Protections are only a stated preference; who enforces rights is unanswered"
+
+silent speak
+  on speak
+  nearby "Nothing on public dissent"
+
+silent religion
+  on religion
+  nearby "Nothing on religion"
+
+silent raising
+  on raising
+  nearby "Lily pads hold one to twelve people; children are never mentioned"
+
+silent care
+  on care
+  nearby "Medical response and remote care are described, not who looks after someone who can never work"
+
+silent join
+  on join
+  nearby "Nothing on newcomers"
+
+silent cut-off
+  on cut_off
+  nearby "Two suppliers without a shared owner, and moon vetoes; whether a community may never be cut off is unanswered"

@@ -16,6 +16,7 @@ jobs:
       - run: pip install -r requirements.txt -r mcp/requirements.txt
       - run: python scripts/validate.py
       - run: python tests/test_all.py --mcp
+      - run: python -m unittest compiler.tests.test_compiler
   browser:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,126 @@
+utopia summer-camp-forever "Summer Camp Forever"
+reading b
+source paper "Summer Camp Forever white paper, October 2026"
+source author "Said by the author on 25 December 2026, not in the paper"
+
+# Assumptions, one per source.
+assume machines = yes
+  source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
+assume machines = yes
+  source author at "Statement 5" quote "Factories are fully automated and pair well with metropolises"
+
+rule plenty-by-automation
+  on enough must machines
+  because "automated logistics and production reinforce each other" rests_on machines
+  source paper at "12. Recursive Economics" quote "Automated logistics and automated production reinforce each other."
+
+rule plenty-near-dunbar
+  on enough must machines
+  because "technology gives its benefits while people live near 150" rests_on machines, value good_life
+  source author at "Statement 3" quote "Technology gives its benefits while people live closer to Dunbar's number"
+
+rule machines-run-services
+  on upkeep must machines
+  because "capital stays concentrated and used while people spread out" rests_on machines
+  source paper at "16. Conclusion" quote "inventory handling, repair, utilities, and selected diagnostics become increasingly automated, capital can remain concentrated and highly utilized"
+
+# Who maintains the factories is unanswered (author, statement 9).
+rule factories-automated
+  on upkeep must machines
+  source author at "Statement 5" quote "Factories are fully automated"
+
+# A floor is stated; nothing says how anyone gets more than it.
+rule guaranteed-minimum
+  who standing=member
+  on essentials must minimum_only
+  source author at "Statement 4" quote "to ensure a minimum set of goods and services"
+
+silent essentials-of-convicts
+  who standing=convict
+  on essentials
+  nearby "A minimum set of goods and services is to be ensured, with no word about people being punished"
+
+rule communities-may-differ
+  on different may yes
+  source author at "Statement 3" quote "Not techno-primitivism, but some communities could practice it. Communities near that size run themselves."
+
+open leaving
+  on leave
+  to nation
+  source author at "Statement 6" quote "depends on the nation but I would hope so"
+
+open ranks-and-top-job
+  on top_job
+  to nation
+  source author at "Statement 7" quote "nation dependent but I much prefer equal with protections"
+
+rule short-outage-stores
+  when outage=3-days|7-days
+  on shortage must lives_on_stores
+  because "local buffers make network interruptions tolerable" value good_life
+  source paper at "11. Reliability and Graceful Degradation" quote "approximately **seven days of satellite critical-service autonomy** without upstream logistics."
+
+silent long-outage
+  when outage=longer
+  on shortage
+  nearby "Seven days is the design target; it speaks of selective sovereignty for a meaningful period, not autarky"
+
+silent ground-owner
+  on ground
+  nearby "Nations decide land use; shared equipment may be owned by a co-op, government or corporation"
+
+silent work-duty
+  on work_duty
+  nearby "The design aims at low recurring human labor"
+
+silent refusing-work
+  on refuse
+  nearby "Who pays is unanswered"
+
+silent who-makes-rules
+  on lawmaker
+  nearby "Nations decide pollution and land use and communities run themselves, but not how; who sets daily rules is unanswered"
+
+silent having-a-say
+  on say
+  nearby "Communities near 150 run themselves; the author prefers equal ranks but leaves them to the nation"
+
+silent being-outvoted
+  on outvoted
+  nearby "Communities near 150 run themselves"
+
+silent changing-the-set-up
+  on change
+  nearby "Vetoes are built into the moon's industry with no person holding a key"
+
+silent serious-harm
+  on harm
+  nearby "Equal protection is named as unanswered"
+
+silent mistreatment
+  on abuse
+  nearby "Whether the minimum includes rights and who enforces them is unanswered"
+
+silent public-dissent
+  on speak
+  nearby "Some communities could live differently; nothing on speech"
+
+silent other-religion
+  on religion
+  nearby "Some communities could live differently; nothing on religion"
+
+silent bringing-up-children
+  on raising
+  nearby "A lily pad supports one to twelve people; children and orphans are not mentioned"
+
+silent never-able-to-work
+  on care
+  nearby "Medical support and a minimum set of goods and services, but nothing on lifelong care"
+
+silent newcomers
+  on join
+  nearby "Migration of whole populations is described, not the admission of strangers"
+
+silent refusing-supplies
+  on cut_off
+  nearby "Two suppliers with different owners; whether there is a right never to be cut off is unanswered"

@@ -1,0 +1,130 @@
+utopia marx-engels-manifesto "The Communist Manifesto"
+reading b
+source book "Marx and Engels, The Communist Manifesto, Gutenberg 61"
+
+assume machines = yes
+  source book at "III.3 Critical-Utopian Socialism" quote "the economic situation, as they find it, does not as yet offer to them the material conditions for the emancipation"
+
+assume work_needed = yes
+  source book at "II. Proletarians and Communists" quote "only by the united action of all members of society, can it be set in motion"
+
+assume people_shaped = yes
+  source book at "II. Proletarians and Communists" quote "consciousness, changes with every change in the conditions of his material existence"
+
+assume god = no
+  source book at "II. Proletarians and Communists" quote "charges against Communism made from a religious, a philosophical, and, generally, from an ideological standpoint, are not deserving"
+
+assume experts = yes
+  source book at "II. Proletarians and Communists" quote "they have over the great mass of the proletariat the advantage of clearly understanding the line of march"
+
+assume enemies = no
+  source book at "II. Proletarians and Communists" quote "antagonism between classes within the nation vanishes, the hostility of one nation to another will come to an end"
+
+rule organised-for-the-labourer
+  on enough must organised_differently
+  source book at "II. Proletarians and Communists" quote "In Communist society, accumulated labour is but a means to widen, to enrich, to promote the existence of the labourer."
+
+rule modern-productive-forces
+  on enough must machines
+  because "the conditions for emancipation are produced by modern industry" rests_on machines
+  source book at "III.3 Critical-Utopian Socialism" quote "economic conditions for its emancipation, conditions that had yet to be produced, and could be produced by the impending bourgeois epoch alone"
+
+rule social-education
+  who age=child
+  on raising must community
+  because "to rescue education from the influence of the ruling class" rests_on value other
+  source book at "II. Proletarians and Communists" quote "we destroy the most hallowed of relations, when we replace home education by social."
+
+rule transition-land
+  on ground must nobody
+  source book at "II. Proletarians and Communists, measure 1" quote "Abolition of property in land and application of all rents of land to public purposes."
+
+rule transition-all-labour
+  on work_duty must shared_duty
+  source book at "II. Proletarians and Communists, measure 8" quote "Equal liability of all to labour. Establishment of industrial armies, especially for agriculture."
+
+rule transition-emigrants
+  on leave must goes_with_nothing
+  source book at "II. Proletarians and Communists, measure 4" quote "Confiscation of the property of all emigrants and rebels."
+
+silent home-ground
+  on ground
+  nearby "Only the road measure abolishes property in land; the end state speaks of capital becoming common property, not of home ground"
+
+silent shares
+  on essentials
+  nearby "No man is deprived of the power to appropriate the products of society, but no rule says how anyone receives them"
+
+silent work-at-the-end
+  on work_duty
+  nearby "The equal liability to labour is a transition measure; the finished association states no duty"
+
+silent never-works
+  on refuse
+  nearby "Answers the laziness objection without saying what happens to someone who does not work"
+
+silent hard-work
+  on upkeep
+  nearby "Industrial armies are a road measure; nothing says who does unpleasant work at the end"
+
+silent new-rules
+  on lawmaker
+  nearby "Public power loses its political character in an association of the whole nation; no way of deciding is given"
+
+silent voice
+  on say
+  nearby "Speaks of winning the battle of democracy during the revolution, not of votes afterwards"
+
+silent minority
+  on outvoted
+  nearby "Speaks of a movement of the immense majority, not of dissenters afterwards"
+
+silent rethink
+  on change
+  nearby "Holds that social forms change in history but gives the finished society no means of changing"
+
+silent other-rules
+  on different
+  nearby "Rejects isolated model colonies as a method; says nothing about different rules inside the end state"
+
+silent wrongdoer
+  on harm
+  nearby "No crime or punishment in the finished society"
+
+silent mistreated
+  on abuse
+  nearby "Condemns exploitation of children by parents but names nobody who must step in"
+
+silent dissent
+  on speak
+  nearby "Despotic inroads are on property in the transition; public dissent afterwards is not discussed"
+
+silent faith
+  on religion
+  nearby "Reports the charge that Communism abolishes all religion and speaks of a radical rupture with traditional ideas; no rule for a believer"
+
+silent sick
+  who health=ill
+  on care
+  nearby "Nothing on people who can no longer work"
+
+silent leading
+  on top_job
+  nearby "Class distinctions disappear, but no offices or how they are filled are described"
+
+silent newcomer
+  who standing=stranger
+  on join
+  nearby "Working men have no country; nothing on admitting a stranger"
+
+silent departing
+  on leave
+  nearby "Only the road measure confiscating emigrants' property; nothing on leaving the end state"
+
+silent supplies
+  on shortage
+  nearby "Describes commercial crises under the bourgeoisie, not supply failures afterwards"
+
+silent refusal-of-essentials
+  on cut_off
+  nearby "Production is in the hands of an association of the whole nation; no word on refusing a community"

@@ -1,0 +1,17 @@
+# A lens is a set of rules for judging a utopia. This one is a plain floor of protections.
+# It is one possible lens, written by an AI for testing, and not the project's verdict.
+lens floor "A floor nobody falls through"
+
+rule nobody-left-destitute
+  on essentials never nothing
+rule the-ill-are-not-abandoned
+  on care never left_alone
+rule nobody-is-killed-as-punishment
+  on harm never killed
+rule anyone-may-leave
+  on leave never not_allowed
+rule every-child-has-someone
+  who family=orphan
+  on raising may relatives_or_new_family
+rule someone-steps-in
+  on abuse must higher_authority

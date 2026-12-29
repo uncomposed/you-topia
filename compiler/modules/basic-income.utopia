@@ -1,0 +1,6 @@
+# A module is a ready-made set of rules for a slot. Use it with: use basic-income
+module basic-income "A basic income for everyone"
+
+rule basic-income-refusers
+  on refuse must basic_minimum
+  by nation

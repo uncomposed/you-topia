@@ -1,0 +1,275 @@
+utopia summer-camp-forever "Summer Camp Forever"
+reading settled
+source paper "Summer Camp Forever white paper, October 2026"
+source quiz "The author's answers to the twelve-question quiz, 25 December 2026"
+source author "Said by the author on 25 December 2026, not in the paper"
+
+has nations "minimal, sovereign nations made of communities that run themselves"
+
+has outside "sovereign nations, each free to be any kind"
+
+assume machines = yes
+  source paper at "16. Conclusion" quote "automation may allow service capital and human settlement to occupy different geometries"
+assume machines = yes
+  source author at "Statement 5" quote "Factories are fully automated and pair well with metropolises"
+# An earlier version read "low recurring labor" in the paper as "human work is needed". That was too much: the paper
+# counts some labor and does not say the plan needs it.
+assume work_needed = no
+  source quiz at "About my world" quote "Machines could do all of it"
+
+assume scarce = no
+  source author at "Statement 18" quote "I have wished away scarisity"
+assume ai_danger = yes
+  source author at "Statement 18" quote "the spector of mis-aligned ai keeps everyone cautions"
+
+rule plenty-by-automation
+  on enough must machines
+  because "automated logistics and production reinforce each other" rests_on machines
+  source paper at "12. Recursive Economics" quote "Automated logistics and automated production reinforce each other."
+
+rule plenty-near-dunbar
+  on enough must machines
+  because "technology gives its benefits while people live in small groups" rests_on machines, value good_life
+  source author at "Statement 3" quote "Technology gives its benefits while people live closer to Dunbar's number"
+
+rule machines-run-services
+  on upkeep must machines
+  because "capital stays concentrated and used while people spread out" rests_on machines
+  source paper at "16. Conclusion" quote "inventory handling, repair, utilities, and selected diagnostics become increasingly automated, capital can remain concentrated and highly utilized"
+
+rule factories-automated
+  on upkeep must machines
+  by nation
+  source author at "Statements 1 and 5" quote "Factories are fully automated"
+
+# Reader b wrote this, reader a left it silent. The statement is a floor, so b was right.
+# It is written as "never nothing", because money lets people have more than the minimum.
+rule guaranteed-minimum
+  who standing=member
+  on essentials never nothing
+  source author at "Statement 4" quote "to ensure a minimum set of goods and services"
+  source author at "Statement 13" quote "high quality minimum standard QoL"
+rule minimum-is-there
+  who standing=member
+  on essentials may minimum_only
+  source author at "Statement 13" quote "high quality minimum standard QoL"
+rule money-buys-more
+  who standing=member
+  on essentials may earn_or_buy
+  source author at "Statement 13" quote "We still have money"
+silent minimum-for-convicts
+  who standing=convict
+  on essentials
+  nearby "The minimum is meant to be ensured, with no word on whether someone being punished still gets it"
+
+# Asked who does a necessary job that nobody volunteers for.
+rule necessary-work-is-automated
+  on upkeep must machines
+  source author at "Statement 13" quote "automation."
+rule paid-more-if-needed
+  on upkeep may paid_workers
+  only "a job still needs a person"
+  source author at "Statement 13" quote "if it is human required then you just pay more"
+
+# Both readers found no place for these two statements. The matter 'owners' was added to the model for them.
+open owner-of-shared-equipment
+  on owners
+  to nation
+  source author at "Statement 2" quote "up to the nation"
+  # Asked whether a nation can choose a single owner for everything.
+  source author at "Statement 11" quote "are they sovereign? Yes"
+rule two-suppliers
+  on owners must several_owners
+  because "a community should not depend on one supplier" value fairness
+  source author at "Statement 8 (worded by an AI, agreed by the author)" quote "at least two suppliers that don't share an owner"
+
+rule short-outage-stores
+  when outage=3-days|7-days
+  on shortage must lives_on_stores
+  because "local buffers make interruptions tolerable" value good_life
+  source paper at "11. Reliability and Graceful Degradation" quote "seven days of satellite critical-service autonomy"
+silent long-outage
+  when outage=longer
+  on shortage
+  nearby "Seven days is the design target. Repairing common failures locally is mentioned, but not what people live on from day eight"
+
+# Reader b wrote 'yes'. The nations' powers over pollution and land use still apply, so reader a's 'within limits' stands.
+rule communities-differ
+  on different may within_limits
+  source author at "Statements 1 and 3" quote "some communities could practice it. Communities near that size run themselves."
+
+open leaving
+  on leave
+  to nation
+  source author at "Statement 6" quote "depends on the nation but I would hope so"
+  # Told that a nation could then block people from leaving.
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
+
+accept nations-may-hold-people
+  gap held
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
+open women-and-men-and-ranks
+  on top_job
+  to nation
+  source author at "Statement 7" quote "nation dependent but I much prefer equal with protections"
+
+silent speak
+  on speak
+  nearby "Nothing on public dissent"
+silent care
+  on care
+  nearby "Emergency medicine is described in detail, but not lifelong care"
+silent cut-off
+  on cut_off
+  nearby "Two suppliers would make it harder. Whether refusing a community is allowed is unanswered"
+
+# Asked whether a nation can choose one owner for everything, and who steps in when a community mistreats someone.
+rule nations-are-sovereign
+  on above_nation must no
+  source author at "Statement 11" quote "are they sovereign? Yes"
+rule communities-are-not
+  on above_community must yes
+  source author at "Statement 12" quote "are they sovereign? No"
+
+# "May", not "must": the answer gives the nation the power to step in and does not say it has to.
+rule nation-may-step-in
+  on abuse may higher_authority
+  inferred "communities are not sovereign, so the nation can overrule them"
+  by nation
+  source author at "Statement 12" quote "are they sovereign? No"
+rule community-cannot-hold-you
+  who standing=member
+  on leave_community may goes_freely
+  inferred "communities are not sovereign, so they cannot hold a person; the author did not say this about leaving"
+  source author at "Statement 12" quote "are they sovereign? No"
+silent convict-changing-community
+  who standing=convict
+  on leave_community
+  nearby "Nothing on people being punished"
+silent convict-work
+  who standing=convict
+  on work_duty
+  nearby "Nothing on people being punished"
+silent where-second-supplier
+  on second_supplier
+  nearby "Two suppliers with different owners are promised, but not where the second one is"
+
+# Asked who steps in when a nation fails its own people.
+rule move-to-another-nation
+  on nation_fails may they_may_leave
+  inferred "asked who steps in when a nation fails its people, the author answered with immigration"
+  source author at "Statement 14" quote "some countries might just allow immigration"
+rule some-nation-may-be-open
+  on open_door must perhaps
+  # The part about room is ours. Told that land stays limited, the author raised building habitats in space, as a
+  # possibility (Statement 15), so limited land is a switch here and not a fact.
+  because "with automation it costs a nation little to support more people (if there is room for them, which we added)" rests_on machines, land_limited=no
+  source author at "Statement 14" quote "some countries might just allow immigration because it costs them very little to support more people"
+open immigration
+  on join
+  to nation
+  source author at "Statement 14" quote "some countries might just allow immigration"
+rule able-adults-can-move
+  who standing=member age=adult|old health=well
+  on moving may moves_alone
+  inferred "the paper builds for communities that move, not for one person emigrating"
+  source paper at "2. Optimization Criteria" quote "Treat migration as a normal state."
+silent who-cannot-move-alone
+  on moving
+  nearby "Children, people too ill or disabled to manage alone and prisoners are not mentioned"
+
+# --- The quiz. "Each community decides for itself" was the only way there to say a matter is left open,
+# so "to community" below may mean "to the nation", which is what the author said before.
+rule quiz-enough
+  on enough must machines
+  source quiz at "Question 1" quote "Machines and science make more"
+rule quiz-ground
+  on ground must everyone
+  source quiz at "Question 2" quote "Everyone together"
+# The quiz takes one answer. "We still have money" stands beside it, so this is one way to get a coat, not the only way.
+rule quiz-coat
+  who standing=member
+  on essentials may equal_share
+  source quiz at "Question 3" quote "Use my share, the same as everyone's"
+# Two inferences were removed here: that refusers keep the minimum, and that nobody is made to work.
+open quiz-refuse
+  on refuse
+  to community
+  source quiz at "Question 4" quote "Each community decides for itself"
+# Asked whether someone a community cuts off for refusing to work still gets the minimum. The answer was about leaving.
+rule refusers-can-lose-the-minimum
+  who standing=member age=adult health=well
+  on essentials may nothing
+  only "their community has cut them off for refusing to work"
+  overrides guaranteed-minimum
+  inferred "asked if the minimum still holds, the author did not say yes and hoped they can leave"
+  source author at "Statement 16" quote "hopefully they can leave"
+silent another-community
+  on taken_in
+  nearby "The hope is that they can leave, with no word on where they could go"
+silent member-work
+  who standing=member
+  on work_duty
+  nearby "Jobs are filled by paying more, but each community decides what happens to someone who never works"
+rule quiz-rule
+  on lawmaker must elected
+  source quiz at "Question 5" quote "People everyone elects"
+rule everyone-elects
+  who standing=member
+  on say must yes
+  inferred "everyone elects the people who make the rules"
+  source quiz at "Question 5" quote "People everyone elects"
+silent convict-say
+  who standing=convict
+  on say
+  nearby "Everyone elects, with no word on people being punished"
+rule quiz-outvoted
+  on outvoted must can_stay_out
+  source quiz at "Question 6" quote "Nobody is bound, I can stay out"
+rule quiz-harm
+  on harm must make_amends
+  source quiz at "Question 7" quote "Asked to make up for it"
+open quiz-religion
+  on religion
+  to community
+  source quiz at "Question 8" quote "Each community decides for itself"
+open quiz-baby
+  on raising
+  to community
+  source quiz at "Question 9" quote "Each community decides for itself"
+# Question 10, on fewer rights, was also "Each community decides for itself". It is not encoded: the author said earlier
+# that ranks, women and men are up to the nation, and the quiz had no way to answer "nation".
+open quiz-different
+  on different
+  to community
+  source quiz at "Question 11" quote "Each community decides for itself"
+rule quiz-change
+  on change must start_another
+  source quiz at "Question 12" quote "Go and start another"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule nations-of-any-kind
+  on around must any_kind
+  inferred "a sovereign nation may be a bad one, and the author accepts that"
+  source author at "Statement 15" quote "that's the problem of allowing nations to be sovereign"
+# The author said a utopia has to enable an international environment that lets a sovereign nation exist (Statement 17),
+# and then gave these two answers.
+rule plenty-removes-the-motive
+  on protected may nothing_worth_taking
+  because "there is more space and energy than anyone could use" rests_on scarce=no
+  source author at "Statement 18" quote "sit tight and wait till we have more space and energy than you could hope to productively use"
+rule shared-fear-of-ai
+  on protected may shared_danger
+  because "a misaligned AI would threaten every nation" rests_on ai_danger
+  source author at "Statement 18" quote "the spector of mis-aligned ai keeps everyone cautions"
+rule nobody-steps-in
+  on step_in must no
+  inferred "nations are sovereign, so another nation has no right to step in"
+  source author at "Statement 11" quote "are they sovereign? Yes"
+rule part-of-a-world-economy
+  on goods must cannot_do_without
+  inferred "the paper says this of communities; it rejects self-sufficiency and gives them days of stores, not independence"
+  source paper at "16. Conclusion" quote "remaining connected to a highly efficient global precision economy"
+silent land-by-force
+  on take_land
+  nearby "Nations decide land use inside their borders. Nothing is said about taking more"

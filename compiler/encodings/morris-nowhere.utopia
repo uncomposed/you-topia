@@ -1,0 +1,215 @@
+utopia morris-nowhere "News from Nowhere"
+reading settled
+source book "William Morris, News from Nowhere, Project Gutenberg 3261"
+
+has outside "a world where rival nations have disappeared"
+
+assume work_needed = yes
+  source book at "Ch. XXVII" quote "only slaves and slave-holders could live solely by setting machines going"
+
+assume scarce = no
+  source book at "Ch. XV" quote "whereas we are not short of wealth, there is a kind of fear growing up amongst us"
+
+assume machines = yes
+  source book at "Ch. XV" quote "All work which would be irksome to do by hand is done by immensely improved machinery"
+
+assume people_shaped = yes
+  source book at "Ch. IX" quote "our way of looking at them has changed, as we have changed within the last two hundred years"
+
+assume traits_fixed = yes
+  source book at "Ch. XII" quote "as I told you, such things will happen.  Hot blood will err sometimes."
+
+assume god = no
+  source book at "Ch. XVIII" quote "with its assured belief in heaven and hell as two countries in which to live, has gone"
+
+assume enemies = no
+  source book at "Ch. XIV" quote "the whole system of rival and contending nations which played so great a part"
+
+rule enough-made-for-use
+  on enough must organised_differently
+  because "nobody can be made to buy, so nothing is made except for use" rests_on work_needed, value good_life
+  source book at "Ch. XV" quote "we have now found out what we want, so we make no more than we want"
+
+# Reader b was right: knowing what they want and making no more is a separate cause of plenty.
+rule enough-wanting-less
+  on enough must wanting_less
+  source book at "Ch. XV" quote "we have now found out what we want, so we make no more than we want"
+
+rule enough-machines
+  on enough must machines
+  source book at "Ch. XV" quote "and in all work which it is a pleasure to do by hand machinery is done without"
+
+rule ground-no-property
+  on ground must nobody
+  because "property quarrels bred crime and law courts, and property is gone" rests_on people_shaped, value order
+  source book at "Ch. XII" quote "private property being abolished, all the laws and all the legal"
+
+# Neither reader had this matter.
+rule owned-in-common
+  on owners must everyone
+  source book at "Ch. XVII" quote "the only reasonable condition of Society was that of pure Communism (such as you now see around you)"
+
+rule take-freely
+  who standing=member
+  on essentials must take_freely
+  because "pay is a troublesome custom and work is done for anybody" rests_on value good_life
+  source book at "Ch. VI" quote "the people were ignorant of the arts of buying and selling"
+
+rule work-own-choice
+  who standing=member
+  on work_duty must own_choice
+  because "work is pleasure and art, so people seek it" rests_on people_shaped, value good_life
+  because "forcing tastes is no use" rests_on traits_fixed
+  source book at "Ch. XV" quote "so that instead of avoiding work everybody seeks it"
+
+rule upkeep-machines
+  on upkeep must machines
+  source book at "Ch. XV" quote "All work which would be irksome to do by hand is done by immensely improved machinery"
+
+rule upkeep-volunteers
+  on upkeep must volunteers
+  because "all work is now pleasurable" rests_on people_shaped, value good_life
+  source book at "Ch. XV" quote "all work is now pleasurable; either because of the hope of gain in honour"
+
+rule whole-people-parliament
+  on lawmaker must everyone_votes
+  because "free equals need no government to force them" rests_on people_shaped, value fairness
+  source book at "Ch. XI" quote "our present parliament would be hard to house in one place, because the whole people is our parliament"
+
+rule members-have-say
+  who standing=member age=adult|old
+  on say must yes
+  source book at "Ch. XIV" quote "when the Mote comes together again there is a regular discussion and at last a vote by show of hands"
+
+rule majority-has-way
+  on outvoted must majority_binds
+  because "the only alternatives are an aristocracy or property and slavery" rests_on value fairness
+  because "in a free and equal society the apparent majority is the real one" rests_on value order
+  source book at "Ch. XIV" quote "the doing or not doing something affects everybody, the majority must have their way"
+
+rule households-differ
+  on different must within_limits
+  because "one person should not bid a household change its habits for him" rests_on value fairness
+  source book at "Ch. X" quote "no door is shut to any good-tempered person who is content to live as the other house-mates do"
+
+rule atonement
+  on harm must make_amends
+  because "punishment is the act of fearful cowards and only adds injury" rests_on people_shaped, value good_life
+  because "torture turns grief into anger" rests_on people_shaped, value order
+  by everyone
+  source book at "Ch. XII" quote "when any violence is committed, we expect the transgressor to make any atonement possible to him"
+
+# Overrules both: a used health=ill (unable to work), b restrained everyone.
+rule restrain-sick-or-mad
+  on harm must confined_or_forced
+  only "sick or mad"
+  overrides atonement
+  source book at "Ch. XII" quote "If the ill-doer is not sick or mad (in which case he must be restrained till his sickness or madness is cured)"
+
+# The grumbler shows that it happens and is put up with; the personal-matters line is not about this.
+rule grumblers-tolerated
+  who standing=member age=adult|old belief=dissents
+  on speak may nothing_much
+  source book at "Ch. XXII" quote "A grumbler: there are a few of them still. Once upon a time, I am told, they were quite a nuisance."
+
+# Overrules a: both arrangements occur; neither replaces the other.
+rule mothers-rear
+  who standing=member age=child family=parents
+  on raising may parents_alone
+  source book at "Ch. IX" quote "respected as a child-bearer and rearer of children, desired as a woman, loved as a companion"
+
+rule kin-may-keep-children
+  who standing=member age=child family=parents
+  on raising may relatives_or_new_family
+  source book at "Ch. IX" quote "they are staying with one of my daughters at present, where, indeed, Clara has mostly been"
+
+silent convict-essentials
+  who standing=convict
+  on essentials
+  nearby "It says there are no prisons and no punishment, so no one is described as a convict"
+
+silent convict-work-duty
+  who standing=convict
+  on work_duty
+  nearby "It says there are no prisons and no punishment, so no one is described as a convict"
+
+silent convict-say
+  who standing=convict
+  on say
+  nearby "It says there are no prisons and no punishment, so no one is described as a convict"
+
+silent convict-care
+  who standing=convict
+  on care
+  nearby "It says there are no prisons and no punishment, so no one is described as a convict"
+
+silent never-worker
+  who standing=member age=adult health=well
+  on refuse
+  nearby "Idleness is told of as an old disease, and one woman says she does not want to work but sometimes does; no consequence is stated"
+
+silent whole-setup
+  on change
+  nearby "Majorities decide common matters and Ellen says times may alter, but nothing says how the whole set-up could be changed"
+
+silent mistreated
+  on abuse
+  nearby "Family tyranny is said to be over because people may come and go; nobody is named to step in against a community"
+
+silent other-religion
+  who standing=member belief=dissents
+  on religion
+  nearby "Belief in heaven and hell has gone; nothing says what happens to someone who follows a religion"
+
+silent orphans
+  who standing=member family=orphan
+  on raising
+  nearby "It speaks of mothers, relatives and children camping, not of children without parents"
+
+silent disabled
+  who standing=member health=ill
+  on care
+  nearby "It mentions the poorly staying indoors and nurses for wrongdoers, not who keeps someone who can never work"
+
+silent top-job
+  who standing=member age=adult
+  on top_job
+  nearby "There is no government; a foreman leads a building job, but no office with the most say is described"
+
+silent supplies-stop
+  on shortage
+  nearby "Centralisation is discouraged and guests come from over sea; nothing says what happens if outside supplies stop"
+
+silent refusing-a-community
+  on cut_off
+  nearby "Markets run by general custom with no enforcement; nobody is said to control essentials or refuse them"
+
+
+# Overrules both: the lines are about families and moving about, not leaving for good.
+silent leaving-for-good
+  on leave
+  nearby "Families let people come and go and people are free to move about; leaving the country for good is not discussed"
+
+# Overrules both: joining a household is not joining the country.
+silent newcomers
+  on join
+  nearby "Households shut no door to the good-tempered; a stranger joining the country for good is not discussed"
+
+# --- The world outside. Added on 25 December 2026 and read once, not twice.
+rule nations-are-gone
+  on around must no_nations_left
+  source book at "Ch. XIV" quote "the whole system of rival and contending nations which played so great a part"
+rule nobody-to-fear
+  on protected must no_enemies_left
+  inferred "people of different races are said to want nothing of each other's, which leaves nobody to defend against"
+  source book at "Ch. XIV" quote "without in the least wanting to rob each other"
+rule no-robbing
+  on take_land must no
+  source book at "Ch. XIV" quote "without in the least wanting to rob each other"
+rule helped-where-called
+  on step_in may only_if_asked
+  inferred "the passage is about settling elsewhere, not about ruling"
+  source book at "Ch. X" quote "we have helped to populate other countries"
+silent goods-from-elsewhere
+  on goods
+  nearby "America is called a great resource because there is still so much work to do there, not because goods come from it"

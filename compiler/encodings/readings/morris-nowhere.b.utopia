@@ -1,0 +1,150 @@
+utopia morris-nowhere "News from Nowhere"
+reading b
+source book "William Morris, News from Nowhere, Project Gutenberg 3261"
+
+assume work_needed = yes
+  source book at "XII" quote "Thou shalt not steal, had to be translated into, Thou shalt work in order to live happily."
+
+assume scarce = no
+  source book at "IX" quote "when we were not so assured of peace and continuous plenty as we are now"
+
+assume machines = yes
+  source book at "XV" quote "All work which would be irksome to do by hand is done by immensely improved machinery"
+
+assume people_shaped = yes
+  source book at "XII" quote "that habit has become a habit of acting on the whole for the best"
+
+assume enemies = no
+  source book at "XIV" quote "the whole system of rival and contending nations which played so great a part"
+
+rule make-only-what-is-wanted
+  on enough must organised_differently
+  source book at "XV" quote "as there is no buying and selling, it would be mere insanity to make goods on the chance of their being wanted"
+
+rule wants-are-known
+  on enough must wanting_less
+  source book at "XV" quote "we have now found out what we want, so we make no more than we want"
+
+rule machines-do-irksome-work
+  on enough must machines
+  source book at "XV" quote "All work which would be irksome to do by hand is done by immensely improved machinery"
+
+rule no-private-ground
+  on ground must nobody
+  source book at "IX" quote "quarrels about private property could not go on amongst us in our days"
+
+rule goods-free
+  on essentials must take_freely
+  source book at "VI" quote "Somebody is sure to find it, and he will use it, and you can get another."
+
+rule work-uncoerced
+  on work_duty must own_choice
+  because "happiness is impossible without happy daily work" rests_on value good_life
+  source book at "XV" quote "by the absence of artificial coercion, and the freedom for every man to do what he can do best"
+
+rule irksome-to-machines
+  on upkeep must machines
+  source book at "XV" quote "All work which would be irksome to do by hand is done by immensely improved machinery"
+
+rule the-rest-by-liking
+  on upkeep must volunteers
+  source book at "VII" quote "since nobody need make such things unless they like, I don't see why they shouldn't make them"
+
+silent idlers
+  on refuse
+  nearby "Idleness is called a disease, extinct or cured by a short course of medicine; nothing says what a healthy never-worker gets"
+
+rule the-mote
+  on lawmaker must everyone_votes
+  because "the only alternatives are an aristocracy of intellect or slavery again" rests_on value fairness
+  source book at "XIV" quote "when the Mote comes together again there is a regular discussion and at last a vote by show of hands"
+
+rule neighbours-have-a-say
+  who age=adult|old
+  on say must yes
+  source book at "XI" quote "our present parliament would be hard to house in one place, because the whole people is our parliament"
+
+rule majority-has-its-way
+  on outvoted must majority_binds
+  source book at "XIV" quote "the doing or not doing something affects everybody, the majority must have their way"
+
+silent the-whole-set-up
+  on change
+  nearby "Motes decide common matters and Ellen says times may alter, but nothing says what a majority against the whole order can do"
+
+rule personal-and-household-ways
+  on different must within_limits
+  because "no difference of opinion can arise on merely personal matters" rests_on value other
+  source book at "XIV" quote "matters which are merely personal which do not affect the welfare of the community"
+
+rule atonement
+  on harm must make_amends
+  because "punishment only adds injury and turns grief into anger" rests_on value good_life
+  source book at "XII" quote "when any violence is committed, we expect the transgressor to make any atonement possible to him"
+
+rule restrain-the-mad
+  on harm may confined_or_forced
+  overrides atonement
+  source book at "XII" quote "If the ill-doer is not sick or mad (in which case he must be restrained till his sickness or madness is cured)"
+
+# XXIV: a man making himself unpleasant was told he must go or be sent to Coventry. That was before any violence.
+
+silent mistreated-by-own-community
+  on abuse
+  nearby "Family tyranny is gone because anyone may leave; no one is named to step in against a community"
+
+rule grumblers-tolerated
+  who belief=dissents
+  on speak must nothing_much
+  source book at "XXII" quote "A grumbler: there are a few of them still. Once upon a time, I am told, they were quite a nuisance."
+
+silent other-faiths
+  on religion
+  nearby "Belief in heaven and hell is said to have gone and personal matters are free; nothing speaks of a believer in another religion"
+
+rule mothers-rear
+  who age=child family=parents
+  on raising may parents_alone
+  source book at "IX" quote "respected as a child-bearer and rearer of children, desired as a woman, loved as a companion"
+
+rule kin-take-them-in
+  who age=child
+  on raising may relatives_or_new_family
+  source book at "IX" quote "they are staying with one of my daughters at present"
+
+silent orphans
+  who family=orphan
+  on raising
+  nearby "Children of parted parents stay with relatives; children whose parents are dead are not mentioned"
+
+silent long-term-ill
+  who health=ill
+  on care
+  nearby "The poorly stay indoors or crawl about the garden, and offenders would find nurses; nobody who can never work again is described"
+
+silent top-job
+  on top_job
+  nearby "There is no government and the whole people is the parliament; foremen exist but no office with the most say"
+
+rule households-take-newcomers
+  who standing=stranger age=adult
+  on join may joins_on_conditions
+  source book at "X" quote "no door is shut to any good-tempered person who is content to live as the other house-mates do"
+
+rule free-to-move
+  who age=adult|old
+  on leave never not_allowed
+  source book at "XXVIII" quote "of course people are free to move about"
+
+rule free-to-go
+  who age=adult|old
+  on leave never needs_permission
+  source book at "XII" quote "everybody is free to come or go as he or she pleases"
+
+silent supplies-stop
+  on shortage
+  nearby "America and former colonies are called a great resource for work, but no stoppage of outside supplies is discussed"
+
+silent refusing-a-community
+  on cut_off
+  nearby "Ellen says people would use a waterway whoever forbade them; no one is said to control the essentials"
