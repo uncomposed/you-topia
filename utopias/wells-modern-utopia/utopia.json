@@ -80,7 +80,7 @@
       {
         "id": "wel-s2",
         "event": "Someone keeps breaking the law",
-        "response": "After a third crime they are sent to a guarded island, where they run their own affairs and may move to another island but may not have children.",
+        "response": "After a third crime, those of 25 or over are sent to a guarded island, where they run their own affairs and may move to another island but may not have children. Younger offenders go to closed schools and later return.",
         "source": {
           "ref": "wells1905",
           "where": "Chapter 5, Section 2"
@@ -190,7 +190,7 @@
           "visible_as": "Courtyard buildings and covered walks, thinning into fields.",
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 7, Section 1"
+            "where": "Chapter 7, Sections 1, 6 and 7"
           },
           "confidence": "low"
         },
@@ -328,7 +328,7 @@
           },
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 3, Section 1"
+            "where": "Chapter 3, Sections 1 and 5; Chapter 5, Section 1; Chapter 7, Section 1"
           },
           "confidence": "high"
         },
@@ -397,10 +397,10 @@
         {
           "id": "wel-work",
           "question": "Must people work?",
-          "answer": "No law makes an adult work, and someone with money may be idle. Without money a person gets food and shelter only by giving up their freedom, so most must earn.",
+          "answer": "No law makes an adult work, and someone with money may be idle. Those without money who will work are lent money and found a job. Otherwise food and shelter come only at the price of freedom, so most must earn.",
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 5, Sections 3 and 4"
+            "where": "Chapter 5, Sections 1, 3 and 4"
           },
           "confidence": "high"
         },
@@ -556,7 +556,7 @@
         {
           "id": "wel-nodeath",
           "question": "Is there a death penalty?",
-          "answer": "No, not even for murder. This does not cover newborns judged badly deformed or diseased, who are killed.",
+          "answer": "No, not even for murder. This does not cover newborns judged deformed or gravely diseased, who are killed.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 5, Section 2"
@@ -566,7 +566,7 @@
         {
           "id": "wel-drink",
           "question": "May adults drink?",
-          "answer": "Yes, in licensed places. Sales to the young are a grave offence, public drunkenness is punished hard, and the state takes no revenue from the trade.",
+          "answer": "Yes. Public drinking is allowed only in licensed places, and private drinking is left alone. The samurai may not drink. Sales to the young are a grave offence, public drunkenness is punished hard, and the state takes no revenue from the trade.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 2, Section 6"
@@ -577,7 +577,7 @@
     },
     "kinship_care": {
       "status": "stated",
-      "stance": "Marriage with children needs a licence. The state pays mothers a wage, takes on children born without permission, and kills newborns judged badly deformed or diseased.",
+      "stance": "Marriage with children needs a licence. The state pays mothers a wage, takes on children born without permission, and kills newborns judged deformed or gravely diseased.",
       "decisions": [
         {
           "id": "wel-children",
@@ -604,7 +604,7 @@
         {
           "id": "wel-licence",
           "question": "Who may marry and have children?",
-          "answer": "Those who are healthy, free of passed-on disease, schooled and old enough, about 21 for women and 26 for men. The man must earn above the minimum wage and have paid what he owes.",
+          "answer": "Those who are healthy, free of passed-on disease, schooled and old enough, about 21 for women and 26 for men. The man must earn above the minimum wage and have paid what he owes. Criminals must first have made good their offence.",
           "parameter": {
             "value": 21,
             "unit": "years, youngest age for a woman",
@@ -615,14 +615,14 @@
           },
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 6, Section 4"
+            "where": "Chapter 6, Sections 2 and 4"
           },
           "confidence": "high"
         },
         {
           "id": "wel-unlicensed",
           "question": "What if a child is born without permission?",
-          "answer": "The state takes in the child and makes the parents pay, by restraint if need be. After a second time, or if disease is passed on, the state makes sure that neither does it again. How is not said.",
+          "answer": "The state takes in the child and makes the parents pay, by restraint if need be. After a second time, or if disease or imbecility is passed on, the state makes sure that neither does it again. How is not said.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 6, Section 2"
@@ -631,8 +631,8 @@
         },
         {
           "id": "wel-newborn",
-          "question": "What happens to a badly deformed or diseased newborn?",
-          "answer": "It is killed.",
+          "question": "What happens to a deformed or gravely diseased newborn?",
+          "answer": "It is killed. The book says this of all deformed births.",
           "source": {
             "ref": "wells1905",
             "where": "Chapter 5, Section 2"
@@ -665,7 +665,7 @@
           "answer": "No. Where no child can come of it, adults' private lives are their own, and three or more who freely consent may form a group marriage.",
           "source": {
             "ref": "wells1905",
-            "where": "Chapter 6, Section 5"
+            "where": "Chapter 6, Sections 5 and 6"
           },
           "confidence": "high"
         },
@@ -749,7 +749,7 @@
     },
     "nature": {
       "status": "stated",
-      "stance": "Nature is engineered with care and great wild tracts are kept empty. No meat is eaten, and pet and farm animals are largely cleared away against disease.",
+      "stance": "Nature is engineered with care and great wild tracts are kept empty. No meat is eaten. Cats, dogs and most horses are cleared away against disease, for a time at least.",
       "decisions": [
         {
           "id": "wel-nature",
@@ -867,7 +867,7 @@
         {
           "id": "wel-solitude",
           "question": "What keeps the rulers from forgetting why they serve?",
-          "answer": "Each year every samurai goes alone into wild country for at least seven days, without speaking to anyone or carrying a book.",
+          "answer": "Each year every samurai goes alone into wild country for at least seven days, without speaking to anyone or carrying a book. Women are excused when children are coming.",
           "parameter": {
             "value": 7,
             "unit": "days alone each year",
@@ -907,7 +907,7 @@
       ],
       "costs": [
         "No alcohol, tobacco, betting, acting or servants",
-        "A week alone in wild country every year",
+        "A week alone in wild country every year, except for women when children are coming",
         "One deliberate breach can shut them out for good",
         "A married woman must have children to keep both marriage and membership"
       ],
@@ -925,7 +925,7 @@
       "costs": [
         "No vote unless they join the samurai, which takes an examination",
         "May not have a child while on the minimum wage or in debt",
-        "Losing all money means food and shelter only at the price of freedom",
+        "Losing all money means food and shelter only at the price of freedom, unless they take the work and loans the state offers",
         "The book says that people it calls dull count neither for work nor for direction of the state"
       ],
       "addressed": "yes"
@@ -944,7 +944,7 @@
         "Barred from industrial work unless someone qualified minds the children",
         "Her infidelity ends the marriage as a public offence, while his ends it only if she asks",
         "The book holds that women, on average, produce less than men for the same work",
-        "A newborn judged badly deformed or diseased is killed"
+        "A newborn judged deformed or gravely diseased is killed"
       ],
       "addressed": "yes"
     },
@@ -954,7 +954,7 @@
       "situation": "Someone removed for repeated crime or drunkenness, madness or a serious passed-on disease.",
       "gains": [
         "Not jailed or put to death",
-        "Islanders run much of their own life and may move between islands"
+        "Islanders may move between islands, and all but the insane run much of their own life"
       ],
       "costs": [
         "Cannot leave the island world",

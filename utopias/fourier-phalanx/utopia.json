@@ -23,7 +23,7 @@
     "tech": {
       "mode": "era",
       "value": "1830",
-      "note": "Farms, workshops and small factories of the early nineteenth century. Fourier also expects machines to be used to the fullest and the climate to improve."
+      "note": "Farms, workshops and factories of the early nineteenth century, an age Fourier labels large industry. He also expects machines to be used to the fullest and the climate to improve."
     },
     "assumptions": [
       {
@@ -63,7 +63,7 @@
         "statement": "A successful trial will be copied, so no revolution is needed.",
         "source": {
           "ref": "fourier1901",
-          "where": "Chapter 1, Theodicy"
+          "where": "Chapter 3, Of the Role of the Passions"
         }
       }
     ],
@@ -114,7 +114,7 @@
         {
           "id": "fou-size",
           "question": "How many people live in one community?",
-          "answer": "A phalanx of 1,500 to 1,600 people, about three hundred families. A reduced trial may have 400, and the fullest form 16,000 to 17,000.",
+          "answer": "A phalanx of 1,500 to 1,600 people, about three hundred families. A reduced trial may have 400, and Fourier calls 3,000 far too many.",
           "parameter": {
             "value": "a few thousand people",
             "domain": {
@@ -130,7 +130,7 @@
           },
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 12, The Phalanstery"
+            "where": "Chapter 12, The Phalanstery, and Chapter 10, Of Association"
           },
           "confidence": "high"
         },
@@ -295,10 +295,10 @@
         {
           "id": "fou-counting",
           "question": "What replaces merchants?",
-          "answer": "A shared storehouse and bank that lends to growers, stores their harvest and buys in goods for them. Fourier expects private traders to lose their custom.",
+          "answer": "At first, a shared storehouse and bank for villages where families still farm separately. It lends to growers, stores their harvest and buys in goods for them, and Fourier expects private traders to lose their custom. A full phalanx has its own storehouse and buys and sells in bulk for all its members.",
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 11, The Communal Counting-House"
+            "where": "Chapter 11, The Communal Counting-House, and Chapter 12, The Phalanstery"
           },
           "confidence": "high"
         }
@@ -314,7 +314,7 @@
           "answer": "The phalanx pays taxes in one sum at a stated time, and its government equips every work group out of common funds. The selection does not say what charge mainly pays for shared things.",
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 6, Of the Vices of Civilisation"
+            "where": "Chapter 6, Of the Vices of Civilisation, and Chapter 20, Of Luxury and Saving"
           },
           "confidence": "medium"
         }
@@ -390,7 +390,7 @@
         {
           "id": "fou-armies",
           "question": "How are very large works done?",
-          "answer": "Volunteer industrial armies of up to hundreds of thousands, drawn by festivals, to plant deserts and dig canals.",
+          "answer": "Volunteer industrial armies, drawn by festivals, to plant deserts and dig canals. For the Sahara Fourier speaks of ten and twenty million workers if necessary.",
           "source": {
             "ref": "fourier1901",
             "where": "Chapter 17, Industrial Armies"
@@ -409,7 +409,7 @@
           "answer": "An Areopagus, a council the text calls experts, directs the phalanx with its elders. The poor can earn a vote in it by saving a twelfth of the capital that carries one, and votes are given for other reasons too. How its members are chosen is not said.",
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 10, Of Association"
+            "where": "Chapter 10, Of Association, and Chapter 18, Distribution"
           },
           "confidence": "medium"
         },
@@ -457,7 +457,7 @@
           "answer": "It is to be modified by degrees, not abolished at once. Change waits for the next generation and a vote by government, clergy, fathers and husbands. Elsewhere Fourier looks to a new household order without marriage.",
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 10, Of Association"
+            "where": "Chapter 10, Of Association, and Chapter 5, Of the Condition of Women"
           },
           "confidence": "high"
         },
@@ -467,7 +467,7 @@
           "answer": "Fourier calls women's freedom the measure of social progress and says that free, they would outdo men in all but physical strength. Women, like men and children, are partners paid for labour, capital and talent.",
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 5, Of the Condition of Women"
+            "where": "Chapter 5, Of the Condition of Women, and Chapter 14, Attractive Labour"
           },
           "confidence": "high"
         },
@@ -488,14 +488,14 @@
           },
           "source": {
             "ref": "fourier1901",
-            "where": "Chapter 18, Distribution"
+            "where": "Chapter 15, Little Hordes, Chapter 18, Distribution, and Chapter 19, Guarantee of the Minimum"
           },
           "confidence": "high"
         },
         {
           "id": "fou-population",
           "question": "How is population kept level?",
-          "answer": "Fourier expects four things to hold it down: women's vigour, rich food, open sexual morals and all-round exercise. A footnote adds that after three generations two thirds of women will not bear children.",
+          "answer": "Fourier expects four things to hold it down: women's vigour, rich food, open sexual morals and all-round exercise. A footnote adds that after three generations two thirds of women will not bear children. The danger then is too few people, and measures will be taken to encourage births.",
           "source": {
             "ref": "fourier1901",
             "where": "Chapter 23, Of the Equilibrium of Population"
@@ -595,7 +595,7 @@
         {
           "id": "fou-jews",
           "question": "How are Jews treated?",
-          "answer": "A footnote by Fourier, about the society of his day, attacks Jews as parasites, calls their admission to citizenship a mistake and says governments should limit them to one trading family in a hundred. The selection does not say how Harmony would treat them.",
+          "answer": "Writing about the society of his day, Fourier attacks Jews as parasites, calls their admission to citizenship a mistake and says a wise policy would have shut them out. A footnote says governments should repress them, force them into productive labour and limit them to one trading family in a hundred. The selection does not say how Harmony would treat them.",
           "source": {
             "ref": "fourier1901",
             "where": "Chapter 6, Of the Vices of Civilisation"
@@ -737,7 +737,7 @@
         "The book names none"
       ],
       "costs": [
-        "Fourier proposes a cap on their numbers and calls their citizenship a mistake",
+        "Fourier calls their citizenship a mistake and wants governments to repress them, force them into productive labour and cap their numbers",
         "Nothing says what place they would have in a phalanx"
       ],
       "addressed": "partly"

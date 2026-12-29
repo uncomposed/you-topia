@@ -98,7 +98,7 @@
       {
         "id": "mer-s4",
         "event": "Someone refuses to live by the rules",
-        "response": "Counsel and solitude come first, then public punishment, and after three failures banishment.",
+        "response": "Prisoners are shamed in public or put to public works. The stubborn are sent into solitude with people who urge them to repent. Someone three punishments have not reformed is banished for life.",
         "source": {
           "ref": "mercier1772",
           "where": "Vol. 1, ch. 15 (Theology and Jurisprudence); Vol. 1, ch. 16 (Execution of a Criminal)"
@@ -141,7 +141,7 @@
           "visible_as": "Foreign visitors, such as a mandarin from Peking, sitting at the same table as everyone else.",
           "source": {
             "ref": "mercier1772",
-            "where": "Vol. 1, ch. 26 (The Lamps); Vol. 1, ch. 24 (The Prince a Publican)"
+            "where": "Vol. 1, ch. 26 (The Lamps); Vol. 1, ch. 24 (The Prince a Publican); Vol. 2, ch. 5 (The Academy of Painting)"
           },
           "confidence": "high"
         },
@@ -202,7 +202,7 @@
         {
           "id": "mer-land",
           "question": "Who owns the land?",
-          "answer": "Individuals do. People till their own ground, the king works some acres of his own, and some labourers have no property but their arms.",
+          "answer": "Individuals do. People till their own ground, the king has some acres farmed under his own eye, and some labourers have no property but their arms.",
           "parameter": {
             "value": "individuals",
             "domain": {
@@ -268,7 +268,7 @@
           "visible_as": "Full market stalls and shops where nothing goes on account.",
           "source": {
             "ref": "mercier1772",
-            "where": "Vol. 1, ch. 3 (Ready-made clothes); Vol. 1, ch. 23 (The Bread, the Wine)"
+            "where": "Vol. 1, ch. 4 (The Porters of Paris); Vol. 1, ch. 23 (The Bread, the Wine)"
           },
           "confidence": "high"
         },
@@ -308,7 +308,7 @@
     },
     "public_finance": {
       "status": "stated",
-      "stance": "A payment of one fiftieth of income, which each person puts in a public chest unasked, topped up by free gifts for public works.",
+      "stance": "A payment of one fiftieth of income, which each person with more than enough to live on puts in a public chest unasked, topped up by free gifts for public works.",
       "decisions": [
         {
           "id": "mer-tax",
@@ -357,7 +357,7 @@
     },
     "work": {
       "status": "stated",
-      "stance": "Almost everyone farms, each follows the trade they are suited to, and a few hours a day are enough. Idleness is frowned on.",
+      "stance": "Almost all men farm, each follows the trade he is suited to, and a few hours a day are enough. Women keep to work at home. Idleness is frowned on.",
       "decisions": [
         {
           "id": "mer-mustwork",
@@ -394,7 +394,7 @@
         {
           "id": "mer-trades",
           "question": "May people choose their trade?",
-          "answer": "Yes. All arts and professions are open without fees or guilds, and each person follows the one their talent leads to.",
+          "answer": "Men may. All arts and professions are open without fees or guilds, and each man follows the one his talent leads to. Women are meant for work at home.",
           "source": {
             "ref": "mercier1772",
             "where": "Vol. 2, ch. 5 (The Academy of Painting)"
@@ -870,7 +870,7 @@
       "name": "Unbeliever",
       "situation": "Does not accept that there is a creator.",
       "gains": [
-        "Silence or private doubt is met first with pity and a course in physics"
+        "Pity, and a course in physics before any banishment"
       ],
       "costs": [
         "Shame",
@@ -880,11 +880,11 @@
     }
   ],
   "open_questions": [
-    "It is a dream told by one sleeper with a friendly guide. Nobody who is unhappy in 2440 speaks.",
+    "It is a dream told by one sleeper with a friendly guide. We hear little from the unhappy, apart from Louis XIV, brought back to weep in the ruins of Versailles.",
     "How are the estates and senate chosen, and do women or labourers have any vote?",
     "The text says citizens are equal and that nobility is gone, yet there are princes, a hereditary king and honoured hats.",
     "How do the foreign butchers live, and can their children become citizens?",
     "May an ordinary citizen leave the country? The book does not say.",
-    "Who decides which books are burned and which principles are dangerous, in a country said to have no censors?"
+    "The book says the public voice alone judges which principles are dangerous, and that the old books were burned by unanimous consent. How was that agreement reached, and what of anyone who disagreed?"
   ]
 }

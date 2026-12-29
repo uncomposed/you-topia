@@ -39,7 +39,7 @@
     "statement": "A few thousand owners will not agree to break the land limit or bring back a king, since they would gain nothing by it. Good arrangements can do what good intentions cannot.",
     "source": {
      "ref": "har1656",
-     "where": "Part III, the debate under the thirteenth order"
+     "where": "Part III, the debate under the thirteenth order; Part I, the Preliminaries"
     }
    },
    {
@@ -63,7 +63,7 @@
    {
     "id": "oce-s1",
     "event": "Invasion",
-    "response": "The older men are called out alongside the youth, at their own cost if they can bear it; the parish lends to those who cannot.",
+    "response": "The older men are called out alongside the youth, at their own cost if they can bear it; the parish pays for those who cannot, and Parliament repays the money afterwards.",
     "source": {
      "ref": "har1656",
      "where": "Part III, twenty-seventh order"
@@ -92,12 +92,12 @@
  "slots": {
   "membership_scale": {
    "status": "stated",
-   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens vote; servants do not; the Senate is filled from the better off.",
+   "stance": "One nation, sorted into parishes, hundreds and fifty tribes. Citizens of thirty and over vote for civil office; servants do not vote; the Senate is filled from the better off.",
    "decisions": [
     {
      "id": "oce-shared-scale",
      "question": "How large is one community?",
-     "answer": "The unit is the whole commonwealth, England under another name. It is divided into about 10,000 parishes, 1,000 hundreds and 50 tribes, and each level elects the next.",
+     "answer": "The unit is the whole commonwealth, England under another name. It is divided into about 10,000 parishes, 1,000 hundreds and 50 tribes. Parishes elect deputies, who then elect the officers of the hundred and the tribe and the members sent to the national assemblies.",
      "parameter": {
       "value": "a whole nation or more",
       "domain": {
@@ -124,7 +124,7 @@
      "visible_as": "Fifty pavilions, each open on one side onto a mustering field.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, fourth order; the surveyors' account"
+      "where": "Part III, fourth order; the surveyors' account; the Archon's answer to Lord Epimonus after the twenty-fifth order"
      },
      "confidence": "high"
     },
@@ -142,7 +142,7 @@
     {
      "id": "oce-classes",
      "question": "How are citizens ranked?",
-     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
+     "answer": "By age and wealth. Those from 18 to 30 are the marching army and those over 30 the garrison. Only the older group votes in the yearly elections for civil office; the younger men elect their own deputies for military service. Over £100 a year in land, goods or money puts a man in the horse, under that in the foot. Only the horse can be chosen as senators. A man who has wasted his inheritance loses vote and office.",
      "visible_as": "Riders on the right of the field, walkers on the left.",
      "source": {
       "ref": "har1656",
@@ -163,14 +163,14 @@
      "visible_as": "Parish churches whose bells call people to vote.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, fourth order; Part IV"
+      "where": "Part III, fourth order; the Archon's speech after the twenty-seventh order; the government of the city"
      },
      "confidence": "high"
     },
     {
      "id": "oce-city",
      "question": "Do the cities have their own rules?",
-     "answer": "The capital has its own Senate of aldermen, who must be worth £10,000, and a common council that accepts or rejects what the aldermen propose.",
+     "answer": "The capital is two cities, each with its own government. Emporium has a Senate of aldermen, who must be worth £10,000, and a common council that accepts or rejects what the aldermen propose. Hiera is run by one court of twelve elected burgesses.",
      "source": {
       "ref": "har1656",
       "where": "Part III, the government of the city"
@@ -209,7 +209,7 @@
     {
      "id": "oce-agrarian",
      "question": "Is there a limit on land?",
-     "answer": "An owner of more than £2,000 a year in land with more than one son must divide it among them, and nobody may buy past that figure. Land held above the legal proportion goes to the state.",
+     "answer": "An owner of more than £2,000 a year in land with more than one son must divide it among them. Nobody may buy past that figure, but a lawful inheritance may go over it, and an only son may keep the whole. Land held beyond what the law allows goes to the state. In Marpesia (Scotland) the figure is £500.",
      "parameter": {
       "value": 2000,
       "domain": {
@@ -296,7 +296,7 @@
      },
      "source": {
       "ref": "har1656",
-      "where": "Part III, twenty-fifth order; eleventh order"
+      "where": "Part III, twenty-fifth order; eleventh order; Part IV"
      },
      "confidence": "high"
     },
@@ -350,7 +350,7 @@
     {
      "id": "oce-refusers",
      "question": "What if a man refuses to serve?",
-     "answer": "Without an accepted excuse he counts as a public servant, pays a fifth of his yearly income for his protection and may hold no office except in the law.",
+     "answer": "Without an accepted excuse he counts as a public servant, pays a fifth of his yearly income for his protection and may hold no office except in the law. An only son is exempt from this penalty.",
      "source": {
       "ref": "har1656",
       "where": "Part III, the order on the youth's service"
@@ -517,7 +517,7 @@
     {
      "id": "oce-marriage",
      "question": "How is a marriage made legal?",
-     "answer": "By being announced before the parish congregation, the muster of the hundred or the tribe's officers.",
+     "answer": "By being pronounced by the parish congregation, the muster of the hundred or the tribe's officers.",
      "source": {
       "ref": "har1656",
       "where": "Part III, eleventh order"
@@ -527,7 +527,7 @@
     {
      "id": "oce-morals",
      "question": "Are women's lives policed?",
-     "answer": "In a later year, a woman of ill fame who could not show she lived on her own means or work, or a wasteful woman of property, could be warned, then barred from public gatherings and held until she paid £5.",
+     "answer": "In a later year, a woman of ill fame who could not show she lived on her own means or work, or a wasteful woman of property, could be warned, then rebuked, then barred from public gatherings. If she came to one after that, she was held until she paid £5.",
      "source": {
       "ref": "har1656",
       "where": "Part IV"
@@ -624,7 +624,7 @@
     {
      "id": "oce-provinces",
      "question": "What happens to the neighbouring lands?",
-     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, may send members to the Senate and assembly, and may appeal to the English people.",
+     "answer": "Marpesia (Scotland) and Panopea (Ireland) are provinces held by armies they pay for, under councils of knights sent from England. They keep their own laws and magistrates, but the land law and any other laws Oceana's Parliament makes for them are enforced there too. They may send members to the Senate and assembly, and may appeal to the English people.",
      "source": {
       "ref": "har1656",
       "where": "Part III, twenty-fourth order, twenty-eighth and twenty-ninth orders"
@@ -658,7 +658,7 @@
      "answer": "At its founding the Archon is given a standing army of 12,000. For three years anyone who refuses the oath or declares for a rival party may leave with all property. If such parties remain after that, they pay for the army.",
      "source": {
       "ref": "har1656",
-      "where": "Part III, the proposals voted after the model"
+      "where": "Part IV, the proposals voted after the model"
      },
      "confidence": "high"
     }
@@ -691,7 +691,7 @@
     {
      "id": "oce-pastors",
      "question": "Who picks the parish minister?",
-     "answer": "The parish's elders, after a year's trial, by a two-thirds vote. Members of separate congregations need take no part. The clergy are paid decently, may hold no other public post and may not meet in synods.",
+     "answer": "The university chooses a candidate and sends him to the parish. After a year's trial the parish's elders accept him by a two-thirds vote, or send for another. Members of separate congregations need take no part. The clergy are paid decently, may hold no other public post and may not meet in synods.",
      "source": {
       "ref": "har1656",
       "where": "Part III, sixth order and the discussion after the twenty-sixth"
@@ -716,7 +716,7 @@
   {
    "id": "oce-irish",
    "name": "A person of Panopea (Ireland)",
-   "situation": "Living in a province conquered from England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens short of land to move there. Of the roles here, this one has it hardest.",
+   "situation": "Living in a province conquered by England. The book says it was almost depopulated for rebelling and then settled with new people, and calls its people slothful and cowardly, even the newcomers. The Archon expects English citizens who feel cramped by the land limit at home to take land there. Of the roles here, this one has it hardest.",
    "gains": [
     "The same land limit as in England",
     "The province may send members to the Senate and assembly"
@@ -746,7 +746,7 @@
   {
    "id": "oce-woman",
    "name": "Wife or daughter",
-   "situation": "A woman in a citizen family. She has no vote or office; the orders speak of men throughout.",
+   "situation": "A woman in a citizen family. She has no vote or office; the orders on voting speak of men.",
    "gains": [
     "Smaller dowries are meant to make marriage less about money",
     "An orphan can lodge money where a husband cannot take it without her consent"
@@ -781,7 +781,7 @@
     "Three years to leave with all property"
    ],
    "costs": [
-    "A standing army watches rival parties",
+    "A standing army watches rival parties at first, until it is disbanded near the end of the second year",
     "If they hold out, they pay for that army"
    ],
    "addressed": "yes"
@@ -807,7 +807,7 @@
    "gains": [
     "A secret vote and a turn at many local offices and as a deputy",
     "Free schooling for sons if he cannot pay",
-    "No estate can grow past the limit and swallow the rest"
+    "No estate can be bought up past the limit and swallow the rest"
    ],
    "costs": [
     "Cannot be chosen as a senator",
@@ -819,13 +819,13 @@
  ],
  "open_questions": [
   "The book is a proposal dressed as fiction. Much of it is speeches and procedure, and the narrator's voice and the Archon's are not always the same as a rule.",
-  "No rule says in words that women may not vote. Every order speaks of men, and women appear as making up the ballot pellets for them.",
+  "No rule says in words that women may not vote. The orders on voting speak of men. Women appear in the land order, as daughters, heiresses and widows, and in a remark about making up the ballot pellets for the men.",
   "Panopea: the text says the plan of leasing it to Jews was not thought of in time, so it is a regret and not a rule.",
   "Question left out, type of place most people live in: no rule states it.",
   "Question left out, whether people must work: no rule for adults.",
   "Question left out, length of the working day, how homes are got, and care for the sick or old: not found in the orders.",
   "The market answer rests on money and trade carrying on. No order states how goods are to be shared.",
-  "The reasons come from speeches, mostly the Archon's. They are read here as the author's case, which the fiction does not strictly require.",
+  "Some reasons come from speeches, mostly the Archon's. They are read here as the author's case, which the fiction does not strictly require. Others, such as power following land, are argued in the Preliminaries in the author's own voice.",
   "Readings by historians and political theorists were not consulted."
  ]
 }
